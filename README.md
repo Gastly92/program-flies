@@ -1,57 +1,29 @@
-# ios-template
+# Program Flies
 
-A starting point for SwiftUI iPhone apps,
-set up for developing entirely from an
-iPhone with Claude Code and the GitHub
-app, never a desktop or Mac. Everything
-that needs a Mac runs in CI on GitHub's
-macOS runners: building, tests (strict
-lint, 100% coverage, snapshot and
-localization tests for every screen) and
-TestFlight upload.
+You know this desktop. Something on it is
+wrong.
 
-An app is a copy: tap **Use this
-template**, and Claude renames the sample
-to the app. From then on the app owns
-every file (CI, scripts, SwiftLint rules,
-helpers), so apps can change anything
-without affecting each other. A fix worth
-sharing is ported by hand.
+**Program Flies** is an iPhone puzzle game
+set inside a fictional late-’90s computer.
+Notice what changed, then open files, inspect
+odd programs, and use a simulated terminal to
+figure out what the change means.
 
-## iPhone tools
+The name is the first little anomaly:
+*Program Files* with two letters swapped.
 
-[Find your UDID](tools/worker/README.md)
-in Safari for ad hoc registration.
-[All tools](tools/README.md) are separate
-from app setup and template releases.
+Working subtitle: **A retro desktop
+mystery**.
 
-## What's here
+The current build runs the iOS template’s
+demo screens. There are no playable
+puzzles yet.
 
-| Path | What |
-|---|---|
-| `Sample/`, `SampleTests/`, `SampleUITests/` | The starter app: saved items, settings with a daily reminder, the store error screen, and the helpers for views, notifications, UI tests, snapshots and App Store screenshots |
-| `project.yml` | The Xcode project (XcodeGen) |
-| `.github/workflows/` | CI (`ios-build.yml`, calling the shared `app-ci.yml` that every app's CI calls, pinned to a release), TestFlight upload (`app-upload.yml`), support pages publishing (`app-pages.yml`), each shared the same way |
-| `.github/scripts/` | The scripts CI and sessions run, plus the icon and App Store header drawing (apps run these from their `.ci` copy) |
-| `.swiftlint.yml`, `.github/swiftlint/` | SwiftLint rules and version |
-| `Packages/TestSupport` | Test-only Swift packages (snapshot testing) |
-| `site/` | Support and privacy pages |
-| `AGENTS.md` | How the app is built and tested, for every agent and the user (`CLAUDE.md` imports it) |
-| `REVIEWING.md` | How agents review pull requests (copy of `Gastly92/agent-city`) |
-| `docs/NEW-APP.md` | Starting a new app, GitHub settings and TestFlight setup |
-| `docs/ICLOUD.md` | Adding iCloud sync, without a Mac |
-| `docs/SCHEMA.md` | Check CloudKit signing and test a private iPhone install |
-| `docs/WIDGETS.md` | Adding a Home Screen widget, without a Mac |
+See the [product plan](docs/PRODUCT.md)
+and [build handoff](docs/BUILD-HANDOFF.md).
 
-## Starting a new app
+## Template
 
-Tap **Use this template** on GitHub, start
-a Claude Code session on the new repo, and
-say "Help me set this repo up using the
-template". Details, TestFlight setup
-included: [docs/NEW-APP.md](docs/NEW-APP.md).
-
-An app whose repo already exists (notes, an
-earlier idea) can take the template too:
-in a session on that repo, say "Set this
-repo up from gastly92/ios-template".
+Imported [ios-template v2.4.2](https://github.com/Gastly92/ios-template/releases/tag/v2.4.2)
+at commit
+`20a6f3dcd15b08b53eb6b6434fac2d5551fa4e64`.

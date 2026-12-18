@@ -50,11 +50,32 @@ rename in separate commits. Use:
 
 ## 2. Build one playable level
 
-Open a separate prototype PR after the setup PR. Build the player loop from the [product plan][product]: familiar desktop, one subtle anomaly, inspectable evidence, a riddle answer, and progression. Keep the fictional filesystem and answer validation separate from SwiftUI. Support only the terminal commands that this level needs.
+Open a separate prototype PR after the setup
+PR. Build the player loop from the [product
+plan][product]: familiar desktop, one subtle
+anomaly, inspectable evidence, a riddle
+answer, and progression. Keep the fictional
+filesystem and answer validation separate
+from SwiftUI. Support only the terminal
+commands that this level needs.
 
-- Test a fixed seed for repeatability and a second seed for coherent variation; each variant must solve against its own clues. Cover wrong answers, intended answer normalization, relaunch before and after solving, and saved progress.
-- Test the path from the first screen through a solve on a physical iPhone. Check that the clue reads at phone size without an accidental visual giveaway, and that tapping, terminal entry, and hints work. Record what was and wasn't verified.
-- Have a tester try the level without a walkthrough before designing the other nine. Keep the first gameplay PR offline; no real command execution, accounts, backend, or answer secrets.
+- Test a fixed seed for repeatability and a
+  second seed for coherent variation; each
+  variant must solve against its own clues.
+  Cover wrong answers, intended answer
+  normalization, relaunch before and after
+  solving, and saved progress.
+- Test the path from the first screen through
+  a solve on a physical iPhone. Check that
+  the clue reads at phone size without an
+  accidental visual giveaway, and that
+  tapping, terminal entry, and hints work.
+  Record what was and wasn't verified.
+- Have a tester try the level without a
+  walkthrough before designing the other
+  nine. Keep the first gameplay PR offline;
+  no real command execution, accounts,
+  backend, or answer secrets.
 
 [guide]: https://github.com/Gastly92/ios-template/blob/v2.4.2/docs/NEW-APP.md#into-an-existing-repo-for-claude
 [product]: PRODUCT.md

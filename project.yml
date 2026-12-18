@@ -1,4 +1,4 @@
-name: Sample
+name: ProgramFlies
 options:
   bundleIdPrefix: com.gastly92
   deploymentTarget:
@@ -22,7 +22,7 @@ settings:
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     # Translations live in the String
     # Catalog:
-    # Sample/Localizable.xcstrings
+    # ProgramFlies/Localizable.xcstrings
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
 # Test-only libraries, declared in
@@ -32,18 +32,18 @@ packages:
   TestSupport:
     path: Packages/TestSupport
 targets:
-  Sample:
+  ProgramFlies:
     type: application
     platform: iOS
     sources:
-      - Sample
+      - ProgramFlies
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:
-          com.gastly92.sample
+          com.gastly92.programflies
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName:
-          Sample
+          Program Flies
         INFOPLIST_KEY_UILaunchScreen_Generation:
           YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents:
@@ -58,42 +58,42 @@ targets:
           AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
-  SampleTests:
+  ProgramFliesTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - SampleTests
+      - ProgramFliesTests
     dependencies:
-      - target: Sample
+      - target: ProgramFlies
       - package: TestSupport
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:
-          com.gastly92.sample.tests
+          com.gastly92.programflies.tests
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
-  SampleUITests:
+  ProgramFliesUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - SampleUITests
+      - ProgramFliesUITests
       # The app's list of screens, so UI
       # tests loop over every one.
       - path:
-          Sample/Support/ScreenID.swift
+          ProgramFlies/Support/ScreenID.swift
     dependencies:
-      - target: Sample
+      - target: ProgramFlies
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:
-          com.gastly92.sample.uitests
+          com.gastly92.programflies.uitests
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
 schemes:
-  Sample:
+  ProgramFlies:
     build:
       targets:
-        Sample: all
+        ProgramFlies: all
     test:
       gatherCoverageData: true
       # US English and UTC for unit and
@@ -106,7 +106,7 @@ schemes:
       environmentVariables:
         TZ: UTC
       coverageTargets:
-        - Sample
+        - ProgramFlies
       targets:
-        - SampleTests
-        - SampleUITests
+        - ProgramFliesTests
+        - ProgramFliesUITests
