@@ -19,7 +19,7 @@ built 001 and File Explorer.
 [PR #7](https://github.com/Gastly92/program-flies/pull/7)
 recorded the playtest of 0.2.0 (3) and
 the design of 002. Version 0.3.0 builds
-it. It has not been uploaded or played.
+it. It went to TestFlight as 0.3.0 (4).
 
 What 0.3.0 adds:
 
@@ -56,6 +56,26 @@ What 0.3.0 adds:
   window and closing it keeps your
   place.
 
+What 0.3.1 changes, from the playtest
+of 0.3.0 (4):
+
+- The desktop stays. The level number is
+  pinned, the icons share one centred
+  column, and windows open below them.
+- Holding fills a ring before the menu
+  opens. 002 has a fly to hold: Open
+  shoos it, Rename names it, Delete
+  removes it. Its name, or its absence,
+  is saved under `desktop.fly.v1`.
+  Nothing requires it.
+- 002’s README points at the fly, not
+  at the gesture.
+- An arrow shows briefly where the
+  player taps.
+- The installer’s last page has no
+  Cancel. Close is still in the title.
+- The missing file is `TASKBAR.CAB`.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
@@ -69,11 +89,11 @@ Left out on purpose:
 ## Next
 
 Offer TestFlight after merge and upload
-only when authorized. Then playtest 002
-on iPhone: the long press, typing the
-name on the phone’s keyboard, and the
-taskbar above the Home indicator. Decide
-003 after that.
+only when authorized. Then playtest
+0.3.1 on iPhone: whether the fly leads
+to holding, the ring, the arrow, and
+windows below the icons on a small
+phone. Decide 003 after that.
 
 ## Still pending — blind playtest
 

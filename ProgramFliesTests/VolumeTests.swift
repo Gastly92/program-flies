@@ -124,7 +124,7 @@ final class VolumeTests: XCTestCase {
     )
     XCTAssertEqual(
       Volume.missing,
-      "C:\\Program Files\\TASKBAR.DAT"
+      "C:\\Program Files\\TASKBAR.CAB"
     )
     let names = [
       ScreenID.history, .archive, .annals,
@@ -166,5 +166,19 @@ final class VolumeTests: XCTestCase {
       ScreenID.scatter.sequel, .third
     )
     XCTAssertNil(ScreenID.third.sequel)
+    let dialogs = ScreenID.allCases
+      .filter(\.modal)
+    XCTAssertEqual(
+      dialogs, [.menu, .rename, .denied]
+    )
+    var disk = Volume(level: 1)
+    XCTAssertFalse(disk.infested)
+    disk.level = 2
+    XCTAssertTrue(disk.infested)
+    XCTAssertEqual(
+      disk.name(of: .pest), "FLY.EXE"
+    )
+    disk.fly = ""
+    XCTAssertFalse(disk.infested)
   }
 }

@@ -10,11 +10,22 @@ struct ScreenHost: View {
     let flying = station.page == .swarm
       || station.page == .scatter
     ScrollView {
-      window
-        .padding(18)
-        .fullWidth(.leading)
+      VStack(
+        alignment: .leading, spacing: 18
+      ) {
+        DesktopView(station: station)
+          .opacity(flying ? 0 : 1)
+          .accessibilityHidden(flying)
+        window
+      }
+      .padding(18)
+      .fullWidth(.leading)
     }
     .id(station.page)
+    .safeAreaInset(edge: .top, spacing: 0) {
+      LevelBadge(level: level)
+        .padding([.top, .horizontal], 18)
+    }
     .safeAreaInset(
       edge: .bottom, spacing: 0
     ) {
@@ -36,16 +47,38 @@ struct ScreenHost: View {
         .accessibilityHidden(true)
       }
     }
+    .overlay { arrow }
+    .simultaneousGesture(
+      SpatialTapGesture()
+        .onEnded(station.aim(\.location))
+    )
     .task(id: station.page) {
       await station.animate(reduced: reduced)
     }
   }
 
+  /// The arrow shows where a tap landed,
+  /// its tip on the spot, then fades.
+  private var arrow: some View {
+    Sprite(asset: "Arrow", size: 22)
+      .position(station.cursor)
+      .offset(x: 11, y: 11)
+      .opacity(station.pointing ? 1 : 0)
+      .animation(
+        reduced ? nil : station.fade,
+        value: station.pointing
+      )
+      .allowsHitTesting(false)
+  }
+
+  /// The window over the desktop: one at
+  /// a time for now.
   @ViewBuilder
   private var window: some View {
     switch station.page {
-    case .desktop, .second, .third, .start:
-      DesktopView(station: station)
+    case .desktop, .second, .third, .start,
+      .pest, .swarm, .scatter:
+      EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted:
       WizardView(station: station)
@@ -58,10 +91,6 @@ struct ScreenHost: View {
       RenameView(station: station)
     case .denied, .fault, .present:
       NoticeView(station: station)
-    case .swarm, .scatter:
-      LevelBadge(
-        level: station.volume.level
-      )
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,
       .relic, .solution, .outcome:

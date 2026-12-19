@@ -157,9 +157,43 @@ their own icons.
 Documents and folders open with one tap.
 Programs need two. That rule starts on
 001 and holds everywhere, in Explorer
-too. A long press shows the context
-menu, whose Open is the accessible
-route to both.
+too. Holding shows the context menu,
+whose Open is the accessible route to
+both. A ring fills around the picture
+while the player holds, so the hold is
+something they can see working.
+
+Inside the computer the words are the
+computer’s: a README says “click”. An
+arrow shows for a moment wherever the
+player taps, then fades. Outside it, on
+the support page and the App Store, the
+word is “tap”.
+
+## The desktop stays
+
+The level number is pinned top right
+and never scrolls away. The icons sit
+in one centred column and stay in view
+and in use while a window is open. A
+phone is too narrow for a window beside
+them, so the window opens below. One
+window at a time for now; several can
+come later.
+
+## The fly
+
+Setup leaves one fly on 002’s desktop,
+tugging at an icon. The README points
+at it without naming the gesture. It is
+the thing to hold: its menu teaches
+holding and Rename before the folder
+needs them. Open, or a tap, shoos it to
+the other icon. Rename names it and the
+name is saved. Delete removes it for
+good. The level never requires any of
+that. A fly left alone stays, and
+follows to later desktops.
 
 ## The temporary end
 

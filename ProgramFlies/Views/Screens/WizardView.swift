@@ -10,9 +10,6 @@ struct WizardView: View {
     ) {
       transfer
       steps
-      Key(
-        name: "Cancel", action: station.close
-      )
     }
   }
 
@@ -38,9 +35,11 @@ struct WizardView: View {
     case .installing:
       Text("Installing File Explorer…")
       meter
+      cancel
     case .fitting:
       Text("Installing the taskbar…")
       meter
+      cancel
     case .ready:
       Text("File Explorer is ready.")
       finish
@@ -55,6 +54,14 @@ struct WizardView: View {
     Text("Finish to save changes.")
     Key(
       name: "Finish", action: station.finish
+    )
+  }
+
+  /// Not on the last page: a slip there
+  /// would mean installing again.
+  private var cancel: some View {
+    Key(
+      name: "Cancel", action: station.close
     )
   }
 
@@ -100,6 +107,7 @@ struct WizardView: View {
     .border(Chrome.ink)
   }
 
+  @ViewBuilder
   private func install(
     _ next: ScreenID
   ) -> some View {
@@ -107,5 +115,6 @@ struct WizardView: View {
       name: "Install",
       action: station.show(next)
     )
+    cancel
   }
 }

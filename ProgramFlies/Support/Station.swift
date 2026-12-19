@@ -1,6 +1,5 @@
 import Combine
-import Foundation
-import UIKit
+import SwiftUI
 
 @MainActor
 final class Station: ObservableObject {
@@ -10,6 +9,8 @@ final class Station: ObservableObject {
     "desktop.taskbar.v1"
   private static let label =
     "desktop.programs.v1"
+  private static let pest =
+    "desktop.fly.v1"
   /// The last minute of 1999, shown by
   /// the clock in previews and tests.
   private static let eve = Date(
@@ -20,6 +21,17 @@ final class Station: ObservableObject {
   @Published private(set) var step = 0
   /// Whether the taskbar's menu is open.
   @Published private(set) var started = false
+  /// What the player is holding down.
+  @Published private(set) var held:
+    ScreenID?
+  /// Which desktop icon the fly is on.
+  @Published private(set) var perch = 1
+  /// Where the last tap landed.
+  @Published private(set) var cursor =
+    CGPoint.zero
+  /// Whether the arrow still shows there.
+  @Published private(set) var pointing =
+    false
   /// The name being typed in Rename.
   @Published var draft = Volume.original
   private(set) var volume: Volume
@@ -29,6 +41,7 @@ final class Station: ObservableObject {
   private var origin = ScreenID.root
   private let store: UserDefaults?
   private let frozen: Bool
+  private var fading: Task<Void, Never>?
 
   init(store: UserDefaults) {
     self.store = store
@@ -41,12 +54,15 @@ final class Station: ObservableObject {
     ) {
       level = 2
     }
-    let disk = Volume(
+    var disk = Volume(
       level: level,
       folder: store.string(
         forKey: Self.label
       ) ?? Volume.original
     )
+    disk.fly = store.string(
+      forKey: Self.pest
+    ) ?? Volume.pest
     volume = disk
     page = disk.home
   }
@@ -57,9 +73,16 @@ final class Station: ObservableObject {
     store = nil
     self.frozen = frozen
     volume = Volume(showing: preview)
-    let menu = preview == .start
-    page = menu ? .third : preview
-    started = menu
+    switch preview {
+    case .start:
+      page = .third
+    case .pest:
+      page = .second
+      held = .pest
+    default:
+      page = preview
+    }
+    started = preview == .start
     step = 12
   }
 
@@ -67,7 +90,16 @@ final class Station: ObservableObject {
     open(volume.home)
   }
 
+  /// Opening the fly only shoos it to
+  /// the next icon.
   func open(_ target: ScreenID) {
+    guard target != .pest else {
+      perch += 1
+      if page == .menu {
+        back()
+      }
+      return
+    }
     let next = volume.route(target)
     guard volume.contains(next) else {
       return
@@ -87,10 +119,85 @@ final class Station: ObservableObject {
   func menu(_ target: ScreenID)
     -> () -> Void {
     {
+      self.held = nil
       self.item = target
-      self.origin = self.page
+      if !self.page.modal {
+        self.origin = self.page
+      }
       self.open(.menu)
     }
+  }
+
+  /// Tracks a finger held on `target`,
+  /// so its ring can fill.
+  func press(_ target: ScreenID)
+    -> (Bool) -> Void {
+    { self.held = $0 ? target : nil }
+  }
+
+  /// How full the ring around `target`
+  /// is. Previews stop it part way.
+  func ring(_ target: ScreenID) -> CGFloat {
+    guard held == target else {
+      return 0
+    }
+    return frozen ? 0.6 : 1
+  }
+
+  /// The ring fills over the length of a
+  /// hold and empties at once.
+  var pace: Animation? {
+    held == nil
+      ? nil : .linear(duration: 0.8)
+  }
+
+  /// Whether the fly sits on `icon`.
+  func perched(_ icon: ScreenID) -> Bool {
+    let icons = volume.icons
+    return volume.infested
+      && icons[perch % icons.count] == icon
+  }
+
+  /// The fly tugs at its icon: how far
+  /// it has pulled at time `now`.
+  func tug(_ now: Date, still: Bool)
+    -> CGFloat {
+    let beat = Int(
+      now.timeIntervalSinceReferenceDate
+        / 0.4
+    )
+    let rest = frozen || still
+      || beat.isMultiple(of: 2)
+    return rest ? 0 : 3
+  }
+
+  /// A tap handler that shows the arrow
+  /// where the tap landed.
+  func aim<Tap>(
+    _ spot: KeyPath<Tap, CGPoint>
+  ) -> (Tap) -> Void {
+    { self.point($0[keyPath: spot]) }
+  }
+
+  /// Shows the arrow at `spot` for a
+  /// moment.
+  func point(_ spot: CGPoint) {
+    cursor = spot
+    pointing = true
+    fading?.cancel()
+    fading = Task {
+      try? await Task.sleep(
+        for: .milliseconds(600)
+      )
+      pointing = Task.isCancelled
+    }
+  }
+
+  /// The arrow appears at once and
+  /// fades out.
+  var fade: Animation? {
+    pointing
+      ? nil : .easeOut(duration: 0.4)
   }
 
   /// Leaves a menu or a dialog.
@@ -105,14 +212,31 @@ final class Station: ObservableObject {
   }
 
   /// Rename, from the menu. Only the live
-  /// programs folder can change its name.
+  /// programs folder and the fly can
+  /// change their names.
   func edit() {
-    guard item == .programs else {
+    switch item {
+    case .programs:
+      draft = volume.folder
+    case .pest:
+      draft = volume.fly
+    default:
       open(.denied)
       return
     }
-    draft = volume.folder
     open(.rename)
+  }
+
+  /// Delete, from the menu. Only the fly
+  /// can go, and it stays gone.
+  func delete() {
+    guard item == .pest else {
+      open(.denied)
+      return
+    }
+    store?.set("", forKey: Self.pest)
+    volume.fly = ""
+    open(origin)
   }
 
   /// Saves the typed name at once, so it
@@ -122,10 +246,13 @@ final class Station: ObservableObject {
     let name = Volume.clean(draft)
     guard page == .rename, !name.isEmpty
     else { return }
-    store?.set(name, forKey: Self.label)
-    volume = Volume(
-      level: volume.level, folder: name
-    )
+    if item == .pest {
+      store?.set(name, forKey: Self.pest)
+      volume.fly = name
+    } else {
+      store?.set(name, forKey: Self.label)
+      volume.folder = name
+    }
     open(origin)
   }
 
@@ -140,10 +267,7 @@ final class Station: ObservableObject {
       return
     }
     store?.set(true, forKey: key)
-    volume = Volume(
-      level: volume.level + 1,
-      folder: volume.folder
-    )
+    volume.level += 1
     open(page == .ready ? .swarm : .scatter)
   }
 
