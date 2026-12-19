@@ -10,33 +10,31 @@ struct HintView: View {
           Compare the time in the note \
           with the times on the tapes.
           """)
-        Button(
-          action: station.show(.clue)
-        ) {
-          Text("Another hint")
-            .padding(12)
-            .frame(minHeight: 44)
-            .raised()
-        }
+        next("Another hint", .clue)
       } else if station.page == .clue {
         Text("""
           Type LOG in Terminal. Match the \
           late tape number to its relay.
           """)
-        Button(
-          action: station.show(.answer)
-        ) {
-          Text("Reveal answer")
-            .padding(12)
-            .frame(minHeight: 44)
-            .raised()
-        }
+        next("Reveal answer", .answer)
       } else {
         Text("""
           Send \(station.archive.answer) \
           in Terminal.
           """)
       }
+    }
+  }
+
+  private func next(
+    _ title: LocalizedStringKey,
+    _ page: ScreenID
+  ) -> some View {
+    Button(action: station.show(page)) {
+      Text(title)
+        .padding(12)
+        .frame(minHeight: 44)
+        .raised()
     }
   }
 }
