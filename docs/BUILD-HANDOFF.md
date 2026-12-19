@@ -55,11 +55,11 @@ fresh tester.
   around Finish are untested. Check them
   before release, not before 002.
 
-## Next — design 002
+## Next — build 002
 
 Agreed: 002 is solved by renaming
-something. Implement nothing until the
-maintainer settles the open points.
+something. The design below is settled.
+Build it in a separate pull request.
 
 Rename arrives through the long-press
 context menu, so 002 teaches the menu
@@ -88,24 +88,32 @@ wrong extension that hides a picture,
 and renaming one file to stand in for
 another.
 
-Open questions:
+Also decided:
 
-- Decided: the solve installs the
-  taskbar, with a fly for the Start
-  button and a tray clock. Open: what
-  the fly opens, and where the clock
-  gets its time (tests need a fixed
-  one).
-- Decided: every level has a README.
-- Decided: documents and folders open
-  with one tap, programs with two.
-- Typed names: ignore case and outer
-  spaces. Decide if filenames stay
-  untranslated. A wrong name costs
-  nothing and renames nothing else.
-- Each new state needs a `ScreenID`,
-  snapshots and localization. Typed
-  text must pass `LocalizationCheck`.
+- The solve installs the taskbar, with
+  a fly for the Start button and a tray
+  clock.
+- The fly opens a small menu. It lists
+  File Explorer and grows as programs
+  are earned.
+- The clock shows the phone’s time.
+  Pass the clock in, so tests and
+  snapshots use a fixed time.
+- Every level has a README.
+- Documents and folders open with one
+  tap, programs with two.
+- Filenames stay untranslated, so the
+  answer is `Program Files` in every
+  language. Ignore case and outer
+  spaces. A wrong name costs nothing
+  and renames nothing else.
+
+For the build: each new state needs a
+`ScreenID`, snapshots and localization.
+Typed text must pass
+`LocalizationCheck`. Save the solve
+before the transition, beside
+`desktop.explorer.v1`.
 
 ## Still pending — blind playtest
 

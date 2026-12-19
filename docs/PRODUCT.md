@@ -47,7 +47,8 @@ now.
 The 002 solve is a rename. No answer box.
 It installs the taskbar: a fly where the
 Start button would be, and a clock in
-the tray. Both must work.
+the tray. Both must work. Filenames are
+never translated.
 The [build handoff](BUILD-HANDOFF.md)
 lists the candidates still being weighed.
 
