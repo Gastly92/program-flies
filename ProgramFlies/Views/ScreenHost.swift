@@ -19,9 +19,7 @@ struct ScreenHost: View {
         second: station.volume.installed
       )
       .ignoresSafeArea()
-    }
-    .overlay {
-      if station.page == .swarm {
+      if station.page == .swarm, !reduced {
         SwarmView(step: station.step)
           .ignoresSafeArea()
           .accessibilityHidden(true)
@@ -45,7 +43,7 @@ struct ScreenHost: View {
       .package, .solution:
       DocumentView(station: station)
     case .swarm:
-      EmptyView()
+      LevelBadge(second: true)
     }
   }
 }
