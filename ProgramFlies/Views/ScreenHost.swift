@@ -1,65 +1,54 @@
-import SwiftData
 import SwiftUI
 
-/// Shows one screen (`ScreenID`): where the
-/// app starts, and each screen state UI and
-/// snapshot tests open directly.
 struct ScreenHost: View {
-  /// What the store-error screen shows in
-  /// snapshots (UI tests open it through
-  /// the real failure, in `AppLaunch`).
-  private static let error =
-    CocoaError(.fileWriteOutOfSpace)
-      .localizedDescription
-
-  let screen: ScreenID
-  let notifier: any Notifier
-  let defaults: UserDefaults
-
-  init(
-    screen: ScreenID,
-    notifier: any Notifier,
-    defaults: UserDefaults
-  ) {
-    self.screen = screen
-    self.notifier = notifier
-    self.defaults = defaults
-  }
+  @ObservedObject var station: Station
 
   var body: some View {
-    switch screen {
-    case .items, .itemsEmpty:
-      NavigationStack {
-        ItemListView(
-          notifier: notifier,
-          defaults: defaults
+    ScrollView {
+      window
+        .padding(18)
+        .fullWidth(.leading)
+    }
+    .id(station.page)
+    .font(.body.monospaced())
+    .buttonStyle(.plain)
+    .background {
+      Image(decorative: "NightCoast")
+        .resizable()
+        .interpolation(.none)
+        .scaledToFit()
+        .frame(
+          maxWidth: .infinity,
+          maxHeight: .infinity,
+          alignment: .bottom
         )
-      }
-    case .item:
-      NavigationStack {
-        FirstItem()
-      }
-    case .settings, .settingsOn:
-      NavigationStack {
-        SettingsView(
-          notifier: notifier,
-          defaults: defaults
+        .background(
+          Color(
+            red: 0.078,
+            green: 0.125,
+            blue: 0.267
+          )
         )
-      }
-    case .storeError:
-      StoreErrorView(details: Self.error)
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
     }
   }
-}
 
-/// The first sample item's screen.
-private struct FirstItem: View {
-  @Query(sort: \Item.created)
-  private var items: [Item]
-
-  var body: some View {
-    ForEach(items.prefix(1)) {
-      ItemView(item: $0)
+  @ViewBuilder
+  private var window: some View {
+    switch station.page {
+    case .desktop:
+      DesktopView(station: station)
+    case .note:
+      NoteView(station: station)
+    case .tapes:
+      TapesView(station: station)
+    case .terminal, .log, .rejected:
+      TerminalView(station: station)
+    case .hint, .clue, .answer:
+      HintView(station: station)
+    case .recovered:
+      RecoveredView(station: station)
     }
   }
 }

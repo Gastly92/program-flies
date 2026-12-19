@@ -15,9 +15,18 @@ The name is the first little anomaly:
 Working subtitle: **A retro desktop
 mystery**.
 
-The current build runs the iOS template’s
-demo screens. There are no playable
-puzzles yet.
+## Night shift
+
+It’s October 1998 at Blackwater Point.
+The night operator has left you a note.
+Something on the station desktop
+doesn’t add up.
+
+The prototype contains one playable
+shift. Tap an icon to open it. Close
+returns you to the desktop. Hints are
+optional. Your puzzle and completed
+shift stay on this device.
 
 See the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).

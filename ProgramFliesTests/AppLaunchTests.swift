@@ -1,75 +1,56 @@
 @testable import ProgramFlies
-import SwiftData
 import XCTest
 
 @MainActor
 final class AppLaunchTests: XCTestCase {
-  /// An in-memory store, whatever is asked.
-  private let memory: AppLaunch.Opener =
-    { _ in
-      try AppStore.open(inMemory: true)
+  func testProgressAcrossLaunches() throws {
+    let name = UUID().uuidString
+    let store = try XCTUnwrap(
+      UserDefaults(suiteName: name)
+    )
+    defer {
+      store.removePersistentDomain(
+        forName: name
+      )
     }
-
-  private func launch(
-    _ args: [String]
-  ) -> AppLaunch {
-    AppLaunch(arguments: args, open: memory)
-  }
-
-  func testNormalLaunch() {
-    let normal = launch([])
-    XCTAssertFalse(normal.isUITesting)
-    XCTAssertEqual(normal.screen, .items)
-    XCTAssertTrue(
-      normal.notifier is PhoneNotifier
-    )
+    func launch() -> Station {
+      AppLaunch(
+        arguments: ["-showScreen", "log"],
+        defaults: store
+      ).station
+    }
+    let first = launch()
+    XCTAssertEqual(first.page, .desktop)
+    let code = first.archive.answer
+    first.show(.terminal)()
+    first.input = "000"
+    first.submit()
+    XCTAssertEqual(first.page, .rejected)
+    XCTAssertTrue(first.input.isEmpty)
+    let next = launch()
+    XCTAssertEqual(next.page, .desktop)
+    XCTAssertEqual(next.archive.answer, code)
     XCTAssertEqual(
-      normal.defaults, .standard
+      next.archive.tapes.map(\.time),
+      first.archive.tapes.map(\.time)
     )
-  }
-
-  func testUITestsPickAScreen() {
-    let shown = launch([
-      "-uiTesting",
-      "-showScreen",
-      "settingsOn",
-    ])
-    XCTAssertTrue(shown.isUITesting)
-    XCTAssertEqual(shown.screen, .settingsOn)
-    XCTAssertTrue(
-      shown.notifier is SilentNotifier
-    )
-    let isOn = shown.defaults.bool(
-      forKey: Reminder.onKey
-    )
-    XCTAssertTrue(isOn)
-    let unknown = launch([
-      "-uiTesting", "-showScreen", "nope",
-    ])
-    XCTAssertEqual(unknown.screen, .items)
-  }
-
-  func testSeededScreensGetItems()
-    throws {
-    let seeded = launch([
-      "-uiTesting", "-showScreen", "item",
-    ])
-    let container = try seeded.store.get()
-    let items = try container.mainContext
-      .fetch(FetchDescriptor<Item>())
+    next.input = code
+    next.submit()
+    XCTAssertEqual(next.page, .recovered)
+    XCTAssertEqual(launch().page, .recovered)
     XCTAssertEqual(
-      items.count, SeedData.titles.count
+      launch().archive.answer, code
     )
   }
 
-  func testStoreErrorScreenFails() {
-    let failed = launch([
-      "-uiTesting",
-      "-showScreen",
-      "storeError",
-    ])
-    XCTAssertThrowsError(
-      try failed.store.get()
+  func testPreviewIgnoresSave() {
+    let launch = AppLaunch(
+      arguments: [
+        "-uiTesting", "-showScreen", "log",
+      ],
+      defaults: .standard
     )
+    XCTAssertTrue(launch.isUITesting)
+    XCTAssertEqual(launch.station.page, .log)
   }
 }
