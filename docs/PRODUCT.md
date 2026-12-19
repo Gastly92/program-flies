@@ -1,84 +1,148 @@
-# Product plan
+# Program Flies
 
-## The game
+## What counts as a level?
 
-**Program Flies** combines the “something is
-off” feeling of *The Exit 8* with the
-inspect-everything riddles of *Notpron*. A
-recurring fictional desktop gives players
-something familiar to compare against.
-Noticing the anomaly is the start; following
-it to an answer is the puzzle. Use the
-late-’90s Windows feel as inspiration, not as
-a UI or asset pack to copy. Create original
-icons, sounds, names, and art.
+A level is one numbered state of the same
+late-’90s computer. The player always knows
+the goal — reach the next number. Figuring
+out what to do is the riddle.
 
-## Player loop
+Give each wallpaper a clear three-digit
+number in a consistent corner. Expose it
+to VoiceOver too. The number shows progress.
+The programs the player keeps change what
+they can do next. A player on 007 can still
+use the tools they earned on 002.
 
-1. Return to a familiar desktop and notice a
-   detail that doesn't belong.
-2. Follow it across fictional files, file
-   details, images, audio, or terminal
-   output. Tapping and opening things should
-   feel natural on iPhone. Don't
-   automatically highlight the tool or object
-   that contains the clue.
-3. Use the evidence to enter an answer or
-   take an in-world action. Wrong guesses
-   should not erase progress.
-4. Advance and return to the desktop. Give
-   players an opt-in hint ladder before
-   offering an explicit solution.
+Take inspiration from the curiosity that
+*Notpron* rewards. Make the desktop itself
+worth investigating. A filename, a window
+title or a default choice in a dialog can
+matter. Use original puzzles, art, sounds
+and software names.
 
-Prototype one level before building ten. For
-example, a familiar folder now contains a
-recording with a timestamp later than the
-machine's shutdown. The player compares the
-file details with a log to identify a
-transmission. The times and identifier can
-vary; the reasoning should stay the same.
-This is a prototype prompt, not a committed
-launch level.
+## The first two desktops
 
-## v1 scope
+**001.** Just wallpaper and two icons,
+`README.TXT` and `SETUP.EXE`. No taskbar,
+Start menu, terminal or hint button.
+Tap the text file to read a clue about
+clicking twice. Double-tapping the
+executable opens a period installation
+wizard. Offer an equivalent accessible
+Open action.
 
-- Ten levels. The first two teach looking and
-  inspecting, the next six introduce distinct
-  ideas, and the last two combine familiar
-  tools. Add more after launch.
-- Start with a small desktop, file
-  browser/viewer, and a simulated terminal.
-  Only add a tool when a puzzle needs it.
-  Commands read or change fictional game
-  state only; no shell, real network, or
-  device-file access.
-- Play offline with no account or backend.
-  Save progress and the player's puzzle seed
-  locally. A restart of the app should never
-  reroll the clues.
-- Keep the retro visuals legible: tap-sized
-  targets, accessible labels, and clues that
-  don't rely on color or sound alone.
+The wizard welcomes the player to Program
+Flies. Pixel flies carry files between
+folders as File Explorer installs. Cancel
+leaves 001 playable. Finish commits the
+install and advances exactly once.
 
-## Answers and replay
+**002.** The new wallpaper says 002. File
+Explorer now opens a filesystem with a live
+Desktop and a read-only History directory.
+The player can immediately explore 001.
+Leave the solution to 002 open until the
+first transition has been playtested.
 
-Support per-player variants where they
-improve the puzzle. Derive the visible
-evidence and accepted answer together from a
-saved local seed, stable level ID, and
-explicit content version. Make variants
-consistent on relaunch and existing saves
-compatible when adding levels. Different
-players should be able to share a hint about
-the method without necessarily giving each
-other the answer. Do not promise globally
-unique answers.
+## Crossing the boundary
 
-GitHub Secrets protect workflow inputs; they
-cannot make answers secret after those
-answers or their validation logic ship in an
-offline app. Treat variability as protection
-from simple copy-paste walkthroughs, not as
-anti-cheat. Revisit server-side validation
-only if hiding answers is worth adding an
-online dependency.
+On a solve, the display briefly glitches.
+Flies scatter pieces of the old desktop
+and reassemble them into the new one.
+Windows clear and the next number settles
+into view. No victory screen or extra tap.
+With Reduce Motion, cut directly to the
+new desktop. Announce the new level to
+VoiceOver. Avoid flashing in either mode.
+
+Save before the effect. If the app closes
+mid-transition, reopen on the new level
+with its tools and history intact. Wrong
+guesses and canceled actions cost nothing.
+
+## History is evidence
+
+Open `C:\History\001\` to inspect the
+original wallpaper, both desktop files and
+a record of the action that solved 001.
+Keep each completed level as it appeared
+to that player, including variant details.
+Never expose future levels or solutions.
+
+Archived files stay read-only. A program
+in History can be inspected without
+reinstalling it. Let a player open an old
+image in a newly earned editor and work
+on a copy. Leaving History returns to the
+current level without replaying a solve.
+
+A later clue might refer to a mark on an
+early wallpaper. It must still be there
+after an app update. Never require players
+to have saved their own screenshots.
+
+## Growing the computer
+
+Aim for ten introductory levels in v1.
+Teach one interaction at a time, then
+combine familiar tools and revisit earlier
+evidence. Keep learned behavior consistent.
+Some solves install software. Others use
+what is already there. Avoid a universal
+answer box or a wizard at every boundary.
+
+Possible later additions, in no fixed order:
+
+- A bottom taskbar and Start menu with
+  Run… and Restart. A simulated reboot
+  can change the desktop without wiping
+  progress or restarting the phone.
+- File properties, a terminal and tools
+  for inspecting text and file formats.
+- A photo editor with contrast, inversion
+  and channel controls. An audio editor
+  with playback, reversal, speed controls
+  and a waveform. Let players experiment
+  on game files directly on iPhone.
+
+Only show controls that work. A recording
+that looks playable should play. Provide
+an equivalent way to uncover clues without
+relying on hearing or color alone. Use
+readable type and generous tap targets.
+Skip the prototype’s answer ladder. If
+hints return, nudge observation without
+naming the required action or answer.
+
+## A future source-code puzzle
+
+Much later, a clue could lead to the real
+Program Flies repository. Imagine comparing
+an old desktop file with a line of source
+that generated it. Pin the public link to
+a full commit SHA and file path. Test it
+in Safari on iPhone without a login. Make
+the URL easy to copy out of an in-app
+browser. Bundle equivalent evidence so
+going offline or losing the link never
+blocks progress. No external editor needed.
+
+## Saves and boundaries
+
+All installs, commands and files are
+fictional. Use only bundled content and
+local saves. No shell, device files,
+downloaded code, network requirement,
+account or backend. A player can choose
+to visit a public source link separately.
+
+Where variation helps, derive evidence and
+validation together from a saved seed,
+stable level ID and content version.
+Preserve old versions or their evidence
+across updates. Relaunch never rerolls a
+clue. Players can share the reasoning even
+if their answers differ. Neither uniqueness
+nor secrecy is guaranteed. GitHub Secrets
+cannot hide answers shipped in the app.
