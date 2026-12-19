@@ -50,7 +50,7 @@ Start button would be, and a clock in
 the tray. Both must work. Filenames are
 never translated.
 The [build handoff](BUILD-HANDOFF.md)
-lists the candidates still being weighed.
+has the agreed design.
 
 ## Crossing the boundary
 

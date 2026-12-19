@@ -17,8 +17,8 @@ in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
 [PR #5](https://github.com/Gastly92/program-flies/pull/5)
 merged as `fcfe98b`. The installer, fly
 transition, File Explorer and read-only
-History are playable. Puzzle 002 is being
-designed.
+History are playable. Puzzle 002 is
+designed but not built.
 The taskbar, Start menu, editors and
 source puzzles are ideas for later.
 
