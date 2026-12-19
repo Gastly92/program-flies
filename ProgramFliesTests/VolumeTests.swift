@@ -1,0 +1,137 @@
+@testable import ProgramFlies
+import XCTest
+
+final class VolumeTests: XCTestCase {
+  func testEveryPageBelongsSomewhere() {
+    for page in ScreenID.allCases {
+      let disk = Volume(showing: page)
+      XCTAssertTrue(
+        disk.contains(page), page.rawValue
+      )
+      XCTAssertEqual(disk.route(page), page)
+    }
+    let levels = (1...3).map {
+      Volume(level: $0)
+    }
+    XCTAssertEqual(
+      levels.map(\.home),
+      [.desktop, .second, .third]
+    )
+    XCTAssertEqual(
+      levels.map(\.title),
+      ["Level 001", "Level 002", "Level 003"]
+    )
+    XCTAssertEqual(
+      levels.map(\.icons),
+      [
+        [.note, .setup], [.memo, .root],
+        [.closing, .root],
+      ]
+    )
+  }
+
+  func testOnlyTheRightNameRuns() {
+    let names = [
+      "Program Files", "PROGRAM FILES",
+      "program files",
+    ]
+    for name in names {
+      let disk = Volume(
+        level: 2, folder: name
+      )
+      XCTAssertTrue(disk.fixed, name)
+      XCTAssertEqual(
+        disk.route(.upgrade), .upgrade
+      )
+      XCTAssertFalse(disk.contains(.fault))
+    }
+    let wrong = [
+      "Program Flies", "ProgramFiles",
+      "Program Files 2", "Files",
+    ]
+    for name in wrong {
+      let disk = Volume(
+        level: 2, folder: name
+      )
+      XCTAssertFalse(disk.fixed, name)
+      XCTAssertEqual(
+        disk.route(.upgrade), .fault
+      )
+      XCTAssertFalse(disk.contains(.fitted))
+    }
+    let long = String(
+      repeating: "a", count: 40
+    )
+    XCTAssertEqual(
+      Volume.clean(" \(long)\n").count, 32
+    )
+  }
+
+  func testFolders() {
+    let disk = Volume(level: 2)
+    XCTAssertEqual(
+      disk.children(of: .root),
+      [.programs, .history]
+    )
+    XCTAssertEqual(
+      disk.children(of: .programs),
+      [.upgrade]
+    )
+    XCTAssertEqual(
+      disk.children(of: .history),
+      [.archive]
+    )
+    XCTAssertTrue(
+      disk.children(of: .annals).isEmpty
+    )
+    let paths = [
+      ScreenID.root, .programs, .history,
+      .archive, .annals,
+    ]
+    XCTAssertEqual(
+      paths.map(disk.path(of:)),
+      [
+        "C:\\", "C:\\Program Flies",
+        "C:\\History", "C:\\History\\001",
+        "C:\\History\\002",
+      ]
+    )
+    XCTAssertEqual(
+      paths.map(disk.parent(of:)),
+      [
+        nil, .root, .root, .history,
+        .history,
+      ]
+    )
+    XCTAssertEqual(
+      disk.parent(of: .relic), .replica
+    )
+    XCTAssertEqual(
+      disk.parent(of: .dusk), .annals
+    )
+    XCTAssertEqual(
+      disk.parent(of: .solution), .archive
+    )
+    XCTAssertNil(disk.label(.history))
+  }
+
+  func testTapsAndSequels() {
+    let programs: [ScreenID] = [
+      .setup, .root, .upgrade, .package,
+      .relic,
+    ]
+    for page in ScreenID.allCases {
+      let twice = programs.contains(page)
+      XCTAssertEqual(
+        page.taps, twice ? 2 : 1
+      )
+    }
+    XCTAssertEqual(
+      ScreenID.fitting.sequel, .fitted
+    )
+    XCTAssertEqual(
+      ScreenID.scatter.sequel, .third
+    )
+    XCTAssertNil(ScreenID.third.sequel)
+  }
+}

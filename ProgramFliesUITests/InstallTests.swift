@@ -1,10 +1,22 @@
 import XCTest
 
+/// One playthrough, 001 to the end of
+/// this build, in a single launch.
 final class InstallTests: XCTestCase {
   @MainActor
-  func testFirstInstall() {
+  func testPlaythrough() {
     continueAfterFailure = false
     let app = App.start()
+    install(app)
+    explore(app)
+    rename(app)
+    arrive(app)
+  }
+
+  /// 001: read the note, find the double
+  /// tap, cancel once, then install.
+  @MainActor
+  private func install(_ app: App) {
     let note = app.button("note")
     XCTAssertTrue(note.appears())
     note.tap()
@@ -27,27 +39,127 @@ final class InstallTests: XCTestCase {
     let finish = app.button("Finish")
     XCTAssertTrue(finish.appears())
     finish.tap()
-    let folder = app.button("explorer")
-    XCTAssertTrue(folder.appears())
-    folder.tap()
-    app.button("live").tap()
-    app.button("root").tap()
-    app.button("history").tap()
-    app.button("archive").tap()
-    app.button("original").tap()
+  }
+
+  /// 002: the new note, History, and a
+  /// menu that refuses to delete.
+  @MainActor
+  private func explore(_ app: App) {
+    let memo = app.button("memo")
+    XCTAssertTrue(memo.appears())
+    memo.tap()
+    let hint = app.text("""
+      Some things only answer \
+      if you hold on.
+      """)
     XCTAssertTrue(hint.appears())
-    let back = app.button("Back to 001")
-    back.tap()
-    app.button("package").tap()
+    app.button("close").tap()
+    let explorer = app.button("root")
+    let past = app.button("history")
+    explorer.tap()
+    XCTAssertFalse(past.appears(within: 1))
+    explorer.doubleTap()
+    past.tap()
+    app.button("archive").tap()
+    let back = app.button("Back")
+    for file in ["original", "picture"] {
+      app.button(file).tap()
+      back.tap()
+    }
+    app.button("package").doubleTap()
+    let install = app.button("Install")
+    XCTAssertTrue(back.appears())
     XCTAssertFalse(install.exists)
-    back.tap()
-    app.button("picture").tap()
     back.tap()
     app.button("solution").tap()
     back.tap()
     app.button("Up").tap()
     app.button("Up").tap()
-    app.button("close").tap()
+    past.press(forDuration: 1)
+    app.button("Delete").tap()
+    let denied = app.text("Access denied.")
+    XCTAssertTrue(denied.appears())
+    app.button("OK").tap()
+  }
+
+  /// 002: the installer fails until the
+  /// folder has the name it looks for.
+  @MainActor
+  private func rename(_ app: App) {
+    let folder = app.button("programs")
+    let tool = app.button("upgrade")
+    let install = app.button("Install")
     XCTAssertTrue(folder.appears())
+    folder.tap()
+    tool.doubleTap()
+    let stop = app.text(
+      "Setup cannot continue."
+    )
+    XCTAssertTrue(stop.appears())
+    app.button("OK").tap()
+    app.button("Up").tap()
+    folder.press(forDuration: 1)
+    app.button("Rename").tap()
+    let field = app.textFields["name"]
+    XCTAssertTrue(field.appears())
+    let end = CGVector(dx: 0.95, dy: 0.5)
+    let tail = field.coordinate(
+      withNormalizedOffset: end
+    )
+    tail.tap()
+    let erase = String(
+      repeating: XCUIKeyboardKey.delete
+        .rawValue,
+      count: 13
+    )
+    field.typeText(erase)
+    field.typeText("program files\n")
+    XCTAssertTrue(folder.appears())
+    XCTAssertEqual(
+      folder.label.lowercased(),
+      "program files"
+    )
+    folder.tap()
+    tool.doubleTap()
+    XCTAssertTrue(install.appears())
+    install.tap()
+    let finish = app.button("Finish")
+    XCTAssertTrue(finish.appears())
+    finish.tap()
+  }
+
+  /// 003: the taskbar, and 002 kept in
+  /// History as the player found it.
+  @MainActor
+  private func arrive(_ app: App) {
+    let fly = app.button("fly")
+    XCTAssertTrue(fly.appears())
+    XCTAssertTrue(app.text("clock").exists)
+    fly.tap()
+    fly.tap()
+    fly.tap()
+    app.button("launch").tap()
+    app.button("history").tap()
+    app.button("annals").tap()
+    let copy = app.button("replica")
+    XCTAssertEqual(
+      copy.label, "Program Flies"
+    )
+    copy.tap()
+    let path = app.text("path")
+    XCTAssertEqual(
+      path.label,
+      "C:\\History\\002\\Program Flies"
+    )
+    app.button("relic").doubleTap()
+    let back = app.button("Back")
+    back.tap()
+    app.button("Up").tap()
+    app.button("outcome").tap()
+    XCTAssertTrue(back.appears())
+    app.button("close").tap()
+    app.button("closing").tap()
+    XCTAssertFalse(back.exists)
+    XCTAssertTrue(fly.exists)
   }
 }

@@ -28,6 +28,7 @@ final class AppStoreTests: XCTestCase {
     let files = TestScreens.page(
       .archive
     )
+    let tools = TestScreens.page(.start)
     try AppStoreShots.check(
       [
         Shot(
@@ -41,6 +42,11 @@ final class AppStoreTests: XCTestCase {
           caption: "Explore your past",
           view: files,
           dark: true
+        ),
+        Shot(
+          name: "3-taskbar",
+          caption: "Earn new tools",
+          view: tools
         ),
       ],
       colors: Self.colors

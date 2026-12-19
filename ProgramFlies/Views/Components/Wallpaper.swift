@@ -1,45 +1,63 @@
 import SwiftUI
 
 struct Wallpaper: View {
-  let second: Bool
+  let level: Int
 
   var body: some View {
-    Image(
-      decorative: second ? "Dusk" : "Meadow"
-    )
-    .resizable()
-    .interpolation(.none)
-    .scaledToFit()
-    .frame(
-      maxWidth: .infinity,
-      maxHeight: .infinity,
-      alignment: .bottom
-    )
-    .background(sky)
-    .accessibilityHidden(true)
+    Image(decorative: scene)
+      .resizable()
+      .interpolation(.none)
+      .scaledToFit()
+      .frame(
+        maxWidth: .infinity,
+        maxHeight: .infinity,
+        alignment: .bottom
+      )
+      .background(sky)
+      .accessibilityHidden(true)
+  }
+
+  private var scene: String {
+    switch level {
+    case 1:
+      "Meadow"
+    case 2:
+      "Dusk"
+    default:
+      "Night"
+    }
   }
 
   private var sky: Color {
-    if second {
-      return Color(
+    switch level {
+    case 1:
+      Color(
+        red: 0.094, green: 0.333, blue: 0.682
+      )
+    case 2:
+      Color(
         red: 0.129, green: 0.125, blue: 0.337
       )
+    default:
+      Color(
+        red: 0.055, green: 0.075, blue: 0.176
+      )
     }
-    return Color(
-      red: 0.094, green: 0.333, blue: 0.682
-    )
   }
 }
 
 struct LevelBadge: View {
-  let second: Bool
+  let level: Int
 
   var body: some View {
     Group {
-      if second {
-        Text("Level 002")
-      } else {
+      switch level {
+      case 1:
         Text("Level 001")
+      case 2:
+        Text("Level 002")
+      default:
+        Text("Level 003")
       }
     }
     .textCase(.uppercase)

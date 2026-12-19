@@ -4,50 +4,90 @@ struct DocumentView: View {
   let station: Station
 
   var body: some View {
-    Panel(title: title, station: station) {
+    Panel(
+      title: station.page.filename,
+      station: station
+    ) {
       contents
-      if station.page != .note {
+      if let parent = station.volume.parent(
+        of: station.page
+      ) {
         Key(
-          name: "Back to 001",
-          action: station.show(.archive)
+          name: "Back",
+          action: station.show(parent)
         )
       }
     }
-  }
-
-  private var title: LocalizedStringKey {
-    station.page == .note
-      ? "README.TXT" : station.page.filename
   }
 
   @ViewBuilder
   private var contents: some View {
     switch station.page {
     case .picture:
-      Wallpaper(second: false)
-        .aspectRatio(0.6, contentMode: .fit)
-        .overlay(alignment: .top) {
-          LevelBadge(second: false)
-            .padding(8)
-        }
+      scene(1)
       Text("Windmills in daylight")
+    case .dusk:
+      scene(2)
+      Text("Windmills at dusk")
     case .package:
-      Sprite(asset: "Disk", size: 54)
+      Sprite(asset: "Setup", size: 54)
       Text("File Explorer installer")
+      Text("Read-only copy. Cannot run.")
+    case .relic:
+      Sprite(asset: "Setup", size: 54)
+      Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
     case .solution:
       Text("""
         Opened SETUP.EXE and finished \
         installing File Explorer.
         """)
+    case .outcome:
+      Text("""
+        Setup could not find \
+        C:\\Program Files\\TASKBAR.DAT. \
+        Renamed Program Flies to \
+        Program Files and finished \
+        installing the taskbar.
+        """)
+    default:
+      letter
+        .padding(12)
+        .fullWidth(.leading)
+        .background(.white)
+    }
+  }
+
+  @ViewBuilder
+  private var letter: some View {
+    switch station.page {
+    case .memo, .copy:
+      Text("""
+        Some things only answer \
+        if you hold on.
+        """)
+    case .closing:
+      Text("""
+        This is as far as the computer \
+        goes for now. More levels are \
+        being installed.
+        """)
     default:
       Text("""
         Some things are worth \
         clicking twice.
         """)
-      .padding(12)
-      .fullWidth(.leading)
-      .background(.white)
     }
+  }
+
+  private func scene(
+    _ level: Int
+  ) -> some View {
+    Wallpaper(level: level)
+      .aspectRatio(0.6, contentMode: .fit)
+      .overlay(alignment: .top) {
+        LevelBadge(level: level)
+          .padding(8)
+      }
   }
 }

@@ -4,39 +4,27 @@ struct ExplorerView: View {
   let station: Station
 
   var body: some View {
+    let disk = station.volume
     Panel(
       title: "File Explorer",
       station: station
     ) {
-      location
-        .padding(8)
-        .fullWidth(.leading)
-        .background(.white)
+      Text(
+        verbatim: disk.path(of: station.page)
+      )
+      .padding(8)
+      .fullWidth(.leading)
+      .background(.white)
+      .testID("path")
       entries
-      if station.page != .root {
-        let parent: ScreenID =
-          station.page == .archive
-          ? .history : .root
+      if let parent = disk.parent(
+        of: station.page
+      ) {
         Key(
-          name: "Up", action: station.show(
-            parent
-          )
+          name: "Up",
+          action: station.show(parent)
         )
       }
-    }
-  }
-
-  @ViewBuilder
-  private var location: some View {
-    switch station.page {
-    case .archive:
-      Text("C:\\History\\001")
-    case .history:
-      Text("C:\\History")
-    case .live:
-      Text("C:\\Desktop")
-    default:
-      Text("C:\\")
     }
   }
 
@@ -46,59 +34,25 @@ struct ExplorerView: View {
     )
     return VStack(alignment: .leading) {
       ForEach(items, id: \.self) { item in
-        Button(action: station.show(item)) {
+        Handle(
+          item: item, station: station
+        ) {
           HStack {
             Sprite(
               asset: item.symbol, size: 30
             )
-            Text(item.filename)
-              .multilineTextAlignment(
-                .leading
-              )
+            Name(
+              item: item, station: station
+            )
+            .multilineTextAlignment(.leading)
           }
           .frame(minHeight: 44)
           .fullWidth(.leading)
-          .contentShape(Rectangle())
         }
-        .testID(item.rawValue)
       }
     }
     .padding(8)
     .fullWidth(.leading)
     .background(.white)
-  }
-}
-
-extension ScreenID {
-  var symbol: String {
-    switch self {
-    case .original, .picture, .solution:
-      "Memo"
-    case .package:
-      "Disk"
-    default:
-      "Folder"
-    }
-  }
-
-  var filename: LocalizedStringKey {
-    switch self {
-    case .history:
-      "History"
-    case .live:
-      "Desktop"
-    case .archive:
-      "001 (read-only)"
-    case .original:
-      "README.TXT"
-    case .picture:
-      "WALLPAPER.BMP"
-    case .package:
-      "SETUP.EXE"
-    case .solution:
-      "SOLUTION.TXT"
-    default:
-      "File Explorer"
-    }
   }
 }

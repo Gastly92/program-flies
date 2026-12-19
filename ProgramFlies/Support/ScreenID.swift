@@ -13,9 +13,20 @@
 /// fails if a view in `Views/Screens/` isn't
 /// shown there.
 enum ScreenID: String, CaseIterable {
+  // Level 001.
   case desktop, note, setup
   case installing, ready, swarm
-  case second, root, live, history
+  // Level 002.
+  case second, memo, root, programs
+  case history, menu, rename, denied
+  case fault, upgrade, fitting, fitted
+  case scatter
+  // C:\History\001.
   case archive, original, package
   case picture, solution
+  // Level 003.
+  case third, closing, start, present
+  // C:\History\002.
+  case annals, dusk, copy, replica
+  case relic, outcome
 }

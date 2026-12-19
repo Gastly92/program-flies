@@ -8,41 +8,64 @@ struct WizardView: View {
       title: "Setup", station: station
     ) {
       transfer
-      if station.page == .setup {
-        Text("Welcome to Program Flies")
-          .font(.title2.bold())
-        Text("""
-          Install File Explorer to browse \
-          this computer.
-          """)
-        Key(
-          name: "Install",
-          action: station.show(.installing)
-        )
-      } else if station.page == .installing {
-        Text("Installing File Explorer…")
-        meter
-      } else {
-        Text("File Explorer is ready.")
-        Text("Finish to save changes.")
-        Key(
-          name: "Finish",
-          action: station.finish
-        )
-      }
+      steps
       Key(
         name: "Cancel", action: station.close
       )
     }
   }
 
+  @ViewBuilder
+  private var steps: some View {
+    switch station.page {
+    case .setup:
+      Text("Welcome to Program Flies")
+        .font(.title2.bold())
+      Text("""
+        Install File Explorer to browse \
+        this computer.
+        """)
+      install(.installing)
+    case .upgrade:
+      Text("Welcome to Program Flies")
+        .font(.title2.bold())
+      Text("""
+        Install the taskbar to keep \
+        programs within reach.
+        """)
+      install(.fitting)
+    case .installing:
+      Text("Installing File Explorer…")
+      meter
+    case .fitting:
+      Text("Installing the taskbar…")
+      meter
+    case .ready:
+      Text("File Explorer is ready.")
+      finish
+    default:
+      Text("The taskbar is ready.")
+      finish
+    }
+  }
+
+  @ViewBuilder
+  private var finish: some View {
+    Text("Finish to save changes.")
+    Key(
+      name: "Finish", action: station.finish
+    )
+  }
+
   private var transfer: some View {
-    HStack {
+    let page = station.page
+    let done = page == .ready
+      || page == .fitted
+    return HStack {
       Sprite(asset: "Disk", size: 40)
       GeometryReader { box in
         let phase = CGFloat(
-          station.page == .ready
-            ? 32 : station.step
+          done ? 32 : station.step
         )
           / 32
         VStack(spacing: 0) {
@@ -74,5 +97,14 @@ struct WizardView: View {
     .padding(3)
     .background(.white)
     .border(Chrome.ink)
+  }
+
+  private func install(
+    _ next: ScreenID
+  ) -> some View {
+    Key(
+      name: "Install",
+      action: station.show(next)
+    )
   }
 }

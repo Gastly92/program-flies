@@ -6,23 +6,34 @@ struct ScreenHost: View {
   private var reduced
 
   var body: some View {
+    let level = station.volume.level
+    let flying = station.page == .swarm
+      || station.page == .scatter
     ScrollView {
       window
         .padding(18)
         .fullWidth(.leading)
     }
     .id(station.page)
+    .safeAreaInset(
+      edge: .bottom, spacing: 0
+    ) {
+      if level > 2 {
+        Taskbar(station: station)
+      }
+    }
     .font(.body.monospaced())
     .buttonStyle(.plain)
     .background {
-      Wallpaper(
-        second: station.volume.installed
-      )
-      .ignoresSafeArea()
-      if station.page == .swarm, !reduced {
-        SwarmView(step: station.step)
-          .ignoresSafeArea()
-          .accessibilityHidden(true)
+      Wallpaper(level: level)
+        .ignoresSafeArea()
+      if flying, !reduced {
+        SwarmView(
+          step: station.step,
+          level: level - 1
+        )
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
       }
     }
     .task(id: station.page) {
@@ -33,17 +44,28 @@ struct ScreenHost: View {
   @ViewBuilder
   private var window: some View {
     switch station.page {
-    case .desktop, .second:
+    case .desktop, .second, .third, .start:
       DesktopView(station: station)
-    case .setup, .installing, .ready:
+    case .setup, .installing, .ready,
+      .upgrade, .fitting, .fitted:
       WizardView(station: station)
-    case .root, .history, .live, .archive:
+    case .root, .programs, .history,
+      .archive, .annals, .replica:
       ExplorerView(station: station)
-    case .note, .picture, .original,
-      .package, .solution:
+    case .menu:
+      MenuView(station: station)
+    case .rename:
+      RenameView(station: station)
+    case .denied, .fault, .present:
+      NoticeView(station: station)
+    case .swarm, .scatter:
+      LevelBadge(
+        level: station.volume.level
+      )
+    case .note, .memo, .closing, .original,
+      .copy, .picture, .dusk, .package,
+      .relic, .solution, .outcome:
       DocumentView(station: station)
-    case .swarm:
-      LevelBadge(second: true)
     }
   }
 }
