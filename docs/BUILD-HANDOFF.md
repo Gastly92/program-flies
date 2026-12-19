@@ -1,81 +1,71 @@
-# First build handoff
+# Build handoff
 
-## 1. Import the iOS template
+## What we learned
 
-Open a new PR against this repo’s
-`main` after the planning PR merges.
-Do not create a second repository.
+[Setup](https://github.com/Gastly92/program-flies/pull/2)
+and the [Night Shift prototype](https://github.com/Gastly92/program-flies/pull/3)
+are complete. The README records the
+template pin. TestFlight 0.1.0 (2) let a
+player connect the timestamps and relay
+log on iPhone. The tapes looked playable
+but weren’t. Hints gave too much away.
 
-Follow “Into an existing repo” in
-[the template’s new-app guide][guide].
-The checked reference is `v2.4.2`.
-Verify the current stable release
-when you start and record the tag
-and commit used. Import with
-`git archive` from a separate clone.
-Check collisions with README.md,
-AGENTS.md, CLAUDE.md, and REVIEWING.md
-before extracting. Keep the project
-docs and fold app-specific guidance
-back into the generated files.
+Keep that build as a reference. The next
+prototype starts a new progression. Read
+the [product plan](PRODUCT.md) first.
+Wait for review and merge of this plan
+before changing gameplay.
 
-Keep the upstream import and the app
-rename in separate commits. Use:
+## Next PR — 001 into 002
 
-```sh
-.github/scripts/setup-app.sh ProgramFlies
-```
+Build one complete transition. Stop at a
+usable File Explorer on 002. Leave the
+second puzzle, taskbar, editors and real
+source links for later PRs.
 
-- Display name: **Program Flies**.
-- Internal target: `ProgramFlies`.
-- Proposed bundle ID:
-  `com.gastly92.programflies`.
-  Verify before registering with Apple.
-- Replace any sample branding and
-  misleading sample privacy claims.
-  Keep the product and handoff docs
-  linked from the final README.
-- Keep template CI, lint, localization,
-  test coverage and snapshot checks.
-  Run the template’s applicable local
-  checks and report CI on the PR head.
-- Follow the guide for snapshot app
-  access and Pages. Set up protection
-  for CI Gate and Snapshots only after
-  the checks exist. Report which
-  settings still need the maintainer.
-- No signing, Apple credentials, or
-  TestFlight upload in this setup PR.
-  Do not weaken a gate to get green.
+1. Show the two files and numbered 001
+   wallpaper. Support opening the note,
+   double-tapping setup and the equivalent
+   VoiceOver action. Test that a single
+   ordinary tap cannot start setup.
+2. Implement the fictional wizard, cancel,
+   retry and Finish. Keep progress logic
+   and the filesystem separate from SwiftUI.
+   Persist the new level, installed tools
+   and archived evidence together before
+   showing the flies and desktop glitch.
+3. Open History on 002. Verify that the
+   original wallpaper, files and solution
+   record match the player’s 001. Inspect
+   setup safely. Return to the live desktop
+   without losing progress.
 
-## 2. Build one playable level
+## Verification before expanding
 
-Open a separate prototype PR after the setup
-PR. Build the player loop from the [product
-plan][product]: familiar desktop, one subtle
-anomaly, inspectable evidence, a riddle
-answer, and progression. Keep the fictional
-filesystem and answer validation separate
-from SwiftUI. Support only the terminal
-commands that this level needs.
-
-- Test a fixed seed for repeatability and a
-  second seed for coherent variation; each
-  variant must solve against its own clues.
-  Cover wrong answers, intended answer
-  normalization, relaunch before and after
-  solving, and saved progress.
-- Test the path from the first screen through
-  a solve on a physical iPhone. Check that
-  the clue reads at phone size without an
-  accidental visual giveaway, and that
-  tapping, terminal entry, and hints work.
-  Record what was and wasn't verified.
-- Have a tester try the level without a
-  walkthrough before designing the other
-  nine. Keep the first gameplay PR offline;
-  no real command execution, accounts,
-  backend, or answer secrets.
-
-[guide]: https://github.com/Gastly92/ios-template/blob/v2.4.2/docs/NEW-APP.md#into-an-existing-repo-for-claude
-[product]: PRODUCT.md
+- Keep Night Shift saves separate. Preserve
+  the old keys and seed recipe. An upgrade
+  from either prototype save state starts
+  at 001 exactly once. Never reset a player
+  who already reached 002.
+- Test relaunch before Finish, during the
+  transition and after it. Repeated Finish
+  cannot duplicate a tool or skip a level.
+  Test read-only history and offline play.
+  When variants appear, test two fixed
+  seeds and recovery across updates.
+- Exercise the full path in UI tests.
+  Cover each visible state in snapshots
+  and localization. Freeze animation for
+  deterministic captures. Keep all lint,
+  coverage and CI gates. Update screenshots
+  and support copy with the playable build.
+- After merge, offer the TestFlight upload
+  and wait for authorization. Check an
+  actual iPhone with sound off, larger text,
+  VoiceOver and Reduce Motion. Record what
+  passed and what remains unverified.
+- Ask a fresh tester to play without help.
+  Can they identify their level, discover
+  setup, tell that they advanced and find
+  the old files? Record where they hesitate
+  before designing the next puzzle.

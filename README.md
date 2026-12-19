@@ -15,7 +15,14 @@ The name is the first little anomaly:
 Working subtitle: **A retro desktop
 mystery**.
 
-## Night shift
+## The evolving desktop
+
+The next design uses numbered desktops.
+Each solve changes the computer. Tools
+stay installed and old desktops become
+evidence for later puzzles.
+
+## Current prototype — Night Shift
 
 It’s October 1998 at Blackwater Point.
 The night operator has left you a note.
