@@ -17,7 +17,8 @@ in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
 [PR #5](https://github.com/Gastly92/program-flies/pull/5)
 merged as `fcfe98b`. The installer, fly
 transition, File Explorer and read-only
-History are playable. Puzzle 002 is open.
+History are playable. Puzzle 002 is being
+designed.
 The taskbar, Start menu, editors and
 source puzzles are ideas for later.
 
@@ -25,16 +26,87 @@ source puzzles are ideas for later.
 passed the simulator playthrough, snapshot,
 localization, lint and coverage checks.
 [TestFlight](https://github.com/Gastly92/program-flies/actions/runs/50503060182)
-uploaded 0.2.0 (3). Installation and
-physical playtesting remain unverified.
+uploaded 0.2.0 (3).
 
-## Next — blind iPhone playtest
+## Maintainer playtest — 0.2.0 (3)
 
-The maintainer works from an iPhone.
-Check for feedback on this build before
-starting another puzzle. If none exists,
-use TestFlight with a fresh tester. Keep
-the checklist below out of their briefing.
+The maintainer installed and played the
+build on iPhone and likes the direction.
+As the designer, they can’t judge the
+difficulty of 001. That still needs a
+fresh tester.
+
+- One tap for `README.TXT` and two for
+  `SETUP.EXE` felt odd.
+- 002 read as unfinished. Add a
+  temporary end (see the product plan).
+- `SOLUTION.TXT` is fine, even though it
+  is the game explaining itself.
+- `C:\Desktop` holding only a link back
+  to File Explorer felt odd.
+- The fly transition was loved. Keep it.
+- Offline play, sound off, larger text,
+  VoiceOver, Reduce Motion and relaunch
+  around Finish are untested. Check them
+  before release, not before 002.
+
+## Next — design 002
+
+Agreed: 002 is solved by renaming
+something. The exact puzzle is open.
+Implement nothing until the maintainer
+picks one.
+
+Rename arrives through the long-press
+context menu, so 002 teaches the menu
+too. Delete answers “Access denied”.
+Rename inside History does the same.
+
+Candidates:
+
+1. **Flies to Files.** Explorer was
+   installed into `C:\PROGRAM FLIES`.
+   A program there fails with a period
+   error naming a path in
+   `C:\PROGRAM FILES`. The player
+   renames the folder. The error never
+   says “rename”. During the transition
+   the flies could swap the letters
+   back.
+2. **Scrambled program.** One file has
+   two letters swapped, for example
+   `TASKBRA.EXE`, and something reports
+   the correct name as missing.
+3. **Wrong extension.** A file opens as
+   garbage text. Renaming its extension
+   opens it as a picture that holds the
+   next step.
+4. **Take its place.** A program looks
+   for a file by name. The player
+   renames a different file so that it
+   is found instead.
+
+Open questions:
+
+- What the solve installs or unlocks:
+  the taskbar and Start menu, or
+  nothing yet.
+- Which opening rule to keep (see the
+  product plan).
+- Typed names: ignore case and outer
+  spaces. Decide if filenames stay
+  untranslated. A wrong name costs
+  nothing and renames nothing else.
+- Each new state needs a `ScreenID`,
+  snapshots and localization. Typed
+  text must pass `LocalizationCheck`.
+- What `C:\Desktop` lists on 002.
+
+## Still pending — blind playtest
+
+Use TestFlight with a fresh tester when
+one is available. Keep this checklist
+out of their briefing.
 
 1. Watch without coaching. Can they tell
    which level they are on, discover how
@@ -51,8 +123,6 @@ the checklist below out of their briefing.
    Record the build, device, hesitation
    points and anything still untested.
 
-Discuss the results with the maintainer
-before deciding what 002 should teach.
 For future builds, offer TestFlight after
 merge and upload only when authorized.
 

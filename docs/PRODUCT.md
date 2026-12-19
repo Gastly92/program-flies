@@ -42,8 +42,11 @@ install and advances exactly once.
 Explorer now opens a filesystem with a live
 Desktop and a read-only History directory.
 The player can immediately explore 001.
-Leave the solution to 002 open until the
-first transition has been playtested.
+Its Desktop folder lists what the desktop
+shows and never links back to the root.
+The 002 solve is a rename. No answer box.
+The [build handoff](BUILD-HANDOFF.md)
+lists the candidates still being weighed.
 
 ## Crossing the boundary
 
@@ -98,6 +101,15 @@ Possible later additions, in no fixed order:
   Run… and Restart. A simulated reboot
   can change the desktop without wiping
   progress or restarting the phone.
+- A long-press context menu on every
+  icon and file: Open, Rename, Delete
+  and later Properties. An action that
+  cannot work answers in character, such
+  as “Access denied” for a read-only
+  file. Offer the same actions to
+  VoiceOver.
+- A Recycle Bin that a later level can
+  be built around.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -114,6 +126,25 @@ readable type and generous tap targets.
 Skip the prototype’s answer ladder. If
 hints return, nudge observation without
 naming the required action or answer.
+
+## Opening things
+
+Pick one rule for opening and keep it.
+In 0.2.0 one tap opens `README.TXT` but
+`SETUP.EXE` needs two, which felt odd.
+The context menu’s Open is the
+accessible route either way.
+
+## The temporary end
+
+While levels are still being added, the
+last desktop says so in character, as
+*Notpron* once did with its temporary
+ends. A player should never wonder if
+the build is broken. Make it a real
+numbered desktop with nothing to solve.
+Later levels replace it without
+resetting anyone who reached it.
 
 ## A future source-code puzzle
 
