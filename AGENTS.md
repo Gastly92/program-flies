@@ -344,8 +344,8 @@ Client-side answers cannot stay secret.
   pushes with CI's own token and starts
   the run itself; GitHub then also holds a
   duplicate behind "Approve and run"
-  (`action_required` in `actions_list`),
-  check held runs before approval. See
+  (`action_required` in `actions_list`).
+  Inspect held runs before approval. See
   images, then push the next real change.
   Deleting images re-records them too.
   After an intended visual change, add

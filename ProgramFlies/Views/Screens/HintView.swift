@@ -11,22 +11,26 @@ struct HintView: View {
           with the times on the tapes.
           """)
         Button(
-          "Another hint",
           action: station.show(.clue)
-        )
-        .padding(12)
-        .raised()
+        ) {
+          Text("Another hint")
+            .padding(12)
+            .frame(minHeight: 44)
+            .raised()
+        }
       } else if station.page == .clue {
         Text("""
           Type LOG in Terminal. Match the \
           late tape number to its relay.
           """)
         Button(
-          "Reveal answer",
           action: station.show(.answer)
-        )
-        .padding(12)
-        .raised()
+        ) {
+          Text("Reveal answer")
+            .padding(12)
+            .frame(minHeight: 44)
+            .raised()
+        }
       } else {
         Text("""
           Send \(station.archive.answer) \

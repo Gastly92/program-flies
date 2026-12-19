@@ -32,7 +32,7 @@ final class RelayTests: XCTestCase {
     XCTAssertTrue(app.text("768").appears())
     field.tap()
     field.typeText("768")
-    app.button("send").tap()
+    app.button("sendRelay").tap()
     XCTAssertTrue(
       app.text("solved").appears()
     )

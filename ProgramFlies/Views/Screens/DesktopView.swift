@@ -13,12 +13,13 @@ struct DesktopView: View {
           .wrapsText()
         Spacer()
         Button(
-          "Hint",
           action: station.show(.hint)
-        )
-        .frame(minHeight: 44)
-        .padding(.horizontal, 12)
-        .raised()
+        ) {
+          Text("Hint")
+            .frame(minHeight: 44)
+            .padding(.horizontal, 12)
+            .raised()
+        }
       }
       icon("Memo", "Shift note", .note)
       icon("Folder", "Tapes", .tapes)

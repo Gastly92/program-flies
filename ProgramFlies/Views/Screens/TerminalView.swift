@@ -17,29 +17,36 @@ struct TerminalView: View {
           a relay number.
           """)
         response
-        TextField(
-          "Command", text: $station.input
-        )
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .submitLabel(.send)
-        .onSubmit(station.submit)
-        .padding(12)
-        .background(.black)
-        .tint(Chrome.phosphor)
-        .testID("command")
-        Button(
-          "Send", action: station.submit
-        )
-        .fullWidth()
-        .frame(minHeight: 44)
-        .raised()
-        .testID("send")
+        command
+        Button(action: station.submit) {
+          Text("Send")
+            .fullWidth()
+            .frame(minHeight: 44)
+            .raised()
+        }
+        .testID("sendRelay")
       }
       .padding(12)
       .foregroundStyle(Chrome.phosphor)
       .background(Chrome.ink)
     }
+  }
+
+  private var command: some View {
+    TextField(
+      "Command",
+      text: $station.input,
+      prompt: Text("Command")
+        .foregroundStyle(Chrome.phosphor)
+    )
+    .textInputAutocapitalization(.never)
+    .autocorrectionDisabled()
+    .submitLabel(.send)
+    .onSubmit(station.submit)
+    .padding(12)
+    .background(.black)
+    .tint(Chrome.phosphor)
+    .testID("command")
   }
 
   @ViewBuilder

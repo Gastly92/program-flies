@@ -35,20 +35,11 @@ struct Panel<Content: View>: View {
   var body: some View {
     VStack(spacing: 0) {
       HStack {
-        Text(title)
-          .font(.headline.monospaced())
-          .foregroundStyle(.white)
-          .wrapsText()
+        heading
         Spacer()
-        Button(
-          "Close",
-          action: station.show(.desktop)
-        )
-        .padding(.horizontal, 9)
-        .frame(minHeight: 44)
-        .raised()
-        .testID("close")
+        close
       }
+      .fullWidth(.leading)
       .padding(5)
       .background(Chrome.title.gradient)
       VStack(
@@ -62,9 +53,26 @@ struct Panel<Content: View>: View {
     }
     .padding(4)
     .raised()
-    .shadow(
-      color: Chrome.ink.opacity(0.6),
-      radius: 0, x: 5, y: 5
-    )
+    .background {
+      Chrome.ink.opacity(0.6)
+        .offset(x: 5, y: 5)
+    }
+  }
+
+  private var heading: some View {
+    Text(title)
+      .font(.headline.monospaced())
+      .foregroundStyle(.white)
+      .wrapsText()
+  }
+
+  private var close: some View {
+    Button(action: station.show(.desktop)) {
+      Text("Close")
+        .padding(.horizontal, 9)
+        .frame(minHeight: 44)
+        .raised()
+    }
+    .testID("close")
   }
 }

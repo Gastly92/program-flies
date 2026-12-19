@@ -16,6 +16,19 @@ struct ScreenHost: View {
       Image(decorative: "NightCoast")
         .resizable()
         .interpolation(.none)
+        .scaledToFit()
+        .frame(
+          maxWidth: .infinity,
+          maxHeight: .infinity,
+          alignment: .bottom
+        )
+        .background(
+          Color(
+            red: 0.078,
+            green: 0.125,
+            blue: 0.267
+          )
+        )
         .ignoresSafeArea()
         .accessibilityHidden(true)
     }
