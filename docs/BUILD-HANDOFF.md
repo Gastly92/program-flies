@@ -108,12 +108,43 @@ Also decided:
   spaces. A wrong name costs nothing
   and renames nothing else.
 
+Saved state. 002 has two steps, and
+the player can close the app between
+them:
+
+- Save the folder’s name when Rename
+  is confirmed, in its own versioned
+  key beside `desktop.explorer.v1`. A
+  relaunch shows the same name. The
+  player stays on 002 and can rename
+  it again, back included.
+- The installer checks the saved name
+  each time it runs. Only Finish saves
+  the solve, before the transition.
+  Cancel keeps the rename and 002.
+
+History. `C:\History\002` shows 002 as
+the player found it, not as they left
+it:
+
+- The folder is listed as
+  `Program Flies`, with the taskbar
+  installer inside as a read-only copy.
+- `SOLUTION.TXT` quotes the error with
+  its `C:\Program Files` path, then
+  records the rename to
+  `Program Files` and the install.
+- The 002 README and wallpaper are
+  kept too.
+
+If the flies swap the letters back in
+the transition, History does not
+change.
+
 For the build: each new state needs a
 `ScreenID`, snapshots and localization.
 Typed text must pass
-`LocalizationCheck`. Save the solve
-before the transition, beside
-`desktop.explorer.v1`.
+`LocalizationCheck`.
 
 ## Still pending — blind playtest
 
@@ -157,6 +188,13 @@ merge and upload only when authorized.
   Test read-only history and offline play.
   When variants appear, test two fixed
   seeds and recovery across updates.
+- On 002, relaunch between Rename and
+  the installer: the new name is still
+  there and the level is still 002.
+  After the solve, History for 002
+  still shows `Program Flies` and the
+  error, whatever the live folder is
+  called.
 - Exercise the full path in UI tests.
   Cover each visible state in snapshots
   and localization. Freeze animation for
