@@ -6,25 +6,31 @@ struct ScreenHost: View {
   private var reduced
 
   var body: some View {
+    GeometryReader { box in
+      screen(height: box.size.height)
+    }
+  }
+
+  private func screen(
+    height: CGFloat
+  ) -> some View {
     let level = station.volume.level
     let flying = station.page == .swarm
       || station.page == .scatter
-    ScrollView {
+    return VStack(spacing: 0) {
       VStack(
         alignment: .leading, spacing: 18
       ) {
-        DesktopView(station: station)
-          .opacity(flying ? 0 : 1)
-          .accessibilityHidden(flying)
-        window
+        LevelBadge(level: level)
+        DesktopView(
+          station: station, height: height
+        )
+        .opacity(flying ? 0 : 1)
+        .accessibilityHidden(flying)
       }
-      .padding(18)
+      .padding([.top, .horizontal], 18)
       .fullWidth(.leading)
-    }
-    .id(station.page)
-    .safeAreaInset(edge: .top, spacing: 0) {
-      LevelBadge(level: level)
-        .padding([.top, .horizontal], 18)
+      pane
     }
     .safeAreaInset(
       edge: .bottom, spacing: 0
@@ -55,6 +61,19 @@ struct ScreenHost: View {
     .task(id: station.page) {
       await station.animate(reduced: reduced)
     }
+  }
+
+  /// The window scrolls by itself, below
+  /// the level and the icons, so those
+  /// stay in view and in use however
+  /// long the window is.
+  private var pane: some View {
+    ScrollView {
+      window
+        .padding(18)
+        .fullWidth(.leading)
+    }
+    .id(station.page)
   }
 
   /// The arrow shows where a tap landed,

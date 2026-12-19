@@ -61,7 +61,10 @@ of 0.3.0 (4):
 
 - The desktop stays. The level number is
   pinned, the icons share one centred
-  column, and windows open below them.
+  column, and windows open below them
+  in their own scroll area. Short
+  phones and very large text get one
+  row of icons (`Desk`).
 - Holding fills a ring before the menu
   opens. 002 has a fly to hold: Open
   shoos it, Rename names it, Delete

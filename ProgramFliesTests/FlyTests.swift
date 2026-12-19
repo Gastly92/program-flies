@@ -109,6 +109,21 @@ final class FlyTests: XCTestCase {
     )
   }
 
+  func testDeskLayout() {
+    XCTAssertFalse(
+      Desk.cramped(height: 780, large: false)
+    )
+    XCTAssertTrue(
+      Desk.cramped(height: 640, large: false)
+    )
+    XCTAssertTrue(
+      Desk.cramped(height: 780, large: true)
+    )
+    for cramped in [true, false] {
+      _ = Desk.layout(cramped: cramped)
+    }
+  }
+
   func testArrow() async throws {
     let game = try Station(store: fresh())
     XCTAssertFalse(game.pointing)

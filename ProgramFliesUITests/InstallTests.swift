@@ -91,6 +91,8 @@ final class InstallTests: XCTestCase {
     back.tap()
     app.button("solution").tap()
     back.tap()
+    app.swipeUp()
+    XCTAssertTrue(memo.isHittable)
     app.button("Up").tap()
     app.button("Up").tap()
     past.press(forDuration: 1.5)

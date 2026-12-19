@@ -177,9 +177,12 @@ and never scrolls away. The icons sit
 in one centred column and stay in view
 and in use while a window is open. A
 phone is too narrow for a window beside
-them, so the window opens below. One
-window at a time for now; several can
-come later.
+them, so the window opens below and
+scrolls by itself: the icons never
+scroll away. On a short phone or with
+very large text they share one row.
+One window at a time for now; several
+can come later.
 
 ## The fly
 
