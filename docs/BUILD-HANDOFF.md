@@ -92,9 +92,15 @@ Candidates:
 
 Open questions:
 
-- What the solve installs or unlocks:
-  the taskbar and Start menu, or
-  nothing yet.
+- Decided: the solve installs the
+  taskbar, with a fly for the Start
+  button and a tray clock. Open: how
+  the taskbar installer hides behind a
+  rename, what the fly opens, and
+  where the clock gets its time (tests
+  need a fixed one).
+- Decided: every level has a README.
+  Open: what 002’s says.
 - Which opening rule to keep (see the
   product plan).
 - Typed names: ignore case and outer

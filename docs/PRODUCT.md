@@ -45,6 +45,9 @@ can immediately explore 001. Leave the
 desktop’s own files out of Explorer for
 now.
 The 002 solve is a rename. No answer box.
+It installs the taskbar: a fly where the
+Start button would be, and a clock in
+the tray. Both must work.
 The [build handoff](BUILD-HANDOFF.md)
 lists the candidates still being weighed.
 
@@ -126,6 +129,13 @@ readable type and generous tap targets.
 Skip the prototype’s answer ladder. If
 hints return, nudge observation without
 naming the required action or answer.
+
+## A README on every desktop
+
+Each level starts with a `README.TXT`
+on its desktop. It gives a place to
+begin, never the action or the answer.
+History keeps each one.
 
 ## Period details
 
