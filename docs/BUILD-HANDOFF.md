@@ -37,7 +37,8 @@ difficulty of 001. That still needs a
 fresh tester.
 
 - One tap for `README.TXT` and two for
-  `SETUP.EXE` felt odd.
+  `SETUP.EXE` felt odd at first. Kept
+  as the rule: see the product plan.
 - 002 read as unfinished. Add a
   temporary end (see the product plan).
 - `SOLUTION.TXT` is fine, even though it
@@ -74,11 +75,12 @@ it again. The error never says
 “rename”. During the transition the
 flies could swap the letters back.
 
-Proposed, not yet agreed: the 002
-README teaches the long press, as 001’s
-taught the double tap. The menu then
-shows Rename. The README says how to
-look. The error says what is wrong.
+Agreed: the 002 README teaches the long
+press, as 001’s taught the double tap.
+The menu then shows Rename. The README
+says how to look. The error says what
+is wrong. Working line: “Some things
+only answer if you hold on.”
 
 Set aside for later levels: a file
 with two letters swapped in its name, a
@@ -95,9 +97,8 @@ Open questions:
   gets its time (tests need a fixed
   one).
 - Decided: every level has a README.
-  Open: what 002’s says.
-- Which opening rule to keep (see the
-  product plan).
+- Decided: documents and folders open
+  with one tap, programs with two.
 - Typed names: ignore case and outer
   spaces. Decide if filenames stay
   untranslated. A wrong name costs

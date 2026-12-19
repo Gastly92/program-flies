@@ -153,11 +153,12 @@ their own icons.
 
 ## Opening things
 
-Pick one rule for opening and keep it.
-In 0.2.0 one tap opens `README.TXT` but
-`SETUP.EXE` needs two, which felt odd.
-The context menu’s Open is the
-accessible route either way.
+Documents and folders open with one tap.
+Programs need two. That rule starts on
+001 and holds everywhere, in Explorer
+too. A long press shows the context
+menu, whose Open is the accessible
+route to both.
 
 ## The temporary end
 
