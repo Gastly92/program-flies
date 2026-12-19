@@ -39,11 +39,17 @@ leaves 001 playable. Finish commits the
 install and advances exactly once.
 
 **002.** The new wallpaper says 002. File
-Explorer now opens a filesystem with a live
-Desktop and a read-only History directory.
-The player can immediately explore 001.
-Leave the solution to 002 open until the
-first transition has been playtested.
+Explorer now opens a filesystem with a
+read-only History directory. The player
+can immediately explore 001. Leave the
+desktop’s own files out of Explorer for
+now.
+The 002 solve is a rename. No answer box.
+It installs the taskbar: a fly where the
+Start button would be, and a clock in
+the tray. Both must work.
+The [build handoff](BUILD-HANDOFF.md)
+lists the candidates still being weighed.
 
 ## Crossing the boundary
 
@@ -98,6 +104,15 @@ Possible later additions, in no fixed order:
   Run… and Restart. A simulated reboot
   can change the desktop without wiping
   progress or restarting the phone.
+- A long-press context menu on every
+  icon and file: Open, Rename, Delete
+  and later Properties. An action that
+  cannot work answers in character, such
+  as “Access denied” for a read-only
+  file. Offer the same actions to
+  VoiceOver.
+- A Recycle Bin that a later level can
+  be built around.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -114,6 +129,47 @@ readable type and generous tap targets.
 Skip the prototype’s answer ladder. If
 hints return, nudge observation without
 naming the required action or answer.
+
+## A README on every desktop
+
+Each level starts with a `README.TXT`
+on its desktop. It gives a place to
+begin, never the action or the answer.
+History keeps each one.
+
+## Period details
+
+Programs install under one folder on
+`C:`, each in its own subfolder. Here
+that folder is `C:\Program Flies`. The
+wizard can show the destination, as
+installers of the time did.
+
+A floppy disk reads as a drive or as
+Save, not as a program. Give `SETUP.EXE`
+an original setup icon: a computer with
+a software box. Other programs get
+their own icons.
+
+## Opening things
+
+Documents and folders open with one tap.
+Programs need two. That rule starts on
+001 and holds everywhere, in Explorer
+too. A long press shows the context
+menu, whose Open is the accessible
+route to both.
+
+## The temporary end
+
+While levels are still being added, the
+last desktop says so in character, as
+*Notpron* once did with its temporary
+ends. A player should never wonder if
+the build is broken. Make it a real
+numbered desktop with nothing to solve.
+Later levels replace it without
+resetting anyone who reached it.
 
 ## A future source-code puzzle
 
