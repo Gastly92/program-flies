@@ -132,13 +132,19 @@ final class InstallTests: XCTestCase {
   /// History as the player found it.
   @MainActor
   private func arrive(_ app: App) {
+    let note = app.button("closing")
+    XCTAssertTrue(note.appears())
     let fly = app.button("fly")
-    XCTAssertTrue(fly.appears())
     XCTAssertTrue(app.text("clock").exists)
+    let launch = app.button("launch")
     fly.tap()
+    XCTAssertTrue(launch.appears())
     fly.tap()
+    XCTAssertTrue(
+      launch.waitForNonExistence(timeout: 5)
+    )
     fly.tap()
-    app.button("launch").tap()
+    launch.tap()
     app.button("history").tap()
     app.button("annals").tap()
     let copy = app.button("replica")
@@ -158,7 +164,7 @@ final class InstallTests: XCTestCase {
     app.button("outcome").tap()
     XCTAssertTrue(back.appears())
     app.button("close").tap()
-    app.button("closing").tap()
+    note.tap()
     XCTAssertFalse(back.exists)
     XCTAssertTrue(fly.exists)
   }
