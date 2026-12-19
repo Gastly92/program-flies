@@ -23,7 +23,9 @@ struct Volume {
 
   func children(of page: ScreenID)
     -> [ScreenID] {
-    guard installed else { return [] }
+    guard installed else {
+      return []
+    }
     switch page {
     case .root:
       return [.live, .history]

@@ -56,7 +56,9 @@ final class Station: ObservableObject {
   }
 
   func finish() {
-    guard page == .ready else { return }
+    guard page == .ready else {
+      return
+    }
     store?.set(true, forKey: Self.receipt)
     volume = Volume(installed: true)
     open(.swarm)

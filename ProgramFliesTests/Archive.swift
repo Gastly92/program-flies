@@ -4,8 +4,6 @@ enum LegacyResult {
   case log, recovered, rejected
 }
 
-import Foundation
-
 /// Synthetic files and relay traffic for
 /// the first shift. All times are on the
 /// same night. Locale and time zone cannot
