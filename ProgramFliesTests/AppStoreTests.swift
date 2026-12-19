@@ -25,21 +25,21 @@ final class AppStoreTests: XCTestCase {
       return
     }
     let desk = TestScreens.page(.desktop)
-    let tapes = TestScreens.page(
-      .tapes
+    let files = TestScreens.page(
+      .archive
     )
     try AppStoreShots.check(
       [
         Shot(
           name: "1-desktop",
           caption:
-            "The last transmission",
+            "A curious desktop",
           view: desk
         ),
         Shot(
-          name: "2-tapes",
-          caption: "Find the odd tape",
-          view: tapes,
+          name: "2-history",
+          caption: "Explore your past",
+          view: files,
           dark: true
         ),
       ],
