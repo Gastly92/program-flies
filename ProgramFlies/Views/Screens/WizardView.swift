@@ -5,7 +5,8 @@ struct WizardView: View {
 
   var body: some View {
     Panel(
-      title: "Setup", station: station
+      title: Text("Setup"),
+      station: station
     ) {
       transfer
       steps

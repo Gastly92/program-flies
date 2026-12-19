@@ -6,10 +6,12 @@ struct MenuView: View {
 
   var body: some View {
     let item = station.item
-    Panel(title: "Menu", station: station) {
+    Panel(
+      title: Text("Menu"), station: station
+    ) {
       HStack {
         Sprite(asset: item.symbol, size: 30)
-        Name(item: item, station: station)
+        station.name(item)
       }
       Key(
         name: "Open",

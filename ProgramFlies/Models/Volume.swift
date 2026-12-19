@@ -11,6 +11,12 @@ struct Volume {
   /// The name the taskbar installer
   /// looks for, in any letter case.
   static let renamed = "Program Files"
+  /// The first installer's file name.
+  static let setup = "SETUP.EXE"
+  /// The file the taskbar installer
+  /// reports missing.
+  static let missing =
+    "C:\\" + renamed + "\\TASKBAR.DAT"
   private static let states = [
     Self(level: 2),
     Self(level: 1),
@@ -205,15 +211,33 @@ struct Volume {
     }
   }
 
-  /// A name that is never translated: the
-  /// folder the player renames, and its
-  /// read-only copy in History.
-  func label(_ item: ScreenID) -> String? {
+  /// A file's or folder's name, which is
+  /// never translated. Paths and typed
+  /// answers depend on it. File Explorer's
+  /// shortcut has none.
+  func name(of item: ScreenID) -> String? {
     switch item {
     case .programs:
       folder
     case .replica:
       Self.original
+    case .history, .shelf:
+      "History"
+    case .archive:
+      "001"
+    case .annals:
+      "002"
+    case .note, .memo, .closing,
+      .original, .copy:
+      "README.TXT"
+    case .picture, .dusk:
+      "WALLPAPER.BMP"
+    case .setup, .package:
+      Self.setup
+    case .upgrade, .relic:
+      "TASKBAR.EXE"
+    case .solution, .outcome:
+      "SOLUTION.TXT"
     default:
       nil
     }
@@ -221,6 +245,11 @@ struct Volume {
 }
 
 extension ScreenID {
+  /// A finished level's folder.
+  var sealed: Bool {
+    self == .archive || self == .annals
+  }
+
   /// Documents and folders open with one
   /// tap. Programs need two.
   var taps: Int {

@@ -30,20 +30,16 @@ struct Handle<Content: View>: View {
   }
 }
 
-/// A file's name. The folder the player
-/// renames is never translated.
-struct Name: View {
-  let item: ScreenID
-  let station: Station
-
-  var body: some View {
-    if let name = station.volume.label(
-      item
-    ) {
-      Text(verbatim: name)
-    } else {
-      Text(item.filename)
-    }
+extension Station {
+  /// A file's name. Names stay literal.
+  /// Only the words around them are
+  /// translated.
+  func name(_ item: ScreenID) -> Text {
+    guard let name = volume.name(of: item)
+    else { return Text("File Explorer") }
+    return item.sealed
+      ? Text("\(name) (read-only)")
+      : Text(verbatim: name)
   }
 }
 
@@ -59,30 +55,6 @@ extension ScreenID {
       "Setup"
     default:
       "Folder"
-    }
-  }
-
-  var filename: LocalizedStringKey {
-    switch self {
-    case .history, .shelf:
-      "History"
-    case .archive:
-      "001 (read-only)"
-    case .annals:
-      "002 (read-only)"
-    case .note, .memo, .closing, .original,
-      .copy:
-      "README.TXT"
-    case .picture, .dusk:
-      "WALLPAPER.BMP"
-    case .setup, .package:
-      "SETUP.EXE"
-    case .upgrade, .relic:
-      "TASKBAR.EXE"
-    case .solution, .outcome:
-      "SOLUTION.TXT"
-    default:
-      "File Explorer"
     }
   }
 }

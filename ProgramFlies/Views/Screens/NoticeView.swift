@@ -5,7 +5,9 @@ struct NoticeView: View {
   let station: Station
 
   var body: some View {
-    Panel(title: title, station: station) {
+    Panel(
+      title: Text(title), station: station
+    ) {
       message
       Key(name: "OK", action: station.back)
     }
@@ -20,10 +22,7 @@ struct NoticeView: View {
   private var message: some View {
     switch station.page {
     case .fault:
-      Text("""
-        Cannot find \
-        C:\\Program Files\\TASKBAR.DAT.
-        """)
+      Text("Cannot find \(Volume.missing).")
       Text("Setup cannot continue.")
     case .present:
       Text("""

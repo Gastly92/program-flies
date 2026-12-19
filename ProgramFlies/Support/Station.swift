@@ -18,6 +18,8 @@ final class Station: ObservableObject {
 
   @Published private(set) var page: ScreenID
   @Published private(set) var step = 0
+  /// Whether the taskbar's menu is open.
+  @Published private(set) var started = false
   /// The name being typed in Rename.
   @Published var draft = Volume.original
   private(set) var volume: Volume
@@ -55,7 +57,9 @@ final class Station: ObservableObject {
     store = nil
     self.frozen = frozen
     volume = Volume(showing: preview)
-    page = preview
+    let menu = preview == .start
+    page = menu ? .third : preview
+    started = menu
     step = 12
   }
 
@@ -69,6 +73,7 @@ final class Station: ObservableObject {
       return
     }
     step = 0
+    started = false
     page = next
   }
 
@@ -93,10 +98,10 @@ final class Station: ObservableObject {
     open(volume.parent(of: page) ?? origin)
   }
 
-  /// Opens or closes the taskbar's menu.
+  /// Opens or closes the taskbar's menu
+  /// over whatever window is showing.
   func toggle() {
-    let shut = page == .start
-    open(shut ? volume.home : .start)
+    started.toggle()
   }
 
   /// Rename, from the menu. Only the live

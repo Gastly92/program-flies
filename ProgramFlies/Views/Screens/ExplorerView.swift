@@ -6,7 +6,7 @@ struct ExplorerView: View {
   var body: some View {
     let disk = station.volume
     Panel(
-      title: "File Explorer",
+      title: Text("File Explorer"),
       station: station
     ) {
       Text(
@@ -41,10 +41,10 @@ struct ExplorerView: View {
             Sprite(
               asset: item.symbol, size: 30
             )
-            Name(
-              item: item, station: station
-            )
-            .multilineTextAlignment(.leading)
+            station.name(item)
+              .multilineTextAlignment(
+                .leading
+              )
           }
           .frame(minHeight: 44)
           .fullWidth(.leading)

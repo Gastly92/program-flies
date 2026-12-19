@@ -47,16 +47,23 @@ What 0.3.0 adds:
   original name and a `SOLUTION.TXT`
   that quotes the error.
 - `SETUP.EXE` has a setup icon.
+- File names and paths are literal in
+  code, never catalog keys. The error
+  and `SOLUTION.TXT` take them as
+  values, so a translation cannot change
+  the name the installer wants.
+- The fly’s menu opens over the current
+  window and closing it keeps your
+  place.
 
 Left out on purpose:
 
 - The flies do not swap the folder’s
   letters back. The saved name stays, so
   a relaunch never changes it.
-- Only the renamed folder and paths are
-  untranslated in code. Other filenames
-  are still catalog keys. The catalog
-  has no second language yet.
+- File Explorer’s own name is still
+  translatable. It is a program’s title,
+  not a file name or a typed answer.
 - No Recycle Bin, and no Properties.
 
 ## Next

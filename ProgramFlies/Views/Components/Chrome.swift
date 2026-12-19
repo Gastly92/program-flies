@@ -24,7 +24,7 @@ extension View {
 }
 
 struct Panel<Content: View>: View {
-  let title: LocalizedStringKey
+  let title: Text
   let station: Station
   @ViewBuilder
   let content: Content
@@ -57,7 +57,7 @@ struct Panel<Content: View>: View {
   }
 
   private var heading: some View {
-    Text(title)
+    title
       .font(.headline.monospaced())
       .foregroundStyle(.white)
       .wrapsText()

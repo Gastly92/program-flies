@@ -11,7 +11,7 @@ struct Taskbar: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      if station.page == .start {
+      if station.started {
         programs
       }
       bar

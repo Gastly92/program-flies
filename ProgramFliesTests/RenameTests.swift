@@ -125,10 +125,8 @@ final class RenameTests: XCTestCase {
       "C:\\History\\002\\Program Flies"
     )
     XCTAssertEqual(
-      disk.label(.replica), "Program Flies"
-    )
-    XCTAssertEqual(
-      disk.label(.programs), "Program Files"
+      disk.name(of: .replica),
+      "Program Flies"
     )
     XCTAssertEqual(
       disk.children(of: .shelf),
@@ -157,11 +155,17 @@ final class RenameTests: XCTestCase {
   }
 
   func testTaskbar() throws {
-    let game = Station(preview: .third)
-    game.toggle()
-    XCTAssertEqual(game.page, .start)
-    game.toggle()
+    let game = Station(preview: .start)
     XCTAssertEqual(game.page, .third)
+    XCTAssertTrue(game.started)
+    game.open(.annals)
+    XCTAssertFalse(game.started)
+    game.toggle()
+    XCTAssertTrue(game.started)
+    XCTAssertEqual(game.page, .annals)
+    game.toggle()
+    XCTAssertFalse(game.started)
+    XCTAssertEqual(game.page, .annals)
     let now = Date()
     XCTAssertNotEqual(game.time(now), now)
     let live = try Station(store: fresh())

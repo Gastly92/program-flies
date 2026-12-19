@@ -138,21 +138,24 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(app.text("clock").exists)
     let launch = app.button("launch")
     fly.tap()
+    launch.tap()
+    app.button("shelf").tap()
+    app.button("annals").tap()
+    let path = app.text("path")
+    fly.tap()
     XCTAssertTrue(launch.appears())
     fly.tap()
     XCTAssertTrue(
       launch.waitForNonExistence(timeout: 5)
     )
-    fly.tap()
-    launch.tap()
-    app.button("shelf").tap()
-    app.button("annals").tap()
+    XCTAssertEqual(
+      path.label, "C:\\History\\002"
+    )
     let copy = app.button("replica")
     XCTAssertEqual(
       copy.label, "Program Flies"
     )
     copy.tap()
-    let path = app.text("path")
     XCTAssertEqual(
       path.label,
       "C:\\History\\002\\Program Flies"

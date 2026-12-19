@@ -26,7 +26,7 @@ struct DesktopView: View {
   ) -> some View {
     VStack(spacing: 6) {
       Sprite(asset: item.symbol, size: 56)
-      Text(item.filename)
+      station.name(item)
         .font(.subheadline.monospaced())
         .wrapsText()
         .padding(4)

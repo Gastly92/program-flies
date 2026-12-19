@@ -5,7 +5,7 @@ struct DocumentView: View {
 
   var body: some View {
     Panel(
-      title: station.page.filename,
+      title: station.name(station.page),
       station: station
     ) {
       contents
@@ -39,15 +39,15 @@ struct DocumentView: View {
       Text("Read-only copy. Cannot run.")
     case .solution:
       Text("""
-        Opened SETUP.EXE and finished \
+        Opened \(Volume.setup) and finished \
         installing File Explorer.
         """)
     case .outcome:
       Text("""
         Setup could not find \
-        C:\\Program Files\\TASKBAR.DAT. \
-        Renamed Program Flies to \
-        Program Files and finished \
+        \(Volume.missing). Renamed \
+        \(Volume.original) to \
+        \(Volume.renamed) and finished \
         installing the taskbar.
         """)
     default:

@@ -5,7 +5,8 @@ struct RenameView: View {
 
   var body: some View {
     Panel(
-      title: "Rename", station: station
+      title: Text("Rename"),
+      station: station
     ) {
       TextField("Name", text: $station.draft)
         .autocorrectionDisabled()

@@ -112,7 +112,40 @@ final class VolumeTests: XCTestCase {
     XCTAssertEqual(
       disk.parent(of: .solution), .archive
     )
-    XCTAssertNil(disk.label(.history))
+  }
+
+  func testNamesStayLiteral() {
+    let disk = Volume(
+      level: 2, folder: "Anything"
+    )
+    XCTAssertNil(disk.name(of: .root))
+    XCTAssertEqual(
+      disk.name(of: .programs), "Anything"
+    )
+    XCTAssertEqual(
+      Volume.missing,
+      "C:\\Program Files\\TASKBAR.DAT"
+    )
+    let names = [
+      ScreenID.history, .archive, .annals,
+      .note, .dusk, .setup, .relic, .outcome,
+    ]
+    XCTAssertEqual(
+      names.map(disk.name(of:)),
+      [
+        "History", "001", "002",
+        "README.TXT", "WALLPAPER.BMP",
+        "SETUP.EXE", "TASKBAR.EXE",
+        "SOLUTION.TXT",
+      ]
+    )
+    XCTAssertEqual(
+      names.map(\.sealed),
+      [
+        false, true, true, false, false,
+        false, false, false,
+      ]
+    )
   }
 
   func testTapsAndSequels() {
