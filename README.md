@@ -17,11 +17,11 @@ mystery**.
 
 ## The evolving desktop
 
-This prototype covers the transition from
-001 to 002. Earned tools stay installed.
-History keeps read-only copies of earlier
-files and wallpapers. The second puzzle
-is still to come.
+This prototype runs from 001 to 003.
+Earned tools stay installed. History keeps
+read-only copies of earlier files and
+wallpapers. 003 is a temporary end while
+more levels are made.
 
 Play offline. Progress stays on the device.
 The first launch after Night Shift starts

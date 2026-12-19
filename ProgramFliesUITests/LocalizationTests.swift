@@ -1,10 +1,18 @@
 import XCTest
 
 final class LocalizationTests: XCTestCase {
+  /// Paths, the clock and file names are
+  /// never translated.
   @MainActor
   func testEveryScreen() {
-    LocalizationCheck().run(
-      ScreenID.allCases
-    )
+    LocalizationCheck(
+      systemIDs: ["path", "clock"],
+      userText: [
+        "Program Flies", "History",
+        "README.TXT", "WALLPAPER.BMP",
+        "SETUP.EXE", "TASKBAR.EXE",
+        "SOLUTION.TXT",
+      ]
+    ).run(ScreenID.allCases)
   }
 }

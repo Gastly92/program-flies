@@ -60,7 +60,7 @@ final class AppLaunchTests: XCTestCase {
     await task.value
     game.close()
     XCTAssertEqual(game.page, .desktop)
-    XCTAssertFalse(game.volume.installed)
+    XCTAssertEqual(game.volume.level, 1)
   }
 
   func testReadOnlyFiles() {
@@ -79,9 +79,14 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertTrue(
       disk.children(of: .package).isEmpty
     )
+    game.menu(.package)()
+    game.edit()
+    XCTAssertEqual(game.page, .denied)
+    game.back()
+    XCTAssertEqual(game.page, .package)
     game.close()
     XCTAssertEqual(game.page, .second)
-    let empty = Volume(installed: false)
+    let empty = Volume(level: 1)
     XCTAssertTrue(
       empty.children(of: .archive).isEmpty
     )

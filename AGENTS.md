@@ -463,7 +463,8 @@ Client-side answers cannot stay secret.
   than ignore it; no `periphery:ignore`
   comments. For a real false positive,
   restructure the code or ask the user.
-- Station saves one Explorer receipt.
+- Station saves the Explorer and taskbar
+  receipts and the renamed folder's name.
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.

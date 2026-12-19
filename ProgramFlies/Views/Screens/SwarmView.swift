@@ -1,9 +1,11 @@
 import SwiftUI
 
 /// Strips of the old scene lift away
-/// behind the flies, revealing dusk.
+/// behind the flies, revealing the next.
 struct SwarmView: View {
   let step: Int
+  /// The level being left.
+  let level: Int
 
   var body: some View {
     GeometryReader { box in
@@ -28,7 +30,7 @@ struct SwarmView: View {
       / 19
     let sign: CGFloat = row.isMultiple(of: 2)
       ? 1 : -1
-    return Wallpaper(second: false)
+    return Wallpaper(level: level)
       .mask(alignment: .top) {
         Rectangle()
           .frame(height: height + 1)
