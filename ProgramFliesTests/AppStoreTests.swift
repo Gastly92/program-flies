@@ -46,7 +46,8 @@ final class AppStoreTests: XCTestCase {
         Shot(
           name: "3-taskbar",
           caption: "Earn new tools",
-          view: tools
+          view: tools,
+          dark: true
         ),
       ],
       colors: Self.colors
