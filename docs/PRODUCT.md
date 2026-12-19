@@ -39,11 +39,11 @@ leaves 001 playable. Finish commits the
 install and advances exactly once.
 
 **002.** The new wallpaper says 002. File
-Explorer now opens a filesystem with a live
-Desktop and a read-only History directory.
-The player can immediately explore 001.
-Its Desktop folder lists what the desktop
-shows and never links back to the root.
+Explorer now opens a filesystem with a
+read-only History directory. The player
+can immediately explore 001. Leave the
+desktop’s own files out of Explorer for
+now.
 The 002 solve is a rename. No answer box.
 The [build handoff](BUILD-HANDOFF.md)
 lists the candidates still being weighed.
@@ -126,6 +126,20 @@ readable type and generous tap targets.
 Skip the prototype’s answer ladder. If
 hints return, nudge observation without
 naming the required action or answer.
+
+## Period details
+
+Programs install under one folder on
+`C:`, each in its own subfolder. Here
+that folder is `C:\Program Flies`. The
+wizard can show the destination, as
+installers of the time did.
+
+A floppy disk reads as a drive or as
+Save, not as a program. Give `SETUP.EXE`
+an original setup icon: a computer with
+a software box. Other programs get
+their own icons.
 
 ## Opening things
 

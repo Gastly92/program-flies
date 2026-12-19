@@ -43,7 +43,11 @@ fresh tester.
 - `SOLUTION.TXT` is fine, even though it
   is the game explaining itself.
 - `C:\Desktop` holding only a link back
-  to File Explorer felt odd.
+  to File Explorer felt odd. Decided:
+  remove the Desktop folder from
+  Explorer for now.
+- The floppy icon is wrong for an
+  `.EXE`. Draw a setup icon.
 - The fly transition was loved. Keep it.
 - Offline play, sound off, larger text,
   VoiceOver, Reduce Motion and relaunch
@@ -100,7 +104,6 @@ Open questions:
 - Each new state needs a `ScreenID`,
   snapshots and localization. Typed
   text must pass `LocalizationCheck`.
-- What `C:\Desktop` lists on 002.
 
 ## Still pending — blind playtest
 
