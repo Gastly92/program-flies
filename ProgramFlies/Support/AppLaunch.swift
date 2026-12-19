@@ -20,7 +20,8 @@ struct AppLaunch {
         .first
         .flatMap(ScreenID.init(rawValue:))
       station = Station(
-        preview: page ?? .desktop
+        preview: page ?? .desktop,
+        frozen: page != nil
       )
     } else {
       station = Station(store: defaults)

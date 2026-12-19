@@ -3,7 +3,8 @@ import XCTest
 
 @MainActor
 final class AppLaunchTests: XCTestCase {
-  func testProgressAcrossLaunches() throws {
+  func testProgressAcrossLaunches()
+    async throws {
     let name = UUID().uuidString
     let store = try XCTUnwrap(
       UserDefaults(suiteName: name)
@@ -15,42 +16,87 @@ final class AppLaunchTests: XCTestCase {
     }
     func launch() -> Station {
       AppLaunch(
-        arguments: ["-showScreen", "log"],
+        arguments: ["-showScreen", "second"],
         defaults: store
       ).station
     }
+    XCTAssertEqual(launch().page, .desktop)
+    let key = "afterHours.v1"
+    store.set(42_136, forKey: key)
+    XCTAssertEqual(launch().page, .desktop)
+    let flag = "afterHours.v1.solved"
+    store.set(true, forKey: flag)
     let first = launch()
     XCTAssertEqual(first.page, .desktop)
-    let code = first.archive.answer
-    first.show(.terminal)()
-    first.input = "000"
-    first.submit()
-    XCTAssertEqual(first.page, .rejected)
-    XCTAssertTrue(first.input.isEmpty)
-    let next = launch()
-    XCTAssertEqual(next.page, .desktop)
-    XCTAssertEqual(next.archive.answer, code)
+    first.open(.root)
+    first.finish()
+    XCTAssertEqual(first.page, .desktop)
+    first.show(.installing)()
+    await first.animate(reduced: true)
+    XCTAssertEqual(first.page, .ready)
+    XCTAssertEqual(launch().page, .desktop)
+    first.finish()
+    XCTAssertEqual(first.page, .swarm)
+    XCTAssertEqual(launch().page, .second)
+    await first.animate(reduced: true)
+    first.finish()
+    first.open(.setup)
+    XCTAssertEqual(first.page, .second)
+    XCTAssertEqual(launch().page, .second)
+    XCTAssertTrue(store.bool(forKey: flag))
     XCTAssertEqual(
-      next.archive.tapes.map(\.time),
-      first.archive.tapes.map(\.time)
+      store.integer(forKey: key), 42_136
     )
-    next.input = code
-    next.submit()
-    XCTAssertEqual(next.page, .recovered)
-    XCTAssertEqual(launch().page, .recovered)
+  }
+
+  func testCancelDuringInstall() async {
+    let game = Station(
+      preview: .installing, frozen: false
+    )
+    let task = Task {
+      await game.animate(reduced: false)
+    }
+    task.cancel()
+    await task.value
+    game.close()
+    XCTAssertEqual(game.page, .desktop)
+    XCTAssertFalse(game.volume.installed)
+  }
+
+  func testReadOnlyFiles() {
+    let game = Station(preview: .archive)
+    let disk = game.volume
     XCTAssertEqual(
-      launch().archive.answer, code
+      disk.children(of: .archive),
+      [
+        .picture, .original, .package,
+        .solution,
+      ]
+    )
+    game.open(.package)
+    game.finish()
+    XCTAssertEqual(game.page, .package)
+    XCTAssertTrue(
+      disk.children(of: .package).isEmpty
+    )
+    game.close()
+    XCTAssertEqual(game.page, .second)
+    let empty = Volume(installed: false)
+    XCTAssertTrue(
+      empty.children(of: .archive).isEmpty
     )
   }
 
   func testPreviewIgnoresSave() {
     let launch = AppLaunch(
       arguments: [
-        "-uiTesting", "-showScreen", "log",
+        "-uiTesting", "-showScreen", "note",
       ],
       defaults: .standard
     )
     XCTAssertTrue(launch.isUITesting)
-    XCTAssertEqual(launch.station.page, .log)
+    XCTAssertEqual(
+      launch.station.page, .note
+    )
   }
 }

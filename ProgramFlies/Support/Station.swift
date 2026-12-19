@@ -1,58 +1,94 @@
 import Combine
 import Foundation
+import UIKit
 
 @MainActor
 final class Station: ObservableObject {
-  // Preserve the seed and solved flag
-  // independently of navigation and input.
-  private static let level = "afterHours.v1"
-  private static let solved =
-    "afterHours.v1.solved"
+  private static let receipt =
+    "desktop.explorer.v1"
 
-  let archive: Archive
   @Published private(set) var page: ScreenID
-  @Published var input = ""
+  @Published private(set) var step = 0
+  private(set) var volume: Volume
   private let store: UserDefaults?
+  private let frozen: Bool
 
   init(store: UserDefaults) {
     self.store = store
-    var seed = store.integer(
-      forKey: Self.level
+    frozen = false
+    let disk = Volume(
+      installed: store.bool(
+        forKey: Self.receipt
+      )
     )
-    if seed < 1 {
-      seed = Int.random(in: 1...96_000)
-      store.set(seed, forKey: Self.level)
-    }
-    archive = Archive(seed: seed)
-    page = store.bool(forKey: Self.solved)
-      ? .recovered : .desktop
+    volume = disk
+    page = disk.home
   }
 
-  /// Fixed data for isolated UI tests and
-  /// screenshots. Never write to a save.
-  init(preview: ScreenID) {
+  init(
+    preview: ScreenID, frozen: Bool = true
+  ) {
     store = nil
-    archive = Archive(seed: 42_136)
+    self.frozen = frozen
+    volume = Volume(
+      installed: Volume(installed: true)
+        .contains(preview)
+    )
     page = preview
+    step = 12
   }
 
-  private func open(_ screen: ScreenID) {
-    input = ""
-    page = screen
+  func close() {
+    open(volume.home)
   }
 
-  func submit() {
-    let result = archive.response(to: input)
-    if result == .recovered {
-      store?.set(true, forKey: Self.solved)
+  func open(_ target: ScreenID) {
+    guard volume.contains(target) else {
+      return
     }
-    open(result)
+    step = 0
+    page = target
   }
-}
 
-extension Station {
-  func show(_ screen: ScreenID)
+  func show(_ target: ScreenID)
     -> () -> Void {
-    { self.open(screen) }
+    { self.open(target) }
+  }
+
+  func finish() {
+    guard page == .ready else { return }
+    store?.set(true, forKey: Self.receipt)
+    volume = Volume(installed: true)
+    open(.swarm)
+  }
+
+  /// ScreenHost cancels this task whenever
+  /// the user leaves the current page.
+  func animate(reduced: Bool) async {
+    let start = page
+    guard !frozen,
+      start == .installing || start == .swarm
+    else { return }
+    if !reduced {
+      for frame in 1...32 {
+        try? await Task.sleep(
+          for: .milliseconds(40)
+        )
+        guard !Task.isCancelled,
+          page == start
+        else { return }
+        step = frame
+      }
+    }
+    if start == .installing {
+      open(.ready)
+    } else {
+      open(.second)
+      let label = String(
+        localized: "Level 002"
+      )
+      AccessibilityNotification
+        .Announcement(label).post()
+    }
   }
 }

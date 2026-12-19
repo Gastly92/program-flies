@@ -7,48 +7,59 @@ struct DesktopView: View {
     VStack(
       alignment: .leading, spacing: 26
     ) {
-      HStack {
-        Text("NIGHT SHIFT  /  01")
-          .font(.headline.monospaced())
-          .wrapsText()
-        Spacer()
-        Button(
-          action: station.show(.hint)
-        ) {
-          Text("Hint")
-            .frame(minHeight: 44)
-            .padding(.horizontal, 12)
-            .raised()
+      LevelBadge(
+        second: station.volume.installed
+      )
+      if station.volume.installed {
+        Button(action: station.show(.root)) {
+          icon("Folder", "File Explorer")
         }
+        .testID("explorer")
+      } else {
+        Button(action: station.show(.note)) {
+          icon("Memo", "README.TXT")
+        }
+        .testID("note")
+        setup
       }
-      icon("Memo", "Shift note", .note)
-      icon("Folder", "Tapes", .tapes)
-      icon("Console", "Terminal", .terminal)
     }
     .foregroundStyle(.white)
   }
 
+  private var setup: some View {
+    let launch = station.show(.setup)
+    return icon("Disk", "SETUP.EXE")
+      .onTapGesture(
+        count: 2, perform: launch
+      )
+      .accessibilityElement(
+        children: .combine
+      )
+      .accessibilityAddTraits(.isButton)
+      .accessibilityAction(.default, launch)
+      .accessibilityAction(
+        named: Text("Open"), launch
+      )
+      .testID("setup")
+  }
+
   private func icon(
     _ image: String,
-    _ name: LocalizedStringKey,
-    _ page: ScreenID
+    _ name: LocalizedStringKey
   ) -> some View {
-    Button(action: station.show(page)) {
-      VStack(spacing: 6) {
-        Image(decorative: image)
-          .resizable()
-          .interpolation(.none)
-          .frame(width: 56, height: 56)
-          .accessibilityHidden(true)
-        Text(name)
-          .font(.subheadline.monospaced())
-          .wrapsText()
-          .padding(4)
-          .background(Chrome.ink)
-      }
-      .frame(minWidth: 104)
-      .contentShape(Rectangle())
+    VStack(spacing: 6) {
+      Image(decorative: image)
+        .resizable()
+        .interpolation(.none)
+        .frame(width: 56, height: 56)
+        .accessibilityHidden(true)
+      Text(name)
+        .font(.subheadline.monospaced())
+        .wrapsText()
+        .padding(4)
+        .background(Chrome.ink)
     }
-    .testID(page.rawValue)
+    .frame(minWidth: 104)
+    .contentShape(Rectangle())
   }
 }

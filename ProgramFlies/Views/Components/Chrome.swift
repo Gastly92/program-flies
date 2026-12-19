@@ -10,9 +10,6 @@ enum Chrome {
   static let title = Color(
     red: 0.14, green: 0.19, blue: 0.47
   )
-  static let phosphor = Color(
-    red: 0.58, green: 1, blue: 0.83
-  )
 }
 
 extension View {
@@ -67,7 +64,7 @@ struct Panel<Content: View>: View {
   }
 
   private var close: some View {
-    Button(action: station.show(.desktop)) {
+    Button(action: station.close) {
       Text("Close")
         .padding(.horizontal, 9)
         .frame(minHeight: 44)

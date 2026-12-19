@@ -22,7 +22,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-first shift runs entirely offline.
+prototype ends at the 002 archive.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
@@ -463,12 +463,12 @@ Client-side answers cannot stay secret.
   than ignore it; no `periphery:ignore`
   comments. For a real false positive,
   restructure the code or ask the user.
-- Station keeps the first shift seed and
-  completion in UserDefaults. Preserve
-  existing keys and the v1 recipe in
-  Archive. UI tests and screenshots use
-  the fixed preview station, isolated
-  from player progress.
+- Station saves one Explorer receipt.
+  Keep the Night Shift keys untouched.
+  The old Archive recipe is a test fixture.
+  Screen previews never write to a save.
+  Freeze the installer and swarm for
+  snapshots and localization.
 - For future SwiftData, notifications,
   settings or long-press support, see
   the original template at v2.4.2.

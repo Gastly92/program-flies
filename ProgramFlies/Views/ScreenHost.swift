@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ScreenHost: View {
   @ObservedObject var station: Station
+  @Environment(\.accessibilityReduceMotion)
+  private var reduced
 
   var body: some View {
     ScrollView {
@@ -13,42 +15,37 @@ struct ScreenHost: View {
     .font(.body.monospaced())
     .buttonStyle(.plain)
     .background {
-      Image(decorative: "NightCoast")
-        .resizable()
-        .interpolation(.none)
-        .scaledToFit()
-        .frame(
-          maxWidth: .infinity,
-          maxHeight: .infinity,
-          alignment: .bottom
-        )
-        .background(
-          Color(
-            red: 0.078,
-            green: 0.125,
-            blue: 0.267
-          )
-        )
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
+      Wallpaper(
+        second: station.volume.installed
+      )
+      .ignoresSafeArea()
+    }
+    .overlay {
+      if station.page == .swarm {
+        SwarmView(step: station.step)
+          .ignoresSafeArea()
+          .accessibilityHidden(true)
+      }
+    }
+    .task(id: station.page) {
+      await station.animate(reduced: reduced)
     }
   }
 
   @ViewBuilder
   private var window: some View {
     switch station.page {
-    case .desktop:
+    case .desktop, .second:
       DesktopView(station: station)
-    case .note:
-      NoteView(station: station)
-    case .tapes:
-      TapesView(station: station)
-    case .terminal, .log, .rejected:
-      TerminalView(station: station)
-    case .hint, .clue, .answer:
-      HintView(station: station)
-    case .recovered:
-      RecoveredView(station: station)
+    case .setup, .installing, .ready:
+      WizardView(station: station)
+    case .root, .history, .live, .archive:
+      ExplorerView(station: station)
+    case .note, .picture, .original,
+      .package, .solution:
+      DocumentView(station: station)
+    case .swarm:
+      EmptyView()
     }
   }
 }
