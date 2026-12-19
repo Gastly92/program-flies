@@ -59,7 +59,7 @@ jobs:
     with:
       record: true
       hold: true
-      ui-tests: SettingsTests
+      ui-tests: RelayTests
       compiled-strings: true
     secrets:
       SNAPSHOT_APP_ID: >-

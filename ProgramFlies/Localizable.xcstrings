@@ -1,43 +1,38 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%lld items": {
-      "comment": "How many items are in the list.",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld item"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld items"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "A notification each day at this time.": {},
-    "Add": {},
-    "Added": {},
-    "Can't open your data": {},
-    "Daily reminder": {},
-    "Delete": {},
-    "Items": {},
-    "New item": {},
-    "No items yet": {},
-    "Settings": {},
-    "Tap + to add one.": {},
-    "Time": {},
-    "Time to check your items.": {},
-    "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {}
+    "14 OCT 1998": {},
+    "14 OCT 1998   /   23:17": {},
+    "All times local": {},
+    "Another hint": {},
+    "Blackwater Point": {},
+    "Close": {},
+    "Command": {},
+    "Compare the time in the note with the times on the tapes.": {},
+    "End of the first shift. Your progress is saved on this device.": {},
+    "Find the relay that carried it. Send its three digits through Terminal.": {},
+    "Hint": {},
+    "I cut power to the tower at 23:17. I watched every dial go dead.": {},
+    "Incoming recordings": {},
+    "NIGHT SHIFT  /  01": {},
+    "No match. Try again.": {},
+    "RELAY CONTROL": {},
+    "Reveal answer": {},
+    "Send": {},
+    "Send %@ in Terminal.": {},
+    "Shift 01 complete": {},
+    "Shift note": {},
+    "Signal recovered": {},
+    "So how did we record a voice after that?": {},
+    "Tape  /  Relay": {},
+    "Tape %@": {},
+    "Tapes": {},
+    "Terminal": {},
+    "Transcript": {},
+    "Type LOG for traffic or send a relay number.": {},
+    "Type LOG in Terminal. Match the late tape number to its relay.": {},
+    "— Jo, night operator": {},
+    "“Jo? Leave the light on. I can see the coast now.”": {}
   },
   "version": "1.0"
 }

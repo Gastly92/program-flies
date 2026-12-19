@@ -21,9 +21,9 @@ uploading) runs in CI.
 
 ## This app
 Program Flies is an offline iPhone puzzle
-game set on a fictional desktop. The demo
-screens are scaffolding. Keep gameplay
-in a separate PR. Before writing app code,
+game set on a fictional desktop. The
+first shift runs entirely offline.
+Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
 
@@ -210,9 +210,7 @@ Client-side answers cannot stay secret.
     `.fullWidth(_:)`, `.wrapsText()`
     (`Views/Components/ViewHelpers.swift`);
     in UI tests `App.start`,
-    `app.text/button/bar(_:)`,
-    `app.menuItem(_:on:ifTapped:)`
-    (long-press; see below),
+    `app.text/button(_:)`,
     `element.appears()`.
   - Long text uses a `"""` literal with
     `\` line breaks (one key, still one
@@ -268,20 +266,7 @@ Client-side answers cannot stay secret.
   the app then turns off UIKit animations,
   so a long-press never lands on a screen
   still sliding in (it turns into a tap).
-  No retries or longer waits in UI tests,
-  with one exception: CI's free runners (3
-  cores, no GPU) stall now and then, and a
-  long-press held during a stall reaches
-  the app as a tap. `menuItem` presses
-  again only on that sign (menu missing
-  and the tap's own screen open, given by
-  `ifTapped`, e.g. `app.pushed(title)`),
-  after closing it, up to twice, and logs
-  "Long-press read as a tap" in the CI log
-  each time. Any other miss fails. 100%
-  coverage stays; retries are allowed only
-  like this one: tied to a detected stall
-  sign, never blind.
+  No blind retries or longer waits.
   Likewise `run-tests.sh` runs a shard
   once more only when the UI test runner
   failed to start and no UI test ran,
@@ -347,8 +332,7 @@ Client-side answers cannot stay secret.
   `ScreenID` with `Looks.check` in light,
   dark and large text (on a screen three
   phones tall, so long screens show in
-  full), on a fixed day (`\.now`; views
-  read "today" from it, not `Date()`).
+  full), with a fixed puzzle seed.
   Images live in
   `ProgramFliesTests/__Snapshots__/`. CI
   records missing ones and commits them
@@ -361,7 +345,7 @@ Client-side answers cannot stay secret.
   the run itself; GitHub then also holds a
   duplicate behind "Approve and run"
   (`action_required` in `actions_list`),
-  which needs no approval. Look at the
+  check held runs before approval. See
   images, then push the next real change.
   Deleting images re-records them too.
   After an intended visual change, add
@@ -479,45 +463,15 @@ Client-side answers cannot stay secret.
   than ignore it; no `periphery:ignore`
   comments. For a real false positive,
   restructure the code or ask the user.
-- Saved data (SwiftData) must never be
-  lost. The models are in
-  `Models/Schema.swift` (`SchemaV1`, used
-  through aliases such as `Item`), frozen
-  from the first release on: never edit a
-  released schema. To change a stored
-  model, follow the steps in that file: a
-  new schema version, a migration stage,
-  and a test that the previous version's
-  data opens (`StoreTests`). `AppStore`
-  opens the store (in memory for UI and
-  snapshot tests); if it can't,
-  `StoreErrorView` shows instead.
-- Seed data (`SeedData`) fills the
-  screens that need it in UI tests,
-  snapshots and App Store screenshots
-  (`ScreenID.isSeeded`, or launching with
-  `-seedData`). Its text stands for
-  what a user typed, so
-  `LocalizationTests` lets it through.
-- Notifications go through a `Notifier`
-  that `AppLaunch` passes in: the phone's
-  notification center normally,
-  `SilentNotifier` in UI tests (no
-  permission prompt, nothing scheduled),
-  and `RecordingNotifier` in unit tests to
-  check what's scheduled. `PhoneNotifier`
-  talks to the center through
-  `NotificationHub`, which unit tests fake:
-  on iOS 27, XCTest can't see or answer
-  the permission prompt (SpringBoard
-  hosts it in another process), so no UI
-  test touches it. What to schedule is
-  decided in `Models/` (e.g. `Reminder`)
-  and unit tested.
-- Settings use `@AppStorage` with the
-  `UserDefaults` `AppLaunch` passes in (an
-  emptied suite in UI tests, set up per
-  screen by `ScreenID.prepare`).
+- Station keeps the first shift seed and
+  completion in UserDefaults. Preserve
+  existing keys and the v1 recipe in
+  Archive. UI tests and screenshots use
+  the fixed preview station, isolated
+  from player progress.
+- For future SwiftData, notifications,
+  settings or long-press support, see
+  the original template at v2.4.2.
 - The Xcode project is generated from
   `project.yml` by XcodeGen. Never add a
   `.xcodeproj`; put new source files

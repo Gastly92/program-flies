@@ -13,7 +13,7 @@ final class PrivacyInfoTests: XCTestCase {
     XCTAssertEqual(
       manifest.collectedTypes, 0
     )
-    // Settings are kept in UserDefaults,
+    // Game progress is kept in UserDefaults,
     // read only by the app itself (CA92.1).
     let defaults = "NSPrivacyAccessed"
       + "APICategoryUserDefaults"
