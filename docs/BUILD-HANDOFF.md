@@ -57,48 +57,43 @@ fresh tester.
 ## Next — design 002
 
 Agreed: 002 is solved by renaming
-something. The exact puzzle is open.
-Implement nothing until the maintainer
-picks one.
+something. Implement nothing until the
+maintainer settles the open points.
 
 Rename arrives through the long-press
 context menu, so 002 teaches the menu
 too. Delete answers “Access denied”.
 Rename inside History does the same.
 
-Candidates:
+Chosen: **Flies to Files.** The taskbar
+installer sits in `C:\Program Flies`.
+Running it fails with a period error
+naming a path in `C:\Program Files`.
+The player renames the folder and runs
+it again. The error never says
+“rename”. During the transition the
+flies could swap the letters back.
 
-1. **Flies to Files.** Explorer was
-   installed into `C:\PROGRAM FLIES`.
-   A program there fails with a period
-   error naming a path in
-   `C:\PROGRAM FILES`. The player
-   renames the folder. The error never
-   says “rename”. During the transition
-   the flies could swap the letters
-   back.
-2. **Scrambled program.** One file has
-   two letters swapped, for example
-   `TASKBRA.EXE`, and something reports
-   the correct name as missing.
-3. **Wrong extension.** A file opens as
-   garbage text. Renaming its extension
-   opens it as a picture that holds the
-   next step.
-4. **Take its place.** A program looks
-   for a file by name. The player
-   renames a different file so that it
-   is found instead.
+Proposed, not yet agreed: the 002
+README teaches the long press, as 001’s
+taught the double tap. The menu then
+shows Rename. The README says how to
+look. The error says what is wrong.
+
+Set aside for later levels: a file
+with two letters swapped in its name, a
+wrong extension that hides a picture,
+and renaming one file to stand in for
+another.
 
 Open questions:
 
 - Decided: the solve installs the
   taskbar, with a fly for the Start
-  button and a tray clock. Open: how
-  the taskbar installer hides behind a
-  rename, what the fly opens, and
-  where the clock gets its time (tests
-  need a fixed one).
+  button and a tray clock. Open: what
+  the fly opens, and where the clock
+  gets its time (tests need a fixed
+  one).
 - Decided: every level has a README.
   Open: what 002’s says.
 - Which opening rule to keep (see the
