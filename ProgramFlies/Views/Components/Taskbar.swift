@@ -4,7 +4,10 @@ import SwiftUI
 /// a fly that opens the programs menu,
 /// and a clock.
 struct Taskbar: View {
-  let station: Station
+  /// Observed: the bar outlives each
+  /// page, so it must redraw itself when
+  /// the menu opens or closes.
+  @ObservedObject var station: Station
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
