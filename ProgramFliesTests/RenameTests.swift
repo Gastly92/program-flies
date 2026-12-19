@@ -131,11 +131,18 @@ final class RenameTests: XCTestCase {
       disk.label(.programs), "Program Files"
     )
     XCTAssertEqual(
-      disk.children(of: .history),
+      disk.children(of: .shelf),
       [.archive, .annals]
     )
     XCTAssertEqual(
       disk.children(of: .replica), [.relic]
+    )
+    XCTAssertEqual(
+      disk.children(of: .root),
+      [.programs, .shelf]
+    )
+    XCTAssertEqual(
+      disk.parent(of: .annals), .shelf
     )
     game.open(.annals)
     game.menu(.replica)()

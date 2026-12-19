@@ -145,7 +145,7 @@ final class InstallTests: XCTestCase {
     )
     fly.tap()
     launch.tap()
-    app.button("history").tap()
+    app.button("shelf").tap()
     app.button("annals").tap()
     let copy = app.button("replica")
     XCTAssertEqual(

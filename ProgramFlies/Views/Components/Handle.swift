@@ -64,7 +64,7 @@ extension ScreenID {
 
   var filename: LocalizedStringKey {
     switch self {
-    case .history:
+    case .history, .shelf:
       "History"
     case .archive:
       "001 (read-only)"

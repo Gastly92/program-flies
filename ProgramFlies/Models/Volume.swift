@@ -96,19 +96,19 @@ struct Volume {
       level == 1
     case .menu, .denied:
       true
-    case .second, .memo, .swarm:
+    case .second, .memo, .swarm, .history:
       level == 2
     case .fault:
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
-    case .root, .programs, .history,
-      .rename, .archive, .original,
-      .package, .picture, .solution:
+    case .root, .programs, .rename,
+      .archive, .original, .package,
+      .picture, .solution:
       level > 1
     case .third, .closing, .start, .scatter,
-      .present, .annals, .dusk, .copy,
-      .replica, .relic, .outcome:
+      .present, .shelf, .annals, .dusk,
+      .copy, .replica, .relic, .outcome:
       level > 2
     }
   }
@@ -134,12 +134,13 @@ struct Volume {
     }
     switch page {
     case .root:
-      return [.programs, .history]
+      return [.programs, shelf]
     case .programs:
       return [.upgrade]
     case .history:
-      return level > 2
-        ? [.archive, .annals] : [.archive]
+      return [.archive]
+    case .shelf:
+      return [.archive, .annals]
     case .archive:
       return [
         .picture, .original, .package,
@@ -156,18 +157,24 @@ struct Volume {
     }
   }
 
+  /// C:\History. It gains a folder, and
+  /// so a new picture, with each level.
+  private var shelf: ScreenID {
+    level > 2 ? .shelf : .history
+  }
+
   /// The folder a file or folder sits in.
   /// Windows opened from the desktop, and
   /// the menu, have none.
   func parent(of page: ScreenID)
     -> ScreenID? {
     switch page {
-    case .programs, .history:
+    case .programs, .history, .shelf:
       .root
     case .fault, .present:
       .programs
     case .archive, .annals:
-      .history
+      shelf
     case .original, .package, .picture,
       .solution:
       .archive
@@ -185,7 +192,7 @@ struct Volume {
     switch page {
     case .programs:
       return "C:\\" + folder
-    case .history:
+    case .history, .shelf:
       return past
     case .archive:
       return past + "\\001"

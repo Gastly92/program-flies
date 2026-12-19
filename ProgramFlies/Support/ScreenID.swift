@@ -26,6 +26,8 @@ enum ScreenID: String, CaseIterable {
   case picture, solution
   // Level 003.
   case third, closing, start, present
+  // C:\History once it holds 002 too.
+  case shelf
   // C:\History\002.
   case annals, dusk, copy, replica
   case relic, outcome

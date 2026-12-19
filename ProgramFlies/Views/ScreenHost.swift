@@ -50,7 +50,7 @@ struct ScreenHost: View {
       .upgrade, .fitting, .fitted:
       WizardView(station: station)
     case .root, .programs, .history,
-      .archive, .annals, .replica:
+      .shelf, .archive, .annals, .replica:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)
