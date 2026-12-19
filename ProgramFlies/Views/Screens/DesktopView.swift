@@ -20,7 +20,10 @@ struct DesktopView: View {
     let cramped = Desk.cramped(
       height: height, large: large
     )
-    Desk.layout(cramped: cramped) {
+    let layout = Desk.layout(
+      cramped: cramped
+    )
+    layout {
       ForEach(
         station.volume.icons, id: \.self
       ) { item in
