@@ -174,9 +174,15 @@ final class Station: ObservableObject {
   }
 
   /// Remembers how much room windows
-  /// have.
+  /// have. When it shrinks, as under
+  /// the keyboard, a parked window moves
+  /// back within reach.
   func fit(_ size: CGSize) {
     room = size
+    place = Desk.clamp(
+      place, plus: .zero, in: size
+    )
+    anchor = place
   }
 
   /// A drag handler that moves the open

@@ -121,6 +121,15 @@ final class FlyTests: XCTestCase {
     drop(pull)
     move(CGSize(width: 0, height: 900))
     XCTAssertEqual(game.place.height, 660)
+    drop(pull)
+    game.fit(CGSize(width: 390, height: 400))
+    let parked = CGSize(
+      width: 30, height: 280
+    )
+    XCTAssertEqual(game.place, parked)
+    move(.zero)
+    XCTAssertEqual(game.place, parked)
+    game.fit(CGSize(width: 390, height: 780))
     move(CGSize(width: -900, height: -900))
     XCTAssertEqual(
       game.place,

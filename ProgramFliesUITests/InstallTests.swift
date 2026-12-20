@@ -25,7 +25,7 @@ final class InstallTests: XCTestCase {
       "Some things are worth clicking twice."
     )
     XCTAssertTrue(hint.appears())
-    slide(app)
+    slide(app, by: 160)
     app.button("close").tap()
     let setup = app.button("setup")
     setup.tap()
@@ -45,14 +45,16 @@ final class InstallTests: XCTestCase {
 
   /// A window follows its title bar.
   @MainActor
-  private func slide(_ app: App) {
+  private func slide(
+    _ app: App, by drop: CGFloat
+  ) {
     let bar = app.text("title")
     let top = bar.frame.minY
     let middle = CGVector(dx: 0.5, dy: 0.5)
     let grip = bar.coordinate(
       withNormalizedOffset: middle
     )
-    let down = CGVector(dx: 0, dy: 160)
+    let down = CGVector(dx: 0, dy: drop)
     grip.press(
       forDuration: 0.2,
       thenDragTo: grip.withOffset(down)
@@ -140,11 +142,14 @@ final class InstallTests: XCTestCase {
     app.button("Rename").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
+    slide(app, by: 330)
     let end = CGVector(dx: 0.95, dy: 0.5)
     let tail = field.coordinate(
       withNormalizedOffset: end
     )
     tail.tap()
+    let bar = app.text("title")
+    XCTAssertTrue(bar.isHittable)
     let erase = String(
       repeating: XCUIKeyboardKey.delete
         .rawValue,
