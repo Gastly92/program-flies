@@ -104,7 +104,7 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(next.volume.level, 3)
   }
 
-  func testRowRename() throws {
+  func testProperties() throws {
     let game = try Station(store: fresh())
     game.dismiss()
     XCTAssertEqual(game.page, .second)
@@ -113,21 +113,80 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(game.page, .menu)
     game.dismiss()
     XCTAssertEqual(game.page, .root)
-    game.press(.history)(true)
-    game.alter(.history)()
+    game.open(.history)
+    game.press(.archive)(true)
+    game.inspect(.history)()
     XCTAssertNil(game.held)
-    XCTAssertEqual(game.page, .denied)
-    game.back()
-    XCTAssertEqual(game.page, .root)
-    game.alter(.programs)()
     XCTAssertEqual(game.page, .rename)
+    XCTAssertTrue(game.locked)
+    game.draft = "Future"
+    game.rename()
+    XCTAssertEqual(game.page, .history)
+    XCTAssertEqual(
+      game.volume.name(of: .history),
+      "History"
+    )
+    game.menu(.root)()
+    game.edit()
+    XCTAssertEqual(game.draft, "")
+    game.back()
+    game.open(.programs)
+    game.inspect(.programs)()
+    XCTAssertFalse(game.locked)
     XCTAssertEqual(
       game.draft, "Program Flies"
     )
     game.draft = "Program Files"
     game.rename()
-    XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(game.page, .programs)
     XCTAssertTrue(game.volume.fixed)
+    let still = Station(preview: .facts)
+    XCTAssertEqual(still.page, .rename)
+    XCTAssertEqual(still.item, .archive)
+    XCTAssertTrue(still.locked)
+    still.back()
+    XCTAssertEqual(still.page, .history)
+  }
+
+  func testSizesAndKinds() {
+    let disk = Volume(
+      level: 3, jarred: true
+    )
+    let sizes: [ScreenID: Int] = [
+      .picture: 921_654,
+      .package: 1_213_952,
+      .relic: 368_640,
+      .outcome: 148,
+      .copy: 64,
+      .closing: 78,
+      .root: 512,
+      .pest: 6,
+      .original: 38,
+      .jar: 6,
+      .programs: 368_640,
+      .replica: 368_640,
+      .archive: 2_135_792,
+      .annals: 1_290_506,
+      .shelf: 3_426_298,
+    ]
+    for (item, size) in sizes {
+      XCTAssertEqual(
+        disk.size(of: item),
+        size,
+        item.rawValue
+      )
+    }
+    let kinds: [ScreenID: String] = [
+      .memo: "Text Document",
+      .dusk: "Bitmap Image",
+      .pest: "Application",
+      .root: "Shortcut",
+      .jar: "Jar",
+      .programs: "File Folder",
+    ]
+    for (item, kind) in kinds {
+      XCTAssertEqual(item.kind, kind)
+    }
   }
 
   func testHistoryKeepsTheAnomaly() throws {
@@ -171,7 +230,8 @@ final class RenameTests: XCTestCase {
     game.open(.annals)
     game.menu(.replica)()
     game.edit()
-    XCTAssertEqual(game.page, .denied)
+    XCTAssertEqual(game.page, .rename)
+    XCTAssertTrue(game.locked)
     game.back()
     XCTAssertEqual(game.page, .annals)
     game.open(.upgrade)

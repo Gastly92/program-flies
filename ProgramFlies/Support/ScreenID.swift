@@ -23,6 +23,8 @@ enum ScreenID: String, CaseIterable {
   case scatter
   // 002 with the fly held: the ring.
   case pest
+  // Properties of a read-only folder.
+  case facts
   // C:\FLY.JAR, once the fly is caught.
   case jar
   // C:\History\001.

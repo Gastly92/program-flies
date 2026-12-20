@@ -171,11 +171,13 @@ ring waits a quarter of a second, so a
 plain tap never flashes it.
 
 No level may depend on finding the
-hold. Every row in File Explorer has
-a Rename button beside its name, in
-plain sight. Holding is a shortcut to
-Open and Rename, and the way to the
-rest.
+hold. Every folder in File Explorer
+has a Properties button beside its
+path, in plain sight. Properties shows
+a name, type, size and whether it is
+read-only, and the name is a field
+where it can change. Holding opens the
+same Properties for anything.
 
 Menus look like menus. A hold opens a
 plain list with the held thing named

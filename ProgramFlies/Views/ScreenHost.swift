@@ -100,8 +100,8 @@ struct ScreenHost: View {
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)
-    case .rename:
-      RenameView(station: station)
+    case .rename, .facts:
+      PropertiesView(station: station)
     case .denied, .fault, .present:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,

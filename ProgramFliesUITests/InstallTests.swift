@@ -152,8 +152,7 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    app.button("Up").tap()
-    app.button("rename-programs").tap()
+    app.button("properties").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
     slide(app, by: 330)
@@ -172,6 +171,7 @@ final class InstallTests: XCTestCase {
     )
     field.typeText(erase)
     field.typeText("program files\n")
+    app.button("Up").tap()
     XCTAssertTrue(folder.appears())
     XCTAssertEqual(
       folder.label.lowercased(),

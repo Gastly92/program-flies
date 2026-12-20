@@ -142,7 +142,7 @@ struct Volume {
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
-    case .root, .programs, .rename,
+    case .root, .programs, .rename, .facts,
       .archive, .original, .package,
       .picture, .solution:
       level > 1

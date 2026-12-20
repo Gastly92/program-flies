@@ -139,15 +139,22 @@ of 0.3.4 (8):
 
 - File is gone: a menu for the folder
   the player stands in was not clear.
-- Every row in File Explorer has its
-  own Rename button (`Station.alter`).
-  Only the live programs folder and
-  the fly take a new name. The rest
-  answer “Access denied.”
-- The folder is renamed from `C:\`,
-  where it shows, not from inside it.
-- Holding is unchanged, and is still
-  the only way to Capture.
+- Rename is now part of Properties
+  (`PropertiesView`): name, type, size
+  and read-only. The name is a field
+  only for the live programs folder
+  and the fly (`Station.locked`).
+- Each folder but `C:\` has one small
+  Properties button in its path bar
+  (`Station.inspect`). The hold menu
+  offers Properties where it had
+  Rename.
+- Sizes are made up and fixed
+  (`Models/Facts.swift`). A folder’s is
+  the sum of what it holds. None is 1,
+  so “bytes” needs no singular.
+- Holding is still the only way to
+  Capture.
 
 Left out on purpose:
 
