@@ -66,6 +66,10 @@ final class Station: ObservableObject {
       fly: store.string(forKey: Self.pest),
       jarred: store.bool(forKey: Self.jar)
     )
+    // An older save says the fly is gone
+    // only by its empty name, which a
+    // rename would replace.
+    store.set(disk.jarred, forKey: Self.jar)
     volume = disk
     page = disk.home
   }
