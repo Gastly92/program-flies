@@ -134,6 +134,21 @@ of 0.3.3 (7):
   windows do. Opening it at the icon
   is left for later.
 
+What 0.3.5 changes, from the playtest
+of 0.3.4 (8):
+
+- File is gone: a menu for the folder
+  the player stands in was not clear.
+- Every row in File Explorer has its
+  own Rename button (`Station.alter`).
+  Only the live programs folder and
+  the fly take a new name. The rest
+  answer “Access denied.”
+- The folder is renamed from `C:\`,
+  where it shows, not from inside it.
+- Holding is unchanged, and is still
+  the only way to Capture.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s

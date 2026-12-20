@@ -171,16 +171,15 @@ ring waits a quarter of a second, so a
 plain tap never flashes it.
 
 No level may depend on finding the
-hold. File Explorer has a File button
-whose menu acts on the open folder:
-the same Open, Rename and Delete, in
-plain sight. Holding is a shortcut.
+hold. Every row in File Explorer has
+a Rename button beside its name, in
+plain sight. Holding is a shortcut to
+Open and Rename, and the way to the
+rest.
 
-Menus look like menus. File drops its
-list open under the button, inside the
-window. A hold opens the same list
-with the held thing named on top. A
-tap anywhere else shuts either one.
+Menus look like menus. A hold opens a
+plain list with the held thing named
+on top. A tap anywhere else shuts it.
 
 Inside the computer the words are the
 computer’s: a README says “click”.

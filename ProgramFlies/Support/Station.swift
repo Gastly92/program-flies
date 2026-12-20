@@ -87,10 +87,6 @@ final class Station: ObservableObject {
     case .pest:
       page = .second
       held = .pest
-    case .file:
-      page = .file
-      item = .programs
-      origin = .programs
     default:
       page = preview
     }
@@ -130,39 +126,35 @@ final class Station: ObservableObject {
   func menu(_ target: ScreenID)
     -> () -> Void {
     {
-      self.held = nil
-      self.item = target
-      if !self.page.modal {
-        self.origin = self.page
-      }
+      self.pick(target)
       self.open(.menu)
     }
   }
 
-  /// The folder File Explorer shows:
-  /// under its File menu, still the one
-  /// the menu dropped from.
-  var folder: ScreenID {
-    page == .file ? origin : page
+  /// Rename, on a row in File Explorer.
+  func alter(_ target: ScreenID)
+    -> () -> Void {
+    {
+      self.pick(target)
+      self.edit()
+    }
   }
 
-  /// File, in File Explorer: its menu
-  /// drops open for the folder showing,
-  /// and shuts when pressed again.
-  func file() {
-    guard page != .file else {
-      back()
-      return
+  /// What a menu or a rename is for, and
+  /// where it began.
+  private func pick(_ target: ScreenID) {
+    held = nil
+    item = target
+    if !page.modal {
+      origin = page
     }
-    item = page
-    origin = page
-    open(.file)
   }
 
   /// A tap beside an open menu shuts it.
   func dismiss() {
-    guard page == .menu || page == .file
-    else { return }
+    guard page == .menu else {
+      return
+    }
     back()
   }
 

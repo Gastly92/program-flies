@@ -119,27 +119,22 @@ final class InstallTests: XCTestCase {
     back.tap()
     app.button("Up").tap()
     app.button("Up").tap()
+    let delete = app.button("Delete")
     past.press(forDuration: 1.5)
-    app.button("Delete").tap()
+    XCTAssertTrue(delete.appears())
+    let corner = CGVector(dx: 0.9, dy: 0.9)
+    app.coordinate(
+      withNormalizedOffset: corner
+    )
+    .tap()
+    XCTAssertTrue(
+      delete.waitForNonExistence(timeout: 5)
+    )
+    past.press(forDuration: 1.5)
+    delete.tap()
     let denied = app.text("Access denied.")
     XCTAssertTrue(denied.appears())
     app.button("OK").tap()
-  }
-
-  /// File drops its menu open. A tap
-  /// beside the menu shuts it.
-  @MainActor
-  private func choose(_ app: App) {
-    let file = app.button("file")
-    let option = app.button("Rename")
-    file.tap()
-    XCTAssertTrue(option.appears())
-    app.text("title").tap()
-    XCTAssertTrue(
-      option.waitForNonExistence(timeout: 5)
-    )
-    file.tap()
-    option.tap()
   }
 
   /// 002: the installer fails until the
@@ -157,7 +152,8 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    choose(app)
+    app.button("Up").tap()
+    app.button("rename-programs").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
     slide(app, by: 330)
@@ -176,7 +172,6 @@ final class InstallTests: XCTestCase {
     )
     field.typeText(erase)
     field.typeText("program files\n")
-    app.button("Up").tap()
     XCTAssertTrue(folder.appears())
     XCTAssertEqual(
       folder.label.lowercased(),

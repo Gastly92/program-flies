@@ -5,12 +5,11 @@ struct ExplorerView: View {
 
   var body: some View {
     let disk = station.volume
-    let folder = station.folder
+    let folder = station.page
     Panel(
       title: Text("File Explorer"),
       station: station
     ) {
-      file
       HStack {
         Sprite(
           asset: folder.symbol,
@@ -34,69 +33,52 @@ struct ExplorerView: View {
     }
   }
 
-  /// The File menu drops open under its
-  /// button, over the rest of the
-  /// window, and acts on the folder that
-  /// is open. It hangs from a point
-  /// below the button, so it takes no
-  /// room of its own.
-  private var file: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      Button(action: station.file) {
-        Text("File")
-          .padding(.horizontal, 12)
-          .frame(minHeight: 44)
-          .raised()
-      }
-      .testID("file")
-      Color.clear
-        .frame(width: 0, height: 0)
-        .overlay(alignment: .topLeading) {
-          if station.page == .file {
-            options
-          }
-        }
-    }
-    .zIndex(1)
-  }
-
-  private var options: some View {
-    Choices(station: station)
-      .fixedSize()
-      .raised()
-      .background {
-        Scrim(station: station)
-      }
-  }
-
   private var entries: some View {
     let items = station.volume.children(
-      of: station.folder
+      of: station.page
     )
     return VStack(alignment: .leading) {
       ForEach(items, id: \.self) { item in
-        Handle(
-          item: item,
-          station: station,
-          spot: .leading,
-          size: 30
-        ) {
-          HStack {
-            Sprite(
-              asset: item.symbol, size: 30
-            )
-            station.name(item)
-              .multilineTextAlignment(
-                .leading
-              )
+        ViewThatFits(in: .horizontal) {
+          HStack { row(item) }
+          VStack(alignment: .leading) {
+            row(item)
           }
-          .frame(minHeight: 44)
-          .fullWidth(.leading)
         }
       }
     }
     .padding(8)
     .fullWidth(.leading)
     .background(.white)
+  }
+
+  /// A file or folder, then its Rename
+  /// button: beside the name, or under it
+  /// when the text is too big for both.
+  @ViewBuilder
+  private func row(
+    _ item: ScreenID
+  ) -> some View {
+    Handle(
+      item: item,
+      station: station,
+      spot: .leading,
+      size: 30
+    ) {
+      HStack {
+        Sprite(asset: item.symbol, size: 30)
+        station.name(item)
+          .multilineTextAlignment(.leading)
+      }
+      .frame(minHeight: 44)
+      .fullWidth(.leading)
+    }
+    Button(action: station.alter(item)) {
+      Text("Rename")
+        .padding(.horizontal, 9)
+        .frame(minHeight: 44)
+        .raised()
+    }
+    .testID("rename-" + item.rawValue)
   }
 }
