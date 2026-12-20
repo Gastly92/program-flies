@@ -59,15 +59,23 @@ struct ScreenHost: View {
   }
 
   /// The window opens over the icons,
-  /// under the level, and goes wherever
-  /// its title bar is dragged.
+  /// under the level (an unseen copy of
+  /// the badge keeps that room at any
+  /// text size), and goes wherever its
+  /// title bar is dragged.
   private var pane: some View {
-    window
-      .padding(.top, 58)
-      .padding(.leading, 36)
-      .padding([.trailing, .bottom], 14)
-      .offset(station.place)
-      .id(station.page)
+    VStack(spacing: 6) {
+      LevelBadge(
+        level: station.volume.level
+      )
+      .hidden()
+      window
+        .padding(.leading, 18)
+    }
+    .padding([.top, .leading], 18)
+    .padding([.trailing, .bottom], 14)
+    .offset(station.place)
+    .id(station.page)
   }
 
   /// The window over the desktop: one at
