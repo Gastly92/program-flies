@@ -104,39 +104,48 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(next.volume.level, 3)
   }
 
-  func testFileMenu() throws {
+  func testProperties() throws {
     let game = try Station(store: fresh())
     game.dismiss()
     XCTAssertEqual(game.page, .second)
-    game.open(.programs)
-    XCTAssertEqual(game.folder, .programs)
-    game.file()
-    XCTAssertEqual(game.page, .file)
-    XCTAssertEqual(game.folder, .programs)
-    game.file()
-    XCTAssertEqual(game.page, .programs)
-    game.file()
-    game.dismiss()
-    XCTAssertEqual(game.page, .programs)
-    game.file()
-    game.menu(.upgrade)()
+    game.open(.root)
+    game.menu(.history)()
     XCTAssertEqual(game.page, .menu)
     game.dismiss()
-    XCTAssertEqual(game.page, .programs)
-    game.file()
-    game.delete()
-    XCTAssertEqual(game.page, .denied)
-    game.back()
-    game.file()
+    XCTAssertEqual(game.page, .root)
+    game.open(.history)
+    game.press(.archive)(true)
+    game.inspect(.history)()
+    XCTAssertNil(game.held)
+    XCTAssertEqual(game.page, .rename)
+    XCTAssertTrue(game.locked)
+    game.draft = "Future"
+    game.rename()
+    XCTAssertEqual(game.page, .history)
+    XCTAssertEqual(
+      game.volume.name(of: .history),
+      "History"
+    )
+    game.menu(.root)()
     game.edit()
+    XCTAssertEqual(game.draft, "")
+    game.back()
+    game.open(.programs)
+    game.inspect(.programs)()
+    XCTAssertFalse(game.locked)
+    XCTAssertEqual(
+      game.draft, "Program Flies"
+    )
     game.draft = "Program Files"
     game.rename()
     XCTAssertEqual(game.page, .programs)
     XCTAssertTrue(game.volume.fixed)
-    let still = Station(preview: .file)
-    XCTAssertEqual(still.page, .file)
-    XCTAssertEqual(still.folder, .programs)
-    XCTAssertEqual(still.item, .programs)
+    let still = Station(preview: .facts)
+    XCTAssertEqual(still.page, .rename)
+    XCTAssertEqual(still.item, .archive)
+    XCTAssertTrue(still.locked)
+    still.back()
+    XCTAssertEqual(still.page, .history)
   }
 
   func testHistoryKeepsTheAnomaly() throws {
@@ -180,7 +189,8 @@ final class RenameTests: XCTestCase {
     game.open(.annals)
     game.menu(.replica)()
     game.edit()
-    XCTAssertEqual(game.page, .denied)
+    XCTAssertEqual(game.page, .rename)
+    XCTAssertTrue(game.locked)
     game.back()
     XCTAssertEqual(game.page, .annals)
     game.open(.upgrade)

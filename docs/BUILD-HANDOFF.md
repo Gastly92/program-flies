@@ -134,6 +134,28 @@ of 0.3.3 (7):
   windows do. Opening it at the icon
   is left for later.
 
+What 0.3.5 changes, from the playtest
+of 0.3.4 (8):
+
+- File is gone: a menu for the folder
+  the player stands in was not clear.
+- Rename is now part of Properties
+  (`PropertiesView`): name, type, size
+  and read-only. The name is a field
+  only for the live programs folder
+  and the fly (`Station.locked`).
+- Each folder but `C:\` has one small
+  Properties button in its path bar
+  (`Station.inspect`). The hold menu
+  offers Properties where it had
+  Rename.
+- Sizes are made up and fixed
+  (`Models/Facts.swift`). A folder’s is
+  the sum of what it holds. None is 1,
+  so “bytes” needs no singular.
+- Holding is still the only way to
+  Capture.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s

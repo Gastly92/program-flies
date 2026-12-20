@@ -169,8 +169,7 @@ final class VolumeTests: XCTestCase {
     let dialogs = ScreenID.allCases
       .filter(\.modal)
     XCTAssertEqual(
-      dialogs,
-      [.menu, .rename, .denied, .file]
+      dialogs, [.menu, .rename, .denied]
     )
     var disk = Volume(level: 1)
     XCTAssertFalse(disk.infested)

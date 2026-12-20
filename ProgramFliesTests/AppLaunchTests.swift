@@ -80,7 +80,7 @@ final class AppLaunchTests: XCTestCase {
       disk.children(of: .package).isEmpty
     )
     game.menu(.package)()
-    game.edit()
+    game.delete()
     XCTAssertEqual(game.page, .denied)
     game.back()
     XCTAssertEqual(game.page, .package)

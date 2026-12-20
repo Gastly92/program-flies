@@ -32,7 +32,7 @@ final class Station: ObservableObject {
   /// dragged from where windows start.
   @Published private(set) var place =
     CGSize.zero
-  /// The name being typed in Rename.
+  /// The name being typed in Properties.
   @Published var draft = Volume.original
   private(set) var volume: Volume
   /// The file or folder the menu is for.
@@ -87,10 +87,10 @@ final class Station: ObservableObject {
     case .pest:
       page = .second
       held = .pest
-    case .file:
-      page = .file
-      item = .programs
-      origin = .programs
+    case .facts:
+      page = .rename
+      item = .archive
+      origin = .history
     default:
       page = preview
     }
@@ -130,39 +130,36 @@ final class Station: ObservableObject {
   func menu(_ target: ScreenID)
     -> () -> Void {
     {
-      self.held = nil
-      self.item = target
-      if !self.page.modal {
-        self.origin = self.page
-      }
+      self.pick(target)
       self.open(.menu)
     }
   }
 
-  /// The folder File Explorer shows:
-  /// under its File menu, still the one
-  /// the menu dropped from.
-  var folder: ScreenID {
-    page == .file ? origin : page
+  /// Properties, in File Explorer, for
+  /// the folder that is open.
+  func inspect(_ target: ScreenID)
+    -> () -> Void {
+    {
+      self.pick(target)
+      self.edit()
+    }
   }
 
-  /// File, in File Explorer: its menu
-  /// drops open for the folder showing,
-  /// and shuts when pressed again.
-  func file() {
-    guard page != .file else {
-      back()
-      return
+  /// What a menu or Properties is for, and
+  /// where it began.
+  private func pick(_ target: ScreenID) {
+    held = nil
+    item = target
+    if !page.modal {
+      origin = page
     }
-    item = page
-    origin = page
-    open(.file)
   }
 
   /// A tap beside an open menu shuts it.
   func dismiss() {
-    guard page == .menu || page == .file
-    else { return }
+    guard page == .menu else {
+      return
+    }
     back()
   }
 
@@ -231,20 +228,19 @@ final class Station: ObservableObject {
     started.toggle()
   }
 
-  /// Rename, from the menu. Only the live
-  /// programs folder and the fly can
-  /// change their names.
+  /// Properties, from the menu or a
+  /// folder's own button. The name there
+  /// starts as the one it has.
   func edit() {
-    switch item {
-    case .programs:
-      draft = volume.folder
-    case .pest:
-      draft = volume.fly
-    default:
-      open(.denied)
-      return
-    }
+    draft = volume.name(of: item) ?? ""
     open(.rename)
+  }
+
+  /// Whether Properties shows the name
+  /// as fixed. Only the live programs
+  /// folder and the fly take new names.
+  var locked: Bool {
+    item != .programs && item != .pest
   }
 
   /// Delete, from the menu, is refused.
@@ -262,13 +258,22 @@ final class Station: ObservableObject {
     open(origin)
   }
 
-  /// Saves the typed name at once, so it
-  /// survives a relaunch before the
-  /// installer runs again.
+  /// OK, in Properties. A new name is
+  /// saved at once, so it survives a
+  /// relaunch before the installer runs
+  /// again.
   func rename() {
+    guard page == .rename else {
+      return
+    }
     let name = Volume.clean(draft)
-    guard page == .rename, !name.isEmpty
-    else { return }
+    guard !locked else {
+      open(origin)
+      return
+    }
+    guard !name.isEmpty else {
+      return
+    }
     if item == .pest {
       store?.set(name, forKey: Self.pest)
       volume.fly = name

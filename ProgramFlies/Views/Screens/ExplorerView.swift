@@ -5,73 +5,56 @@ struct ExplorerView: View {
 
   var body: some View {
     let disk = station.volume
-    let folder = station.folder
+    let above = disk.parent(of: station.page)
     Panel(
       title: Text("File Explorer"),
       station: station
     ) {
-      file
-      HStack {
-        Sprite(
-          asset: folder.symbol,
-          size: 30
-        )
-        Text(verbatim: disk.path(of: folder))
-        .testID("path")
+      ViewThatFits(in: .horizontal) {
+        HStack { bar }
+        VStack(alignment: .leading) { bar }
       }
       .padding(8)
       .fullWidth(.leading)
       .background(.white)
       entries
-      if let parent = disk.parent(
-        of: folder
-      ) {
+      if let above {
         Key(
           name: "Up",
-          action: station.show(parent)
+          action: station.show(above)
         )
       }
     }
   }
 
-  /// The File menu drops open under its
-  /// button, over the rest of the
-  /// window, and acts on the folder that
-  /// is open. It hangs from a point
-  /// below the button, so it takes no
-  /// room of its own.
-  private var file: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      Button(action: station.file) {
-        Text("File")
-          .padding(.horizontal, 12)
-          .frame(minHeight: 44)
-          .raised()
-      }
-      .testID("file")
-      Color.clear
-        .frame(width: 0, height: 0)
-        .overlay(alignment: .topLeading) {
-          if station.page == .file {
-            options
-          }
-        }
+  /// Where the window is, then Properties
+  /// for that folder: beside the path, or
+  /// under it when both do not fit. C:\
+  /// has none.
+  @ViewBuilder
+  private var bar: some View {
+    let folder = station.page
+    let disk = station.volume
+    let path = disk.path(of: folder)
+    let above = disk.parent(of: folder)
+    HStack {
+      Sprite(asset: folder.symbol, size: 30)
+      Text(verbatim: path)
+        .testID("path")
     }
-    .zIndex(1)
-  }
-
-  private var options: some View {
-    Choices(station: station)
-      .fixedSize()
-      .raised()
-      .background {
-        Scrim(station: station)
-      }
+    .fullWidth(.leading)
+    if above != nil {
+      Chip(
+        name: "Properties",
+        action: station.inspect(folder)
+      )
+      .testID("properties")
+    }
   }
 
   private var entries: some View {
     let items = station.volume.children(
-      of: station.folder
+      of: station.page
     )
     return VStack(alignment: .leading) {
       ForEach(items, id: \.self) { item in

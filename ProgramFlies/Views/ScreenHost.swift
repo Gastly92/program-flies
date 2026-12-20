@@ -96,12 +96,12 @@ struct ScreenHost: View {
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
-      .jar, .file:
+      .jar:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)
-    case .rename:
-      RenameView(station: station)
+    case .rename, .facts:
+      PropertiesView(station: station)
     case .denied, .fault, .present:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,

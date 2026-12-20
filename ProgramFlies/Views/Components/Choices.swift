@@ -15,7 +15,8 @@ struct Choices: View {
         action: station.show(item)
       )
       Choice(
-        name: "Rename", action: station.edit
+        name: "Properties",
+        action: station.edit
       )
       Choice(
         name: fly ? "Capture" : "Delete",
