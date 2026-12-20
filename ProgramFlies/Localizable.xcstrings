@@ -2,6 +2,7 @@
   "sourceLanguage": "en",
   "strings": {
     "%@ (read-only)": {},
+    "%@ of disk": {},
     "Access denied.": {},
     "Application": {},
     "Back": {},
@@ -33,6 +34,7 @@
     "Opened %@ and finished installing File Explorer.": {},
     "Programs": {},
     "Properties": {},
+    "Read-only": {},
     "Read-only copy. Cannot run.": {},
     "Setup": {},
     "Setup cannot continue.": {},
@@ -41,6 +43,7 @@
     "Shortcut": {},
     "Size: %@ bytes": {},
     "Some things are worth clicking twice.": {},
+    "Taskbar Setup": {},
     "Taskbar installer": {},
     "Text Document": {},
     "The taskbar is already installed.": {},
@@ -50,9 +53,7 @@
     "Up": {},
     "Welcome to Program Flies": {},
     "Windmills at dusk": {},
-    "Windmills in daylight": {},
-    "[ ] Read-only": {},
-    "[x] Read-only": {}
+    "Windmills in daylight": {}
   },
   "version": "1.0"
 }

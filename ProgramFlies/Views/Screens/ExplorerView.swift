@@ -4,52 +4,52 @@ struct ExplorerView: View {
   let station: Station
 
   var body: some View {
+    let folder = station.page
     let disk = station.volume
-    let above = disk.parent(of: station.page)
+    let path = disk.path(of: folder)
     Panel(
       title: Text("File Explorer"),
       station: station
     ) {
       ViewThatFits(in: .horizontal) {
-        HStack { bar }
-        VStack(alignment: .leading) { bar }
+        HStack { tools }
+        VStack(alignment: .leading) { tools }
+      }
+      HStack {
+        Sprite(
+          asset: folder.symbol, size: 30
+        )
+        Text(verbatim: path)
+          .testID("path")
       }
       .padding(8)
       .fullWidth(.leading)
       .background(.white)
       entries
-      if let above {
-        Key(
-          name: "Up",
-          action: station.show(above)
-        )
-      }
     }
   }
 
-  /// Where the window is, then Properties
-  /// for that folder: beside the path, or
-  /// under it when both do not fit. C:\
-  /// has none.
+  /// The toolbar: Up, and Properties for
+  /// the folder that is open. C:\ has
+  /// nothing above it and no properties,
+  /// so both grey out there.
   @ViewBuilder
-  private var bar: some View {
+  private var tools: some View {
     let folder = station.page
-    let disk = station.volume
-    let path = disk.path(of: folder)
-    let above = disk.parent(of: folder)
-    HStack {
-      Sprite(asset: folder.symbol, size: 30)
-      Text(verbatim: path)
-        .testID("path")
-    }
-    .fullWidth(.leading)
-    if above != nil {
-      Chip(
-        name: "Properties",
-        action: station.inspect(folder)
-      )
-      .testID("properties")
-    }
+    let above = station.volume.parent(
+      of: folder
+    )
+    Tool(
+      name: "Up",
+      off: above == nil,
+      action: station.show(above ?? folder)
+    )
+    Tool(
+      name: "Properties",
+      off: above == nil,
+      action: station.inspect(folder)
+    )
+    .testID("properties")
   }
 
   private var entries: some View {
