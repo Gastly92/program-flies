@@ -25,6 +25,7 @@ final class InstallTests: XCTestCase {
       "Some things are worth clicking twice."
     )
     XCTAssertTrue(hint.appears())
+    slide(app)
     app.button("close").tap()
     let setup = app.button("setup")
     setup.tap()
@@ -40,6 +41,25 @@ final class InstallTests: XCTestCase {
     let finish = app.button("Finish")
     XCTAssertTrue(finish.appears())
     finish.tap()
+  }
+
+  /// A window follows its title bar.
+  @MainActor
+  private func slide(_ app: App) {
+    let bar = app.text("title")
+    let top = bar.frame.minY
+    let middle = CGVector(dx: 0.5, dy: 0.5)
+    let grip = bar.coordinate(
+      withNormalizedOffset: middle
+    )
+    let down = CGVector(dx: 0, dy: 160)
+    grip.press(
+      forDuration: 0.2,
+      thenDragTo: grip.withOffset(down)
+    )
+    XCTAssertGreaterThan(
+      bar.frame.minY, top + 100
+    )
   }
 
   /// 002: the fly hops when tapped and
@@ -91,8 +111,6 @@ final class InstallTests: XCTestCase {
     back.tap()
     app.button("solution").tap()
     back.tap()
-    app.swipeUp()
-    XCTAssertTrue(memo.isHittable)
     app.button("Up").tap()
     app.button("Up").tap()
     past.press(forDuration: 1.5)

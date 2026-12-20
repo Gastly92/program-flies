@@ -6,32 +6,32 @@ struct ScreenHost: View {
   private var reduced
 
   var body: some View {
-    GeometryReader { box in
-      screen(height: box.size.height)
-    }
-  }
-
-  private func screen(
-    height: CGFloat
-  ) -> some View {
     let level = station.volume.level
     let flying = station.page == .swarm
       || station.page == .scatter
-    return VStack(spacing: 0) {
+    ZStack(alignment: .topLeading) {
       VStack(
         alignment: .leading, spacing: 18
       ) {
         LevelBadge(level: level)
-        DesktopView(
-          station: station, height: height
-        )
-        .opacity(flying ? 0 : 1)
-        .accessibilityHidden(flying)
+        DesktopView(station: station)
+          .opacity(flying ? 0 : 1)
+          .accessibilityHidden(flying)
       }
-      .padding([.top, .horizontal], 18)
-      .fullWidth(.leading)
+      .padding(18)
       pane
     }
+    .frame(
+      maxWidth: .infinity,
+      maxHeight: .infinity,
+      alignment: .topLeading
+    )
+    .clipped()
+    .onGeometryChange(
+      for: CGSize.self,
+      of: \.size,
+      action: station.fit
+    )
     .safeAreaInset(
       edge: .bottom, spacing: 0
     ) {
@@ -53,41 +53,21 @@ struct ScreenHost: View {
         .accessibilityHidden(true)
       }
     }
-    .overlay { arrow }
-    .simultaneousGesture(
-      SpatialTapGesture()
-        .onEnded(station.aim(\.location))
-    )
     .task(id: station.page) {
       await station.animate(reduced: reduced)
     }
   }
 
-  /// The window scrolls by itself, below
-  /// the level and the icons, so those
-  /// stay in view and in use however
-  /// long the window is.
+  /// The window opens over the icons,
+  /// under the level, and goes wherever
+  /// its title bar is dragged.
   private var pane: some View {
-    ScrollView {
-      window
-        .padding(18)
-        .fullWidth(.leading)
-    }
-    .id(station.page)
-  }
-
-  /// The arrow shows where a tap landed,
-  /// its tip on the spot, then fades.
-  private var arrow: some View {
-    Sprite(asset: "Arrow", size: 22)
-      .position(station.cursor)
-      .offset(x: 11, y: 11)
-      .opacity(station.pointing ? 1 : 0)
-      .animation(
-        reduced ? nil : station.fade,
-        value: station.pointing
-      )
-      .allowsHitTesting(false)
+    window
+      .padding(.top, 58)
+      .padding(.leading, 36)
+      .padding([.trailing, .bottom], 14)
+      .offset(station.place)
+      .id(station.page)
   }
 
   /// The window over the desktop: one at

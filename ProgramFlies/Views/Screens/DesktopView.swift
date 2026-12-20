@@ -1,29 +1,17 @@
 import SwiftUI
 
 /// The icons on the desktop, in one
-/// column as wide as the widest of them
-/// (one row where room is short), and
-/// the fly on whichever it picked.
+/// column as wide as the widest of them,
+/// and the fly on whichever it picked.
 struct DesktopView: View {
   /// Observed: the fly hops between
   /// icons without the page changing.
   @ObservedObject var station: Station
-  /// The screen's height.
-  let height: CGFloat
   @Environment(\.accessibilityReduceMotion)
   private var reduced
-  @Environment(\.dynamicTypeSize)
-  private var type
 
   var body: some View {
-    let large = type.isAccessibilitySize
-    let cramped = Desk.cramped(
-      height: height, large: large
-    )
-    let layout = Desk.layout(
-      cramped: cramped
-    )
-    layout {
+    VStack(spacing: 26) {
       ForEach(
         station.volume.icons, id: \.self
       ) { item in
@@ -42,9 +30,7 @@ struct DesktopView: View {
         }
       }
     }
-    .fixedSize(
-      horizontal: !large, vertical: true
-    )
+    .fixedSize()
     .foregroundStyle(.white)
   }
 
