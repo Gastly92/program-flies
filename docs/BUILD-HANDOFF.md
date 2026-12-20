@@ -79,6 +79,20 @@ of 0.3.0 (4):
   Cancel. Close is still in the title.
 - The missing file is `TASKBAR.CAB`.
 
+What 0.3.2 changes, from the playtest
+of 0.3.1 (5):
+
+- Windows open over the icons and can
+  be dragged by the title bar
+  (`Desk.clamp` keeps the bar in
+  reach). Long windows scroll inside
+  themselves. The icons are a plain
+  column again, with no compact row.
+- The ring starts a quarter of a second
+  into a hold, so a tap shows none.
+- The arrow is gone.
+- VoiceOver waits for release prep.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
@@ -93,10 +107,10 @@ Left out on purpose:
 
 Offer TestFlight after merge and upload
 only when authorized. Then playtest
-0.3.1 on iPhone: whether the fly leads
-to holding, the ring, the arrow, and
-windows below the icons on a small
-phone. Decide 003 after that.
+0.3.2 on iPhone: dragging windows,
+the ring without its flash, and
+whether a fresh tester finds the hold.
+Decide 003 after that.
 
 ## Still pending — blind playtest
 

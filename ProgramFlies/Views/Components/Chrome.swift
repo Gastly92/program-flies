@@ -42,14 +42,11 @@ struct Panel<Content: View>: View {
       .fullWidth(.leading)
       .padding(5)
       .background(Chrome.title.gradient)
-      VStack(
-        alignment: .leading, spacing: 16
-      ) {
-        content
+      .gesture(grip)
+      ViewThatFits(in: .vertical) {
+        inside
+        ScrollView { inside }
       }
-      .wrapsText()
-      .padding(16)
-      .fullWidth(.leading)
     }
     .padding(4)
     .raised()
@@ -59,11 +56,35 @@ struct Panel<Content: View>: View {
     }
   }
 
+  /// Dragging the title bar moves the
+  /// window.
+  private var grip: some Gesture {
+    DragGesture(coordinateSpace: .global)
+      .onChanged(
+        station.drag(\.translation)
+      )
+      .onEnded(station.drop())
+  }
+
+  /// A window too long for the screen
+  /// scrolls inside itself.
+  private var inside: some View {
+    VStack(
+      alignment: .leading, spacing: 16
+    ) {
+      content
+    }
+    .wrapsText()
+    .padding(16)
+    .fullWidth(.leading)
+  }
+
   private var heading: some View {
     title
       .font(.headline.monospaced())
       .foregroundStyle(.white)
       .wrapsText()
+      .testID("title")
   }
 
   private var close: some View {

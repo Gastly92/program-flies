@@ -26,12 +26,10 @@ final class Station: ObservableObject {
     ScreenID?
   /// Which desktop icon the fly is on.
   @Published private(set) var perch = 1
-  /// Where the last tap landed.
-  @Published private(set) var cursor =
-    CGPoint.zero
-  /// Whether the arrow still shows there.
-  @Published private(set) var pointing =
-    false
+  /// How far the open window has been
+  /// dragged from where windows start.
+  @Published private(set) var place =
+    CGSize.zero
   /// The name being typed in Rename.
   @Published var draft = Volume.original
   private(set) var volume: Volume
@@ -41,7 +39,8 @@ final class Station: ObservableObject {
   private var origin = ScreenID.root
   private let store: UserDefaults?
   private let frozen: Bool
-  private var fading: Task<Void, Never>?
+  private var anchor = CGSize.zero
+  private var room = CGSize.zero
 
   init(store: UserDefaults) {
     self.store = store
@@ -87,6 +86,7 @@ final class Station: ObservableObject {
   }
 
   func close() {
+    settle()
     open(volume.home)
   }
 
@@ -144,11 +144,13 @@ final class Station: ObservableObject {
     return frozen ? 0.6 : 1
   }
 
-  /// The ring fills over the length of a
-  /// hold and empties at once.
+  /// The ring waits a moment, so a tap
+  /// shows nothing, then fills over the
+  /// rest of a hold. It empties at once.
   var pace: Animation? {
     held == nil
-      ? nil : .linear(duration: 0.8)
+      ? nil
+      : .linear(duration: 0.55).delay(0.25)
   }
 
   /// Whether the fly sits on `icon`.
@@ -171,33 +173,42 @@ final class Station: ObservableObject {
     return rest ? 0 : 3
   }
 
-  /// A tap handler that shows the arrow
-  /// where the tap landed.
-  func aim<Tap>(
-    _ spot: KeyPath<Tap, CGPoint>
-  ) -> (Tap) -> Void {
-    { self.point($0[keyPath: spot]) }
+  /// Remembers how much room windows
+  /// have. When it shrinks, as under
+  /// the keyboard, a parked window moves
+  /// back within reach.
+  func fit(_ size: CGSize) {
+    room = size
+    place = Desk.clamp(
+      place, plus: .zero, in: size
+    )
+    anchor = place
   }
 
-  /// Shows the arrow at `spot` for a
-  /// moment.
-  func point(_ spot: CGPoint) {
-    cursor = spot
-    pointing = true
-    fading?.cancel()
-    fading = Task {
-      try? await Task.sleep(
-        for: .milliseconds(600)
+  /// A drag handler that moves the open
+  /// window with the finger.
+  func drag<Pull>(
+    _ pull: KeyPath<Pull, CGSize>
+  ) -> (Pull) -> Void {
+    {
+      self.place = Desk.clamp(
+        self.anchor,
+        plus: $0[keyPath: pull],
+        in: self.room
       )
-      pointing = Task.isCancelled
     }
   }
 
-  /// The arrow appears at once and
-  /// fades out.
-  var fade: Animation? {
-    pointing
-      ? nil : .easeOut(duration: 0.4)
+  /// The window stays where it is let go.
+  func drop<Pull>() -> (Pull) -> Void {
+    { _ in self.anchor = self.place }
+  }
+
+  /// The next window opens where windows
+  /// start.
+  private func settle() {
+    place = .zero
+    anchor = .zero
   }
 
   /// Leaves a menu or a dialog.
@@ -268,6 +279,7 @@ final class Station: ObservableObject {
     }
     store?.set(true, forKey: key)
     volume.level += 1
+    settle()
     open(page == .ready ? .swarm : .scatter)
   }
 

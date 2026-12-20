@@ -1,9 +1,8 @@
-import Combine
 @testable import ProgramFlies
 import XCTest
 
 /// The fly Setup leaves on 002, the ring
-/// a hold fills, and the arrow.
+/// a hold fills, and dragging a window.
 @MainActor
 final class FlyTests: XCTestCase {
   /// A save that has reached 002.
@@ -109,43 +108,37 @@ final class FlyTests: XCTestCase {
     )
   }
 
-  func testDeskLayout() {
-    XCTAssertFalse(
-      Desk.cramped(height: 780, large: false)
+  func testDragging() {
+    let game = Station(preview: .memo)
+    let move = game.drag(\CGSize.self)
+    let drop: (CGSize) -> Void = game.drop()
+    let pull = CGSize(width: 30, height: 200)
+    move(pull)
+    XCTAssertEqual(game.place, .zero)
+    game.fit(CGSize(width: 390, height: 780))
+    move(pull)
+    XCTAssertEqual(game.place, pull)
+    drop(pull)
+    move(CGSize(width: 0, height: 900))
+    XCTAssertEqual(game.place.height, 660)
+    drop(pull)
+    game.fit(CGSize(width: 390, height: 400))
+    let parked = CGSize(
+      width: 30, height: 280
     )
-    XCTAssertTrue(
-      Desk.cramped(height: 640, large: false)
+    XCTAssertEqual(game.place, parked)
+    move(.zero)
+    XCTAssertEqual(game.place, parked)
+    game.fit(CGSize(width: 390, height: 780))
+    move(CGSize(width: -900, height: -900))
+    XCTAssertEqual(
+      game.place,
+      CGSize(width: -270, height: -40)
     )
-    XCTAssertTrue(
-      Desk.cramped(height: 780, large: true)
-    )
-    for cramped in [true, false] {
-      _ = Desk.layout(cramped: cramped)
-    }
-  }
-
-  func testArrow() async throws {
-    let game = try Station(store: fresh())
-    XCTAssertFalse(game.pointing)
-    XCTAssertNotNil(game.fade)
-    let spot = CGPoint(x: 4, y: 9)
-    game.aim(\CGPoint.self)(.zero)
-    game.aim(\CGPoint.self)(spot)
-    XCTAssertEqual(game.cursor, spot)
-    XCTAssertTrue(game.pointing)
-    XCTAssertNil(game.fade)
-    let gone = expectation(
-      description: "The arrow fades"
-    )
-    let watch = game.$pointing.sink {
-      if !$0 {
-        gone.fulfill()
-      }
-    }
-    await fulfillment(
-      of: [gone], timeout: 10
-    )
-    watch.cancel()
-    XCTAssertFalse(game.pointing)
+    drop(pull)
+    game.close()
+    XCTAssertEqual(game.place, .zero)
+    move(pull)
+    XCTAssertEqual(game.place, pull)
   }
 }

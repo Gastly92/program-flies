@@ -1,25 +1,22 @@
-import SwiftUI
+import CoreGraphics
 
-/// How the desktop's icons are laid out
-/// above the open window. They never
-/// scroll, so on a short phone or with
-/// very large text they share one row.
+/// Where a dragged window may go.
 enum Desk {
-  static func cramped(
-    height: CGFloat, large: Bool
-  ) -> Bool {
-    large || height < 700
-  }
-
-  static func layout(
-    cramped: Bool
-  ) -> AnyLayout {
-    cramped
-      ? AnyLayout(
-        HStackLayout(
-          alignment: .top, spacing: 18
-        )
-      )
-      : AnyLayout(VStackLayout(spacing: 26))
+  /// A window dragged by `pull` from
+  /// `spot`, kept where its title bar
+  /// can still be reached in `room`.
+  static func clamp(
+    _ spot: CGSize,
+    plus pull: CGSize,
+    in room: CGSize
+  ) -> CGSize {
+    let reach = max(0, room.width - 120)
+    let drop = max(0, room.height - 120)
+    let across = spot.width + pull.width
+    let down = spot.height + pull.height
+    return CGSize(
+      width: min(max(across, -reach), reach),
+      height: min(max(down, -40), drop)
+    )
   }
 }

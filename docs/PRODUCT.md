@@ -161,28 +161,31 @@ too. Holding shows the context menu,
 whose Open is the accessible route to
 both. A ring fills around the picture
 while the player holds, so the hold is
-something they can see working.
+something they can see working. The
+ring waits a quarter of a second, so a
+plain tap never flashes it.
 
 Inside the computer the words are the
-computer’s: a README says “click”. An
-arrow shows for a moment wherever the
-player taps, then fades. Outside it, on
-the support page and the App Store, the
-word is “tap”.
+computer’s: a README says “click”.
+Outside it, on the support page and the
+App Store, the word is “tap”. No arrow
+follows the finger: 0.3.1 tried one and
+it added nothing.
 
 ## The desktop stays
 
-The level number is pinned top right
-and never scrolls away. The icons sit
-in one centred column and stay in view
-and in use while a window is open. A
-phone is too narrow for a window beside
-them, so the window opens below and
-scrolls by itself: the icons never
-scroll away. On a short phone or with
-very large text they share one row.
-One window at a time for now; several
-can come later.
+The level number sits top right and the
+icons in one centred column on the
+wallpaper. A window opens over them,
+as on a real desktop, and goes wherever
+its title bar is dragged, so whatever
+it covers can be uncovered. Its title
+bar stays within reach. A window too
+long for the screen scrolls inside
+itself. Closing it puts the next one
+back where windows start. One window
+at a time for now; several can come
+later.
 
 ## The fly
 
