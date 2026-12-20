@@ -14,9 +14,9 @@ struct ScreenHost: View {
         alignment: .leading, spacing: 18
       ) {
         LevelBadge(level: level)
-        DesktopView(station: station)
-          .opacity(flying ? 0 : 1)
-          .accessibilityHidden(flying)
+        if !flying {
+          DesktopView(station: station)
+        }
       }
       .padding(18)
       pane
