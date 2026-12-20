@@ -3,11 +3,22 @@ import SwiftUI
 /// A file's or folder's properties. The
 /// name is a field where it can change.
 struct PropertiesView: View {
+  private static let percent =
+    FloatingPointFormatStyle<Double>
+    .Percent()
+    .precision(.fractionLength(0...1))
+
   @ObservedObject var station: Station
+  @Environment(\.accessibilityReduceMotion)
+  private var reduced
 
   var body: some View {
     let item = station.item
-    let size = station.volume.size(of: item)
+    let disk = station.volume
+    let size = disk.size(of: item)
+    let share = disk.share(of: item)
+    let part = share.formatted(Self.percent)
+    let still = station.frozen || reduced
     Panel(
       title: Text("Properties"),
       station: station
@@ -25,10 +36,13 @@ struct PropertiesView: View {
         Size: \(size, format: .number) \
         bytes
         """)
-      Text(
-        station.locked
-          ? "[x] Read-only" : "[ ] Read-only"
-      )
+      if station.locked {
+        Text("Read-only")
+      }
+      HStack(spacing: 12) {
+        Pie(share: share, still: still)
+        Text("\(part) of disk")
+      }
       Key(name: "OK", action: station.rename)
       Key(
         name: "Cancel", action: station.back

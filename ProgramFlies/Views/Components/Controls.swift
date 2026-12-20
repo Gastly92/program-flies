@@ -15,26 +15,56 @@ struct Key: View {
   }
 }
 
-/// A small, flat button for a window's
-/// lesser tools. It is still a full row
-/// tall to the finger.
-struct Chip: View {
+/// A button on a window's toolbar. It
+/// greys out where it has nothing to
+/// act on.
+struct Tool: View {
   let name: LocalizedStringKey
+  let off: Bool
   let action: () -> Void
 
   var body: some View {
     Button(action: action) {
       Text(name)
-        .font(.caption.monospaced())
-        .padding(.horizontal, 6)
-        .padding(.vertical, 3)
-        .overlay {
-          Rectangle()
-            .stroke(Chrome.ink.opacity(0.4))
-        }
+        .padding(.horizontal, 9)
         .frame(minHeight: 44)
-        .contentShape(Rectangle())
+        .raised()
     }
+    .disabled(off)
+    .opacity(off ? 0.45 : 1)
+  }
+}
+
+/// How much of the disk something takes,
+/// as a slice of a pie that sweeps open
+/// when it first shows. `still` draws it
+/// open at once.
+struct Pie: View {
+  let share: Double
+  @State private var open: Bool
+
+  init(share: Double, still: Bool) {
+    self.share = share
+    _open = State(initialValue: still)
+  }
+
+  var body: some View {
+    Circle()
+      .inset(by: 16)
+      .trim(from: 0, to: open ? share : 0)
+      .stroke(Chrome.glow, lineWidth: 32)
+      .rotationEffect(.degrees(-90))
+      .background(Chrome.title, in: Circle())
+      .overlay {
+        Circle()
+          .stroke(Chrome.ink, lineWidth: 2)
+      }
+      .frame(width: 64, height: 64)
+      .animation(
+        .easeOut(duration: 0.9), value: open
+      )
+      .onAppear { open = true }
+      .accessibilityHidden(true)
   }
 }
 

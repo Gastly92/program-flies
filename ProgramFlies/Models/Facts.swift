@@ -3,6 +3,17 @@ import Foundation
 /// What Properties shows about a file or
 /// folder, besides its name.
 extension Volume {
+  /// How many bytes the made-up disk
+  /// holds.
+  static let capacity = 4_194_304
+
+  /// How much of the disk a file or
+  /// folder takes, from 0 to 1.
+  func share(of item: ScreenID) -> Double {
+    Double(size(of: item))
+      / Double(Self.capacity)
+  }
+
   /// A size in bytes: made up, but the
   /// same every time. A folder weighs
   /// what it holds. File Explorer on the

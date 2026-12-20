@@ -25,7 +25,7 @@ struct WizardView: View {
         """)
       install(.installing)
     case .upgrade:
-      Text("Welcome to Program Flies")
+      Text("Taskbar Setup")
         .font(.title2.bold())
       Text("""
         Install the taskbar to keep \

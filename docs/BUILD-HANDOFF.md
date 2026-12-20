@@ -156,6 +156,25 @@ of 0.3.4 (8):
 - Holding is still the only way to
   Capture.
 
+What 0.3.6 changes, from the playtest
+of 0.3.5 (9):
+
+- File Explorer has a toolbar under
+  its title: Up and Properties, as
+  bevelled buttons (`Tool`). Both grey
+  out in `C:\`. Up left the bottom of
+  the window.
+- Properties draws a pie of how much
+  of the 4 MB disk the item takes
+  (`Pie`, `Volume.share`). It sweeps
+  open once, and is drawn open at
+  once in previews and with Reduce
+  Motion.
+- “Read-only” shows only where it is
+  true.
+- The taskbar installer greets with
+  “Taskbar Setup”.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s

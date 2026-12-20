@@ -49,6 +49,16 @@ final class PropertiesTests: XCTestCase {
         item.rawValue
       )
     }
+    XCTAssertEqual(
+      disk.share(of: .picture),
+      0.2197,
+      accuracy: 0.0001
+    )
+    XCTAssertEqual(
+      disk.share(of: .pest),
+      0,
+      accuracy: 0.0001
+    )
     let kinds: [ScreenID: String] = [
       .memo: "Text Document",
       .dusk: "Bitmap Image",
