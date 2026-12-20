@@ -11,6 +11,8 @@ final class Station: ObservableObject {
     "desktop.programs.v1"
   private static let pest =
     "desktop.fly.v1"
+  private static let jar =
+    "desktop.jar.v1"
   /// The last minute of 1999, shown by
   /// the clock in previews and tests.
   private static let eve = Date(
@@ -41,6 +43,7 @@ final class Station: ObservableObject {
   private let frozen: Bool
   private var anchor = CGSize.zero
   private var room = CGSize.zero
+  private var pane = CGSize.zero
 
   init(store: UserDefaults) {
     self.store = store
@@ -59,9 +62,14 @@ final class Station: ObservableObject {
         forKey: Self.label
       ) ?? Volume.original
     )
-    disk.fly = store.string(
-      forKey: Self.pest
-    ) ?? Volume.pest
+    disk.keep(
+      fly: store.string(forKey: Self.pest),
+      jarred: store.bool(forKey: Self.jar)
+    )
+    // An older save says the fly is gone
+    // only by its empty name, which a
+    // rename would replace.
+    store.set(disk.jarred, forKey: Self.jar)
     volume = disk
     page = disk.home
   }
@@ -175,14 +183,29 @@ final class Station: ObservableObject {
 
   /// Remembers how much room windows
   /// have. When it shrinks, as under
-  /// the keyboard, a parked window moves
-  /// back within reach.
+  /// the keyboard, the window moves back
+  /// wholly into view.
   func fit(_ size: CGSize) {
     room = size
-    place = Desk.clamp(
-      place, plus: .zero, in: size
-    )
+    move(by: .zero)
     anchor = place
+  }
+
+  /// Remembers how big the open window
+  /// is, and keeps it wholly in view.
+  func frame(_ size: CGSize) {
+    pane = size
+    move(by: .zero)
+    anchor = place
+  }
+
+  private func move(by pull: CGSize) {
+    place = Desk.clamp(
+      anchor,
+      plus: pull,
+      size: pane,
+      in: room
+    )
   }
 
   /// A drag handler that moves the open
@@ -190,13 +213,7 @@ final class Station: ObservableObject {
   func drag<Pull>(
     _ pull: KeyPath<Pull, CGSize>
   ) -> (Pull) -> Void {
-    {
-      self.place = Desk.clamp(
-        self.anchor,
-        plus: $0[keyPath: pull],
-        in: self.room
-      )
-    }
+    { self.move(by: $0[keyPath: pull]) }
   }
 
   /// The window stays where it is let go.
@@ -238,15 +255,18 @@ final class Station: ObservableObject {
     open(.rename)
   }
 
-  /// Delete, from the menu. Only the fly
-  /// can go, and it stays gone.
+  /// Delete, from the menu, is refused.
+  /// On the fly it is Capture: the fly
+  /// leaves the desktop for the jar,
+  /// once.
   func delete() {
-    guard item == .pest else {
+    guard item == .pest, volume.infested
+    else {
       open(.denied)
       return
     }
-    store?.set("", forKey: Self.pest)
-    volume.fly = ""
+    store?.set(true, forKey: Self.jar)
+    volume.jarred = true
     open(origin)
   }
 

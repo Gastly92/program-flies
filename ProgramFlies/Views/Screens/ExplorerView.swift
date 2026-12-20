@@ -9,13 +9,22 @@ struct ExplorerView: View {
       title: Text("File Explorer"),
       station: station
     ) {
-      Text(
-        verbatim: disk.path(of: station.page)
-      )
+      file
+      HStack {
+        Sprite(
+          asset: station.page.symbol,
+          size: 30
+        )
+        Text(
+          verbatim: disk.path(
+            of: station.page
+          )
+        )
+        .testID("path")
+      }
       .padding(8)
       .fullWidth(.leading)
       .background(.white)
-      .testID("path")
       entries
       if let parent = disk.parent(
         of: station.page
@@ -26,6 +35,20 @@ struct ExplorerView: View {
         )
       }
     }
+  }
+
+  /// The File menu acts on the folder
+  /// that is open.
+  private var file: some View {
+    Button(
+      action: station.menu(station.page)
+    ) {
+      Text("File")
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .raised()
+    }
+    .testID("file")
   }
 
   private var entries: some View {

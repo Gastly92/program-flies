@@ -65,7 +65,7 @@ final class InstallTests: XCTestCase {
   }
 
   /// 002: the fly hops when tapped and
-  /// goes for good when deleted.
+  /// goes into the jar when captured.
   @MainActor
   private func swat(_ app: App) {
     let pest = app.button("pest")
@@ -75,7 +75,7 @@ final class InstallTests: XCTestCase {
     pest.tap()
     XCTAssertNotEqual(pest.frame, perch)
     pest.press(forDuration: 1.5)
-    app.button("Delete").tap()
+    app.button("Capture").tap()
     XCTAssertTrue(
       pest.waitForNonExistence(timeout: 5)
     )
@@ -89,8 +89,8 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(memo.appears())
     memo.tap()
     let hint = app.text("""
-      Setup left a fly behind. It \
-      holds on to whatever it lands on.
+      Setup left a fly behind. Flies \
+      get into everything. Even names.
       """)
     XCTAssertTrue(hint.appears())
     app.button("close").tap()
@@ -99,6 +99,10 @@ final class InstallTests: XCTestCase {
     explorer.tap()
     XCTAssertFalse(past.appears(within: 1))
     explorer.doubleTap()
+    app.button("jar").tap()
+    let pest = app.button("pest")
+    XCTAssertTrue(pest.appears())
+    app.button("Up").tap()
     past.tap()
     app.button("archive").tap()
     let back = app.button("Back")
@@ -137,8 +141,7 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    app.button("Up").tap()
-    folder.press(forDuration: 1.5)
+    app.button("file").tap()
     app.button("Rename").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
@@ -150,6 +153,7 @@ final class InstallTests: XCTestCase {
     tail.tap()
     let bar = app.text("title")
     XCTAssertTrue(bar.isHittable)
+    XCTAssertTrue(field.isHittable)
     let erase = String(
       repeating: XCUIKeyboardKey.delete
         .rawValue,
@@ -157,6 +161,7 @@ final class InstallTests: XCTestCase {
     )
     field.typeText(erase)
     field.typeText("program files\n")
+    app.button("Up").tap()
     XCTAssertTrue(folder.appears())
     XCTAssertEqual(
       folder.label.lowercased(),

@@ -68,7 +68,37 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(next.page, .second)
     XCTAssertFalse(next.perched(.root))
     let last = Station(store: store)
-    XCTAssertFalse(last.volume.infested)
+    let disk = last.volume
+    XCTAssertFalse(disk.infested)
+    XCTAssertEqual(disk.fly, "Buzz")
+    XCTAssertEqual(
+      disk.children(of: .jar), [.pest]
+    )
+    last.open(.jar)
+    last.menu(.pest)()
+    last.delete()
+    XCTAssertEqual(last.page, .denied)
+  }
+
+  func testOlderSaveKeepsTheJar() throws {
+    let store = try fresh()
+    store.set("", forKey: "desktop.fly.v1")
+    let game = Station(store: store)
+    XCTAssertTrue(game.volume.jarred)
+    game.open(.jar)
+    XCTAssertEqual(game.page, .jar)
+    game.menu(.pest)()
+    game.edit()
+    game.draft = "Buzz"
+    game.rename()
+    XCTAssertEqual(game.page, .jar)
+    let next = Station(store: store).volume
+    XCTAssertTrue(next.jarred)
+    XCTAssertEqual(next.fly, "Buzz")
+    XCTAssertEqual(
+      next.children(of: .root),
+      [.programs, .history, .jar]
+    )
   }
 
   func testRing() throws {
@@ -114,31 +144,36 @@ final class FlyTests: XCTestCase {
     let drop: (CGSize) -> Void = game.drop()
     let pull = CGSize(width: 30, height: 200)
     move(pull)
-    XCTAssertEqual(game.place, .zero)
+    XCTAssertEqual(game.place.height, 0)
     game.fit(CGSize(width: 390, height: 780))
+    let small = CGSize(
+      width: 390, height: 280
+    )
+    game.frame(small)
     move(pull)
-    XCTAssertEqual(game.place, pull)
+    XCTAssertEqual(
+      game.place,
+      CGSize(width: 10, height: 200)
+    )
     drop(pull)
     move(CGSize(width: 0, height: 900))
-    XCTAssertEqual(game.place.height, 660)
+    XCTAssertEqual(game.place.height, 500)
     drop(pull)
     game.fit(CGSize(width: 390, height: 400))
-    let parked = CGSize(
-      width: 30, height: 280
-    )
-    XCTAssertEqual(game.place, parked)
+    XCTAssertEqual(game.place.height, 120)
     move(.zero)
-    XCTAssertEqual(game.place, parked)
-    game.fit(CGSize(width: 390, height: 780))
+    XCTAssertEqual(game.place.height, 120)
+    let tall = CGSize(
+      width: 390, height: 600
+    )
+    game.frame(tall)
+    XCTAssertEqual(game.place.height, 0)
     move(CGSize(width: -900, height: -900))
     XCTAssertEqual(
       game.place,
-      CGSize(width: -270, height: -40)
+      CGSize(width: -32, height: 0)
     )
-    drop(pull)
     game.close()
     XCTAssertEqual(game.place, .zero)
-    move(pull)
-    XCTAssertEqual(game.place, pull)
   }
 }

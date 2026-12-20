@@ -124,7 +124,7 @@ final class VolumeTests: XCTestCase {
     )
     XCTAssertEqual(
       Volume.missing,
-      "C:\\Program Files\\TASKBAR.CAB"
+      "C:\\Program Files"
     )
     let names = [
       ScreenID.history, .archive, .annals,
@@ -178,7 +178,22 @@ final class VolumeTests: XCTestCase {
     XCTAssertEqual(
       disk.name(of: .pest), "FLY.EXE"
     )
-    disk.fly = ""
+    disk.jarred = true
     XCTAssertFalse(disk.infested)
+    XCTAssertEqual(
+      disk.children(of: .root),
+      [.programs, .history, .jar]
+    )
+    XCTAssertEqual(
+      disk.path(of: .jar), "C:\\FLY.JAR"
+    )
+    XCTAssertEqual(
+      disk.name(of: .jar), "FLY.JAR"
+    )
+    disk.keep(fly: "", jarred: false)
+    XCTAssertTrue(disk.jarred)
+    XCTAssertEqual(disk.fly, "FLY.EXE")
+    disk.keep(fly: nil, jarred: false)
+    XCTAssertFalse(disk.jarred)
   }
 }

@@ -61,8 +61,8 @@ struct ScreenHost: View {
   /// The window opens over the icons,
   /// under the level (an unseen copy of
   /// the badge keeps that room at any
-  /// text size), and goes wherever its
-  /// title bar is dragged.
+  /// text size), and follows its title
+  /// bar anywhere it still fits.
   private var pane: some View {
     VStack(spacing: 6) {
       LevelBadge(
@@ -74,6 +74,11 @@ struct ScreenHost: View {
     }
     .padding([.top, .leading], 18)
     .padding([.trailing, .bottom], 14)
+    .onGeometryChange(
+      for: CGSize.self,
+      of: \.size,
+      action: station.frame
+    )
     .offset(station.place)
     .id(station.page)
   }
@@ -90,7 +95,8 @@ struct ScreenHost: View {
       .upgrade, .fitting, .fitted:
       WizardView(station: station)
     case .root, .programs, .history,
-      .shelf, .archive, .annals, .replica:
+      .shelf, .archive, .annals, .replica,
+      .jar:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)
