@@ -55,6 +55,9 @@ struct ExplorerView: View {
   /// A file or folder, then its Rename
   /// button: beside the name, or under it
   /// when the text is too big for both.
+  /// The button looks small and flat,
+  /// and is still a full row tall to
+  /// the finger.
   @ViewBuilder
   private func row(
     _ item: ScreenID
@@ -75,9 +78,15 @@ struct ExplorerView: View {
     }
     Button(action: station.alter(item)) {
       Text("Rename")
-        .padding(.horizontal, 9)
+        .font(.caption.monospaced())
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .overlay {
+          Rectangle()
+            .stroke(Chrome.ink.opacity(0.4))
+        }
         .frame(minHeight: 44)
-        .raised()
+        .contentShape(Rectangle())
     }
     .testID("rename-" + item.rawValue)
   }
