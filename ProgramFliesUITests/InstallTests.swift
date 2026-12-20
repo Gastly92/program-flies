@@ -126,6 +126,22 @@ final class InstallTests: XCTestCase {
     app.button("OK").tap()
   }
 
+  /// File drops its menu open. A tap
+  /// beside the menu shuts it.
+  @MainActor
+  private func choose(_ app: App) {
+    let file = app.button("file")
+    let option = app.button("Rename")
+    file.tap()
+    XCTAssertTrue(option.appears())
+    app.text("title").tap()
+    XCTAssertTrue(
+      option.waitForNonExistence(timeout: 5)
+    )
+    file.tap()
+    option.tap()
+  }
+
   /// 002: the installer fails until the
   /// folder has the name it looks for.
   @MainActor
@@ -141,8 +157,7 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    app.button("file").tap()
-    app.button("Rename").tap()
+    choose(app)
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
     slide(app, by: 330)

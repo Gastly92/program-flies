@@ -176,6 +176,12 @@ whose menu acts on the open folder:
 the same Open, Rename and Delete, in
 plain sight. Holding is a shortcut.
 
+Menus look like menus. File drops its
+list open under the button, inside the
+window. A hold opens the same list
+with the held thing named on top. A
+tap anywhere else shuts either one.
+
 Inside the computer the words are the
 computer’s: a README says “click”.
 Outside it, on the support page and the

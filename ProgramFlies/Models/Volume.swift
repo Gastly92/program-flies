@@ -142,7 +142,7 @@ struct Volume {
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
-    case .root, .programs, .rename,
+    case .root, .programs, .rename, .file,
       .archive, .original, .package,
       .picture, .solution:
       level > 1
@@ -310,7 +310,7 @@ extension ScreenID {
   /// was showing before them.
   var modal: Bool {
     self == .menu || self == .rename
-      || self == .denied
+      || self == .denied || self == .file
   }
 
   /// The page an animation ends on.

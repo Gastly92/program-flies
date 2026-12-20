@@ -1,33 +1,39 @@
 import SwiftUI
 
-/// The context menu a hold opens.
+/// The menu a hold opens: what was held,
+/// then a plain list, only as wide as it
+/// needs to be when that fits.
 struct MenuView: View {
   let station: Station
 
   var body: some View {
-    let item = station.item
-    let fly = item == .pest
-    Panel(
-      title: Text("Menu"), station: station
-    ) {
-      HStack {
-        Sprite(asset: item.symbol, size: 30)
-        station.name(item)
-      }
-      Key(
-        name: "Open",
-        action: station.show(item)
+    ViewThatFits(in: .horizontal) {
+      list.fixedSize(
+        horizontal: true, vertical: false
       )
-      Key(
-        name: "Rename", action: station.edit
-      )
-      Key(
-        name: fly ? "Capture" : "Delete",
-        action: station.delete
-      )
-      Key(
-        name: "Cancel", action: station.back
-      )
+      list
     }
+    .background {
+      Scrim(station: station)
+    }
+    .fullWidth(.leading)
+  }
+
+  private var list: some View {
+    VStack(spacing: 0) {
+      HStack {
+        Sprite(
+          asset: station.item.symbol,
+          size: 30
+        )
+        station.name(station.item)
+      }
+      .wrapsText()
+      .padding(12)
+      .fullWidth(.leading)
+      .background(.white)
+      Choices(station: station)
+    }
+    .raised()
   }
 }

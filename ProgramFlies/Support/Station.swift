@@ -40,7 +40,8 @@ final class Station: ObservableObject {
   /// Where the menu was opened.
   private var origin = ScreenID.root
   private let store: UserDefaults?
-  private let frozen: Bool
+  /// Previews and tests hold still.
+  let frozen: Bool
   private var anchor = CGSize.zero
   private var room = CGSize.zero
   private var pane = CGSize.zero
@@ -86,6 +87,10 @@ final class Station: ObservableObject {
     case .pest:
       page = .second
       held = .pest
+    case .file:
+      page = .file
+      item = .programs
+      origin = .programs
     default:
       page = preview
     }
@@ -103,9 +108,7 @@ final class Station: ObservableObject {
   func open(_ target: ScreenID) {
     guard target != .pest else {
       perch += 1
-      if page == .menu {
-        back()
-      }
+      dismiss()
       return
     }
     let next = volume.route(target)
@@ -136,49 +139,38 @@ final class Station: ObservableObject {
     }
   }
 
+  /// The folder File Explorer shows:
+  /// under its File menu, still the one
+  /// the menu dropped from.
+  var folder: ScreenID {
+    page == .file ? origin : page
+  }
+
+  /// File, in File Explorer: its menu
+  /// drops open for the folder showing,
+  /// and shuts when pressed again.
+  func file() {
+    guard page != .file else {
+      back()
+      return
+    }
+    item = page
+    origin = page
+    open(.file)
+  }
+
+  /// A tap beside an open menu shuts it.
+  func dismiss() {
+    guard page == .menu || page == .file
+    else { return }
+    back()
+  }
+
   /// Tracks a finger held on `target`,
   /// so its ring can fill.
   func press(_ target: ScreenID)
     -> (Bool) -> Void {
     { self.held = $0 ? target : nil }
-  }
-
-  /// How full the ring around `target`
-  /// is. Previews stop it part way.
-  func ring(_ target: ScreenID) -> CGFloat {
-    guard held == target else {
-      return 0
-    }
-    return frozen ? 0.6 : 1
-  }
-
-  /// The ring waits a moment, so a tap
-  /// shows nothing, then fills over the
-  /// rest of a hold. It empties at once.
-  var pace: Animation? {
-    held == nil
-      ? nil
-      : .linear(duration: 0.55).delay(0.25)
-  }
-
-  /// Whether the fly sits on `icon`.
-  func perched(_ icon: ScreenID) -> Bool {
-    let icons = volume.icons
-    return volume.infested
-      && icons[perch % icons.count] == icon
-  }
-
-  /// The fly tugs at its icon: how far
-  /// it has pulled at time `now`.
-  func tug(_ now: Date, still: Bool)
-    -> CGFloat {
-    let beat = Int(
-      now.timeIntervalSinceReferenceDate
-        / 0.4
-    )
-    let rest = frozen || still
-      || beat.isMultiple(of: 2)
-    return rest ? 0 : 3
   }
 
   /// Remembers how much room windows

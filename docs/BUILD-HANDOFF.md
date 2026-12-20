@@ -117,6 +117,23 @@ of 0.3.2 (6):
   `desktop.jar.v1`. A fly deleted in an
   earlier build counts as caught.
 
+What 0.3.4 changes, from the playtest
+of 0.3.3 (7):
+
+- File drops its options open under
+  the button, inside File Explorer
+  (`ScreenID.file`), like a menu and
+  not a new window.
+- A hold opens the same options as a
+  plain list, with what was held on
+  top, and no title bar or Cancel.
+- A tap beside either menu shuts it
+  (`Station.dismiss`). File pressed
+  again shuts its own.
+- The held menu still opens where
+  windows do. Opening it at the icon
+  is left for later.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s

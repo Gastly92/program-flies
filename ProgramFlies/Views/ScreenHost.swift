@@ -96,7 +96,7 @@ struct ScreenHost: View {
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
-      .jar:
+      .jar, .file:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)

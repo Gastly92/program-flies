@@ -5,6 +5,7 @@ struct ExplorerView: View {
 
   var body: some View {
     let disk = station.volume
+    let folder = station.folder
     Panel(
       title: Text("File Explorer"),
       station: station
@@ -12,14 +13,10 @@ struct ExplorerView: View {
       file
       HStack {
         Sprite(
-          asset: station.page.symbol,
+          asset: folder.symbol,
           size: 30
         )
-        Text(
-          verbatim: disk.path(
-            of: station.page
-          )
-        )
+        Text(verbatim: disk.path(of: folder))
         .testID("path")
       }
       .padding(8)
@@ -27,7 +24,7 @@ struct ExplorerView: View {
       .background(.white)
       entries
       if let parent = disk.parent(
-        of: station.page
+        of: folder
       ) {
         Key(
           name: "Up",
@@ -37,23 +34,37 @@ struct ExplorerView: View {
     }
   }
 
-  /// The File menu acts on the folder
-  /// that is open.
+  /// The File menu drops open under its
+  /// button, over the rest of the
+  /// window, and acts on the folder that
+  /// is open.
   private var file: some View {
-    Button(
-      action: station.menu(station.page)
-    ) {
+    Button(action: station.file) {
       Text("File")
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
         .raised()
     }
     .testID("file")
+    .overlay(alignment: .bottomLeading) {
+      if station.page == .file {
+        Choices(station: station)
+          .fixedSize()
+          .raised()
+          .background {
+            Scrim(station: station)
+          }
+          .alignmentGuide(.bottom) {
+            $0[.top]
+          }
+      }
+    }
+    .zIndex(1)
   }
 
   private var entries: some View {
     let items = station.volume.children(
-      of: station.page
+      of: station.folder
     )
     return VStack(alignment: .leading) {
       ForEach(items, id: \.self) { item in
