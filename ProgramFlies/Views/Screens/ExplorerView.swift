@@ -37,29 +37,36 @@ struct ExplorerView: View {
   /// The File menu drops open under its
   /// button, over the rest of the
   /// window, and acts on the folder that
-  /// is open.
+  /// is open. It hangs from a point
+  /// below the button, so it takes no
+  /// room of its own.
   private var file: some View {
-    Button(action: station.file) {
-      Text("File")
-        .padding(.horizontal, 12)
-        .frame(minHeight: 44)
-        .raised()
-    }
-    .testID("file")
-    .overlay(alignment: .bottomLeading) {
-      if station.page == .file {
-        Choices(station: station)
-          .fixedSize()
+    VStack(alignment: .leading, spacing: 0) {
+      Button(action: station.file) {
+        Text("File")
+          .padding(.horizontal, 12)
+          .frame(minHeight: 44)
           .raised()
-          .background {
-            Scrim(station: station)
-          }
-          .alignmentGuide(.bottom) {
-            $0[.top]
-          }
       }
+      .testID("file")
+      Color.clear
+        .frame(width: 0, height: 0)
+        .overlay(alignment: .topLeading) {
+          if station.page == .file {
+            options
+          }
+        }
     }
     .zIndex(1)
+  }
+
+  private var options: some View {
+    Choices(station: station)
+      .fixedSize()
+      .raised()
+      .background {
+        Scrim(station: station)
+      }
   }
 
   private var entries: some View {
