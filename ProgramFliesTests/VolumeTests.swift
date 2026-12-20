@@ -124,7 +124,7 @@ final class VolumeTests: XCTestCase {
     )
     XCTAssertEqual(
       Volume.missing,
-      "C:\\Program Files\\TASKBAR.CAB"
+      "C:\\Program Files"
     )
     let names = [
       ScreenID.history, .archive, .annals,

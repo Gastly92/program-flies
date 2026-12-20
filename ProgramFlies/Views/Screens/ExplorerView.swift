@@ -9,6 +9,7 @@ struct ExplorerView: View {
       title: Text("File Explorer"),
       station: station
     ) {
+      file
       Text(
         verbatim: disk.path(of: station.page)
       )
@@ -26,6 +27,20 @@ struct ExplorerView: View {
         )
       }
     }
+  }
+
+  /// The File menu acts on the folder
+  /// that is open.
+  private var file: some View {
+    Button(
+      action: station.menu(station.page)
+    ) {
+      Text("File")
+        .padding(.horizontal, 12)
+        .frame(minHeight: 44)
+        .raised()
+    }
+    .testID("file")
   }
 
   private var entries: some View {

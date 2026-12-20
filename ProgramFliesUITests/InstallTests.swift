@@ -89,8 +89,8 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(memo.appears())
     memo.tap()
     let hint = app.text("""
-      Setup left a fly behind. It \
-      holds on to whatever it lands on.
+      Setup left a fly behind. Flies \
+      get into everything. Even names.
       """)
     XCTAssertTrue(hint.appears())
     app.button("close").tap()
@@ -137,8 +137,7 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    app.button("Up").tap()
-    folder.press(forDuration: 1.5)
+    app.button("file").tap()
     app.button("Rename").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
@@ -150,6 +149,7 @@ final class InstallTests: XCTestCase {
     tail.tap()
     let bar = app.text("title")
     XCTAssertTrue(bar.isHittable)
+    XCTAssertTrue(field.isHittable)
     let erase = String(
       repeating: XCUIKeyboardKey.delete
         .rawValue,
@@ -157,6 +157,7 @@ final class InstallTests: XCTestCase {
     )
     field.typeText(erase)
     field.typeText("program files\n")
+    app.button("Up").tap()
     XCTAssertTrue(folder.appears())
     XCTAssertEqual(
       folder.label.lowercased(),

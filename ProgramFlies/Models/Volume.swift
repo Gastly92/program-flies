@@ -14,10 +14,9 @@ struct Volume {
   static let renamed = "Program Files"
   /// The first installer's file name.
   static let setup = "SETUP.EXE"
-  /// The file the taskbar installer
+  /// The folder the taskbar installer
   /// reports missing.
-  static let missing =
-    "C:\\" + renamed + "\\TASKBAR.CAB"
+  static let missing = "C:\\" + renamed
   /// The fly's name until the player
   /// gives it another.
   static let pest = "FLY.EXE"

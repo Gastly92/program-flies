@@ -41,6 +41,7 @@ final class Station: ObservableObject {
   private let frozen: Bool
   private var anchor = CGSize.zero
   private var room = CGSize.zero
+  private var pane = CGSize.zero
 
   init(store: UserDefaults) {
     self.store = store
@@ -175,14 +176,29 @@ final class Station: ObservableObject {
 
   /// Remembers how much room windows
   /// have. When it shrinks, as under
-  /// the keyboard, a parked window moves
-  /// back within reach.
+  /// the keyboard, the window moves back
+  /// wholly into view.
   func fit(_ size: CGSize) {
     room = size
-    place = Desk.clamp(
-      place, plus: .zero, in: size
-    )
+    move(by: .zero)
     anchor = place
+  }
+
+  /// Remembers how big the open window
+  /// is, and keeps it wholly in view.
+  func frame(_ size: CGSize) {
+    pane = size
+    move(by: .zero)
+    anchor = place
+  }
+
+  private func move(by pull: CGSize) {
+    place = Desk.clamp(
+      anchor,
+      plus: pull,
+      size: pane,
+      in: room
+    )
   }
 
   /// A drag handler that moves the open
@@ -190,13 +206,7 @@ final class Station: ObservableObject {
   func drag<Pull>(
     _ pull: KeyPath<Pull, CGSize>
   ) -> (Pull) -> Void {
-    {
-      self.place = Desk.clamp(
-        self.anchor,
-        plus: $0[keyPath: pull],
-        in: self.room
-      )
-    }
+    { self.move(by: $0[keyPath: pull]) }
   }
 
   /// The window stays where it is let go.

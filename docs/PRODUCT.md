@@ -101,6 +101,14 @@ answer box or a wizard at every boundary.
 
 Possible later additions, in no fixed order:
 
+- Jars: a side quest for players who
+  find the hold on the fly. Catching a
+  fly puts it in a jar, shown only as a
+  new folder in Explorer. Jars may
+  matter later. It needs a way to go
+  back to earlier desktops for flies
+  missed there. Undecided.
+
 - A bottom taskbar and Start menu with
   Run… and Restart. A simulated reboot
   can change the desktop without wiping
@@ -165,6 +173,12 @@ something they can see working. The
 ring waits a quarter of a second, so a
 plain tap never flashes it.
 
+No level may depend on finding the
+hold. File Explorer has a File button
+whose menu acts on the open folder:
+the same Open, Rename and Delete, in
+plain sight. Holding is a shortcut.
+
 Inside the computer the words are the
 computer’s: a README says “click”.
 Outside it, on the support page and the
@@ -177,24 +191,24 @@ it added nothing.
 The level number sits top right and the
 icons in one centred column on the
 wallpaper. A window opens over them,
-as on a real desktop, and goes wherever
-its title bar is dragged, so whatever
-it covers can be uncovered. Its title
-bar stays within reach. A window too
-long for the screen scrolls inside
-itself. Closing it puts the next one
-back where windows start. One window
-at a time for now; several can come
-later.
+as on a real desktop, and follows its
+title bar, so whatever it covers can be
+uncovered. It stays wholly on screen
+whenever it fits, also when the
+keyboard takes room. A window too long
+for the screen scrolls inside itself.
+Closing it puts the next one back where
+windows start. One window at a time for
+now; several can come later.
 
 ## The fly
 
 Setup leaves one fly on 002’s desktop,
-tugging at an icon. The README points
-at it without naming the gesture. It is
-the thing to hold: its menu teaches
-holding and Rename before the folder
-needs them. Open, or a tap, shoos it to
+tugging at an icon. The README says
+flies get into everything, even names:
+a nudge toward the misspelt folder. The
+fly is a thing to hold for those who
+try. Open, or a tap, shoos it to
 the other icon. Rename names it and the
 name is saved. Delete removes it for
 good. The level never requires any of

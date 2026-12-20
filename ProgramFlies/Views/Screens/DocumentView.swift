@@ -63,8 +63,8 @@ struct DocumentView: View {
     switch station.page {
     case .memo, .copy:
       Text("""
-        Setup left a fly behind. It \
-        holds on to whatever it lands on.
+        Setup left a fly behind. Flies \
+        get into everything. Even names.
         """)
     case .closing:
       Text("""

@@ -93,6 +93,25 @@ of 0.3.1 (5):
 - The arrow is gone.
 - VoiceOver waits for release prep.
 
+What 0.3.3 changes, from the playtest
+of 0.3.2 (6):
+
+- A window stays wholly on screen
+  whenever it fits. When the keyboard
+  takes room, Rename moves up with its
+  field in view.
+- File Explorer has a File button. Its
+  menu acts on the open folder, so
+  Rename no longer depends on finding
+  the hold. Holding still opens the
+  same menu.
+- The installer now says it cannot find
+  `C:\Program Files`. No `.CAB`: a
+  missing file read as something to
+  add.
+- 002’s README points at names, not at
+  holding.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
