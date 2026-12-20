@@ -104,6 +104,41 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(next.volume.level, 3)
   }
 
+  func testFileMenu() throws {
+    let game = try Station(store: fresh())
+    game.dismiss()
+    XCTAssertEqual(game.page, .second)
+    game.open(.programs)
+    XCTAssertEqual(game.folder, .programs)
+    game.file()
+    XCTAssertEqual(game.page, .file)
+    XCTAssertEqual(game.folder, .programs)
+    game.file()
+    XCTAssertEqual(game.page, .programs)
+    game.file()
+    game.dismiss()
+    XCTAssertEqual(game.page, .programs)
+    game.file()
+    game.menu(.upgrade)()
+    XCTAssertEqual(game.page, .menu)
+    game.dismiss()
+    XCTAssertEqual(game.page, .programs)
+    game.file()
+    game.delete()
+    XCTAssertEqual(game.page, .denied)
+    game.back()
+    game.file()
+    game.edit()
+    game.draft = "Program Files"
+    game.rename()
+    XCTAssertEqual(game.page, .programs)
+    XCTAssertTrue(game.volume.fixed)
+    let still = Station(preview: .file)
+    XCTAssertEqual(still.page, .file)
+    XCTAssertEqual(still.folder, .programs)
+    XCTAssertEqual(still.item, .programs)
+  }
+
   func testHistoryKeepsTheAnomaly() throws {
     let store = try fresh()
     store.set(
