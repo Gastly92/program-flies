@@ -35,7 +35,10 @@ struct ExplorerView: View {
     return VStack(alignment: .leading) {
       ForEach(items, id: \.self) { item in
         Handle(
-          item: item, station: station
+          item: item,
+          station: station,
+          spot: .leading,
+          size: 30
         ) {
           HStack {
             Sprite(

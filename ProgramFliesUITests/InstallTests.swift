@@ -8,6 +8,7 @@ final class InstallTests: XCTestCase {
     continueAfterFailure = false
     let app = App.start()
     install(app)
+    swat(app)
     explore(app)
     rename(app)
     arrive(app)
@@ -41,6 +42,23 @@ final class InstallTests: XCTestCase {
     finish.tap()
   }
 
+  /// 002: the fly hops when tapped and
+  /// goes for good when deleted.
+  @MainActor
+  private func swat(_ app: App) {
+    let pest = app.button("pest")
+    XCTAssertTrue(pest.appears())
+    XCTAssertEqual(pest.label, "FLY.EXE")
+    let perch = pest.frame
+    pest.tap()
+    XCTAssertNotEqual(pest.frame, perch)
+    pest.press(forDuration: 1.5)
+    app.button("Delete").tap()
+    XCTAssertTrue(
+      pest.waitForNonExistence(timeout: 5)
+    )
+  }
+
   /// 002: the new note, History, and a
   /// menu that refuses to delete.
   @MainActor
@@ -49,8 +67,8 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(memo.appears())
     memo.tap()
     let hint = app.text("""
-      Some things only answer \
-      if you hold on.
+      Setup left a fly behind. It \
+      holds on to whatever it lands on.
       """)
     XCTAssertTrue(hint.appears())
     app.button("close").tap()
@@ -73,9 +91,11 @@ final class InstallTests: XCTestCase {
     back.tap()
     app.button("solution").tap()
     back.tap()
+    app.swipeUp()
+    XCTAssertTrue(memo.isHittable)
     app.button("Up").tap()
     app.button("Up").tap()
-    past.press(forDuration: 1)
+    past.press(forDuration: 1.5)
     app.button("Delete").tap()
     let denied = app.text("Access denied.")
     XCTAssertTrue(denied.appears())
@@ -98,7 +118,7 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
     app.button("Up").tap()
-    folder.press(forDuration: 1)
+    folder.press(forDuration: 1.5)
     app.button("Rename").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())

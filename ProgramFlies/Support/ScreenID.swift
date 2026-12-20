@@ -21,6 +21,8 @@ enum ScreenID: String, CaseIterable {
   case history, menu, rename, denied
   case fault, upgrade, fitting, fitted
   case scatter
+  // 002 with the fly held: the ring.
+  case pest
   // C:\History\001.
   case archive, original, package
   case picture, solution

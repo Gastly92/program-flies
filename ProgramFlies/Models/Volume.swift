@@ -1,7 +1,8 @@
 /// The fictional disk: which level the
 /// player is on and what the one folder
-/// they can rename is called. Versioned
-/// receipts in `Station` decide both. The
+/// they can rename is called, and the
+/// fly Setup left behind. Versioned saves
+/// in `Station` decide all three. The
 /// contents of History are fixed for this
 /// edition of the game.
 struct Volume {
@@ -16,7 +17,10 @@ struct Volume {
   /// The file the taskbar installer
   /// reports missing.
   static let missing =
-    "C:\\" + renamed + "\\TASKBAR.DAT"
+    "C:\\" + renamed + "\\TASKBAR.CAB"
+  /// The fly's name until the player
+  /// gives it another.
+  static let pest = "FLY.EXE"
   private static let states = [
     Self(level: 2),
     Self(level: 1),
@@ -24,8 +28,17 @@ struct Volume {
     Self(level: 3, folder: renamed),
   ]
 
-  let level: Int
-  let folder: String
+  var level: Int
+  var folder: String
+  /// The fly's name. Empty once the
+  /// player has deleted it.
+  var fly = Self.pest
+
+  /// Whether a fly sits on the desktop.
+  /// It turns up with 002.
+  var infested: Bool {
+    level > 1 && !fly.isEmpty
+  }
 
   /// Whether the folder now has the name
   /// the taskbar installer looks for.
@@ -102,7 +115,8 @@ struct Volume {
       level == 1
     case .menu, .denied:
       true
-    case .second, .memo, .swarm, .history:
+    case .second, .memo, .swarm, .history,
+      .pest:
       level == 2
     case .fault:
       level == 2 && !fixed
@@ -219,6 +233,8 @@ struct Volume {
     switch item {
     case .programs:
       folder
+    case .pest:
+      fly
     case .replica:
       Self.original
     case .history, .shelf:
@@ -260,6 +276,13 @@ extension ScreenID {
     default:
       1
     }
+  }
+
+  /// Dialogs that belong to whatever
+  /// was showing before them.
+  var modal: Bool {
+    self == .menu || self == .rename
+      || self == .denied
   }
 
   /// The page an animation ends on.

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The context menu a long press opens.
+/// The context menu a hold opens.
 struct MenuView: View {
   let station: Station
 
@@ -22,7 +22,7 @@ struct MenuView: View {
       )
       Key(
         name: "Delete",
-        action: station.show(.denied)
+        action: station.delete
       )
       Key(
         name: "Cancel", action: station.back

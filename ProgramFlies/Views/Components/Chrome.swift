@@ -7,6 +7,9 @@ enum Chrome {
   static let plate = Color(
     red: 0.8, green: 0.82, blue: 0.84
   )
+  static let glow = Color(
+    red: 1, green: 0.86, blue: 0.41
+  )
   static let title = Color(
     red: 0.14, green: 0.19, blue: 0.47
   )

@@ -1,25 +1,52 @@
 import SwiftUI
 
 /// A file, folder or program the player
-/// can open or long-press for its menu.
+/// can open, or hold for its menu while
+/// a ring fills around its picture.
 /// VoiceOver gets both as actions.
 struct Handle<Content: View>: View {
   let item: ScreenID
-  let station: Station
+  /// Observed: the ring follows a hold,
+  /// which changes no page.
+  @ObservedObject var station: Station
+  /// Where the picture sits, and its
+  /// size: the ring goes around it.
+  let spot: Alignment
+  let size: CGFloat
   @ViewBuilder
   let content: Content
 
   var body: some View {
     let open = station.show(item)
     let menu = station.menu(item)
+    let turn = station.ring(item)
     content
       .contentShape(Rectangle())
+      .overlay(alignment: spot) {
+        Circle()
+          .trim(from: 0, to: turn)
+          .stroke(Chrome.glow, lineWidth: 5)
+          .rotationEffect(.degrees(-90))
+          .frame(width: size, height: size)
+          .animation(
+            station.pace, value: turn
+          )
+          .allowsHitTesting(false)
+      }
       .onTapGesture(
         count: item.taps, perform: open
       )
-      .onLongPressGesture(perform: menu)
+      .onLongPressGesture(
+        minimumDuration: 0.8,
+        perform: menu,
+        onPressingChanged:
+          station.press(item)
+      )
       .accessibilityElement(
         children: .combine
+      )
+      .accessibilityLabel(
+        station.name(item)
       )
       .accessibilityAddTraits(.isButton)
       .accessibilityAction(.default, open)
@@ -53,6 +80,8 @@ extension ScreenID {
     case .setup, .package, .upgrade,
       .relic:
       "Setup"
+    case .pest:
+      "Bug"
     default:
       "Folder"
     }
