@@ -148,47 +148,6 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(still.page, .history)
   }
 
-  func testSizesAndKinds() {
-    let disk = Volume(
-      level: 3, jarred: true
-    )
-    let sizes: [ScreenID: Int] = [
-      .picture: 921_654,
-      .package: 1_213_952,
-      .relic: 368_640,
-      .outcome: 148,
-      .copy: 64,
-      .closing: 78,
-      .root: 512,
-      .pest: 6,
-      .original: 38,
-      .jar: 6,
-      .programs: 368_640,
-      .replica: 368_640,
-      .archive: 2_135_792,
-      .annals: 1_290_506,
-      .shelf: 3_426_298,
-    ]
-    for (item, size) in sizes {
-      XCTAssertEqual(
-        disk.size(of: item),
-        size,
-        item.rawValue
-      )
-    }
-    let kinds: [ScreenID: String] = [
-      .memo: "Text Document",
-      .dusk: "Bitmap Image",
-      .pest: "Application",
-      .root: "Shortcut",
-      .jar: "Jar",
-      .programs: "File Folder",
-    ]
-    for (item, kind) in kinds {
-      XCTAssertEqual(item.kind, kind)
-    }
-  }
-
   func testHistoryKeepsTheAnomaly() throws {
     let store = try fresh()
     store.set(

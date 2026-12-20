@@ -131,7 +131,7 @@ struct Volume {
     case .desktop, .note, .setup,
       .installing, .ready:
       level == 1
-    case .menu, .denied:
+    case .menu, .denied, .rename:
       true
     case .second, .memo, .swarm, .history,
       .pest:
@@ -142,7 +142,7 @@ struct Volume {
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
-    case .root, .programs, .rename, .facts,
+    case .root, .programs, .facts,
       .archive, .original, .package,
       .picture, .solution:
       level > 1
