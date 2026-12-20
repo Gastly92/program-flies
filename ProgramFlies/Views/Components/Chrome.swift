@@ -43,9 +43,9 @@ struct Panel<Content: View>: View {
       .padding(5)
       .background(Chrome.title.gradient)
       .gesture(grip)
-      ViewThatFits(in: .vertical) {
-        inside
+      Snug {
         ScrollView { inside }
+          .scrollBounceBehavior(.basedOnSize)
       }
     }
     .padding(4)
@@ -67,7 +67,7 @@ struct Panel<Content: View>: View {
   }
 
   /// A window too long for the screen
-  /// scrolls inside itself.
+  /// scrolls inside itself (`Snug`).
   private var inside: some View {
     VStack(
       alignment: .leading, spacing: 16
@@ -95,5 +95,46 @@ struct Panel<Content: View>: View {
         .raised()
     }
     .testID("close")
+  }
+}
+
+/// Gives a scrolling area the height of
+/// what is inside it, up to the room
+/// there is. It is one view either way:
+/// swapping a plain view for a scrolling
+/// one when the keyboard took room made
+/// a field inside lose the keyboard.
+struct Snug: Layout {
+  func sizeThatFits(
+    proposal: ProposedViewSize,
+    subviews: Subviews,
+    cache _: inout ()
+  ) -> CGSize {
+    let free = ProposedViewSize(
+      width: proposal.width, height: nil
+    )
+    let whole = subviews[0]
+      .sizeThatFits(free)
+    let most = proposal
+      .replacingUnspecifiedDimensions(
+        by: whole
+      )
+      .height
+    return CGSize(
+      width: whole.width,
+      height: min(whole.height, most)
+    )
+  }
+
+  func placeSubviews(
+    in bounds: CGRect,
+    proposal _: ProposedViewSize,
+    subviews: Subviews,
+    cache _: inout ()
+  ) {
+    subviews[0].place(
+      at: bounds.origin,
+      proposal: ProposedViewSize(bounds.size)
+    )
   }
 }
