@@ -6,6 +6,7 @@ struct MenuView: View {
 
   var body: some View {
     let item = station.item
+    let fly = item == .pest
     Panel(
       title: Text("Menu"), station: station
     ) {
@@ -21,7 +22,7 @@ struct MenuView: View {
         name: "Rename", action: station.edit
       )
       Key(
-        name: "Delete",
+        name: fly ? "Capture" : "Delete",
         action: station.delete
       )
       Key(

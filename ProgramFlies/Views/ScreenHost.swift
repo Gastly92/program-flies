@@ -95,7 +95,8 @@ struct ScreenHost: View {
       .upgrade, .fitting, .fitted:
       WizardView(station: station)
     case .root, .programs, .history,
-      .shelf, .archive, .annals, .replica:
+      .shelf, .archive, .annals, .replica,
+      .jar:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)

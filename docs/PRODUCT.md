@@ -101,13 +101,10 @@ answer box or a wizard at every boundary.
 
 Possible later additions, in no fixed order:
 
-- Jars: a side quest for players who
-  find the hold on the fly. Catching a
-  fly puts it in a jar, shown only as a
-  new folder in Explorer. Jars may
-  matter later. It needs a way to go
-  back to earlier desktops for flies
-  missed there. Undecided.
+- More flies for the jar, and a use for
+  it. That needs a way to go back to
+  earlier desktops for flies missed
+  there. Undecided.
 
 - A bottom taskbar and Start menu with
   Run… and Restart. A simulated reboot
@@ -210,9 +207,13 @@ a nudge toward the misspelt folder. The
 fly is a thing to hold for those who
 try. Open, or a tap, shoos it to
 the other icon. Rename names it and the
-name is saved. Delete removes it for
-good. The level never requires any of
-that. A fly left alone stays, and
+name is saved. Capture, where other
+files have Delete, takes it off the
+desktop for good. Nothing announces
+it: `C:\FLY.JAR` simply appears in
+Explorer with the fly inside, under
+its name. The level never requires any
+of that. A fly left alone stays, and
 follows to later desktops.
 
 ## The temporary end

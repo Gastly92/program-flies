@@ -68,7 +68,16 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(next.page, .second)
     XCTAssertFalse(next.perched(.root))
     let last = Station(store: store)
-    XCTAssertFalse(last.volume.infested)
+    let disk = last.volume
+    XCTAssertFalse(disk.infested)
+    XCTAssertEqual(disk.fly, "Buzz")
+    XCTAssertEqual(
+      disk.children(of: .jar), [.pest]
+    )
+    last.open(.jar)
+    last.menu(.pest)()
+    last.delete()
+    XCTAssertEqual(last.page, .denied)
   }
 
   func testRing() throws {

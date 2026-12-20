@@ -10,13 +10,21 @@ struct ExplorerView: View {
       station: station
     ) {
       file
-      Text(
-        verbatim: disk.path(of: station.page)
-      )
+      HStack {
+        Sprite(
+          asset: station.page.symbol,
+          size: 30
+        )
+        Text(
+          verbatim: disk.path(
+            of: station.page
+          )
+        )
+        .testID("path")
+      }
       .padding(8)
       .fullWidth(.leading)
       .background(.white)
-      .testID("path")
       entries
       if let parent = disk.parent(
         of: station.page

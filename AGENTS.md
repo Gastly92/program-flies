@@ -464,8 +464,9 @@ Client-side answers cannot stay secret.
   comments. For a real false positive,
   restructure the code or ask the user.
 - Station saves the Explorer and taskbar
-  receipts, the renamed folder's name
-  and the fly's (empty once deleted).
+  receipts, the renamed folder's name,
+  the fly's name and whether it is in
+  the jar.
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.

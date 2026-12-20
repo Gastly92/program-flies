@@ -11,6 +11,8 @@ final class Station: ObservableObject {
     "desktop.programs.v1"
   private static let pest =
     "desktop.fly.v1"
+  private static let jar =
+    "desktop.jar.v1"
   /// The last minute of 1999, shown by
   /// the clock in previews and tests.
   private static let eve = Date(
@@ -60,9 +62,10 @@ final class Station: ObservableObject {
         forKey: Self.label
       ) ?? Volume.original
     )
-    disk.fly = store.string(
-      forKey: Self.pest
-    ) ?? Volume.pest
+    disk.keep(
+      fly: store.string(forKey: Self.pest),
+      jarred: store.bool(forKey: Self.jar)
+    )
     volume = disk
     page = disk.home
   }
@@ -248,15 +251,18 @@ final class Station: ObservableObject {
     open(.rename)
   }
 
-  /// Delete, from the menu. Only the fly
-  /// can go, and it stays gone.
+  /// Delete, from the menu, is refused.
+  /// On the fly it is Capture: the fly
+  /// leaves the desktop for the jar,
+  /// once.
   func delete() {
-    guard item == .pest else {
+    guard item == .pest, volume.infested
+    else {
       open(.denied)
       return
     }
-    store?.set("", forKey: Self.pest)
-    volume.fly = ""
+    store?.set(true, forKey: Self.jar)
+    volume.jarred = true
     open(origin)
   }
 

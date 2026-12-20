@@ -111,6 +111,11 @@ of 0.3.2 (6):
   add.
 - 002’s README points at names, not at
   holding.
+- The fly’s menu has Capture where
+  other files have Delete. A caught fly
+  lives in `C:\FLY.JAR`, saved under
+  `desktop.jar.v1`. A fly deleted in an
+  earlier build counts as caught.
 
 Left out on purpose:
 

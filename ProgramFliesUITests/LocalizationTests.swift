@@ -12,6 +12,7 @@ final class LocalizationTests: XCTestCase {
         "README.TXT", "WALLPAPER.BMP",
         "SETUP.EXE", "TASKBAR.EXE",
         "SOLUTION.TXT", "FLY.EXE",
+        "FLY.JAR",
       ]
     ).run(ScreenID.allCases)
   }

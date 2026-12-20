@@ -82,6 +82,8 @@ extension ScreenID {
       "Setup"
     case .pest:
       "Bug"
+    case .jar:
+      "Jar"
     default:
       "Folder"
     }

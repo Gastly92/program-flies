@@ -20,23 +20,28 @@ struct Volume {
   /// The fly's name until the player
   /// gives it another.
   static let pest = "FLY.EXE"
+  /// Where caught flies live.
+  static let jar = "FLY.JAR"
   private static let states = [
     Self(level: 2),
     Self(level: 1),
     Self(level: 2, folder: renamed),
     Self(level: 3, folder: renamed),
+    Self(level: 2, jarred: true),
   ]
 
   var level: Int
   var folder: String
-  /// The fly's name. Empty once the
-  /// player has deleted it.
+  /// The fly's name.
   var fly = Self.pest
+  /// Whether the player has caught the
+  /// fly. It then lives in C:\FLY.JAR.
+  var jarred: Bool
 
   /// Whether a fly sits on the desktop.
   /// It turns up with 002.
   var infested: Bool {
-    level > 1 && !fly.isEmpty
+    level > 1 && !jarred
   }
 
   /// Whether the folder now has the name
@@ -82,10 +87,12 @@ struct Volume {
 
   init(
     level: Int,
-    folder: String = Self.original
+    folder: String = Self.original,
+    jarred: Bool = false
   ) {
     self.level = level
     self.folder = folder
+    self.jarred = jarred
   }
 
   /// The earliest state of the game that
@@ -95,6 +102,18 @@ struct Volume {
       $0.contains(page)
     }
     self = match ?? Self(level: 1)
+  }
+
+  /// Puts back a saved fly. Builds
+  /// before the jar saved an empty name
+  /// for a fly that was gone: it is in
+  /// the jar, under its first name.
+  mutating func keep(
+    fly name: String?, jarred held: Bool
+  ) {
+    let saved = name ?? Self.pest
+    fly = saved.isEmpty ? Self.pest : saved
+    jarred = held || saved.isEmpty
   }
 
   /// A typed name without outer spaces,
@@ -117,6 +136,8 @@ struct Volume {
     case .second, .memo, .swarm, .history,
       .pest:
       level == 2
+    case .jar:
+      level > 1 && jarred
     case .fault:
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
@@ -153,7 +174,11 @@ struct Volume {
     }
     switch page {
     case .root:
-      return [.programs, shelf]
+      return jarred
+        ? [.programs, shelf, .jar]
+        : [.programs, shelf]
+    case .jar:
+      return [.pest]
     case .programs:
       return [.upgrade]
     case .history:
@@ -188,7 +213,7 @@ struct Volume {
   func parent(of page: ScreenID)
     -> ScreenID? {
     switch page {
-    case .programs, .history, .shelf:
+    case .programs, .history, .shelf, .jar:
       .root
     case .fault, .present:
       .programs
@@ -211,6 +236,8 @@ struct Volume {
     switch page {
     case .programs:
       return "C:\\" + folder
+    case .jar:
+      return "C:\\" + Self.jar
     case .history, .shelf:
       return past
     case .archive:
@@ -234,6 +261,8 @@ struct Volume {
       folder
     case .pest:
       fly
+    case .jar:
+      Self.jar
     case .replica:
       Self.original
     case .history, .shelf:
