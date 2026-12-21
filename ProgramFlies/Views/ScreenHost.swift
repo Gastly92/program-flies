@@ -25,9 +25,20 @@ struct ScreenHost: View {
   var body: some View {
     Game(station: station).screenJumps(
       jumpable,
-      screen: $screen
+      screen: shown
     ) {
       station = AppLaunch.reset(for: $0)
+    }
+  }
+
+  /// The screen the jumps show. Spelled
+  /// out, as Periphery counts a property
+  /// used only as `$screen` as unused.
+  private var shown: Binding<ScreenID> {
+    Binding {
+      screen
+    } set: {
+      screen = $0
     }
   }
 }
