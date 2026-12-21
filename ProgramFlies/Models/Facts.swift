@@ -47,20 +47,18 @@ extension Volume {
   /// what it holds, and the disk what
   /// C:\ holds. File Explorer on the
   /// desktop is only a shortcut. The
-  /// flies' file is small on 002. On 003
-  /// it takes all the room left.
+  /// flies' file takes all the room
+  /// left.
   func size(of item: ScreenID) -> Int {
     switch item {
     case .root:
       return Self.sizes[item] ?? 38
     case .drive:
       return weight(children(of: .root))
-    case .junk where level > 2:
+    case .junk:
       let rest = children(of: .root)
         .filter { $0 != .junk }
       return Self.capacity - weight(rest)
-    case .junk:
-      return 4096
     default:
       let inside = children(of: item)
       return inside.isEmpty

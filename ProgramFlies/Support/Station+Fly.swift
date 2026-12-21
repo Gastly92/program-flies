@@ -40,3 +40,30 @@ extension Station {
     return rest ? 0 : 3
   }
 }
+
+/// Dragging the open window.
+extension Station {
+  var place: CGSize {
+    slot.place
+  }
+
+  func fit(_ size: CGSize) {
+    slot.fit(size)
+  }
+
+  func frame(_ size: CGSize) {
+    slot.frame(size)
+  }
+
+  /// A drag handler that moves the open
+  /// window with the finger.
+  func drag<Pull>(
+    _ pull: KeyPath<Pull, CGSize>
+  ) -> (Pull) -> Void {
+    { self.slot.move(by: $0[keyPath: pull]) }
+  }
+
+  func drop<Pull>() -> (Pull) -> Void {
+    { _ in self.slot.drop() }
+  }
+}

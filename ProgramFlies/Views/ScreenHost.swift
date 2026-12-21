@@ -13,8 +13,13 @@ struct ScreenHost: View {
       VStack(
         alignment: .leading, spacing: 18
       ) {
-        LevelBadge(level: level)
-        if !flying {
+        if flying {
+          LevelBadge(level: level)
+        } else {
+          Button(action: station.ask) {
+            LevelBadge(level: level)
+          }
+          .testID("level")
           DesktopView(station: station)
         }
       }
@@ -105,7 +110,7 @@ struct ScreenHost: View {
     case .rename, .facts, .drive:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
-      .settled, .confirm:
+      .settled, .confirm, .reset:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,

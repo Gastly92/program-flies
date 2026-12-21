@@ -18,10 +18,8 @@ final class Station: ObservableObject {
     ScreenID?
   /// Which desktop icon the fly is on.
   @Published private(set) var perch = 1
-  /// How far the open window has been
-  /// dragged from where windows start.
-  @Published private(set) var place =
-    CGSize.zero
+  /// Where the open window sits.
+  @Published var slot = Slot()
   /// The name being typed in Properties.
   @Published var draft = Volume.original
   private(set) var volume: Volume
@@ -32,9 +30,6 @@ final class Station: ObservableObject {
   private let ledger: Ledger
   /// Previews and tests hold still.
   let frozen: Bool
-  private var anchor = CGSize.zero
-  private var room = CGSize.zero
-  private var pane = CGSize.zero
 
   init(store: UserDefaults) {
     ledger = Ledger(store: store)
@@ -74,7 +69,7 @@ final class Station: ObservableObject {
   }
 
   func close() {
-    settle()
+    slot.settle()
     open(volume.home)
   }
 
@@ -154,51 +149,26 @@ final class Station: ObservableObject {
     { self.held = $0 ? target : nil }
   }
 
-  /// Remembers how much room windows
-  /// have. When it shrinks, as under
-  /// the keyboard, the window moves back
-  /// wholly into view.
-  func fit(_ size: CGSize) {
-    room = size
-    move(by: .zero)
-    anchor = place
+  /// A tap on the level's badge asks
+  /// whether to start over.
+  func ask() {
+    if !page.modal {
+      origin = page
+    }
+    open(.reset)
   }
 
-  /// Remembers how big the open window
-  /// is, and keeps it wholly in view.
-  func frame(_ size: CGSize) {
-    pane = size
-    move(by: .zero)
-    anchor = place
-  }
-
-  private func move(by pull: CGSize) {
-    place = Desk.clamp(
-      anchor,
-      plus: pull,
-      size: pane,
-      in: room
-    )
-  }
-
-  /// A drag handler that moves the open
-  /// window with the finger.
-  func drag<Pull>(
-    _ pull: KeyPath<Pull, CGSize>
-  ) -> (Pull) -> Void {
-    { self.move(by: $0[keyPath: pull]) }
-  }
-
-  /// The window stays where it is let go.
-  func drop<Pull>() -> (Pull) -> Void {
-    { _ in self.anchor = self.place }
-  }
-
-  /// The next window opens where windows
-  /// start.
-  private func settle() {
-    place = .zero
-    anchor = .zero
+  /// Start over, once confirmed: the
+  /// save is wiped and 001 begins again.
+  func restart() {
+    guard page == .reset else {
+      return
+    }
+    ledger.wipe()
+    volume = Volume(level: 1)
+    perch = 1
+    slot.settle()
+    open(volume.home)
   }
 
   /// Leaves a menu or a dialog.
@@ -261,8 +231,8 @@ final class Station: ObservableObject {
     guard page == .confirm else {
       return
     }
-    ledger.keep(volume.level, Ledger.junk)
-    volume.cleared = volume.level
+    ledger.keep(true, Ledger.junk)
+    volume.cleared = true
     open(.root)
   }
 
@@ -310,7 +280,7 @@ final class Station: ObservableObject {
     }
     ledger.keep(true, key)
     volume.level += 1
-    settle()
+    slot.settle()
     open(next)
   }
 
