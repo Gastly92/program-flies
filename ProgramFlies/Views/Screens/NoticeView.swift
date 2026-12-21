@@ -9,13 +9,26 @@ struct NoticeView: View {
       title: Text(title), station: station
     ) {
       message
-      Key(name: "OK", action: station.back)
+      if station.page == .confirm {
+        Key(
+          name: "Delete",
+          action: station.purge
+        )
+        Key(
+          name: "Cancel",
+          action: station.back
+        )
+      } else {
+        Key(name: "OK", action: station.back)
+      }
     }
   }
 
   private var title: LocalizedStringKey {
-    station.page == .denied
-      ? "File Explorer" : "Setup"
+    let page = station.page
+    let file = page == .denied
+      || page == .confirm
+    return file ? "File Explorer" : "Setup"
   }
 
   @ViewBuilder
@@ -28,6 +41,24 @@ struct NoticeView: View {
       Text("""
         The taskbar is already \
         installed.
+        """)
+    case .full:
+      Text("Not enough disk space.")
+      Text("""
+        Setup needs \
+        \(Volume.need, format: .number) \
+        bytes.
+        """)
+    case .settled:
+      Text("""
+        The Recycle Bin is already \
+        installed.
+        """)
+    case .confirm:
+      Text("Delete \(Volume.junk)?")
+      Text("""
+        There is no Recycle Bin. This \
+        cannot be undone.
         """)
     default:
       Text("Access denied.")

@@ -31,8 +31,8 @@ struct ExplorerView: View {
 
   /// The toolbar: Up, and Properties for
   /// the folder that is open. C:\ has
-  /// nothing above it and no properties,
-  /// so both grey out there.
+  /// nothing above it, so Up greys out
+  /// there and Properties is the disk's.
   @ViewBuilder
   private var tools: some View {
     let folder = station.page
@@ -46,8 +46,10 @@ struct ExplorerView: View {
     )
     Tool(
       name: "Properties",
-      off: above == nil,
-      action: station.inspect(folder)
+      off: false,
+      action: station.inspect(
+        above == nil ? .drive : folder
+      )
     )
     .testID("properties")
   }

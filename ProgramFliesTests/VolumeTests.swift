@@ -10,22 +10,26 @@ final class VolumeTests: XCTestCase {
       )
       XCTAssertEqual(disk.route(page), page)
     }
-    let levels = (1...3).map {
+    let levels = (1...4).map {
       Volume(level: $0)
     }
     XCTAssertEqual(
       levels.map(\.home),
-      [.desktop, .second, .third]
+      [.desktop, .second, .third, .fourth]
     )
     XCTAssertEqual(
       levels.map(\.title),
-      ["Level 001", "Level 002", "Level 003"]
+      [
+        "Level 001", "Level 002",
+        "Level 003", "Level 004",
+      ]
     )
     XCTAssertEqual(
       levels.map(\.icons),
       [
         [.note, .setup], [.memo, .root],
         [.closing, .root],
+        [.finale, .root, .trash],
       ]
     )
   }
@@ -71,7 +75,7 @@ final class VolumeTests: XCTestCase {
     let disk = Volume(level: 2)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .history]
+      [.programs, .history, .junk]
     )
     XCTAssertEqual(
       disk.children(of: .programs),
@@ -151,7 +155,7 @@ final class VolumeTests: XCTestCase {
   func testTapsAndSequels() {
     let programs: [ScreenID] = [
       .setup, .root, .upgrade, .package,
-      .relic,
+      .relic, .bin, .husk, .crate,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)
@@ -169,7 +173,8 @@ final class VolumeTests: XCTestCase {
     let dialogs = ScreenID.allCases
       .filter(\.modal)
     XCTAssertEqual(
-      dialogs, [.menu, .rename, .denied]
+      dialogs,
+      [.menu, .rename, .denied, .confirm]
     )
     var disk = Volume(level: 1)
     XCTAssertFalse(disk.infested)
@@ -182,7 +187,7 @@ final class VolumeTests: XCTestCase {
     XCTAssertFalse(disk.infested)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .history, .jar]
+      [.programs, .history, .junk, .jar]
     )
     XCTAssertEqual(
       disk.path(of: .jar), "C:\\FLY.JAR"

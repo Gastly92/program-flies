@@ -181,7 +181,7 @@ final class RenameTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .shelf]
+      [.programs, .shelf, .junk]
     )
     XCTAssertEqual(
       disk.parent(of: .annals), .shelf

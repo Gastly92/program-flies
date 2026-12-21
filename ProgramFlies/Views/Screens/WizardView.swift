@@ -32,6 +32,14 @@ struct WizardView: View {
         programs within reach.
         """)
       install(.fitting)
+    case .bin:
+      Text("Recycle Bin Setup")
+        .font(.title2.bold())
+      Text("""
+        Install the Recycle Bin to keep \
+        what you throw away.
+        """)
+      install(.binning)
     case .installing:
       Text("Installing File Explorer…")
       meter
@@ -40,11 +48,18 @@ struct WizardView: View {
       Text("Installing the taskbar…")
       meter
       cancel
+    case .binning:
+      Text("Installing the Recycle Bin…")
+      meter
+      cancel
     case .ready:
       Text("File Explorer is ready.")
       finish
-    default:
+    case .fitted:
       Text("The taskbar is ready.")
+      finish
+    default:
+      Text("The Recycle Bin is ready.")
       finish
     }
   }
@@ -66,9 +81,7 @@ struct WizardView: View {
   }
 
   private var transfer: some View {
-    let page = station.page
-    let done = page == .ready
-      || page == .fitted
+    let done = station.page.installed
     return HStack {
       Sprite(asset: "Disk", size: 40)
       GeometryReader { box in

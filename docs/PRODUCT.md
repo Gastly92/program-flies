@@ -95,9 +95,11 @@ Aim for ten introductory levels in v1.
 Teach one interaction at a time, then
 combine familiar tools and revisit earlier
 evidence. Keep learned behavior consistent.
-Some solves install software. Others use
-what is already there. Avoid a universal
-answer box or a wizard at every boundary.
+The game is Program Flies, so the early
+levels each install a program, and the
+puzzle is what stops Setup. Later ones
+can use what is already there. Avoid a
+universal answer box.
 
 Possible later additions, in no fixed order:
 
@@ -117,8 +119,8 @@ Possible later additions, in no fixed order:
   as “Access denied” for a read-only
   file. Offer the same actions to
   VoiceOver.
-- A Recycle Bin that a later level can
-  be built around.
+- A level built around the Recycle Bin,
+  which is installed and empty.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -223,6 +225,20 @@ Explorer with the fly inside, under
 its name. The level never requires any
 of that. A fly left alone stays, and
 follows to later desktops.
+
+## The full disk
+
+003 installs the Recycle Bin. Its
+installer sits beside the taskbar’s,
+but Setup says the disk is full. The
+flies left a temporary file in `C:\`
+on 002, and on 003 it has swollen to
+fill what was free. Properties shows
+the disk and each file’s share of it.
+Deleting the file is the solve, and
+the first delete that works. Nothing
+catches it: the Recycle Bin arrives
+only afterwards, on 004.
 
 ## The temporary end
 

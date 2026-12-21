@@ -4,20 +4,49 @@ struct DocumentView: View {
   let station: Station
 
   var body: some View {
+    let page = station.page
     Panel(
-      title: station.name(station.page),
+      title: station.name(page),
       station: station
     ) {
-      contents
       if let parent = station.volume.parent(
-        of: station.page
+        of: page
       ) {
-        Key(
-          name: "Back",
-          action: station.show(parent)
-        )
+        ViewThatFits(in: .horizontal) {
+          HStack { tools(parent) }
+          VStack(alignment: .leading) {
+            tools(parent)
+          }
+        }
       }
+      contents
     }
+  }
+
+  /// A file in a folder gets a toolbar.
+  /// Windows opened from the desktop
+  /// only close.
+  @ViewBuilder
+  private func tools(
+    _ parent: ScreenID
+  ) -> some View {
+    let page = station.page
+    Tool(
+      name: "Back",
+      off: false,
+      action: station.show(parent)
+    )
+    Tool(
+      name: "Properties",
+      off: false,
+      action: station.inspect(page)
+    )
+    .testID("properties")
+    Tool(
+      name: "Delete",
+      off: false,
+      action: station.discard(page)
+    )
   }
 
   @ViewBuilder
@@ -29,6 +58,26 @@ struct DocumentView: View {
     case .dusk:
       scene(2)
       Text("Windmills at dusk")
+    case .midnight:
+      scene(3)
+      Text("Windmills at night")
+    case .trash:
+      Sprite(asset: "Bin", size: 54)
+      Text("The Recycle Bin is empty.")
+    case .husk:
+      Sprite(asset: "Setup", size: 54)
+      Text("Taskbar installer")
+      Text("Read-only copy. Cannot run.")
+    case .crate:
+      Sprite(asset: "Setup", size: 54)
+      Text("Recycle Bin installer")
+      Text("Read-only copy. Cannot run.")
+    case .result:
+      Text("""
+        The disk was full. Deleted \
+        \(Volume.junk) and finished \
+        installing the Recycle Bin.
+        """)
     case .package:
       Sprite(asset: "Setup", size: 54)
       Text("File Explorer installer")
@@ -66,7 +115,14 @@ struct DocumentView: View {
         Setup left a fly behind. Flies \
         get into everything. Even names.
         """)
-    case .closing:
+    case .closing, .hint:
+      Text("""
+        The flies never clean up after \
+        themselves.
+        """)
+    case .junk:
+      Text(verbatim: Volume.buzz)
+    case .finale:
       Text("""
         This is as far as the computer \
         goes for now. More levels are \

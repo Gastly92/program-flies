@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 003
+## Current build — 001 to 004
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -175,6 +175,40 @@ of 0.3.5 (9):
 - The taskbar installer greets with
   “Taskbar Setup”.
 
+What 0.4.0 adds, level 003:
+
+- Each level installs a program. 003
+  installs the Recycle Bin from
+  `RECYCLE.EXE`, next to `TASKBAR.EXE`.
+- The flies leave `~SWARM.TMP` in `C:\`
+  on 002, where it is small and
+  harmless. On 003 it fills the disk
+  (`Volume.size`), and Setup answers
+  “Not enough disk space”.
+- The solve is the first delete that
+  works. The file asks first: there is
+  no Recycle Bin, so it cannot be
+  undone (`ScreenID.confirm`,
+  `Station.purge`). The level it was
+  deleted on is saved under
+  `desktop.junk.v1`, and the install
+  under `desktop.bin.v1`.
+- `C:\` has Properties: the disk, its
+  free bytes and the pie. The disk is
+  now 16 MB.
+- A file opened from a folder has a
+  toolbar: Back, Properties and Delete
+  (`Station.discard`). Holding is no
+  longer the only way to either.
+- 003’s README is about the flies’
+  mess. 004 has the Recycle Bin on the
+  desktop, a dawn wallpaper and the
+  temporary end. `C:\History\003` keeps
+  003 without the temporary file.
+- Saved state moved from `Station` to
+  `Ledger`. The tree of folders moved
+  to `Models/Tree.swift`.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
@@ -183,16 +217,18 @@ Left out on purpose:
 - File Explorer’s own name is still
   translatable. It is a program’s title,
   not a file name or a typed answer.
-- No Recycle Bin, and no Properties.
+- The Recycle Bin is empty and stays
+  so until 004 is designed. Nothing
+  else can be deleted yet.
 
 ## Next
 
 Offer TestFlight after merge and upload
 only when authorized. Then playtest
-0.3.2 on iPhone: dragging windows,
-the ring without its flash, and
-whether a fresh tester finds the hold.
-Decide 003 after that.
+0.4.0 on iPhone: whether a fresh
+tester connects the full disk to the
+temporary file, and finds Delete.
+Decide 004 after that.
 
 ## Still pending — blind playtest
 
@@ -225,7 +261,9 @@ out of their briefing.
   The same goes for `desktop.programs.v1`
   (the folder’s name, saved on Rename)
   and `desktop.taskbar.v1` (saved on
-  Finish, before the animation).
+  Finish, before the animation),
+  `desktop.junk.v1` and
+  `desktop.bin.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

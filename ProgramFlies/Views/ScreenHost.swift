@@ -7,8 +7,8 @@ struct ScreenHost: View {
 
   var body: some View {
     let level = station.volume.level
-    let flying = station.page == .swarm
-      || station.page == .scatter
+    let flying = station.page.sequel
+      == station.volume.home
     ZStack(alignment: .topLeading) {
       VStack(
         alignment: .leading, spacing: 18
@@ -89,24 +89,29 @@ struct ScreenHost: View {
   private var window: some View {
     switch station.page {
     case .desktop, .second, .third, .start,
-      .pest, .swarm, .scatter:
+      .pest, .swarm, .scatter, .sweep,
+      .fourth:
       EmptyView()
     case .setup, .installing, .ready,
-      .upgrade, .fitting, .fitted:
+      .upgrade, .fitting, .fitted, .bin,
+      .binning, .binned:
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
-      .jar:
+      .jar, .stacks, .vault, .mirror:
       ExplorerView(station: station)
     case .menu:
       MenuView(station: station)
-    case .rename, .facts:
+    case .rename, .facts, .drive:
       PropertiesView(station: station)
-    case .denied, .fault, .present:
+    case .denied, .fault, .present, .full,
+      .settled, .confirm:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,
-      .relic, .solution, .outcome:
+      .relic, .solution, .outcome, .junk,
+      .finale, .trash, .hint, .midnight,
+      .husk, .crate, .result:
       DocumentView(station: station)
     }
   }
