@@ -380,11 +380,32 @@ Client-side answers cannot stay secret.
   while the label is on, success once
   it's off. `snapshot-status.yml` sets it
   on every push and on the label's
-  events (on `pull_request`: GitHub
-  blocks `pull_request_target` on public
-  repos by default. A fork's PR gets no
-  status, its token being read-only:
-  merge one by bypassing the ruleset),
+  events, by calling the template's
+  `app-status.yml` pinned to a release
+  (as job `Status`), which decides what
+  to report, so a fix to it comes with
+  the release's bump PR (on
+  `pull_request`: GitHub blocks
+  `pull_request_target` on public repos
+  by default. A fork's PR gets a
+  read-only token, which can't set the
+  status: there `app-status.yml` names
+  the checks to pass (`checks`:
+  `Snapshots`) and the caller's `pass`
+  job passes under each name, as only a
+  caller's own job has a bare name (a
+  shared one shows as `Status / ...`).
+  The ruleset takes that check as it
+  takes the status. Neither job has a
+  checkout, an action or a permission,
+  so nothing of the fork's is read or
+  run. A fork's PR merges without a
+  ruleset bypass; a first-time
+  contributor's runs wait for the
+  owner's "Approve and run" first.
+  Recording from a fork isn't supported,
+  as CI can't push there: draw the
+  images in a branch of this repo),
   and the `Release the
   merge` job when a recording ends.
   Pending, not failed, so no run fails
@@ -400,7 +421,13 @@ Client-side answers cannot stay secret.
   and releases the merge. Job names
   hold no `${{ }}`: GitHub leaves a
   skipped job's name raw, and appends
-  matrix values itself.
+  matrix values itself. The `pass` job
+  uses that on purpose: its name comes
+  from its matrix, which a skipped job
+  doesn't get, so on a PR from this repo
+  it leaves no second `Snapshots` beside
+  the status (a name without the matrix
+  showed as a skipped `Snapshots`).
   `precision: 0.9999` lets only 0.01% of
   pixels differ (~130 on a phone image):
   runners now and then draw up to ~36 a
