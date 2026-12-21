@@ -463,10 +463,12 @@ Client-side answers cannot stay secret.
   than ignore it; no `periphery:ignore`
   comments. For a real false positive,
   restructure the code or ask the user.
-- Station saves the Explorer and taskbar
-  receipts, the renamed folder's name,
-  the fly's name and whether it is in
-  the jar.
+- Station saves the Explorer, taskbar
+  and Recycle Bin receipts, the renamed
+  folder's name, the fly's name, whether
+  it is in the jar and the level whose
+  temporary file was deleted
+  (`Ledger`).
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.

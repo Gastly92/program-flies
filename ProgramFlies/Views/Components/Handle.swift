@@ -63,7 +63,11 @@ extension Station {
   /// translated.
   func name(_ item: ScreenID) -> Text {
     guard let name = volume.name(of: item)
-    else { return Text("File Explorer") }
+    else {
+      return item == .trash
+        ? Text("Recycle Bin")
+        : Text("File Explorer")
+    }
     return item.sealed
       ? Text("\(name) (read-only)")
       : Text(verbatim: name)
@@ -75,11 +79,16 @@ extension ScreenID {
     switch self {
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .solution,
-      .outcome:
+      .outcome, .junk, .finale, .hint,
+      .midnight, .result:
       "Memo"
     case .setup, .package, .upgrade,
-      .relic:
+      .relic, .bin, .husk, .crate:
       "Setup"
+    case .trash:
+      "Bin"
+    case .drive:
+      "Disk"
     case .pest:
       "Bug"
     case .jar:

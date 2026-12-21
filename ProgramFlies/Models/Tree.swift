@@ -1,0 +1,166 @@
+/// The folders of the fictional disk:
+/// what each holds, where each sits and
+/// what everything is called.
+extension Volume {
+  /// Folders whose contents never change.
+  private static let shelves: [
+    ScreenID: [ScreenID]
+  ] = [
+    .jar: [.pest],
+    .history: [.archive],
+    .shelf: [.archive, .annals],
+    .stacks: [.archive, .annals, .vault],
+    .archive: [
+      .picture, .original, .package,
+      .solution,
+    ],
+    .annals: [
+      .dusk, .copy, .replica, .outcome,
+    ],
+    .replica: [.relic],
+    .vault: [
+      .midnight, .hint, .mirror, .result,
+    ],
+    .mirror: [.husk, .crate],
+  ]
+
+  private static let parents: [
+    ScreenID: ScreenID
+  ] = [
+    .programs: .root, .history: .root,
+    .shelf: .root, .stacks: .root,
+    .jar: .root, .junk: .root,
+    .fault: .programs, .present: .programs,
+    .full: .programs, .settled: .programs,
+    .original: .archive, .package: .archive,
+    .picture: .archive, .solution: .archive,
+    .dusk: .annals, .copy: .annals,
+    .replica: .annals, .outcome: .annals,
+    .relic: .replica,
+    .midnight: .vault, .hint: .vault,
+    .mirror: .vault, .result: .vault,
+    .husk: .mirror, .crate: .mirror,
+  ]
+
+  private static let names: [
+    ScreenID: String
+  ] = [
+    .jar: jar, .junk: junk,
+    .replica: original, .mirror: renamed,
+    .history: "History", .shelf: "History",
+    .stacks: "History",
+    .archive: "001", .annals: "002",
+    .vault: "003", .drive: "C:",
+    .note: "README.TXT", .memo: "README.TXT",
+    .closing: "README.TXT",
+    .finale: "README.TXT",
+    .original: "README.TXT",
+    .copy: "README.TXT", .hint: "README.TXT",
+    .picture: "WALLPAPER.BMP",
+    .dusk: "WALLPAPER.BMP",
+    .midnight: "WALLPAPER.BMP",
+    .setup: setup, .package: setup,
+    .upgrade: "TASKBAR.EXE",
+    .relic: "TASKBAR.EXE",
+    .husk: "TASKBAR.EXE",
+    .bin: bin, .crate: bin,
+    .solution: "SOLUTION.TXT",
+    .outcome: "SOLUTION.TXT",
+    .result: "SOLUTION.TXT",
+  ]
+
+  func children(of page: ScreenID)
+    -> [ScreenID] {
+    guard contains(page) else {
+      return []
+    }
+    switch page {
+    case .root:
+      var items: [ScreenID] = [
+        .programs, shelf,
+      ]
+      if cluttered {
+        items.append(.junk)
+      }
+      if jarred {
+        items.append(.jar)
+      }
+      return items
+    case .programs:
+      return level > 2
+        ? [.upgrade, .bin] : [.upgrade]
+    default:
+      return Self.shelves[page] ?? []
+    }
+  }
+
+  /// C:\History. It gains a folder, and
+  /// so a new picture, with each level.
+  private var shelf: ScreenID {
+    switch level {
+    case 2:
+      .history
+    case 3:
+      .shelf
+    default:
+      .stacks
+    }
+  }
+
+  /// The folder a file or folder sits in.
+  /// Windows opened from the desktop, and
+  /// the menu, have none.
+  func parent(of page: ScreenID)
+    -> ScreenID? {
+    switch page {
+    case .archive, .annals, .vault:
+      shelf
+    default:
+      Self.parents[page]
+    }
+  }
+
+  func path(of page: ScreenID) -> String {
+    let past = "C:\\History"
+    switch page {
+    case .programs:
+      return "C:\\" + folder
+    case .jar:
+      return "C:\\" + Self.jar
+    case .history, .shelf, .stacks:
+      return past
+    case .archive:
+      return past + "\\001"
+    case .annals:
+      return past + "\\002"
+    case .vault:
+      return past + "\\003"
+    case .replica:
+      return past + "\\002\\" + Self.original
+    case .mirror:
+      return past + "\\003\\" + Self.renamed
+    default:
+      return "C:\\"
+    }
+  }
+
+  /// History keeps each level's folder
+  /// under the name it had then, however
+  /// the live one is renamed later.
+  ///
+  /// A file's or folder's name, which is
+  /// never translated. Paths and typed
+  /// answers depend on it. File Explorer's
+  /// shortcut and the Recycle Bin have
+  /// none.
+  func name(of item: ScreenID) -> String? {
+    switch item {
+    case .programs:
+      folder
+    case .pest:
+      fly
+    default:
+      Self.names[item]
+    }
+  }
+}

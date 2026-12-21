@@ -97,7 +97,7 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(next.fly, "Buzz")
     XCTAssertEqual(
       next.children(of: .root),
-      [.programs, .history, .jar]
+      [.programs, .history, .junk, .jar]
     )
   }
 

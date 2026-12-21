@@ -17,10 +17,10 @@ mystery**.
 
 ## The evolving desktop
 
-This prototype runs from 001 to 003.
+This prototype runs from 001 to 004.
 Earned tools stay installed. History keeps
 read-only copies of earlier files and
-wallpapers. 003 is a temporary end while
+wallpapers. 004 is a temporary end while
 more levels are made.
 
 Play offline. Progress stays on the device.

@@ -5,7 +5,29 @@ import Foundation
 extension Volume {
   /// How many bytes the made-up disk
   /// holds.
-  static let capacity = 4_194_304
+  static let capacity = 16_777_216
+  /// How much room the Recycle Bin's
+  /// installer asks for.
+  static let need = 1_048_576
+
+  /// Sizes of files, in bytes. The rest
+  /// weigh 38.
+  private static let sizes: [
+    ScreenID: Int
+  ] = [
+    .picture: 921_654, .dusk: 921_654,
+    .midnight: 921_654,
+    .setup: 1_213_952, .package: 1_213_952,
+    .upgrade: 368_640, .relic: 368_640,
+    .husk: 368_640,
+    .bin: 245_760, .crate: 245_760,
+    .solution: 148, .outcome: 148,
+    .result: 148,
+    .memo: 64, .copy: 64,
+    .closing: 48, .hint: 48,
+    .finale: 78, .root: 512, .pest: 6,
+    .trash: 0,
+  ]
 
   /// How much of the disk a file or
   /// folder takes, from 0 to 1.
@@ -14,38 +36,42 @@ extension Volume {
       / Double(Self.capacity)
   }
 
+  /// How many bytes of the disk are
+  /// unused.
+  var free: Int {
+    Self.capacity - size(of: .drive)
+  }
+
   /// A size in bytes: made up, but the
   /// same every time. A folder weighs
-  /// what it holds. File Explorer on the
-  /// desktop is only a shortcut.
+  /// what it holds, and the disk what
+  /// C:\ holds. File Explorer on the
+  /// desktop is only a shortcut. The
+  /// flies' file is small on 002. On 003
+  /// it takes all the room left.
   func size(of item: ScreenID) -> Int {
-    let inside = item == .root
-      ? [] : children(of: item)
-    guard inside.isEmpty else {
-      return inside.reduce(0) {
-        $0 + size(of: $1)
-      }
-    }
     switch item {
-    case .picture, .dusk:
-      return 921_654
-    case .setup, .package:
-      return 1_213_952
-    case .upgrade, .relic:
-      return 368_640
-    case .solution, .outcome:
-      return 148
-    case .memo, .copy:
-      return 64
-    case .closing:
-      return 78
     case .root:
-      return 512
-    case .pest:
-      return 6
+      return Self.sizes[item] ?? 38
+    case .drive:
+      return weight(children(of: .root))
+    case .junk where level > 2:
+      let rest = children(of: .root)
+        .filter { $0 != .junk }
+      return Self.capacity - weight(rest)
+    case .junk:
+      return 4096
     default:
-      return 38
+      let inside = children(of: item)
+      return inside.isEmpty
+        ? Self.sizes[item] ?? 38
+        : weight(inside)
     }
+  }
+
+  private func weight(_ items: [ScreenID])
+    -> Int {
+    items.reduce(0) { $0 + size(of: $1) }
   }
 }
 
@@ -55,13 +81,18 @@ extension ScreenID {
   var kind: String {
     switch self {
     case .note, .memo, .closing, .original,
-      .copy, .solution, .outcome:
+      .copy, .solution, .outcome, .finale,
+      .hint, .result:
       String(localized: "Text Document")
-    case .picture, .dusk:
+    case .picture, .dusk, .midnight:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
-      .relic, .pest:
+      .relic, .pest, .bin, .husk, .crate:
       String(localized: "Application")
+    case .junk:
+      String(localized: "Temporary File")
+    case .drive:
+      String(localized: "Local Disk")
     case .root:
       String(localized: "Shortcut")
     case .jar:

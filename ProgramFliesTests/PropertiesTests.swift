@@ -31,12 +31,12 @@ final class PropertiesTests: XCTestCase {
       .relic: 368_640,
       .outcome: 148,
       .copy: 64,
-      .closing: 78,
+      .closing: 48,
       .root: 512,
       .pest: 6,
       .original: 38,
       .jar: 6,
-      .programs: 368_640,
+      .programs: 614_400,
       .replica: 368_640,
       .archive: 2_135_792,
       .annals: 1_290_506,
@@ -51,7 +51,7 @@ final class PropertiesTests: XCTestCase {
     }
     XCTAssertEqual(
       disk.share(of: .picture),
-      0.2197,
+      0.0549,
       accuracy: 0.0001
     )
     XCTAssertEqual(

@@ -37,4 +37,15 @@ enum ScreenID: String, CaseIterable {
   // C:\History\002.
   case annals, dusk, copy, replica
   case relic, outcome
+  // 003: the flies' temporary file, the
+  // full disk and the Recycle Bin.
+  case junk, confirm, drive, full
+  case bin, binning, binned, sweep
+  // Level 004.
+  case fourth, finale, trash, settled
+  // C:\History once it holds 003 too.
+  case stacks
+  // C:\History\003.
+  case vault, midnight, hint, mirror
+  case husk, crate, result
 }

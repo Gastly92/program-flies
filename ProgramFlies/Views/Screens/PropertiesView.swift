@@ -17,6 +17,7 @@ struct PropertiesView: View {
     let disk = station.volume
     let size = disk.size(of: item)
     let share = disk.share(of: item)
+    let free = disk.free
     let part = share.formatted(Self.percent)
     let still = station.frozen || reduced
     Panel(
@@ -36,7 +37,13 @@ struct PropertiesView: View {
         Size: \(size, format: .number) \
         bytes
         """)
-      if station.locked {
+      if item == .drive {
+        Text("""
+          Free: \(free, format: .number) \
+          bytes
+          """)
+      }
+      if station.shut {
         Text("Read-only")
       }
       HStack(spacing: 12) {

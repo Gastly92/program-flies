@@ -3,16 +3,6 @@ import SwiftUI
 
 @MainActor
 final class Station: ObservableObject {
-  private static let receipt =
-    "desktop.explorer.v1"
-  private static let taskbar =
-    "desktop.taskbar.v1"
-  private static let label =
-    "desktop.programs.v1"
-  private static let pest =
-    "desktop.fly.v1"
-  private static let jar =
-    "desktop.jar.v1"
   /// The last minute of 1999, shown by
   /// the clock in previews and tests.
   private static let eve = Date(
@@ -39,7 +29,7 @@ final class Station: ObservableObject {
   private(set) var item = ScreenID.programs
   /// Where the menu was opened.
   private var origin = ScreenID.root
-  private let store: UserDefaults?
+  private let ledger: Ledger
   /// Previews and tests hold still.
   let frozen: Bool
   private var anchor = CGSize.zero
@@ -47,30 +37,9 @@ final class Station: ObservableObject {
   private var pane = CGSize.zero
 
   init(store: UserDefaults) {
-    self.store = store
+    ledger = Ledger(store: store)
     frozen = false
-    var level = 1
-    if store.bool(forKey: Self.taskbar) {
-      level = 3
-    } else if store.bool(
-      forKey: Self.receipt
-    ) {
-      level = 2
-    }
-    var disk = Volume(
-      level: level,
-      folder: store.string(
-        forKey: Self.label
-      ) ?? Volume.original
-    )
-    disk.keep(
-      fly: store.string(forKey: Self.pest),
-      jarred: store.bool(forKey: Self.jar)
-    )
-    // An older save says the fly is gone
-    // only by its empty name, which a
-    // rename would replace.
-    store.set(disk.jarred, forKey: Self.jar)
+    let disk = Ledger.load(store)
     volume = disk
     page = disk.home
   }
@@ -78,7 +47,7 @@ final class Station: ObservableObject {
   init(
     preview: ScreenID, frozen: Bool = true
   ) {
-    store = nil
+    ledger = Ledger(store: nil)
     self.frozen = frozen
     volume = Volume(showing: preview)
     switch preview {
@@ -91,6 +60,12 @@ final class Station: ObservableObject {
       page = .rename
       item = .archive
       origin = .history
+    case .drive:
+      page = .rename
+      item = .drive
+    case .confirm:
+      page = .confirm
+      item = .junk
     default:
       page = preview
     }
@@ -142,6 +117,15 @@ final class Station: ObservableObject {
     {
       self.pick(target)
       self.edit()
+    }
+  }
+
+  /// Delete, on a file's own toolbar.
+  func discard(_ target: ScreenID)
+    -> () -> Void {
+    {
+      self.pick(target)
+      self.delete()
     }
   }
 
@@ -243,19 +227,43 @@ final class Station: ObservableObject {
     item != .programs && item != .pest
   }
 
-  /// Delete, from the menu, is refused.
-  /// On the fly it is Capture: the fly
-  /// leaves the desktop for the jar,
-  /// once.
+  /// Whether Properties calls it
+  /// read-only. The disk and the flies'
+  /// file keep their names but are not.
+  var shut: Bool {
+    locked && item != .drive
+      && item != .junk
+  }
+
+  /// Delete is refused, except that the
+  /// flies' file asks first. On the fly
+  /// it is Capture: the fly leaves the
+  /// desktop for the jar, once.
   func delete() {
+    if item == .junk {
+      open(.confirm)
+      return
+    }
     guard item == .pest, volume.infested
     else {
       open(.denied)
       return
     }
-    store?.set(true, forKey: Self.jar)
+    ledger.keep(true, Ledger.jar)
     volume.jarred = true
     open(origin)
+  }
+
+  /// Delete, once confirmed: the flies'
+  /// file goes for good, as no Recycle
+  /// Bin is there to catch it.
+  func purge() {
+    guard page == .confirm else {
+      return
+    }
+    ledger.keep(volume.level, Ledger.junk)
+    volume.cleared = volume.level
+    open(.root)
   }
 
   /// OK, in Properties. A new name is
@@ -275,10 +283,10 @@ final class Station: ObservableObject {
       return
     }
     if item == .pest {
-      store?.set(name, forKey: Self.pest)
+      ledger.keep(name, Ledger.pest)
       volume.fly = name
     } else {
-      store?.set(name, forKey: Self.label)
+      ledger.keep(name, Ledger.label)
       volume.folder = name
     }
     open(origin)
@@ -286,23 +294,29 @@ final class Station: ObservableObject {
 
   func finish() {
     let key: String
+    let next: ScreenID
     switch page {
     case .ready:
-      key = Self.receipt
+      key = Ledger.receipt
+      next = .swarm
     case .fitted:
-      key = Self.taskbar
+      key = Ledger.taskbar
+      next = .scatter
+    case .binned:
+      key = Ledger.bin
+      next = .sweep
     default:
       return
     }
-    store?.set(true, forKey: key)
+    ledger.keep(true, key)
     volume.level += 1
     settle()
-    open(page == .ready ? .swarm : .scatter)
+    open(next)
   }
 
   /// The time the taskbar's clock shows.
   func time(_ now: Date) -> Date {
-    store == nil ? Self.eve : now
+    ledger.store == nil ? Self.eve : now
   }
 
   /// ScreenHost cancels this task whenever
