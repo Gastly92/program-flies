@@ -159,6 +159,20 @@ final class BinTests: XCTestCase {
     XCTAssertEqual(last.page, .settled)
     last.back()
     XCTAssertEqual(last.page, .programs)
+    last.open(.root)
+    last.inspect(.programs)()
+    last.draft = "Anything"
+    last.rename()
+    let disk = Station(store: store).volume
+    XCTAssertEqual(disk.folder, "Anything")
+    XCTAssertEqual(
+      disk.name(of: .mirror),
+      "Program Files"
+    )
+    XCTAssertEqual(
+      disk.path(of: .mirror),
+      "C:\\History\\003\\Program Files"
+    )
     last.open(.trash)
     XCTAssertEqual(last.page, .trash)
     XCTAssertEqual(

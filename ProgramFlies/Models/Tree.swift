@@ -46,7 +46,7 @@ extension Volume {
     ScreenID: String
   ] = [
     .jar: jar, .junk: junk,
-    .replica: original,
+    .replica: original, .mirror: renamed,
     .history: "History", .shelf: "History",
     .stacks: "History",
     .archive: "001", .annals: "002",
@@ -138,12 +138,16 @@ extension Volume {
     case .replica:
       return past + "\\002\\" + Self.original
     case .mirror:
-      return past + "\\003\\" + folder
+      return past + "\\003\\" + Self.renamed
     default:
       return "C:\\"
     }
   }
 
+  /// History keeps each level's folder
+  /// under the name it had then, however
+  /// the live one is renamed later.
+  ///
   /// A file's or folder's name, which is
   /// never translated. Paths and typed
   /// answers depend on it. File Explorer's
@@ -151,7 +155,7 @@ extension Volume {
   /// none.
   func name(of item: ScreenID) -> String? {
     switch item {
-    case .programs, .mirror:
+    case .programs:
       folder
     case .pest:
       fly
