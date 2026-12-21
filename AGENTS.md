@@ -310,12 +310,33 @@ Client-side answers cannot stay secret.
   (building in each shard, booting during
   the build), pausing iOS services, or
   caching a booted simulator didn't help.
-  Launching less did: once an app has
-  many screens or UI tests, show screens
-  within one launch (Novarena's
-  `App.show` and `-screenJumps`), as
-  long as each jump resets everything the
-  screen depends on.
+  Launching less did, so the localization
+  check shows screens within one launch:
+  with `-screenJumps`, `ScreenHost`'s
+  `screenJumps` shows a hidden toggle
+  opening a button for each screen, which
+  opens the game as a launch on it would
+  (`AppLaunch.reset`, a frozen
+  `Station(preview:)`) and builds it
+  afresh. `LocalizationCheck` launches
+  once and jumps to the rest, launching
+  again only if a jump fails. When a
+  screen depends on something new
+  outside `Station`, reset it in
+  `AppLaunch.reset` too. The playthrough
+  keeps a real launch (`App.start()`).
+- The jumps (`screenJumps`, for the app)
+  and `ScreenJumping` and
+  `LocalizationCheck` (for UI tests) live
+  in the template's `Screens` package,
+  which `project.yml` lists from `.ci` (the
+  template's `.github` at the release this
+  repo pins), so a release bump brings
+  its fixes. The app keeps what's its
+  own: `ScreenID` (`Sendable`, and
+  `Jumpable` in `ScreenID+Jumps.swift`),
+  what a jump resets and the check's
+  allow-lists.
 - In `@MainActor` tests, wait with
   `await fulfillment(of:)`, never
   `wait(for:)`: it blocks the main actor,

@@ -7,7 +7,9 @@ enum TestScreens {
     _ screen: ScreenID
   ) -> some View {
     ScreenHost(
-      station: Station(preview: screen)
+      station: Station(preview: screen),
+      screen: screen,
+      jumpable: false
     )
     .transaction { $0.animation = nil }
   }

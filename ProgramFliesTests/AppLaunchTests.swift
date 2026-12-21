@@ -100,8 +100,27 @@ final class AppLaunchTests: XCTestCase {
       defaults: .standard
     )
     XCTAssertTrue(launch.isUITesting)
+    XCTAssertFalse(launch.jumpable)
+    XCTAssertEqual(launch.screen, .note)
     XCTAssertEqual(
       launch.station.page, .note
     )
+  }
+
+  /// A jump opens the game as a launch on
+  /// that screen does: held still, no save.
+  func testScreenJumps() {
+    let launch = AppLaunch(
+      arguments: [
+        "-uiTesting", "-screenJumps",
+      ],
+      defaults: .standard
+    )
+    XCTAssertTrue(launch.jumpable)
+    XCTAssertEqual(launch.screen, .desktop)
+    XCTAssertFalse(launch.station.frozen)
+    let jumped = AppLaunch.reset(for: .facts)
+    XCTAssertTrue(jumped.frozen)
+    XCTAssertEqual(jumped.page, .rename)
   }
 }

@@ -18,7 +18,11 @@ struct ProgramFliesApp: App {
 
   var body: some Scene {
     WindowGroup {
-      ScreenHost(station: launch.station)
+      ScreenHost(
+        station: launch.station,
+        screen: launch.screen,
+        jumpable: launch.jumpable
+      )
     }
   }
 }
