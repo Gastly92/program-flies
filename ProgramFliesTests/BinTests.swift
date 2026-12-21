@@ -34,6 +34,7 @@ final class BinTests: XCTestCase {
     early.open(.junk)
     XCTAssertEqual(early.page, .second)
     let store = try third()
+    store.set(2, forKey: "desktop.junk.v1")
     let game = Station(store: store)
     XCTAssertTrue(game.volume.cluttered)
     XCTAssertEqual(

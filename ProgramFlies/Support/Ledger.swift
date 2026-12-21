@@ -9,7 +9,10 @@ struct Ledger {
   static let label = "desktop.programs.v1"
   static let pest = "desktop.fly.v1"
   static let jar = "desktop.jar.v1"
-  static let junk = "desktop.junk.v1"
+  /// Not `desktop.junk.v1`: 0.4.0 kept a
+  /// level number there, which would
+  /// read as true.
+  static let junk = "desktop.swept.v1"
 
   let store: UserDefaults?
 

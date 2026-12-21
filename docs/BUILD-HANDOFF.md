@@ -191,7 +191,8 @@ What 0.4.0 adds, level 003:
   undone (`ScreenID.confirm`,
   `Station.purge`). The level it was
   deleted on is saved under
-  `desktop.junk.v1`, and the install
+  `desktop.junk.v1` (`desktop.swept.v1`
+  from 0.4.1), and the install
   under `desktop.bin.v1`.
 - `C:\` has Properties: the disk, its
   free bytes and the pie. The disk is
@@ -277,7 +278,7 @@ out of their briefing.
   (the folder’s name, saved on Rename)
   and `desktop.taskbar.v1` (saved on
   Finish, before the animation),
-  `desktop.junk.v1` and
+  `desktop.swept.v1` and
   `desktop.bin.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
