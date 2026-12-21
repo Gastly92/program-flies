@@ -180,9 +180,9 @@ What 0.4.0 adds, level 003:
 - Each level installs a program. 003
   installs the Recycle Bin from
   `RECYCLE.EXE`, next to `TASKBAR.EXE`.
-- The flies leave `~SWARM.TMP` in `C:\`
-  on 002, where it is small and
-  harmless. On 003 it fills the disk
+- The flies leave `~SWARM.TMP` in
+  `C:\` (0.4.0 showed it on 002 as
+  well, small). On 003 it fills the disk
   (`Volume.size`), and Setup answers
   “Not enough disk space”.
 - The solve is the first delete that
@@ -208,6 +208,12 @@ What 0.4.0 adds, level 003:
 - Saved state moved from `Station` to
   `Ledger`. The tree of folders moved
   to `Models/Tree.swift`.
+
+What 0.4.1 changes:
+
+- `~SWARM.TMP` appears only on 003.
+  On 002 it could be deleted before
+  the level that asks for it.
 
 Left out on purpose:
 

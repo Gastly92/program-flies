@@ -24,13 +24,18 @@ final class BinTests: XCTestCase {
     return store
   }
 
-  func testSmallFile() throws {
-    let store = try fresh()
+  func testDelete() throws {
+    let early = try Station(store: fresh())
+    XCTAssertFalse(early.volume.cluttered)
+    XCTAssertEqual(
+      early.volume.children(of: .root),
+      [.programs, .history]
+    )
+    early.open(.junk)
+    XCTAssertEqual(early.page, .second)
+    let store = try third()
     let game = Station(store: store)
     XCTAssertTrue(game.volume.cluttered)
-    XCTAssertEqual(
-      game.volume.size(of: .junk), 4096
-    )
     XCTAssertEqual(
       game.volume.name(of: .junk),
       "~SWARM.TMP"
@@ -61,14 +66,15 @@ final class BinTests: XCTestCase {
     let next = Station(store: store)
     XCTAssertEqual(
       next.volume.children(of: .root),
-      [.programs, .history]
+      [.programs, .shelf]
     )
     next.open(.junk)
-    XCTAssertEqual(next.page, .second)
+    XCTAssertEqual(next.page, .third)
   }
 
-  /// A save on 003 whose player deleted
-  /// the file on 002: it is back, bigger.
+  /// A save on 003. Version 0.4.0 had
+  /// the file on 002 too, and a save
+  /// may say it was deleted there.
   private func third() throws
     -> UserDefaults {
     let store = try fresh()

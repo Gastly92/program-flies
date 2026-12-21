@@ -58,11 +58,9 @@ struct Volume {
   }
 
   /// Whether the flies' temporary file
-  /// sits in C:\. They leave one on 002
-  /// and again on 003.
+  /// sits in C:\. They leave it on 003.
   var cluttered: Bool {
-    (level == 2 || level == 3)
-      && cleared != level
+    level == 3 && cleared != level
   }
 
   /// Whether the folder now has the name
@@ -167,7 +165,7 @@ struct Volume {
       level == 2
     case .jar:
       level > 1 && jarred
-    case .junk, .confirm:
+    case .junk, .confirm, .full, .drive:
       cluttered
     case .fault:
       level == 2 && !fixed
@@ -180,8 +178,6 @@ struct Volume {
     case .third, .closing, .start, .scatter,
       .shelf:
       level == 3
-    case .full, .drive:
-      level == 3 && cluttered
     case .bin, .binning, .binned:
       level == 3 && !cluttered
     case .present, .annals, .dusk, .copy,

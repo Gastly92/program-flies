@@ -75,7 +75,7 @@ final class VolumeTests: XCTestCase {
     let disk = Volume(level: 2)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .history, .junk]
+      [.programs, .history]
     )
     XCTAssertEqual(
       disk.children(of: .programs),
@@ -187,7 +187,7 @@ final class VolumeTests: XCTestCase {
     XCTAssertFalse(disk.infested)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .history, .junk, .jar]
+      [.programs, .history, .jar]
     )
     XCTAssertEqual(
       disk.path(of: .jar), "C:\\FLY.JAR"
