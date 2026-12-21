@@ -28,17 +28,24 @@ struct Ledger {
       level: level,
       folder: store.string(forKey: label)
         ?? Volume.original,
-      cleared: store.integer(forKey: junk)
+      jarred: store.bool(forKey: jar),
+      cleared: store.bool(forKey: junk)
     )
-    disk.keep(
-      fly: store.string(forKey: pest),
-      jarred: store.bool(forKey: jar)
-    )
-    // An older save says the fly is gone
-    // only by its empty name, which a
-    // rename would replace.
-    store.set(disk.jarred, forKey: jar)
+    disk.fly = store.string(forKey: pest)
+      ?? Volume.pest
     return disk
+  }
+
+  /// Forgets everything, to start over.
+  func wipe() {
+    let keys = [
+      Self.receipt, Self.taskbar, Self.bin,
+      Self.label, Self.pest, Self.jar,
+      Self.junk,
+    ]
+    for key in keys {
+      store?.removeObject(forKey: key)
+    }
   }
 
   func keep(_ value: Any, _ key: String) {

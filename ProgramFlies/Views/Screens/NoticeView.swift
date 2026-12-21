@@ -9,26 +9,38 @@ struct NoticeView: View {
       title: Text(title), station: station
     ) {
       message
-      if station.page == .confirm {
+      switch station.page {
+      case .confirm:
         Key(
           name: "Delete",
           action: station.purge
         )
+        cancel
+      case .reset:
         Key(
-          name: "Cancel",
-          action: station.back
+          name: "Start Over",
+          action: station.restart
         )
-      } else {
+        cancel
+      default:
         Key(name: "OK", action: station.back)
       }
     }
   }
 
+  private var cancel: some View {
+    Key(name: "Cancel", action: station.back)
+  }
+
   private var title: LocalizedStringKey {
-    let page = station.page
-    let file = page == .denied
-      || page == .confirm
-    return file ? "File Explorer" : "Setup"
+    switch station.page {
+    case .denied, .confirm:
+      "File Explorer"
+    case .reset:
+      "Program Flies"
+    default:
+      "Setup"
+    }
   }
 
   @ViewBuilder
@@ -59,6 +71,12 @@ struct NoticeView: View {
       Text("""
         There is no Recycle Bin. This \
         cannot be undone.
+        """)
+    case .reset:
+      Text("Start over from Level 001?")
+      Text("""
+        Everything saved on this device \
+        is erased.
         """)
     default:
       Text("Access denied.")

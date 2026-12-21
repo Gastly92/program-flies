@@ -174,7 +174,10 @@ final class VolumeTests: XCTestCase {
       .filter(\.modal)
     XCTAssertEqual(
       dialogs,
-      [.menu, .rename, .denied, .confirm]
+      [
+        .menu, .rename, .denied, .confirm,
+        .reset,
+      ]
     )
     var disk = Volume(level: 1)
     XCTAssertFalse(disk.infested)
@@ -195,10 +198,5 @@ final class VolumeTests: XCTestCase {
     XCTAssertEqual(
       disk.name(of: .jar), "FLY.JAR"
     )
-    disk.keep(fly: "", jarred: false)
-    XCTAssertTrue(disk.jarred)
-    XCTAssertEqual(disk.fly, "FLY.EXE")
-    disk.keep(fly: nil, jarred: false)
-    XCTAssertFalse(disk.jarred)
   }
 }

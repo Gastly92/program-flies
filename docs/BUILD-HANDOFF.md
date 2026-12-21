@@ -214,6 +214,15 @@ What 0.4.1 changes:
 - `~SWARM.TMP` appears only on 003.
   On 002 it could be deleted before
   the level that asks for it.
+- A tap on the level’s badge asks to
+  start over from 001
+  (`ScreenID.reset`, `Station.restart`,
+  `Ledger.wipe`), so testing needs no
+  reinstall.
+- Until 1.0.0, saves from earlier
+  builds get no migration. The code
+  for flies deleted before the jar is
+  gone.
 
 Left out on purpose:
 

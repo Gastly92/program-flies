@@ -24,3 +24,52 @@ enum Desk {
     )
   }
 }
+
+/// Where the open window sits: how far
+/// it has been dragged from where
+/// windows start.
+struct Slot {
+  private(set) var place = CGSize.zero
+  private var anchor = CGSize.zero
+  private var room = CGSize.zero
+  private var pane = CGSize.zero
+
+  /// Remembers how much room windows
+  /// have. When it shrinks, as under
+  /// the keyboard, the window moves back
+  /// wholly into view.
+  mutating func fit(_ size: CGSize) {
+    room = size
+    move(by: .zero)
+    drop()
+  }
+
+  /// Remembers how big the open window
+  /// is, and keeps it wholly in view.
+  mutating func frame(_ size: CGSize) {
+    pane = size
+    move(by: .zero)
+    drop()
+  }
+
+  mutating func move(by pull: CGSize) {
+    place = Desk.clamp(
+      anchor,
+      plus: pull,
+      size: pane,
+      in: room
+    )
+  }
+
+  /// The window stays where it is let go.
+  mutating func drop() {
+    anchor = place
+  }
+
+  /// The next window opens where windows
+  /// start.
+  mutating func settle() {
+    place = .zero
+    anchor = .zero
+  }
+}

@@ -35,7 +35,9 @@ struct Volume {
     Self(level: 3, folder: renamed),
     Self(level: 2, jarred: true),
     Self(
-      level: 3, folder: renamed, cleared: 3
+      level: 3,
+      folder: renamed,
+      cleared: true
     ),
     Self(level: 4, folder: renamed),
   ]
@@ -47,9 +49,9 @@ struct Volume {
   /// Whether the player has caught the
   /// fly. It then lives in C:\FLY.JAR.
   var jarred: Bool
-  /// The level whose temporary file the
-  /// player has deleted, if any.
-  var cleared: Int
+  /// Whether the player has deleted the
+  /// flies' temporary file.
+  var cleared: Bool
 
   /// Whether a fly sits on the desktop.
   /// It turns up with 002.
@@ -60,7 +62,7 @@ struct Volume {
   /// Whether the flies' temporary file
   /// sits in C:\. They leave it on 003.
   var cluttered: Bool {
-    level == 3 && cleared != level
+    level == 3 && !cleared
   }
 
   /// Whether the folder now has the name
@@ -114,7 +116,7 @@ struct Volume {
     level: Int,
     folder: String = Self.original,
     jarred: Bool = false,
-    cleared: Int = 0
+    cleared: Bool = false
   ) {
     self.level = level
     self.folder = folder
@@ -129,18 +131,6 @@ struct Volume {
       $0.contains(page)
     }
     self = match ?? Self(level: 1)
-  }
-
-  /// Puts back a saved fly. Builds
-  /// before the jar saved an empty name
-  /// for a fly that was gone: it is in
-  /// the jar, under its first name.
-  mutating func keep(
-    fly name: String?, jarred held: Bool
-  ) {
-    let saved = name ?? Self.pest
-    fly = saved.isEmpty ? Self.pest : saved
-    jarred = held || saved.isEmpty
   }
 
   /// A typed name without outer spaces,
@@ -158,7 +148,7 @@ struct Volume {
     case .desktop, .note, .setup,
       .installing, .ready:
       level == 1
-    case .menu, .denied, .rename:
+    case .menu, .denied, .rename, .reset:
       true
     case .second, .memo, .swarm, .history,
       .pest:
@@ -237,6 +227,7 @@ extension ScreenID {
   var modal: Bool {
     self == .menu || self == .rename
       || self == .denied || self == .confirm
+      || self == .reset
   }
 
   /// An installer's last page.

@@ -72,16 +72,13 @@ final class BinTests: XCTestCase {
     XCTAssertEqual(next.page, .third)
   }
 
-  /// A save on 003. Version 0.4.0 had
-  /// the file on 002 too, and a save
-  /// may say it was deleted there.
+  /// A save on 003.
   private func third() throws
     -> UserDefaults {
     let store = try fresh()
     store.set(
       true, forKey: "desktop.taskbar.v1"
     )
-    store.set(2, forKey: "desktop.junk.v1")
     store.set(
       "Program Files",
       forKey: "desktop.programs.v1"
@@ -183,6 +180,28 @@ final class BinTests: XCTestCase {
     XCTAssertEqual(last.page, .trash)
     XCTAssertEqual(
       last.volume.size(of: .trash), 0
+    )
+  }
+
+  func testStartOver() throws {
+    let store = try third()
+    let game = Station(store: store)
+    game.open(.programs)
+    game.restart()
+    XCTAssertEqual(game.page, .programs)
+    game.ask()
+    XCTAssertEqual(game.page, .reset)
+    game.ask()
+    game.back()
+    XCTAssertEqual(game.page, .programs)
+    game.ask()
+    game.restart()
+    XCTAssertEqual(game.page, .desktop)
+    XCTAssertEqual(game.volume.level, 1)
+    let new = Station(store: store)
+    XCTAssertEqual(new.page, .desktop)
+    XCTAssertEqual(
+      new.volume.folder, "Program Flies"
     )
   }
 
