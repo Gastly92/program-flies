@@ -80,27 +80,6 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(last.page, .denied)
   }
 
-  func testOlderSaveKeepsTheJar() throws {
-    let store = try fresh()
-    store.set("", forKey: "desktop.fly.v1")
-    let game = Station(store: store)
-    XCTAssertTrue(game.volume.jarred)
-    game.open(.jar)
-    XCTAssertEqual(game.page, .jar)
-    game.menu(.pest)()
-    game.edit()
-    game.draft = "Buzz"
-    game.rename()
-    XCTAssertEqual(game.page, .jar)
-    let next = Station(store: store).volume
-    XCTAssertTrue(next.jarred)
-    XCTAssertEqual(next.fly, "Buzz")
-    XCTAssertEqual(
-      next.children(of: .root),
-      [.programs, .history, .junk, .jar]
-    )
-  }
-
   func testRing() throws {
     let game = try Station(store: fresh())
     XCTAssertNil(game.pace)

@@ -493,9 +493,11 @@ Client-side answers cannot stay secret.
 - Station saves the Explorer, taskbar
   and Recycle Bin receipts, the renamed
   folder's name, the fly's name, whether
-  it is in the jar and the level whose
+  it is in the jar and whether the
   temporary file was deleted
-  (`Ledger`).
+  (`Ledger`). Before 1.0.0, saves need
+  no migration from earlier builds: a
+  tap on the level's badge starts over.
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.

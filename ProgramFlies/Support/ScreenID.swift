@@ -48,4 +48,6 @@ enum ScreenID: String, CaseIterable {
   // C:\History\003.
   case vault, midnight, hint, mirror
   case husk, crate, result
+  // Start over, from the level's badge.
+  case reset
 }

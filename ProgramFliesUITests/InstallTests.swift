@@ -13,6 +13,7 @@ final class InstallTests: XCTestCase {
     rename(app)
     arrive(app)
     clear(app)
+    restart(app)
   }
 
   /// 001: read the note, find the double

@@ -24,13 +24,19 @@ final class BinTests: XCTestCase {
     return store
   }
 
-  func testSmallFile() throws {
-    let store = try fresh()
+  func testDelete() throws {
+    let early = try Station(store: fresh())
+    XCTAssertFalse(early.volume.cluttered)
+    XCTAssertEqual(
+      early.volume.children(of: .root),
+      [.programs, .history]
+    )
+    early.open(.junk)
+    XCTAssertEqual(early.page, .second)
+    let store = try third()
+    store.set(2, forKey: "desktop.junk.v1")
     let game = Station(store: store)
     XCTAssertTrue(game.volume.cluttered)
-    XCTAssertEqual(
-      game.volume.size(of: .junk), 4096
-    )
     XCTAssertEqual(
       game.volume.name(of: .junk),
       "~SWARM.TMP"
@@ -61,21 +67,19 @@ final class BinTests: XCTestCase {
     let next = Station(store: store)
     XCTAssertEqual(
       next.volume.children(of: .root),
-      [.programs, .history]
+      [.programs, .shelf]
     )
     next.open(.junk)
-    XCTAssertEqual(next.page, .second)
+    XCTAssertEqual(next.page, .third)
   }
 
-  /// A save on 003 whose player deleted
-  /// the file on 002: it is back, bigger.
+  /// A save on 003.
   private func third() throws
     -> UserDefaults {
     let store = try fresh()
     store.set(
       true, forKey: "desktop.taskbar.v1"
     )
-    store.set(2, forKey: "desktop.junk.v1")
     store.set(
       "Program Files",
       forKey: "desktop.programs.v1"
@@ -177,6 +181,28 @@ final class BinTests: XCTestCase {
     XCTAssertEqual(last.page, .trash)
     XCTAssertEqual(
       last.volume.size(of: .trash), 0
+    )
+  }
+
+  func testStartOver() throws {
+    let store = try third()
+    let game = Station(store: store)
+    game.open(.programs)
+    game.restart()
+    XCTAssertEqual(game.page, .programs)
+    game.ask()
+    XCTAssertEqual(game.page, .reset)
+    game.ask()
+    game.back()
+    XCTAssertEqual(game.page, .programs)
+    game.ask()
+    game.restart()
+    XCTAssertEqual(game.page, .desktop)
+    XCTAssertEqual(game.volume.level, 1)
+    let new = Station(store: store)
+    XCTAssertEqual(new.page, .desktop)
+    XCTAssertEqual(
+      new.volume.folder, "Program Flies"
     )
   }
 

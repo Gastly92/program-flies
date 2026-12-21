@@ -55,4 +55,14 @@ extension InstallTests {
     )
     XCTAssertTrue(empty.appears())
   }
+
+  /// The level's badge starts over.
+  @MainActor
+  func restart(_ app: App) {
+    app.button("level").tap()
+    app.button("Start Over").tap()
+    XCTAssertTrue(
+      app.button("setup").appears()
+    )
+  }
 }

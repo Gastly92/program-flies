@@ -231,9 +231,9 @@ follows to later desktops.
 003 installs the Recycle Bin. Its
 installer sits beside the taskbar’s,
 but Setup says the disk is full. The
-flies left a temporary file in `C:\`
-on 002, and on 003 it has swollen to
-fill what was free. Properties shows
+flies have left a temporary file in
+`C:\` that fills what was free. It is
+not there on 002. Properties shows
 the disk and each file’s share of it.
 Deleting the file is the solve, and
 the first delete that works. Nothing
