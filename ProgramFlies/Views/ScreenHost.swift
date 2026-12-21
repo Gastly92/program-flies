@@ -13,11 +13,13 @@ struct ScreenHost: View {
       VStack(
         alignment: .leading, spacing: 18
       ) {
-        Button(action: station.ask) {
+        if flying {
           LevelBadge(level: level)
-        }
-        .testID("level")
-        if !flying {
+        } else {
+          Button(action: station.ask) {
+            LevelBadge(level: level)
+          }
+          .testID("level")
           DesktopView(station: station)
         }
       }
