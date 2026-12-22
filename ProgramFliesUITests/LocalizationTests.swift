@@ -21,10 +21,16 @@ final class LocalizationTests: XCTestCase {
   /// never translated. One launch for every
   /// screen, jumping between them: a jump
   /// opens the game as a launch on that
-  /// screen does (`AppLaunch.reset`), so
-  /// none needs a launch of its own.
+  /// screen does (`AppLaunch.reset`). The
+  /// menu goes last: over it, a tap on the
+  /// jump toggle opened no jumps on CI (its
+  /// scrim closes it on a tap anywhere),
+  /// so no jump can leave it.
   @MainActor
   func testEveryScreen() {
+    let screens = ScreenID.allCases.filter {
+      $0 != .menu
+    } + [.menu]
     LocalizationCheck(
       systemIDs: ["path", "clock"],
       userText: [
@@ -36,6 +42,6 @@ final class LocalizationTests: XCTestCase {
         "RECYCLE.EXE", "zzZzzzZZzzzzZzz",
         "Program Files", "C:",
       ]
-    ).run(ScreenID.allCases, launch: launch)
+    ).run(screens, launch: launch)
   }
 }
