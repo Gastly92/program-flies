@@ -310,12 +310,33 @@ Client-side answers cannot stay secret.
   (building in each shard, booting during
   the build), pausing iOS services, or
   caching a booted simulator didn't help.
-  Launching less did: once an app has
-  many screens or UI tests, show screens
-  within one launch (Novarena's
-  `App.show` and `-screenJumps`), as
-  long as each jump resets everything the
-  screen depends on.
+  Launching less did, so the localization
+  check shows screens within one launch:
+  with `-screenJumps`, `ScreenHost`'s
+  `screenJumps` shows a hidden toggle
+  opening a button for each screen, which
+  opens the game as a launch on it would
+  (`AppLaunch.reset`, a frozen
+  `Station(preview:)`) and builds it
+  afresh. `LocalizationCheck` launches
+  once and jumps to the rest, launching
+  again only if a jump fails. When a
+  screen depends on something new
+  outside `Station`, reset it in
+  `AppLaunch.reset` too. The playthrough
+  keeps a real launch (`App.start()`).
+- The jumps (`screenJumps`, for the app)
+  and `ScreenJumping` and
+  `LocalizationCheck` (for UI tests) live
+  in the template's `Screens` package,
+  which `project.yml` lists from `.ci` (the
+  template's `.github` at the release this
+  repo pins), so a release bump brings
+  its fixes. The app keeps what's its
+  own: `ScreenID` (`Sendable`, and
+  `Jumpable` in `ScreenID+Jumps.swift`),
+  what a jump resets and the check's
+  allow-lists.
 - In `@MainActor` tests, wait with
   `await fulfillment(of:)`, never
   `wait(for:)`: it blocks the main actor,
@@ -380,11 +401,32 @@ Client-side answers cannot stay secret.
   while the label is on, success once
   it's off. `snapshot-status.yml` sets it
   on every push and on the label's
-  events (on `pull_request`: GitHub
-  blocks `pull_request_target` on public
-  repos by default. A fork's PR gets no
-  status, its token being read-only:
-  merge one by bypassing the ruleset),
+  events, by calling the template's
+  `app-status.yml` pinned to a release
+  (as job `Status`), which decides what
+  to report, so a fix to it comes with
+  the release's bump PR (on
+  `pull_request`: GitHub blocks
+  `pull_request_target` on public repos
+  by default. A fork's PR gets a
+  read-only token, which can't set the
+  status: there `app-status.yml` names
+  the checks to pass (`checks`:
+  `Snapshots`) and the caller's `pass`
+  job passes under each name, as only a
+  caller's own job has a bare name (a
+  shared one shows as `Status / ...`).
+  The ruleset takes that check as it
+  takes the status. Neither job has a
+  checkout, an action or a permission,
+  so nothing of the fork's is read or
+  run. A fork's PR merges without a
+  ruleset bypass; a first-time
+  contributor's runs wait for the
+  owner's "Approve and run" first.
+  Recording from a fork isn't supported,
+  as CI can't push there: draw the
+  images in a branch of this repo),
   and the `Release the
   merge` job when a recording ends.
   Pending, not failed, so no run fails
@@ -400,7 +442,13 @@ Client-side answers cannot stay secret.
   and releases the merge. Job names
   hold no `${{ }}`: GitHub leaves a
   skipped job's name raw, and appends
-  matrix values itself.
+  matrix values itself. The `pass` job
+  uses that on purpose: its name comes
+  from its matrix, which a skipped job
+  doesn't get, so on a PR from this repo
+  it leaves no second `Snapshots` beside
+  the status (a name without the matrix
+  showed as a skipped `Snapshots`).
   `precision: 0.9999` lets only 0.01% of
   pixels differ (~130 on a phone image):
   runners now and then draw up to ~36 a

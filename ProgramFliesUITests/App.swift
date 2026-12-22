@@ -1,3 +1,4 @@
+import ScreenTests
 import XCTest
 
 /// The app under test.
@@ -22,6 +23,9 @@ extension XCUIApplication {
     app.launchArguments = ["-uiTesting"]
       + fixedRegion + arguments
     app.launchEnvironment["TZ"] = "UTC"
+    // This launch replaces the app `show`
+    // jumps within.
+    ScreenJumping.forget()
     app.launch()
     return app
   }
@@ -38,6 +42,22 @@ extension XCUIApplication {
       "-showScreen", screen.rawValue,
     ]
     return start(arguments: show + arguments)
+  }
+
+  /// Shows `screen` as a launch on it
+  /// would: by a jump in the app an earlier
+  /// `show` launched, or with a new launch
+  /// (see `ScreenJumping`).
+  @MainActor
+  static func show(
+    _ screen: ScreenID
+  ) -> XCUIApplication {
+    ScreenJumping.show(screen.rawValue) {
+      start(
+        screen: screen,
+        arguments: ScreenJumping.arguments
+      )
+    }
   }
 
   /// A static text, by label or identifier.

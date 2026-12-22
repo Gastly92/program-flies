@@ -1,6 +1,51 @@
+import ScreenJumps
 import SwiftUI
 
+/// Shows the game (`Station`): where the
+/// app starts, and each screen state UI
+/// and snapshot tests open directly.
 struct ScreenHost: View {
+  @State private var screen: ScreenID
+  @State private var station: Station
+  /// For UI tests: hidden buttons, one a
+  /// screen, that show it afresh without
+  /// relaunching the app (`screenJumps`).
+  let jumpable: Bool
+
+  init(
+    station: Station,
+    screen: ScreenID,
+    jumpable: Bool
+  ) {
+    _station = State(initialValue: station)
+    _screen = State(initialValue: screen)
+    self.jumpable = jumpable
+  }
+
+  var body: some View {
+    Game(station: station).screenJumps(
+      jumpable,
+      screen: shown
+    ) {
+      station = AppLaunch.reset(for: $0)
+    }
+  }
+
+  /// The screen the jumps show. Spelled
+  /// out, as Periphery counts a property
+  /// used only as `$screen` as unused.
+  private var shown: Binding<ScreenID> {
+    Binding {
+      screen
+    } set: {
+      screen = $0
+    }
+  }
+}
+
+/// The desktop, its window and the
+/// taskbar, as `station` has them.
+private struct Game: View {
   @ObservedObject var station: Station
   @Environment(\.accessibilityReduceMotion)
   private var reduced
