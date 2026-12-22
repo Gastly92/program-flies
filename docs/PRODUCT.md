@@ -121,6 +121,12 @@ Possible later additions, in no fixed order:
   VoiceOver.
 - A level built around the Recycle Bin,
   which is installed and empty.
+- More programs to install, one a level
+  where it fits: Notepad, once editing
+  or saving a file matters (text files
+  already open read-only); Date/Time
+  from the taskbar's clock; Find;
+  copying a file out of History.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion

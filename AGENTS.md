@@ -22,7 +22,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-prototype ends at the 002 archive.
+prototype ends at 004, a temporary end.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).

@@ -239,12 +239,42 @@ Left out on purpose:
 
 ## Next
 
-Offer TestFlight after merge and upload
-only when authorized. Then playtest
-0.4.0 on iPhone: whether a fresh
-tester connects the full disk to the
-temporary file, and finds Delete.
-Decide 004 after that.
+Version 0.4.1 is on TestFlight as build
+12. Playtest it on iPhone: whether a
+fresh tester connects the full disk to
+the temporary file, and finds Delete.
+Nothing in 0.4.0 or 0.4.1 has been
+checked on a physical iPhone yet.
+
+Offer TestFlight after each merge and
+upload only when authorized.
+
+Open after 0.4.1:
+
+- Build 12 has no git tag. The upload
+  succeeded (run 50918545513), then
+  `Tag the build` was refused: the
+  commit changes workflow files and the
+  job's token has no `workflows`
+  permission. `v0.4.1-build12` belongs
+  on `83240b8`. Every upload after a
+  workflow change fails the same way,
+  after uploading, until the template
+  builds the fix in its
+  `docs/CI-IMPROVEMENTS.md` (“The tag
+  after an upload”). Until then, read a
+  red TestFlight run's log for “Upload
+  succeeded” before running it again: a
+  re-run reuses the build number, which
+  App Store Connect refuses.
+- Start over is a plain tap on the
+  level's badge. Undecided: leave it,
+  hide it behind a hold, or move it
+  into the fly's menu.
+- 004 is not designed. The Recycle Bin
+  is installed and empty for it. Ideas
+  wait in `docs/ideas/`; `disk-full.md`
+  there is mostly what 003 became.
 
 ## Still pending — blind playtest
 
