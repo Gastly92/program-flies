@@ -1,3 +1,4 @@
+import Posters
 @testable import ProgramFlies
 import SwiftUI
 import XCTest
@@ -51,6 +52,33 @@ final class AppStoreTests: XCTestCase {
         ),
       ],
       colors: Self.colors
+    )
+  }
+
+  /// A poster that couldn't be drawn fails
+  /// the test, and what stands in for it
+  /// is never kept as the image.
+  func testUndrawnPosterFails() throws {
+    let png = FileManager.default
+      .temporaryDirectory
+      .appending(path: "undrawn.png")
+    let size = try XCTUnwrap(
+      PosterSize.all.first
+    )
+    try XCTExpectFailure("No poster") {
+      let image = AppStoreShots.drawn(nil)
+      try XCTUnwrap(image.pngData())
+        .write(to: png)
+      try AppStoreShots.verify(
+        "undrawn",
+        at: png,
+        size: size
+      )
+    }
+    XCTAssertFalse(
+      FileManager.default.fileExists(
+        atPath: png.path
+      )
     )
   }
 }
