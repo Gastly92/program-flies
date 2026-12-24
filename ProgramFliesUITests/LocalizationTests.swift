@@ -39,7 +39,8 @@ final class LocalizationTests: XCTestCase {
         "SETUP.EXE", "TASKBAR.EXE",
         "SOLUTION.TXT", "FLY.EXE",
         "FLY.JAR", "~SWARM.TMP",
-        "RECYCLE.EXE", "zzZzzzZZzzzzZzz",
+        "RECYCLE.EXE", "NOTEPAD.EXE",
+        "zzZzzzZZzzzzZzz",
         "Program Files", "C:",
       ]
     ).run(screens, launch: launch)

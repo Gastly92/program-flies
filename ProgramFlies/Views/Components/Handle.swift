@@ -72,6 +72,25 @@ extension Station {
       ? Text("\(name) (read-only)")
       : Text(verbatim: name)
   }
+
+  /// The title of a file's window. Once
+  /// Notepad is installed, text files
+  /// open in it.
+  func title(_ item: ScreenID) -> Text {
+    guard literate, item.prose,
+      let file = volume.name(of: item)
+    else {
+      return name(item)
+    }
+    return Text("\(file) - Notepad")
+  }
+
+  /// The picture for `item`. The Recycle
+  /// Bin shows when it holds something.
+  func symbol(_ item: ScreenID) -> String {
+    item == .trash && volume.binned
+      ? "Stuffed" : item.symbol
+  }
 }
 
 extension ScreenID {
@@ -80,10 +99,12 @@ extension ScreenID {
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .solution,
       .outcome, .junk, .finale, .hint,
-      .midnight, .result:
+      .midnight, .result, .tidy, .sunrise,
+      .jotting, .verdict:
       "Memo"
     case .setup, .package, .upgrade,
-      .relic, .bin, .husk, .crate:
+      .relic, .bin, .husk, .crate, .pad,
+      .shell, .casing:
       "Setup"
     case .trash:
       "Bin"

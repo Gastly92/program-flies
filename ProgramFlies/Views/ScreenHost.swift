@@ -140,28 +140,34 @@ private struct Game: View {
     switch station.page {
     case .desktop, .second, .third, .start,
       .pest, .swarm, .scatter, .sweep,
-      .fourth:
+      .fourth, .flurry, .fifth:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
-      .binning, .binned:
+      .binning, .binned, .pad, .typing,
+      .typed:
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
-      .jar, .stacks, .vault, .mirror:
+      .jar, .stacks, .vault, .mirror,
+      .depot, .cellar, .twin:
       ExplorerView(station: station)
+    case .trash, .emptied:
+      BinView(station: station)
     case .menu:
       MenuView(station: station)
     case .rename, .facts, .drive:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
-      .settled, .confirm, .reset:
+      .settled, .confirm, .reset, .lost,
+      .penned:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,
       .relic, .solution, .outcome, .junk,
-      .finale, .trash, .hint, .midnight,
-      .husk, .crate, .result:
+      .finale, .hint, .midnight, .husk,
+      .crate, .result, .tidy, .sunrise,
+      .jotting, .shell, .casing, .verdict:
       DocumentView(station: station)
     }
   }

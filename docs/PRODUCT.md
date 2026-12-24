@@ -119,14 +119,13 @@ Possible later additions, in no fixed order:
   as “Access denied” for a read-only
   file. Offer the same actions to
   VoiceOver.
-- A level built around the Recycle Bin,
-  which is installed and empty.
+- A level that teaches Empty: with the
+  Recycle Bin installed, a delete frees
+  no room until the bin is emptied.
 - More programs to install, one a level
-  where it fits: Notepad, once editing
-  or saving a file matters (text files
-  already open read-only); Date/Time
-  from the taskbar's clock; Find;
-  copying a file out of History.
+  where it fits: Date/Time from the
+  taskbar's clock; Find; copying a file
+  out of History.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -248,6 +247,44 @@ Deleting the file is the solve, and
 the first delete that works. Nothing
 catches it: the Recycle Bin arrives
 only afterwards, on 004.
+
+## The tidy flies
+
+004 installs Notepad, but its installer
+is not in the programs folder. The
+README says the flies have started
+cleaning up, badly. The Recycle Bin on
+the desktop looks full: `NOTEPAD.EXE`
+is inside, with where it came from.
+What stops Setup is that Setup is
+gone, so no error opens the level. A
+program in the bin cannot run and says
+so in character. Restore, on the bin's
+toolbar, puts it back and the bin
+empties. Then it installs as usual.
+
+Restore is the bin's first verb. Empty
+waits for a level of its own. Nothing
+else can be thrown away yet.
+
+## Notepad
+
+Before Notepad, text files open in a
+plain read-only viewer with no
+program's name. From 005, they open in
+Notepad: the title reads
+`README.TXT - Notepad`. Where a file is
+not read-only, the text is a field and
+the toolbar has Save, greyed out until
+something changes. Closing without Save
+keeps the old text. History stays
+read-only. No File or Edit menu: 0.3.5
+dropped the File menu as unclear, and
+toolbars have worked since.
+
+On 005 only the desktop's README can
+change. A later level can make the fix
+an edit to a settings file.
 
 ## The temporary end
 

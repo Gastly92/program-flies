@@ -49,11 +49,6 @@ extension InstallTests {
     XCTAssertEqual(
       trash.label, "Recycle Bin"
     )
-    trash.tap()
-    let empty = app.text(
-      "The Recycle Bin is empty."
-    )
-    XCTAssertTrue(empty.appears())
   }
 
   /// The level's badge starts over.

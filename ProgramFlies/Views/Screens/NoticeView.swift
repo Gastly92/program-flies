@@ -38,6 +38,8 @@ struct NoticeView: View {
       "File Explorer"
     case .reset:
       "Program Flies"
+    case .lost:
+      "Recycle Bin"
     default:
       "Setup"
     }
@@ -66,6 +68,11 @@ struct NoticeView: View {
         The Recycle Bin is already \
         installed.
         """)
+    case .lost:
+      Text("Cannot open \(Volume.pad).")
+      Text("It is in the Recycle Bin.")
+    case .penned:
+      Text("Notepad is already installed.")
     case .confirm:
       Text("Delete \(Volume.junk)?")
       Text("""

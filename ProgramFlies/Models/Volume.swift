@@ -28,6 +28,10 @@ struct Volume {
   static let buzz = "zzZzzzZZzzzzZzz"
   /// The Recycle Bin's installer.
   static let bin = "RECYCLE.EXE"
+  /// Notepad's installer.
+  static let pad = "NOTEPAD.EXE"
+  /// How much text Notepad saves.
+  static let page = 500
   private static let states = [
     Self(level: 2),
     Self(level: 1),
@@ -40,6 +44,16 @@ struct Volume {
       cleared: true
     ),
     Self(level: 4, folder: renamed),
+    Self(
+      level: 4,
+      folder: renamed,
+      restored: true
+    ),
+    Self(
+      level: 5,
+      folder: renamed,
+      restored: true
+    ),
   ]
 
   var level: Int
@@ -52,6 +66,13 @@ struct Volume {
   /// Whether the player has deleted the
   /// flies' temporary file.
   var cleared: Bool
+  /// Whether the player has restored
+  /// Notepad's installer from the
+  /// Recycle Bin.
+  var restored: Bool
+  /// What Notepad saved in the README,
+  /// once it has saved anything.
+  var readme: String?
 
   /// Whether a fly sits on the desktop.
   /// It turns up with 002.
@@ -63,6 +84,23 @@ struct Volume {
   /// sits in C:\. They leave it on 003.
   var cluttered: Bool {
     level == 3 && !cleared
+  }
+
+  /// Whether Notepad's installer lies
+  /// in the Recycle Bin. The flies throw
+  /// it away on 004.
+  var binned: Bool {
+    level == 4 && !restored
+  }
+
+  /// The README's text on the last
+  /// desktop, as Notepad shows it.
+  var words: String {
+    readme ?? String(localized: """
+      This is as far as the computer \
+      goes for now. More levels are \
+      being installed.
+      """)
   }
 
   /// Whether the folder now has the name
@@ -80,8 +118,10 @@ struct Volume {
       .second
     case 3:
       .third
-    default:
+    case 4:
       .fourth
+    default:
+      .fifth
     }
   }
 
@@ -94,8 +134,10 @@ struct Volume {
       String(localized: "Level 002")
     case 3:
       String(localized: "Level 003")
-    default:
+    case 4:
       String(localized: "Level 004")
+    default:
+      String(localized: "Level 005")
     }
   }
 
@@ -107,6 +149,8 @@ struct Volume {
       [.memo, .root]
     case 3:
       [.closing, .root]
+    case 4:
+      [.tidy, .root, .trash]
     default:
       [.finale, .root, .trash]
     }
@@ -116,12 +160,14 @@ struct Volume {
     level: Int,
     folder: String = Self.original,
     jarred: Bool = false,
-    cleared: Bool = false
+    cleared: Bool = false,
+    restored: Bool = false
   ) {
     self.level = level
     self.folder = folder
     self.jarred = jarred
     self.cleared = cleared
+    self.restored = restored
   }
 
   /// The earliest state of the game that
@@ -173,11 +219,20 @@ struct Volume {
     case .present, .annals, .dusk, .copy,
       .replica, .relic, .outcome:
       level > 2
-    case .sweep, .fourth, .finale, .trash,
-      .settled, .stacks, .vault, .hint,
+    case .trash, .settled, .vault, .hint,
       .midnight, .mirror, .husk, .crate,
       .result:
       level > 3
+    case .sweep, .fourth, .tidy, .stacks:
+      level == 4
+    case .lost:
+      binned
+    case .pad, .typing, .typed, .emptied:
+      level == 4 && restored
+    case .flurry, .fifth, .finale, .penned,
+      .depot, .cellar, .sunrise, .jotting,
+      .twin, .shell, .casing, .verdict:
+      level > 4
     }
   }
 
@@ -185,7 +240,8 @@ struct Volume {
   /// taskbar installer only runs from a
   /// folder with the right name, and the
   /// Recycle Bin's only with room on the
-  /// disk. Neither installs twice.
+  /// disk. Notepad's cannot run from the
+  /// Recycle Bin. None installs twice.
   func route(_ target: ScreenID)
     -> ScreenID {
     switch target {
@@ -197,6 +253,10 @@ struct Volume {
       .settled
     case .bin:
       cluttered ? .full : .bin
+    case .pad where level > 4:
+      .penned
+    case .pad:
+      binned ? .lost : .pad
     default:
       target
     }
@@ -207,7 +267,7 @@ extension ScreenID {
   /// A finished level's folder.
   var sealed: Bool {
     self == .archive || self == .annals
-      || self == .vault
+      || self == .vault || self == .cellar
   }
 
   /// Documents and folders open with one
@@ -215,7 +275,8 @@ extension ScreenID {
   var taps: Int {
     switch self {
     case .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate:
+      .relic, .bin, .husk, .crate, .pad,
+      .shell, .casing:
       2
     default:
       1
@@ -233,7 +294,7 @@ extension ScreenID {
   /// An installer's last page.
   var installed: Bool {
     self == .ready || self == .fitted
-      || self == .binned
+      || self == .binned || self == .typed
   }
 
   /// The page an animation ends on.
@@ -247,6 +308,10 @@ extension ScreenID {
       .binned
     case .sweep:
       .fourth
+    case .typing:
+      .typed
+    case .flurry:
+      .fifth
     case .swarm:
       .second
     case .scatter:

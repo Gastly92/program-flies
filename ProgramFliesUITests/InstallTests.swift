@@ -13,6 +13,8 @@ final class InstallTests: XCTestCase {
     rename(app)
     arrive(app)
     clear(app)
+    recover(app)
+    write(app)
     restart(app)
   }
 

@@ -15,6 +15,7 @@ struct PropertiesView: View {
   var body: some View {
     let item = station.item
     let disk = station.volume
+    let icon = station.symbol(item)
     let size = disk.size(of: item)
     let share = disk.share(of: item)
     let free = disk.free
@@ -25,7 +26,7 @@ struct PropertiesView: View {
       station: station
     ) {
       HStack {
-        Sprite(asset: item.symbol, size: 30)
+        Sprite(asset: icon, size: 30)
         if station.locked {
           station.name(item)
         } else {

@@ -21,6 +21,10 @@ extension Volume {
     .upgrade: 368_640, .relic: 368_640,
     .husk: 368_640,
     .bin: 245_760, .crate: 245_760,
+    .casing: 245_760, .shell: 368_640,
+    .pad: 184_320, .sunrise: 921_654,
+    .verdict: 148, .tidy: 66,
+    .jotting: 66,
     .solution: 148, .outcome: 148,
     .result: 148,
     .memo: 64, .copy: 64,
@@ -74,18 +78,32 @@ extension Volume {
 }
 
 extension ScreenID {
+  /// A text file. Notepad opens these
+  /// once it is installed.
+  var prose: Bool {
+    switch self {
+    case .note, .memo, .closing, .original,
+      .copy, .solution, .outcome, .finale,
+      .hint, .result, .tidy, .jotting,
+      .verdict:
+      true
+    default:
+      false
+    }
+  }
+
   /// The kind of file, as Properties
   /// names it.
   var kind: String {
     switch self {
-    case .note, .memo, .closing, .original,
-      .copy, .solution, .outcome, .finale,
-      .hint, .result:
+    case _ where prose:
       String(localized: "Text Document")
-    case .picture, .dusk, .midnight:
+    case .picture, .dusk, .midnight,
+      .sunrise:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
-      .relic, .pest, .bin, .husk, .crate:
+      .relic, .pest, .bin, .husk, .crate,
+      .pad, .shell, .casing:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

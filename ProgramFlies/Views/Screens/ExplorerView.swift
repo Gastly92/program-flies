@@ -27,7 +27,10 @@ struct ExplorerView: View {
         .background(.white)
       }
       .testID("path")
-      entries
+      Rows(
+        items: disk.children(of: folder),
+        station: station
+      )
     }
   }
 
@@ -66,36 +69,5 @@ struct ExplorerView: View {
     return station.inspect(
       top ? .drive : folder
     )
-  }
-
-  private var entries: some View {
-    let items = station.volume.children(
-      of: station.page
-    )
-    return VStack(alignment: .leading) {
-      ForEach(items, id: \.self) { item in
-        Handle(
-          item: item,
-          station: station,
-          spot: .leading,
-          size: 30
-        ) {
-          HStack {
-            Sprite(
-              asset: item.symbol, size: 30
-            )
-            station.name(item)
-              .multilineTextAlignment(
-                .leading
-              )
-          }
-          .frame(minHeight: 44)
-          .fullWidth(.leading)
-        }
-      }
-    }
-    .padding(8)
-    .fullWidth(.leading)
-    .background(.white)
   }
 }

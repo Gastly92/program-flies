@@ -22,6 +22,13 @@ extension Volume {
       .midnight, .hint, .mirror, .result,
     ],
     .mirror: [.husk, .crate],
+    .depot: [
+      .archive, .annals, .vault, .cellar,
+    ],
+    .cellar: [
+      .sunrise, .jotting, .twin, .verdict,
+    ],
+    .twin: [.shell, .casing],
   ]
 
   private static let parents: [
@@ -29,9 +36,11 @@ extension Volume {
   ] = [
     .programs: .root, .history: .root,
     .shelf: .root, .stacks: .root,
+    .depot: .root,
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
+    .penned: .programs, .lost: .trash,
     .original: .archive, .package: .archive,
     .picture: .archive, .solution: .archive,
     .dusk: .annals, .copy: .annals,
@@ -40,6 +49,9 @@ extension Volume {
     .midnight: .vault, .hint: .vault,
     .mirror: .vault, .result: .vault,
     .husk: .mirror, .crate: .mirror,
+    .sunrise: .cellar, .jotting: .cellar,
+    .twin: .cellar, .verdict: .cellar,
+    .shell: .twin, .casing: .twin,
   ]
 
   private static let names: [
@@ -47,10 +59,18 @@ extension Volume {
   ] = [
     .jar: jar, .junk: junk,
     .replica: original, .mirror: renamed,
+    .twin: renamed,
     .history: "History", .shelf: "History",
-    .stacks: "History",
+    .stacks: "History", .depot: "History",
     .archive: "001", .annals: "002",
-    .vault: "003", .drive: "C:",
+    .vault: "003", .cellar: "004",
+    .drive: "C:",
+    .tidy: "README.TXT",
+    .jotting: "README.TXT",
+    .sunrise: "WALLPAPER.BMP",
+    .shell: "TASKBAR.EXE",
+    .pad: pad, .casing: bin,
+    .verdict: "SOLUTION.TXT",
     .note: "README.TXT", .memo: "README.TXT",
     .closing: "README.TXT",
     .finale: "README.TXT",
@@ -87,11 +107,27 @@ extension Volume {
       }
       return items
     case .programs:
-      return level > 2
-        ? [.upgrade, .bin] : [.upgrade]
+      return programs
+    case .trash:
+      return binned ? [.pad] : []
     default:
       return Self.shelves[page] ?? []
     }
+  }
+
+  /// The installers in the programs
+  /// folder: one more each level. On 004
+  /// Notepad's is missing until it comes
+  /// back out of the Recycle Bin.
+  private var programs: [ScreenID] {
+    var items: [ScreenID] = [.upgrade]
+    if level > 2 {
+      items.append(.bin)
+    }
+    if level > 3, !binned {
+      items.append(.pad)
+    }
+    return items
   }
 
   /// C:\History. It gains a folder, and
@@ -102,8 +138,10 @@ extension Volume {
       .history
     case 3:
       .shelf
-    default:
+    case 4:
       .stacks
+    default:
+      .depot
     }
   }
 
@@ -113,7 +151,8 @@ extension Volume {
   func parent(of page: ScreenID)
     -> ScreenID? {
     switch page {
-    case .archive, .annals, .vault:
+    case .archive, .annals, .vault,
+      .cellar:
       shelf
     default:
       Self.parents[page]
@@ -127,7 +166,8 @@ extension Volume {
       return "C:\\" + folder
     case .jar:
       return "C:\\" + Self.jar
-    case .history, .shelf, .stacks:
+    case .history, .shelf, .stacks,
+      .depot:
       return past
     case .archive:
       return past + "\\001"
@@ -139,6 +179,10 @@ extension Volume {
       return past + "\\002\\" + Self.original
     case .mirror:
       return past + "\\003\\" + Self.renamed
+    case .cellar:
+      return past + "\\004"
+    case .twin:
+      return past + "\\004\\" + Self.renamed
     default:
       return "C:\\"
     }

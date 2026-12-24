@@ -40,6 +40,14 @@ struct WizardView: View {
         what you throw away.
         """)
       install(.binning)
+    case .pad:
+      Text("Notepad Setup")
+        .font(.title2.bold())
+      Text("""
+        Install Notepad to change what \
+        text files say.
+        """)
+      install(.typing)
     case .installing:
       Text("Installing File Explorer…")
       meter
@@ -52,14 +60,21 @@ struct WizardView: View {
       Text("Installing the Recycle Bin…")
       meter
       cancel
+    case .typing:
+      Text("Installing Notepad…")
+      meter
+      cancel
     case .ready:
       Text("File Explorer is ready.")
       finish
     case .fitted:
       Text("The taskbar is ready.")
       finish
-    default:
+    case .binned:
       Text("The Recycle Bin is ready.")
+      finish
+    default:
+      Text("Notepad is ready.")
       finish
     }
   }
