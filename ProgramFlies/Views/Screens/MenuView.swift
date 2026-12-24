@@ -23,7 +23,9 @@ struct MenuView: View {
     VStack(spacing: 0) {
       HStack {
         Sprite(
-          asset: station.item.symbol,
+          asset: station.symbol(
+            station.item
+          ),
           size: 30
         )
         station.name(station.item)

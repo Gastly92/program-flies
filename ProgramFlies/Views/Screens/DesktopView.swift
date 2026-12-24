@@ -63,7 +63,10 @@ struct DesktopView: View {
     _ item: ScreenID
   ) -> some View {
     VStack(spacing: 6) {
-      Sprite(asset: item.symbol, size: 56)
+      Sprite(
+        asset: station.symbol(item),
+        size: 56
+      )
       station.name(item)
         .font(.subheadline.monospaced())
         .multilineTextAlignment(.center)

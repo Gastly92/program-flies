@@ -1,12 +1,14 @@
 import SwiftUI
 
 struct DocumentView: View {
-  let station: Station
+  /// Observed: typing in Notepad changes
+  /// no page.
+  @ObservedObject var station: Station
 
   var body: some View {
     let page = station.page
     Panel(
-      title: station.name(page),
+      title: station.title(page),
       station: station
     ) {
       if let parent = station.volume.parent(
@@ -19,8 +21,41 @@ struct DocumentView: View {
           }
         }
       }
-      contents
+      if station.editing {
+        notepad
+      } else {
+        contents
+      }
     }
+  }
+
+  /// Notepad on a file it can change:
+  /// Save, greyed out until something is
+  /// typed or while it is too long, the
+  /// text as a field and its length.
+  @ViewBuilder
+  private var notepad: some View {
+    Tool(
+      name: "Save",
+      off: station.idle,
+      action: station.save
+    )
+    TextField(
+      "Text",
+      text: $station.text,
+      axis: .vertical
+    )
+    .autocorrectionDisabled()
+    .foregroundStyle(Chrome.ink)
+    .tint(Chrome.title)
+    .padding(12)
+    .fullWidth(.leading)
+    .background(.white)
+    .testID("text")
+    Text("""
+      \(station.text.count) of \
+      \(Volume.page) characters
+      """)
   }
 
   /// A file in a folder gets a toolbar.
@@ -61,17 +96,23 @@ struct DocumentView: View {
     case .midnight:
       scene(3)
       Text("Windmills at night")
-    case .trash:
-      Sprite(asset: "Bin", size: 54)
-      Text("The Recycle Bin is empty.")
-    case .husk:
+    case .sunrise:
+      scene(4)
+      Text("Windmills at dawn")
+    case .husk, .relic, .shell:
       Sprite(asset: "Setup", size: 54)
       Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
-    case .crate:
+    case .crate, .casing:
       Sprite(asset: "Setup", size: 54)
       Text("Recycle Bin installer")
       Text("Read-only copy. Cannot run.")
+    case .verdict:
+      Text("""
+        \(Volume.pad) was in the Recycle \
+        Bin. Restored it and finished \
+        installing Notepad.
+        """)
     case .result:
       Text("""
         The disk was full. Deleted \
@@ -81,10 +122,6 @@ struct DocumentView: View {
     case .package:
       Sprite(asset: "Setup", size: 54)
       Text("File Explorer installer")
-      Text("Read-only copy. Cannot run.")
-    case .relic:
-      Sprite(asset: "Setup", size: 54)
-      Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
     case .solution:
       Text("""
@@ -122,11 +159,10 @@ struct DocumentView: View {
         """)
     case .junk:
       Text(verbatim: Volume.buzz)
-    case .finale:
+    case .tidy, .jotting:
       Text("""
-        This is as far as the computer \
-        goes for now. More levels are \
-        being installed.
+        The flies have started cleaning \
+        up. They are not good at it.
         """)
     default:
       Text("""

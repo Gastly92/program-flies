@@ -10,18 +10,22 @@ final class VolumeTests: XCTestCase {
       )
       XCTAssertEqual(disk.route(page), page)
     }
-    let levels = (1...4).map {
+    let levels = (1...5).map {
       Volume(level: $0)
     }
     XCTAssertEqual(
       levels.map(\.home),
-      [.desktop, .second, .third, .fourth]
+      [
+        .desktop, .second, .third, .fourth,
+        .fifth,
+      ]
     )
     XCTAssertEqual(
       levels.map(\.title),
       [
         "Level 001", "Level 002",
         "Level 003", "Level 004",
+        "Level 005",
       ]
     )
     XCTAssertEqual(
@@ -29,6 +33,7 @@ final class VolumeTests: XCTestCase {
       [
         [.note, .setup], [.memo, .root],
         [.closing, .root],
+        [.tidy, .root, .trash],
         [.finale, .root, .trash],
       ]
     )
@@ -155,7 +160,8 @@ final class VolumeTests: XCTestCase {
   func testTapsAndSequels() {
     let programs: [ScreenID] = [
       .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate,
+      .relic, .bin, .husk, .crate, .pad,
+      .shell, .casing,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)

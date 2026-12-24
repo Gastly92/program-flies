@@ -13,6 +13,13 @@ struct Ledger {
   /// level number there, which would
   /// read as true.
   static let junk = "desktop.swept.v1"
+  /// Notepad's installer, back out of
+  /// the Recycle Bin.
+  static let restored =
+    "desktop.restored.v1"
+  static let notepad = "desktop.notepad.v1"
+  /// What Notepad saved in the README.
+  static let readme = "desktop.readme.v1"
 
   let store: UserDefaults?
 
@@ -20,7 +27,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: bin) {
+    if store.bool(forKey: notepad) {
+      level = 5
+    } else if store.bool(forKey: bin) {
       level = 4
     } else if store.bool(forKey: taskbar) {
       level = 3
@@ -32,7 +41,13 @@ struct Ledger {
       folder: store.string(forKey: label)
         ?? Volume.original,
       jarred: store.bool(forKey: jar),
-      cleared: store.bool(forKey: junk)
+      cleared: store.bool(forKey: junk),
+      restored: store.bool(
+        forKey: restored
+      )
+    )
+    disk.readme = store.string(
+      forKey: readme
     )
     disk.fly = store.string(forKey: pest)
       ?? Volume.pest
@@ -44,7 +59,8 @@ struct Ledger {
     let keys = [
       Self.receipt, Self.taskbar, Self.bin,
       Self.label, Self.pest, Self.jar,
-      Self.junk,
+      Self.junk, Self.restored,
+      Self.notepad, Self.readme,
     ]
     for key in keys {
       store?.removeObject(forKey: key)

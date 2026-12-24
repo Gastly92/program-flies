@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 004
+## Current build — 001 to 005
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -225,6 +225,43 @@ What 0.4.1 changes:
   for flies deleted before the jar is
   gone.
 
+What 0.5.0 adds, level 004:
+
+- A tap on File Explorer's path opens
+  the same Properties as the toolbar
+  button. A playtester of 0.4.1 tapped
+  the path on 002 to rename the folder.
+- 004 installs Notepad from
+  `NOTEPAD.EXE`. The flies have thrown
+  it into the Recycle Bin, whose icon
+  shows it is full (`Stuffed`,
+  `Volume.binned`). The programs folder
+  lacks it until Restore.
+- The Recycle Bin is a window of its
+  own (`BinView`): Restore, what is
+  inside and its original location.
+  Opening the installer there answers
+  that it is in the Recycle Bin
+  (`ScreenID.lost`). Restore is saved
+  under `desktop.restored.v1`
+  (`Station.restore`), the install
+  under `desktop.notepad.v1`.
+- 004's README is about the flies
+  cleaning up. `C:\History\004` keeps
+  the dawn wallpaper, the README, the
+  programs folder as found and a
+  `SOLUTION.TXT`.
+- 005 is the temporary end, on a snowy
+  wallpaper (`Snow`). Text files open
+  in Notepad there (`Station.title`).
+  The desktop's README is a field with
+  Save (`Station.save`). Up to 500
+  characters are kept under
+  `desktop.readme.v1`. History stays
+  read-only.
+- File rows are shared by File Explorer
+  and the Recycle Bin (`Rows`).
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
@@ -233,9 +270,16 @@ Left out on purpose:
 - File Explorer’s own name is still
   translatable. It is a program’s title,
   not a file name or a typed answer.
-- The Recycle Bin is empty and stays
-  so until 004 is designed. Nothing
-  else can be deleted yet.
+- The Recycle Bin has Restore and no
+  Empty. Delete still answers “Access
+  denied” for everything else, so
+  nothing new can go into the bin. A
+  later level is meant to teach Empty:
+  a delete that no longer frees space
+  until the bin is emptied.
+- Notepad has no menu bar, no Save As
+  and no new files. Only 005's README
+  can change.
 
 ## Next
 
@@ -245,6 +289,12 @@ fresh tester connects the full disk to
 the temporary file, and finds Delete.
 Nothing in 0.4.0 or 0.4.1 has been
 checked on a physical iPhone yet.
+
+Version 0.5.0 is not on TestFlight yet.
+When it is, watch whether a tester
+looks in the Recycle Bin without help,
+and whether typing in Notepad moves
+the window clear of the keyboard.
 
 Offer TestFlight after each merge and
 upload only when authorized.
@@ -271,10 +321,11 @@ Open after 0.4.1:
   level's badge. Undecided: leave it,
   hide it behind a hold, or move it
   into the fly's menu.
-- 004 is not designed. The Recycle Bin
-  is installed and empty for it. Ideas
-  wait in `docs/ideas/`; `disk-full.md`
-  there is mostly what 003 became.
+- 005 is not designed. Notepad is
+  installed for it, so the fix can be
+  an edit to a file. Ideas wait in
+  `docs/ideas/`; `disk-full.md` there
+  is mostly what 003 became.
 
 ## Still pending — blind playtest
 
@@ -308,8 +359,10 @@ out of their briefing.
   (the folder’s name, saved on Rename)
   and `desktop.taskbar.v1` (saved on
   Finish, before the animation),
-  `desktop.swept.v1` and
-  `desktop.bin.v1`.
+  `desktop.swept.v1`, `desktop.bin.v1`,
+  `desktop.restored.v1`,
+  `desktop.notepad.v1` and
+  `desktop.readme.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

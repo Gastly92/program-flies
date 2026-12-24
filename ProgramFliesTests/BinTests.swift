@@ -180,7 +180,7 @@ final class BinTests: XCTestCase {
     last.open(.trash)
     XCTAssertEqual(last.page, .trash)
     XCTAssertEqual(
-      last.volume.size(of: .trash), 0
+      last.volume.size(of: .trash), 184_320
     )
   }
 

@@ -13,6 +13,8 @@ final class InstallTests: XCTestCase {
     rename(app)
     arrive(app)
     clear(app)
+    recover(app)
+    write(app)
     restart(app)
   }
 
@@ -154,7 +156,7 @@ final class InstallTests: XCTestCase {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
-    app.button("properties").tap()
+    app.button("path").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
     slide(app, by: 330)
@@ -201,7 +203,7 @@ final class InstallTests: XCTestCase {
     launch.tap()
     app.button("shelf").tap()
     app.button("annals").tap()
-    let path = app.text("path")
+    let path = app.button("path")
     fly.tap()
     XCTAssertTrue(launch.appears())
     fly.tap()

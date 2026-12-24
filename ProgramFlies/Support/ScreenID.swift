@@ -44,13 +44,23 @@ enum ScreenID: String, CaseIterable,
   // full disk and the Recycle Bin.
   case junk, confirm, drive, full
   case bin, binning, binned, sweep
-  // Level 004.
-  case fourth, finale, trash, settled
+  // Level 004: the Recycle Bin holds
+  // Notepad's installer until Restore.
+  case fourth, tidy, trash, settled
+  case lost, emptied
+  case pad, typing, typed, flurry
   // C:\History once it holds 003 too.
   case stacks
   // C:\History\003.
   case vault, midnight, hint, mirror
   case husk, crate, result
+  // Level 005: Notepad edits the README.
+  case fifth, finale, penned
+  // C:\History once it holds 004 too.
+  case depot
+  // C:\History\004.
+  case cellar, sunrise, jotting, twin
+  case shell, casing, verdict
   // Start over, from the level's badge.
   case reset
 }

@@ -22,6 +22,8 @@ final class Station: ObservableObject {
   @Published var slot = Slot()
   /// The name being typed in Properties.
   @Published var draft = Volume.original
+  /// The text being typed in Notepad.
+  @Published var text = ""
   private(set) var volume: Volume
   /// The file or folder the menu is for.
   private(set) var item = ScreenID.programs
@@ -61,9 +63,12 @@ final class Station: ObservableObject {
     case .confirm:
       page = .confirm
       item = .junk
+    case .emptied:
+      page = .trash
     default:
       page = preview
     }
+    text = volume.words
     started = preview == .start
     step = 12
   }
@@ -87,6 +92,7 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
+    text = volume.words
     page = next
   }
 
@@ -275,6 +281,9 @@ final class Station: ObservableObject {
     case .binned:
       key = Ledger.bin
       next = .sweep
+    case .typed:
+      key = Ledger.notepad
+      next = .flurry
     default:
       return
     }
@@ -311,5 +320,35 @@ final class Station: ObservableObject {
       AccessibilityNotification
         .Announcement(volume.title).post()
     }
+  }
+}
+
+/// The Recycle Bin and Notepad. Here, as
+/// only this file may change the save.
+extension Station {
+  /// Restore, in the Recycle Bin: what
+  /// the flies threw away goes back
+  /// where it was. Saved at once.
+  func restore() {
+    guard page == .trash, volume.binned
+    else {
+      return
+    }
+    ledger.keep(true, Ledger.restored)
+    volume.restored = true
+    open(.trash)
+  }
+
+  /// Save, in Notepad. The text is kept
+  /// at once and whole: more than a page
+  /// of it is not saved at all.
+  func save() {
+    guard editing, !over else {
+      return
+    }
+    let words = text
+    ledger.keep(words, Ledger.readme)
+    volume.readme = words
+    text = words
   }
 }

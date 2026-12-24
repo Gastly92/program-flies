@@ -1,0 +1,35 @@
+import Foundation
+
+/// Notepad, once it is installed.
+extension Station {
+  /// Whether Notepad is installed: text
+  /// files then open in it.
+  var literate: Bool {
+    volume.level > 4
+  }
+
+  /// Whether Notepad can change the
+  /// open file. Only the README on the
+  /// live desktop is not read-only.
+  var editing: Bool {
+    page == .finale
+  }
+
+  /// Whether Notepad has nothing new to
+  /// save.
+  var saved: Bool {
+    text == volume.words
+  }
+
+  /// Whether the text is longer than
+  /// Notepad saves. Save then waits, so
+  /// nothing typed is cut off unseen.
+  var over: Bool {
+    text.count > Volume.page
+  }
+
+  /// Whether Save is greyed out.
+  var idle: Bool {
+    saved || over
+  }
+}

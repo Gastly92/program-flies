@@ -15,17 +15,25 @@ struct ExplorerView: View {
         HStack { tools }
         VStack(alignment: .leading) { tools }
       }
-      HStack {
-        Sprite(
-          asset: folder.symbol, size: 30
-        )
-        Text(verbatim: path)
-          .testID("path")
+      Button(action: inspect) {
+        HStack {
+          Sprite(
+            asset: folder.symbol, size: 30
+          )
+          // Named too: the text inside
+          // is checked on its own.
+          Text(verbatim: path)
+            .testID("path")
+        }
+        .padding(8)
+        .fullWidth(.leading)
+        .background(.white)
       }
-      .padding(8)
-      .fullWidth(.leading)
-      .background(.white)
-      entries
+      .testID("path")
+      Rows(
+        items: disk.children(of: folder),
+        station: station
+      )
     }
   }
 
@@ -47,41 +55,22 @@ struct ExplorerView: View {
     Tool(
       name: "Properties",
       off: false,
-      action: station.inspect(
-        above == nil ? .drive : folder
-      )
+      action: inspect
     )
     .testID("properties")
   }
 
-  private var entries: some View {
-    let items = station.volume.children(
-      of: station.page
+  /// Properties for the open folder, or
+  /// for the disk in C:\. A tap on the
+  /// path opens them too: the name shows
+  /// there, so players try it first.
+  private var inspect: () -> Void {
+    let folder = station.page
+    let top = station.volume.parent(
+      of: folder
+    ) == nil
+    return station.inspect(
+      top ? .drive : folder
     )
-    return VStack(alignment: .leading) {
-      ForEach(items, id: \.self) { item in
-        Handle(
-          item: item,
-          station: station,
-          spot: .leading,
-          size: 30
-        ) {
-          HStack {
-            Sprite(
-              asset: item.symbol, size: 30
-            )
-            station.name(item)
-              .multilineTextAlignment(
-                .leading
-              )
-          }
-          .frame(minHeight: 44)
-          .fullWidth(.leading)
-        }
-      }
-    }
-    .padding(8)
-    .fullWidth(.leading)
-    .background(.white)
   }
 }
