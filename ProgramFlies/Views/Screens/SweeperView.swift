@@ -1,0 +1,63 @@
+import SwiftUI
+
+/// Fly Sweeper: the flies hiding on the
+/// disk, to be worked out and trapped.
+struct SweeperView: View {
+  /// Observed: playing changes no page.
+  @ObservedObject var station: Station
+
+  var body: some View {
+    let left = station.sweeper.board.left
+    Panel(
+      title: Text("Fly Sweeper"),
+      station: station
+    ) {
+      ViewThatFits(in: .horizontal) {
+        HStack { modes }
+        VStack(alignment: .leading) { modes }
+      }
+      Text("Traps left: \(left)")
+        .testID("left")
+      grid
+      Text(station.sweeper.report)
+        .testID("report")
+      Key(name: "New Game") {
+        station.sweeper.deal()
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var modes: some View {
+    Switch(
+      name: "Look",
+      live: !station.sweeper.trapping
+    ) {
+      station.sweeper.trapping = false
+    }
+    Switch(
+      name: "Trap",
+      live: station.sweeper.trapping
+    ) {
+      station.sweeper.trapping = true
+    }
+  }
+
+  private var grid: some View {
+    let side = Board.side
+    return VStack(spacing: 2) {
+      ForEach(0..<side, id: \.self) { row in
+        HStack(spacing: 2) {
+          ForEach(0..<side, id: \.self) {
+            Square(
+              spot: row * side + $0,
+              station: station
+            )
+          }
+        }
+      }
+    }
+    .padding(2)
+    .background(Chrome.ink)
+  }
+}

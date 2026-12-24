@@ -4,9 +4,6 @@ import XCTest
 /// The menu the taskbar's fly opens.
 @MainActor
 final class TaskbarTests: XCTestCase {
-  /// The taskbar's menu lists what is
-  /// installed, and keeps a draft when
-  /// its program is already open.
   func testPrograms() {
     let lists = (3...5).map {
       Volume(level: $0).programs
@@ -15,22 +12,17 @@ final class TaskbarTests: XCTestCase {
       lists,
       [
         [.root], [.root, .trash],
-        [.root, .trash, .finale],
+        [.root, .trash, .game],
       ]
     )
     let game = Station(preview: .tools)
     XCTAssertEqual(game.page, .fifth)
     XCTAssertTrue(game.started)
-    game.launch(.finale)()
-    XCTAssertEqual(game.page, .finale)
+    game.show(.game)()
+    XCTAssertEqual(game.page, .game)
     XCTAssertFalse(game.started)
-    game.text = "Draft"
     game.toggle()
-    game.launch(.finale)()
-    XCTAssertFalse(game.started)
-    XCTAssertEqual(game.text, "Draft")
-    game.toggle()
-    game.launch(.trash)()
+    game.show(.trash)()
     XCTAssertEqual(game.page, .trash)
     game.toggle()
     game.ask()

@@ -39,7 +39,7 @@ final class LocalizationTests: XCTestCase {
         "SETUP.EXE", "TASKBAR.EXE",
         "SOLUTION.TXT", "FLY.EXE",
         "FLY.JAR", "~SWARM.TMP",
-        "RECYCLE.EXE", "NOTEPAD.EXE",
+        "RECYCLE.EXE", "SWEEPER.EXE",
         "zzZzzzZZzzzzZzz",
         "Program Files", "C:",
       ]

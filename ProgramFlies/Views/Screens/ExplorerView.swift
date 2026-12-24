@@ -30,10 +30,16 @@ struct ExplorerView: View {
         .background(.white)
       }
       .testID("path")
-      Rows(
-        items: disk.children(of: folder),
-        station: station
-      )
+      let items = disk.children(of: folder)
+      if !items.isEmpty {
+        Rows(items: items, station: station)
+      }
+      if folder == .jar, disk.caught > 0 {
+        Text("""
+          Caught in Fly Sweeper: \
+          \(disk.caught)
+          """)
+      }
     }
   }
 

@@ -1,14 +1,12 @@
 import SwiftUI
 
 struct DocumentView: View {
-  /// Observed: typing in Notepad changes
-  /// no page.
-  @ObservedObject var station: Station
+  let station: Station
 
   var body: some View {
     let page = station.page
     Panel(
-      title: station.title(page),
+      title: station.name(page),
       station: station
     ) {
       if let parent = station.volume.parent(
@@ -21,41 +19,8 @@ struct DocumentView: View {
           }
         }
       }
-      if station.editing {
-        notepad
-      } else {
-        contents
-      }
+      contents
     }
-  }
-
-  /// Notepad on a file it can change:
-  /// Save, greyed out until something is
-  /// typed or while it is too long, the
-  /// text as a field and its length.
-  @ViewBuilder
-  private var notepad: some View {
-    Tool(
-      name: "Save",
-      off: station.idle,
-      action: station.save
-    )
-    TextField(
-      "Text",
-      text: $station.text,
-      axis: .vertical
-    )
-    .autocorrectionDisabled()
-    .foregroundStyle(Chrome.ink)
-    .tint(Chrome.title)
-    .padding(12)
-    .fullWidth(.leading)
-    .background(.white)
-    .testID("text")
-    Text("""
-      \(station.text.count) of \
-      \(Volume.page) characters
-      """)
   }
 
   /// A file in a folder gets a toolbar.
@@ -109,9 +74,9 @@ struct DocumentView: View {
       Text("Read-only copy. Cannot run.")
     case .verdict:
       Text("""
-        \(Volume.pad) was in the Recycle \
-        Bin. Restored it and finished \
-        installing Notepad.
+        \(Volume.sweeper) was in the \
+        Recycle Bin. Restored it and \
+        finished installing Fly Sweeper.
         """)
     case .result:
       Text("""
@@ -159,6 +124,12 @@ struct DocumentView: View {
         """)
     case .junk:
       Text(verbatim: Volume.buzz)
+    case .finale:
+      Text("""
+        This is as far as the computer \
+        goes for now. More levels are \
+        being installed.
+        """)
     case .tidy, .jotting:
       Text("""
         The flies have started cleaning \

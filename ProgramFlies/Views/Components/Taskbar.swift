@@ -23,13 +23,11 @@ struct Taskbar: View {
     return VStack(spacing: 0) {
       ForEach(items, id: \.self) { item in
         Button(
-          action: station.launch(item)
+          action: station.show(item)
         ) {
           entry(
             station.symbol(item),
-            item == .finale
-              ? Text("Notepad")
-              : station.name(item)
+            station.name(item)
           )
         }
         .testID("launch-\(item.rawValue)")

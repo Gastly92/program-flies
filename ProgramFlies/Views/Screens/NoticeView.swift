@@ -69,10 +69,12 @@ struct NoticeView: View {
         installed.
         """)
     case .lost:
-      Text("Cannot open \(Volume.pad).")
+      Text("Cannot open \(Volume.sweeper).")
       Text("It is in the Recycle Bin.")
-    case .penned:
-      Text("Notepad is already installed.")
+    case .owned:
+      Text("""
+        Fly Sweeper is already installed.
+        """)
     case .confirm:
       Text("Delete \(Volume.junk)?")
       Text("""

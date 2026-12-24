@@ -1,11 +1,11 @@
 @testable import ProgramFlies
 import XCTest
 
-/// 004 and 005: Notepad's installer in
-/// the Recycle Bin, Restore, and Notepad
-/// changing the README.
+/// 004 and 005: Fly Sweeper's setup in
+/// the Recycle Bin, Restore, and where
+/// the flies it catches go.
 @MainActor
-final class NotepadTests: XCTestCase {
+final class SweeperTests: XCTestCase {
   /// A save that has reached 004.
   private func fourth() throws
     -> UserDefaults {
@@ -45,7 +45,7 @@ final class NotepadTests: XCTestCase {
       [.upgrade, .bin]
     )
     XCTAssertEqual(
-      disk.children(of: .trash), [.pad]
+      disk.children(of: .trash), [.sweeper]
     )
     XCTAssertEqual(
       disk.size(of: .trash), 184_320
@@ -57,11 +57,11 @@ final class NotepadTests: XCTestCase {
     let free = disk.free
     game.restore()
     XCTAssertTrue(game.volume.binned)
-    game.open(.pad)
+    game.open(.sweeper)
     XCTAssertEqual(game.page, .lost)
     game.back()
     XCTAssertEqual(game.page, .trash)
-    game.open(.typing)
+    game.open(.loading)
     XCTAssertEqual(game.page, .trash)
     game.restore()
     XCTAssertEqual(game.page, .trash)
@@ -78,7 +78,7 @@ final class NotepadTests: XCTestCase {
     XCTAssertEqual(next.page, .fourth)
     XCTAssertEqual(
       next.volume.children(of: .programs),
-      [.upgrade, .bin, .pad]
+      [.upgrade, .bin, .sweeper]
     )
     XCTAssertEqual(
       next.volume.size(of: .trash), 0
@@ -95,12 +95,11 @@ final class NotepadTests: XCTestCase {
     )
     let game = Station(store: store)
     game.open(.programs)
-    game.open(.pad)
-    XCTAssertEqual(game.page, .pad)
-    game.open(.typing)
+    game.open(.sweeper)
+    XCTAssertEqual(game.page, .sweeper)
+    game.open(.loading)
     await game.animate(reduced: true)
-    XCTAssertEqual(game.page, .typed)
-    XCTAssertFalse(game.literate)
+    XCTAssertEqual(game.page, .loaded)
     XCTAssertEqual(
       Station(store: store).page, .fourth
     )
@@ -110,59 +109,55 @@ final class NotepadTests: XCTestCase {
     XCTAssertEqual(game.page, .fifth)
     let last = Station(store: store)
     XCTAssertEqual(last.page, .fifth)
-    XCTAssertTrue(last.literate)
     last.open(.programs)
-    last.open(.pad)
-    XCTAssertEqual(last.page, .penned)
+    last.open(.sweeper)
+    XCTAssertEqual(last.page, .owned)
     last.back()
     XCTAssertEqual(last.page, .programs)
   }
 
-  func testSave() throws {
+  func testCatching() throws {
     let store = try fourth()
     store.set(
-      true, forKey: "desktop.notepad.v1"
+      true, forKey: "desktop.sweeper.v1"
     )
-    let game = Station(store: store)
-    let first = game.volume.words
-    XCTAssertTrue(
-      first.hasPrefix("This is as far")
+    let game = Station(store: store, seed: 3)
+    game.open(.game)
+    XCTAssertEqual(game.page, .game)
+    XCTAssertFalse(
+      game.volume.children(of: .root)
+        .contains(.jar)
     )
-    game.save()
-    XCTAssertNil(game.volume.readme)
-    XCTAssertFalse(game.editing)
-    game.open(.finale)
-    XCTAssertTrue(game.editing)
-    XCTAssertEqual(game.text, first)
-    XCTAssertTrue(game.saved)
-    let page = String(
-      repeating: "z", count: 500
-    )
-    game.text = page + "!"
-    XCTAssertTrue(game.over)
-    XCTAssertTrue(game.idle)
-    game.save()
-    XCTAssertEqual(game.text, page + "!")
-    XCTAssertNil(game.volume.readme)
-    XCTAssertNil(
-      Station(store: store).volume.readme
-    )
-    game.text = page
-    XCTAssertFalse(game.idle)
-    game.save()
-    XCTAssertTrue(game.saved)
-    XCTAssertEqual(game.text, page)
-    game.text = "Gone"
-    game.close()
-    game.open(.finale)
-    XCTAssertEqual(game.text, page)
+    game.sweeper.trapping = true
+    for _ in 1...2 {
+      let flies = game.sweeper.board.flies
+      for spot in flies {
+        game.probe(spot)()
+      }
+      XCTAssertTrue(game.sweeper.board.won)
+      game.probe(0)()
+      game.sweeper.deal()
+      game.sweeper.trapping = true
+    }
     let next = Station(store: store)
-    XCTAssertEqual(next.volume.readme, page)
+    XCTAssertEqual(next.volume.caught, 12)
+    let disk = next.volume
+    XCTAssertTrue(
+      disk.children(of: .root)
+        .contains(.jar)
+    )
+    XCTAssertTrue(
+      disk.children(of: .jar).isEmpty
+    )
+    XCTAssertEqual(
+      disk.size(of: .jar),
+      12 * disk.size(of: .pest)
+    )
     next.ask()
     next.restart()
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
-    XCTAssertNil(new.volume.readme)
+    XCTAssertEqual(new.volume.caught, 0)
   }
 
   func testHistory() {
@@ -214,12 +209,12 @@ final class NotepadTests: XCTestCase {
   func testFacts() {
     XCTAssertTrue(ScreenID.cellar.sealed)
     XCTAssertEqual(
-      Volume(level: 4).name(of: .pad),
-      "NOTEPAD.EXE"
+      Volume(level: 4).name(of: .sweeper),
+      "SWEEPER.EXE"
     )
     let kinds = [
       ScreenID.sunrise, .verdict, .shell,
-      .pad,
+      .sweeper,
     ]
     XCTAssertEqual(
       kinds.map(\.kind),
@@ -228,7 +223,11 @@ final class NotepadTests: XCTestCase {
         "Application", "Application",
       ]
     )
-    XCTAssertTrue(ScreenID.jotting.prose)
-    XCTAssertFalse(ScreenID.pad.prose)
+    let jar = Station(preview: .hoard)
+    XCTAssertEqual(jar.page, .jar)
+    XCTAssertEqual(jar.volume.caught, 6)
+    let done = Station(preview: .cleared)
+    XCTAssertEqual(done.page, .game)
+    XCTAssertTrue(done.sweeper.board.won)
   }
 }

@@ -22,14 +22,15 @@ extension Volume {
     .husk: 368_640,
     .bin: 245_760, .crate: 245_760,
     .casing: 245_760, .shell: 368_640,
-    .pad: 184_320, .sunrise: 921_654,
+    .sweeper: 184_320, .sunrise: 921_654,
     .verdict: 148, .tidy: 66,
     .jotting: 66,
     .solution: 148, .outcome: 148,
     .result: 148,
     .memo: 64, .copy: 64,
     .closing: 48, .hint: 48,
-    .finale: 78, .root: 512, .pest: 6,
+    .finale: 78, .root: 512, .game: 512,
+    .pest: 6,
     .trash: 0,
   ]
 
@@ -57,8 +58,11 @@ extension Volume {
   /// left.
   func size(of item: ScreenID) -> Int {
     switch item {
-    case .root:
+    case .root, .game:
       return Self.sizes[item] ?? 38
+    case .jar:
+      return weight(children(of: item))
+        + caught * size(of: .pest)
     case .drive:
       let thrown = children(of: .trash)
       return weight(children(of: .root))
@@ -82,38 +86,27 @@ extension Volume {
 }
 
 extension ScreenID {
-  /// A text file. Notepad opens these
-  /// once it is installed.
-  var prose: Bool {
+  /// The kind of file, as Properties
+  /// names it.
+  var kind: String {
     switch self {
     case .note, .memo, .closing, .original,
       .copy, .solution, .outcome, .finale,
       .hint, .result, .tidy, .jotting,
       .verdict:
-      true
-    default:
-      false
-    }
-  }
-
-  /// The kind of file, as Properties
-  /// names it.
-  var kind: String {
-    switch self {
-    case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,
       .sunrise:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
       .relic, .pest, .bin, .husk, .crate,
-      .pad, .shell, .casing:
+      .sweeper, .shell, .casing:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")
     case .drive:
       String(localized: "Local Disk")
-    case .root:
+    case .root, .game:
       String(localized: "Shortcut")
     case .jar:
       String(localized: "Jar")

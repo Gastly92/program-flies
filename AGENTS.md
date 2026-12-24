@@ -517,15 +517,15 @@ Client-side answers cannot stay secret.
   comments. For a real false positive,
   restructure the code or ask the user.
 - Station saves the Explorer, taskbar,
-  Recycle Bin and Notepad receipts, the
-  renamed folder's name, the fly's name,
+  Recycle Bin and Fly Sweeper receipts,
+  the renamed folder's name, the fly's name,
   whether it is in the jar, whether the
   temporary file was deleted, whether
-  Notepad's installer was restored and
-  the README's text from Notepad
-  (`Ledger`). Before 1.0.0, saves need
-  no migration from earlier builds: a
-  tap on the level's badge starts over.
+  Fly Sweeper's setup was restored and
+  how many flies it caught (`Ledger`).
+  Before 1.0.0, saves need no migration
+  from earlier builds: a tap on the
+  level's badge starts over.
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.
