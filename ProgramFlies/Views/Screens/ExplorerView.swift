@@ -20,7 +20,10 @@ struct ExplorerView: View {
           Sprite(
             asset: folder.symbol, size: 30
           )
+          // Named too: the text inside
+          // is checked on its own.
           Text(verbatim: path)
+            .testID("path")
         }
         .padding(8)
         .fullWidth(.leading)
