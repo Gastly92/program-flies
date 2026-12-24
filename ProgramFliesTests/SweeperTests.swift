@@ -128,7 +128,7 @@ final class SweeperTests: XCTestCase {
       game.volume.children(of: .root)
         .contains(.jar)
     )
-    game.sweeper.trapping = true
+    game.arm(true)()
     for _ in 1...2 {
       let flies = game.sweeper.board.flies
       for spot in flies {
@@ -136,8 +136,9 @@ final class SweeperTests: XCTestCase {
       }
       XCTAssertTrue(game.sweeper.board.won)
       game.probe(0)()
-      game.sweeper.deal()
-      game.sweeper.trapping = true
+      game.deal()
+      XCTAssertFalse(game.sweeper.trapping)
+      game.arm(true)()
     }
     let next = Station(store: store)
     XCTAssertEqual(next.volume.caught, 12)

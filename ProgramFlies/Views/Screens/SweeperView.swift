@@ -21,9 +21,10 @@ struct SweeperView: View {
       grid
       Text(station.sweeper.report)
         .testID("report")
-      Key(name: "New Game") {
-        station.sweeper.deal()
-      }
+      Key(
+        name: "New Game",
+        action: station.deal
+      )
     }
   }
 
@@ -31,16 +32,14 @@ struct SweeperView: View {
   private var modes: some View {
     Switch(
       name: "Look",
-      live: !station.sweeper.trapping
-    ) {
-      station.sweeper.trapping = false
-    }
+      live: !station.sweeper.trapping,
+      action: station.arm(false)
+    )
     Switch(
       name: "Trap",
-      live: station.sweeper.trapping
-    ) {
-      station.sweeper.trapping = true
-    }
+      live: station.sweeper.trapping,
+      action: station.arm(true)
+    )
   }
 
   private var grid: some View {
