@@ -25,7 +25,9 @@ struct BinView: View {
         Text("The Recycle Bin is empty.")
       } else {
         Rows(items: items, station: station)
-        Text("Original location: \(home)")
+        Text("Original location:")
+        Text(verbatim: home)
+          .testID("path")
       }
     }
   }

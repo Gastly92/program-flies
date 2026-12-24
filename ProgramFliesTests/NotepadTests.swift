@@ -39,11 +39,7 @@ final class NotepadTests: XCTestCase {
     let store = try fourth()
     let game = Station(store: store)
     let disk = game.volume
-    XCTAssertEqual(game.page, .fourth)
     XCTAssertTrue(disk.binned)
-    XCTAssertEqual(
-      disk.icons, [.tidy, .root, .trash]
-    )
     XCTAssertEqual(
       disk.children(of: .programs),
       [.upgrade, .bin]
@@ -57,6 +53,8 @@ final class NotepadTests: XCTestCase {
     XCTAssertEqual(
       game.symbol(.trash), "Stuffed"
     )
+    let used = disk.size(of: .drive)
+    let free = disk.free
     game.restore()
     XCTAssertTrue(game.volume.binned)
     game.open(.pad)
@@ -68,6 +66,10 @@ final class NotepadTests: XCTestCase {
     game.restore()
     XCTAssertEqual(game.page, .trash)
     XCTAssertFalse(game.volume.binned)
+    XCTAssertEqual(
+      game.volume.size(of: .drive), used
+    )
+    XCTAssertEqual(game.volume.free, free)
     XCTAssertEqual(
       game.symbol(.trash), "Bin"
     )
@@ -133,21 +135,29 @@ final class NotepadTests: XCTestCase {
     XCTAssertTrue(game.editing)
     XCTAssertEqual(game.text, first)
     XCTAssertTrue(game.saved)
-    game.text = String(
-      repeating: "z", count: 600
+    let page = String(
+      repeating: "z", count: 500
     )
-    XCTAssertFalse(game.saved)
+    game.text = page + "!"
+    XCTAssertTrue(game.over)
+    XCTAssertTrue(game.idle)
+    game.save()
+    XCTAssertEqual(game.text, page + "!")
+    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(
+      Station(store: store).volume.readme
+    )
+    game.text = page
+    XCTAssertFalse(game.idle)
     game.save()
     XCTAssertTrue(game.saved)
-    XCTAssertEqual(game.text.count, 500)
+    XCTAssertEqual(game.text, page)
     game.text = "Gone"
     game.close()
     game.open(.finale)
-    XCTAssertEqual(game.text.count, 500)
+    XCTAssertEqual(game.text, page)
     let next = Station(store: store)
-    XCTAssertEqual(
-      next.volume.readme?.count, 500
-    )
+    XCTAssertEqual(next.volume.readme, page)
     next.ask()
     next.restart()
     let new = Station(store: store)

@@ -31,12 +31,13 @@ struct DocumentView: View {
 
   /// Notepad on a file it can change:
   /// Save, greyed out until something is
-  /// typed, and the text as a field.
+  /// typed or while it is too long, the
+  /// text as a field and its length.
   @ViewBuilder
   private var notepad: some View {
     Tool(
       name: "Save",
-      off: station.saved,
+      off: station.idle,
       action: station.save
     )
     TextField(
@@ -51,6 +52,10 @@ struct DocumentView: View {
     .fullWidth(.leading)
     .background(.white)
     .testID("text")
+    Text("""
+      \(station.text.count) of \
+      \(Volume.page) characters
+      """)
   }
 
   /// A file in a folder gets a toolbar.

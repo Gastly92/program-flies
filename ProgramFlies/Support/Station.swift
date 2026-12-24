@@ -340,14 +340,13 @@ extension Station {
   }
 
   /// Save, in Notepad. The text is kept
-  /// at once, up to a page of it.
+  /// at once and whole: more than a page
+  /// of it is not saved at all.
   func save() {
-    guard editing else {
+    guard editing, !over else {
       return
     }
-    let words = String(
-      text.prefix(Volume.page)
-    )
+    let words = text
     ledger.keep(words, Ledger.readme)
     volume.readme = words
     text = words

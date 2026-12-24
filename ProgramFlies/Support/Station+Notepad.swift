@@ -20,4 +20,16 @@ extension Station {
   var saved: Bool {
     text == volume.words
   }
+
+  /// Whether the text is longer than
+  /// Notepad saves. Save then waits, so
+  /// nothing typed is cut off unseen.
+  var over: Bool {
+    text.count > Volume.page
+  }
+
+  /// Whether Save is greyed out.
+  var idle: Bool {
+    saved || over
+  }
 }

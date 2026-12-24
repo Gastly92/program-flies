@@ -49,7 +49,9 @@ extension Volume {
   /// A size in bytes: made up, but the
   /// same every time. A folder weighs
   /// what it holds, and the disk what
-  /// C:\ holds. File Explorer on the
+  /// C:\ and the Recycle Bin hold: a
+  /// thrown-away file still takes its
+  /// room. File Explorer on the
   /// desktop is only a shortcut. The
   /// flies' file takes all the room
   /// left.
@@ -58,7 +60,9 @@ extension Volume {
     case .root:
       return Self.sizes[item] ?? 38
     case .drive:
+      let thrown = children(of: .trash)
       return weight(children(of: .root))
+        + weight(thrown)
     case .junk:
       let rest = children(of: .root)
         .filter { $0 != .junk }

@@ -30,7 +30,7 @@ struct Volume {
   static let bin = "RECYCLE.EXE"
   /// Notepad's installer.
   static let pad = "NOTEPAD.EXE"
-  /// How much text Notepad saves.
+  /// How many characters Notepad saves.
   static let page = 500
   private static let states = [
     Self(level: 2),
