@@ -15,16 +15,18 @@ struct ExplorerView: View {
         HStack { tools }
         VStack(alignment: .leading) { tools }
       }
-      HStack {
-        Sprite(
-          asset: folder.symbol, size: 30
-        )
-        Text(verbatim: path)
-          .testID("path")
+      Button(action: inspect) {
+        HStack {
+          Sprite(
+            asset: folder.symbol, size: 30
+          )
+          Text(verbatim: path)
+        }
+        .padding(8)
+        .fullWidth(.leading)
+        .background(.white)
       }
-      .padding(8)
-      .fullWidth(.leading)
-      .background(.white)
+      .testID("path")
       entries
     }
   }
@@ -47,11 +49,23 @@ struct ExplorerView: View {
     Tool(
       name: "Properties",
       off: false,
-      action: station.inspect(
-        above == nil ? .drive : folder
-      )
+      action: inspect
     )
     .testID("properties")
+  }
+
+  /// Properties for the open folder, or
+  /// for the disk in C:\. A tap on the
+  /// path opens them too: the name shows
+  /// there, so players try it first.
+  private var inspect: () -> Void {
+    let folder = station.page
+    let top = station.volume.parent(
+      of: folder
+    ) == nil
+    return station.inspect(
+      top ? .drive : folder
+    )
   }
 
   private var entries: some View {

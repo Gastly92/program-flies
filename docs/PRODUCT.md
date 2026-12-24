@@ -186,7 +186,10 @@ name, type, size and share of the
 disk, and says so when something is
 read-only. The name is a field where
 it can change. Holding opens the same
-Properties for anything.
+Properties for anything. So does a tap
+on the path under the toolbar: the
+folder's name shows there, so a player
+who spots it reaches for it first.
 
 Menus look like menus. A hold opens a
 plain list with the held thing named
