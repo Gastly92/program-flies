@@ -75,9 +75,13 @@ final class FlyTests: XCTestCase {
       disk.children(of: .jar), [.pest]
     )
     last.open(.jar)
-    last.menu(.pest)()
-    last.delete()
-    XCTAssertEqual(last.page, .denied)
+    last.open(.pest)
+    XCTAssertEqual(last.page, .rename)
+    XCTAssertFalse(last.locked)
+    last.draft = "Hum"
+    last.rename()
+    XCTAssertEqual(last.page, .jar)
+    XCTAssertEqual(last.volume.fly, "Hum")
   }
 
   func testRing() throws {

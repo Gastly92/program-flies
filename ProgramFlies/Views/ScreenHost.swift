@@ -140,7 +140,7 @@ private struct Game: View {
     switch station.page {
     case .desktop, .second, .third, .start,
       .pest, .swarm, .scatter, .sweep,
-      .fourth, .flurry, .fifth:
+      .fourth, .flurry, .fifth, .tools:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,

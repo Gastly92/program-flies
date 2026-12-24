@@ -56,6 +56,9 @@ enum ScreenID: String, CaseIterable,
   case husk, crate, result
   // Level 005: Notepad edits the README.
   case fifth, finale, penned
+  // The taskbar's menu, with each program
+  // installed by then.
+  case tools
   // C:\History once it holds 004 too.
   case depot
   // C:\History\004.

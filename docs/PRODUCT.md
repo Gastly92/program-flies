@@ -169,23 +169,27 @@ their own icons.
 Documents and folders open with one tap.
 Programs need two. That rule starts on
 001 and holds everywhere, in Explorer
-too. Holding shows the context menu,
-whose Open is the accessible route to
-both. A ring fills around the picture
-while the player holds, so the hold is
-something they can see working. The
-ring waits a quarter of a second, so a
-plain tap never flashes it.
+too. On the desktop, holding shows the
+context menu, whose Open is the
+accessible route to both. A ring fills
+around the picture while the player
+holds, so the hold is something they
+can see working. The ring waits a
+quarter of a second, so a plain tap
+never flashes it.
 
-No level may depend on finding the
-hold. File Explorer’s toolbar has a
+Nothing inside a window is for holding:
+the menu would replace the window, and
+toolbars have the same actions. No
+level may depend on finding the hold.
+File Explorer’s toolbar has a
 Properties button for the open folder,
 in plain sight. Properties shows a
 name, type, size and share of the
 disk, and says so when something is
 read-only. The name is a field where
-it can change. Holding opens the same
-Properties for anything. So does a tap
+it can change. Holding a desktop icon
+offers Properties too. So does a tap
 on the path under the toolbar: the
 folder's name shows there, so a player
 who spots it reaches for it first.
@@ -200,6 +204,18 @@ Outside it, on the support page and the
 App Store, the word is “tap”. No arrow
 follows the finger: 0.3.1 tried one and
 it added nothing.
+
+## The programs menu
+
+The fly on the taskbar lists what is
+installed: File Explorer, then the
+Recycle Bin and Notepad as they are
+earned. Notepad opens the README, the
+one file it can change. A program that
+is already open stays as it is.
+Starting over is not in the menu: it
+is a tap on the level's badge, which
+asks first and is there on every level.
 
 ## The desktop stays
 

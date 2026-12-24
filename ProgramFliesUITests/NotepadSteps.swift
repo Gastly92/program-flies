@@ -7,7 +7,8 @@ extension InstallTests {
   /// and 005 begins.
   @MainActor
   func recover(_ app: App) {
-    app.button("trash").tap()
+    app.button("fly").tap()
+    app.button("launch-trash").tap()
     let pad = app.button("pad")
     XCTAssertTrue(pad.appears())
     XCTAssertEqual(pad.label, "NOTEPAD.EXE")
@@ -24,7 +25,7 @@ extension InstallTests {
     XCTAssertTrue(empty.appears())
     app.button("close").tap()
     app.button("fly").tap()
-    app.button("launch").tap()
+    app.button("launch-root").tap()
     app.button("programs").tap()
     XCTAssertTrue(pad.appears())
     pad.doubleTap()
@@ -54,7 +55,8 @@ extension InstallTests {
     save.tap()
     XCTAssertFalse(save.isEnabled)
     app.button("close").tap()
-    note.tap()
+    app.button("fly").tap()
+    app.button("launch-finale").tap()
     XCTAssertTrue(field.appears())
     let words = field.value as? String
     XCTAssertEqual(

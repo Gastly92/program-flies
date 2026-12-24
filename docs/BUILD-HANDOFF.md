@@ -262,6 +262,24 @@ What 0.5.0 adds, level 004:
 - File rows are shared by File Explorer
   and the Recycle Bin (`Rows`).
 
+What 0.5.1 changes, from the playtest
+of 0.5.0 (13):
+
+- Holding is only for the desktop. In
+  File Explorer and the Recycle Bin it
+  replaced the window with the menu.
+  Rows there only open (`Rows`).
+- A tap on the fly in its jar opens its
+  Properties, so it can still be named.
+- The taskbar's menu lists each
+  installed program (`Volume.programs`,
+  `Station.launch`, `ScreenID.tools`).
+- Start over stays a tap on the level's
+  badge, as the maintainer decided. The
+  support page now says so.
+- Notepad counts characters. Save waits
+  while there are more than 500.
+
 Left out on purpose:
 
 - The flies do not swap the folder’s
@@ -290,11 +308,13 @@ the temporary file, and finds Delete.
 Nothing in 0.4.0 or 0.4.1 has been
 checked on a physical iPhone yet.
 
-Version 0.5.0 is not on TestFlight yet.
-When it is, watch whether a tester
-looks in the Recycle Bin without help,
-and whether typing in Notepad moves
-the window clear of the keyboard.
+Version 0.5.0 is on TestFlight as build
+13. The maintainer played it on iPhone:
+the path bar felt natural, 004 worked
+and Notepad stays clear of the
+keyboard. Still to watch: whether a
+fresh tester looks in the Recycle Bin
+without help.
 
 Offer TestFlight after each merge and
 upload only when authorized.
@@ -317,10 +337,6 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- Start over is a plain tap on the
-  level's badge. Undecided: leave it,
-  hide it behind a hold, or move it
-  into the fly's menu.
 - 005 is not designed. Notepad is
   installed for it, so the fix can be
   an edit to a file. Ideas wait in

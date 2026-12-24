@@ -107,7 +107,7 @@ extension Volume {
       }
       return items
     case .programs:
-      return programs
+      return setups
     case .trash:
       return binned ? [.pad] : []
     default:
@@ -119,7 +119,7 @@ extension Volume {
   /// folder: one more each level. On 004
   /// Notepad's is missing until it comes
   /// back out of the Recycle Bin.
-  private var programs: [ScreenID] {
+  private var setups: [ScreenID] {
     var items: [ScreenID] = [.upgrade]
     if level > 2 {
       items.append(.bin)

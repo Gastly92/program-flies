@@ -156,6 +156,21 @@ struct Volume {
     }
   }
 
+  /// What the taskbar's menu lists: the
+  /// installed programs. Notepad opens
+  /// the README, the one file it can
+  /// change.
+  var programs: [ScreenID] {
+    var items: [ScreenID] = [.root]
+    if level > 3 {
+      items.append(.trash)
+    }
+    if level > 4 {
+      items.append(.finale)
+    }
+    return items
+  }
+
   init(
     level: Int,
     folder: String = Self.original,
@@ -230,6 +245,7 @@ struct Volume {
     case .pad, .typing, .typed, .emptied:
       level == 4 && restored
     case .flurry, .fifth, .finale, .penned,
+      .tools,
       .depot, .cellar, .sunrise, .jotting,
       .twin, .shell, .casing, .verdict:
       level > 4

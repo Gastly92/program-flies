@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A file, folder or program the player
+/// Something on the desktop the player
 /// can open, or hold for its menu while
 /// a ring fills around its picture.
 /// VoiceOver gets both as actions.

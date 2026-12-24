@@ -29,7 +29,7 @@ final class AppStoreTests: XCTestCase {
     let files = TestScreens.page(
       .archive
     )
-    let tools = TestScreens.page(.start)
+    let tools = TestScreens.page(.tools)
     try AppStoreShots.check(
       [
         Shot(

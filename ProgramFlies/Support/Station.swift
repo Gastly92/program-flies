@@ -65,11 +65,14 @@ final class Station: ObservableObject {
       item = .junk
     case .emptied:
       page = .trash
+    case .tools:
+      page = .fifth
     default:
       page = preview
     }
     text = volume.words
     started = preview == .start
+      || preview == .tools
     step = 12
   }
 
@@ -79,9 +82,15 @@ final class Station: ObservableObject {
   }
 
   /// Opening the fly only shoos it to
-  /// the next icon.
+  /// the next icon. In the jar it stays
+  /// put, and shows its Properties.
   func open(_ target: ScreenID) {
     guard target != .pest else {
+      if page == .jar {
+        pick(.pest)
+        edit()
+        return
+      }
       perch += 1
       dismiss()
       return
@@ -319,6 +328,22 @@ final class Station: ObservableObject {
     if next == volume.home {
       AccessibilityNotification
         .Announcement(volume.title).post()
+    }
+  }
+}
+
+extension Station {
+  /// A program picked in the taskbar's
+  /// menu. One already open stays as it
+  /// is, with whatever is typed in it.
+  func launch(_ target: ScreenID)
+    -> () -> Void {
+    {
+      guard self.page != target else {
+        self.started = false
+        return
+      }
+      self.open(target)
     }
   }
 }
