@@ -29,7 +29,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-prototype ends at 005, a temporary end.
+prototype ends at 006, a temporary end.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
@@ -517,12 +517,13 @@ Client-side answers cannot stay secret.
   comments. For a real false positive,
   restructure the code or ask the user.
 - Station saves the Explorer, taskbar,
-  Recycle Bin and Fly Sweeper receipts,
+  Recycle Bin, Fly Sweeper and update
+  receipts, the README's text,
   the renamed folder's name, the fly's name,
   whether it is in the jar, whether the
-  temporary file was deleted, whether
-  Fly Sweeper's setup was restored and
-  how many flies it caught (`Ledger`).
+  temporary file was deleted and whether
+  Fly Sweeper's setup was restored
+  (`Ledger`).
   Before 1.0.0, saves need no migration
   from earlier builds: a tap on the
   level's badge starts over.

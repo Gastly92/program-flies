@@ -27,6 +27,14 @@ extension Station {
       && icons[perch % icons.count] == icon
   }
 
+  /// Which side of its icon the fly is
+  /// on. With only one icon to sit on, a
+  /// shooed fly changes sides.
+  var lean: CGFloat {
+    volume.icons.count == 1
+      && perch.isMultiple(of: 2) ? -30 : 30
+  }
+
   /// The fly tugs at its icon: how far
   /// it has pulled at time `now`.
   func tug(_ now: Date, still: Bool)

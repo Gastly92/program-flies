@@ -34,12 +34,6 @@ struct ExplorerView: View {
       if !items.isEmpty {
         Rows(items: items, station: station)
       }
-      if folder == .jar, disk.caught > 0 {
-        Text("""
-          Caught in Fly Sweeper: \
-          \(disk.caught)
-          """)
-      }
     }
   }
 

@@ -78,6 +78,18 @@ extension Station {
       : Text(verbatim: name)
   }
 
+  /// The title of a file's window. Once
+  /// Notepad is installed, text files
+  /// open in it.
+  func title(_ item: ScreenID) -> Text {
+    guard literate, item.prose,
+      let file = volume.name(of: item)
+    else {
+      return name(item)
+    }
+    return Text("\(file) - Notepad")
+  }
+
   /// The picture for `item`. The Recycle
   /// Bin shows when it holds something.
   func symbol(_ item: ScreenID) -> String {
@@ -89,15 +101,14 @@ extension Station {
 extension ScreenID {
   var symbol: String {
     switch self {
-    case .note, .memo, .closing, .original,
-      .copy, .picture, .dusk, .solution,
-      .outcome, .junk, .finale, .hint,
-      .midnight, .result, .tidy, .sunrise,
-      .jotting, .verdict:
+    case _ where prose:
+      "Memo"
+    case .picture, .dusk, .junk, .midnight,
+      .sunrise, .frost:
       "Memo"
     case .setup, .package, .upgrade,
       .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing:
+      .shell, .casing, .peel, .rind, .pith:
       "Setup"
     case .trash:
       "Bin"

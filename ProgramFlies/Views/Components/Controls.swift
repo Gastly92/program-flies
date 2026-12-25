@@ -35,6 +35,26 @@ struct Tool: View {
   }
 }
 
+/// A bar that fills over a page's 32
+/// steps.
+struct Meter: View {
+  let step: Int
+
+  var body: some View {
+    GeometryReader { box in
+      Chrome.title
+        .frame(
+          width: box.size.width
+            * CGFloat(step) / 32
+        )
+    }
+    .frame(height: 18)
+    .padding(3)
+    .background(.white)
+    .border(Chrome.ink)
+  }
+}
+
 /// How much of the disk something takes,
 /// as a slice of a pie that sweeps open
 /// when it first shows. `still` draws it

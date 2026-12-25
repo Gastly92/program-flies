@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 005
+## Current build — 001 to 006
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -310,6 +310,31 @@ Left out on purpose:
 - Fly Sweeper has no timer, scores or
   sizes to choose from.
 
+What 0.7.0 changes, from the playtest
+of 0.6.0 (14):
+
+- 005 is a level: a waiting update in
+  the taskbar's menu (`Station.update`)
+  restarts the computer (`RestartView`)
+  and installs Notepad. Saved under
+  `desktop.update.v1`.
+- 006 is the temporary end. Its README
+  opens in Notepad, as in 0.5.0, and is
+  saved under `desktop.text.v1`.
+- From 003 on, File Explorer and the
+  games are only in the taskbar's menu
+  (`Volume.icons`).
+- Fly Sweeper no longer fills
+  `C:\FLY.JAR` (`desktop.caught.v1` is
+  gone). Traps look like flypaper, and
+  too many of them next to a number is
+  pointed out (`Board.crowded`).
+- With one icon on the desktop, a shooed
+  fly changes sides (`Station.lean`).
+- With Reduce Motion the restart still
+  takes its few seconds: nothing moves
+  but the bar.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build
@@ -325,6 +350,12 @@ the path bar felt natural and 004
 worked. Still to watch: whether a
 fresh tester looks in the Recycle Bin
 without help.
+
+Version 0.6.0 is on TestFlight as build
+14. The maintainer played it on iPhone:
+two fair boards looked like bugs, hence
+the warning about too many traps. No
+level is to depend on the game.
 
 Offer TestFlight after each merge and
 upload only when authorized.
@@ -347,11 +378,10 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 005 is planned, not built: clear the
-  disk in Fly Sweeper so that Setup can
-  run. First see how the game plays on
-  a phone. What 005 installs is open.
-  Ideas wait in
+- 006 to 008 are planned, not built:
+  see “What each level teaches” in the
+  [product plan](PRODUCT.md). Ideas
+  wait in
   `docs/ideas/`; `disk-full.md` there
   is mostly what 003 became.
 
@@ -389,8 +419,9 @@ out of their briefing.
   Finish, before the animation),
   `desktop.swept.v1`, `desktop.bin.v1`,
   `desktop.restored.v1`,
-  `desktop.sweeper.v1` and
-  `desktop.caught.v1`.
+  `desktop.sweeper.v1`,
+  `desktop.update.v1` and
+  `desktop.text.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

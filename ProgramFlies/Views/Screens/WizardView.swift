@@ -122,17 +122,7 @@ struct WizardView: View {
   }
 
   private var meter: some View {
-    GeometryReader { box in
-      Chrome.title
-        .frame(
-          width: box.size.width
-            * CGFloat(station.step) / 32
-        )
-    }
-    .frame(height: 18)
-    .padding(3)
-    .background(.white)
-    .border(Chrome.ink)
+    Meter(step: station.step)
   }
 
   @ViewBuilder

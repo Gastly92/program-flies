@@ -25,6 +25,8 @@ final class Station: ObservableObject {
   /// Closing its window keeps the board,
   /// a relaunch deals another.
   @Published var sweeper: Sweeper
+  /// The text being typed in Notepad.
+  @Published var text = ""
   private(set) var volume: Volume
   /// The file or folder the menu is for.
   private(set) var item = ScreenID.programs
@@ -43,6 +45,7 @@ final class Station: ObservableObject {
     frozen = false
     let disk = Ledger.load(store)
     volume = disk
+    text = disk.words
     page = disk.home
   }
 
@@ -76,15 +79,20 @@ final class Station: ObservableObject {
     case .cleared:
       page = .game
       sweeper.finish()
-    case .hoard:
-      page = .jar
-      volume.jarred = true
-      volume.caught = Board.swarm
+    case .crowded:
+      page = .game
+      sweeper.trapping = true
+      sweeper.tap(1)
+      sweeper.tap(7)
+    case .suite:
+      page = .sixth
     default:
       page = preview
     }
+    text = volume.words
     started = preview == .start
       || preview == .tools
+      || preview == .suite
     step = 12
   }
 
@@ -113,6 +121,7 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
+    text = volume.words
     page = next
   }
 
@@ -322,12 +331,14 @@ extension Station {
   }
 
   /// ScreenHost cancels this task whenever
-  /// the user leaves the current page.
+  /// the user leaves the current page. The
+  /// restart takes its time even with
+  /// Reduce Motion: only a bar fills.
   func animate(reduced: Bool) async {
     let start = page
     guard !frozen, let next = start.sequel
     else { return }
-    if !reduced {
+    if !reduced || start.dark {
       for frame in 1...32 {
         try? await Task.sleep(
           for: .milliseconds(40)
@@ -346,7 +357,7 @@ extension Station {
   }
 }
 
-/// The Recycle Bin and Fly Sweeper. Here,
+/// Restore, the update and Notepad. Here,
 /// as only this file may change the save.
 extension Station {
   /// Restore, in the Recycle Bin: what
@@ -362,18 +373,28 @@ extension Station {
     open(.trash)
   }
 
-  /// A tap on a square of the board. With
-  /// a trap on every fly, they all go in
-  /// the jar, saved at once.
-  func probe(_ spot: Int) -> () -> Void {
-    {
-      guard self.sweeper.tap(spot) else {
-        return
-      }
-      self.volume.caught += Board.swarm
-      self.ledger.keep(
-        self.volume.caught, Ledger.caught
-      )
+  /// Restart, in the taskbar's menu: the
+  /// update installs Notepad. Saved
+  /// before the screen goes dark.
+  func update() {
+    guard volume.outdated else {
+      return
     }
+    ledger.keep(true, Ledger.update)
+    volume.level += 1
+    slot.settle()
+    open(.halting)
+  }
+
+  /// Save, in Notepad: the whole text, or
+  /// none of it past a page.
+  func save() {
+    guard editing, !over else {
+      return
+    }
+    let words = text
+    ledger.keep(words, Ledger.text)
+    volume.readme = words
+    text = words
   }
 }

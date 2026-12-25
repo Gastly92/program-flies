@@ -2,8 +2,8 @@
 import XCTest
 
 /// 004 and 005: Fly Sweeper's setup in
-/// the Recycle Bin, Restore, and where
-/// the flies it catches go.
+/// the Recycle Bin, Restore, and playing
+/// Fly Sweeper.
 @MainActor
 final class SweeperTests: XCTestCase {
   /// A save that has reached 004.
@@ -116,7 +116,10 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(last.page, .programs)
   }
 
-  func testCatching() throws {
+  /// The game is only for fun: a win
+  /// changes nothing on the disk, and
+  /// Start Over deals another board.
+  func testPlaying() throws {
     let store = try fourth()
     store.set(
       true, forKey: "desktop.sweeper.v1"
@@ -124,48 +127,62 @@ final class SweeperTests: XCTestCase {
     let game = Station(store: store, seed: 3)
     game.open(.game)
     XCTAssertEqual(game.page, .game)
-    XCTAssertFalse(
-      game.volume.children(of: .root)
-        .contains(.jar)
-    )
     game.arm(true)()
-    for _ in 1...2 {
-      let flies = game.sweeper.board.flies
-      for spot in flies {
-        game.probe(spot)()
-      }
-      XCTAssertTrue(game.sweeper.board.won)
-      game.probe(0)()
-      game.deal()
-      XCTAssertFalse(game.sweeper.trapping)
-      game.arm(true)()
+    let flies = game.sweeper.board.flies
+    for spot in flies {
+      game.probe(spot)()
     }
-    let next = Station(store: store)
-    XCTAssertEqual(next.volume.caught, 12)
-    let disk = next.volume
-    XCTAssertTrue(
-      disk.children(of: .root)
-        .contains(.jar)
-    )
-    XCTAssertTrue(
-      disk.children(of: .jar).isEmpty
-    )
+    XCTAssertTrue(game.sweeper.board.won)
     XCTAssertEqual(
-      disk.size(of: .jar),
-      12 * disk.size(of: .pest)
+      game.volume.children(of: .root),
+      [.programs, .depot]
     )
-    next.sweeper.finish()
-    next.arm(true)()
-    next.ask()
-    next.restart()
-    let sweeper = next.sweeper
+    game.deal()
+    XCTAssertFalse(game.sweeper.trapping)
+    game.sweeper.finish()
+    game.arm(true)()
+    game.ask()
+    game.restart()
+    let sweeper = game.sweeper
     XCTAssertFalse(sweeper.board.won)
     XCTAssertEqual(sweeper.board.left, 6)
     XCTAssertFalse(sweeper.trapping)
-    XCTAssertEqual(next.volume.caught, 0)
-    let new = Station(store: store)
-    XCTAssertEqual(new.page, .desktop)
-    XCTAssertEqual(new.volume.caught, 0)
+    XCTAssertEqual(
+      Station(store: store).page, .desktop
+    )
+  }
+
+  /// A number with more traps next to it
+  /// than flies says so, but not which
+  /// trap is wrong.
+  func testCrowding() {
+    let game = Station(preview: .crowded)
+    XCTAssertEqual(game.page, .game)
+    let board = game.sweeper.board
+    let over = board.opened.sorted()
+      .filter(board.crowded)
+    XCTAssertFalse(over.isEmpty)
+    let flies = board.count(at: over[0])
+    XCTAssertEqual(
+      game.sweeper.report,
+      "Too many traps next to a \(flies)."
+    )
+    XCTAssertEqual(
+      game.sweeper.state(of: over[0]),
+      "Flies nearby: \(flies). "
+        + "Too many traps."
+    )
+    let trap = board.traps.sorted()[0]
+    XCTAssertFalse(board.crowded(at: trap))
+    board.traps.forEach {
+      game.probe($0)()
+    }
+    let clear = game.sweeper.board
+    XCTAssertFalse(
+      clear.opened.contains(
+        where: clear.crowded
+      )
+    )
   }
 
   func testHistory() {
@@ -231,9 +248,6 @@ final class SweeperTests: XCTestCase {
         "Application", "Application",
       ]
     )
-    let jar = Station(preview: .hoard)
-    XCTAssertEqual(jar.page, .jar)
-    XCTAssertEqual(jar.volume.caught, 6)
     let done = Station(preview: .cleared)
     XCTAssertEqual(done.page, .game)
     XCTAssertTrue(done.sweeper.board.won)

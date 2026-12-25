@@ -51,10 +51,25 @@ private struct Game: View {
   private var reduced
 
   var body: some View {
+    ZStack {
+      if station.page.dark {
+        RestartView(station: station)
+      } else {
+        desk
+      }
+    }
+    .font(.body.monospaced())
+    .buttonStyle(.plain)
+    .task(id: station.page) {
+      await station.animate(reduced: reduced)
+    }
+  }
+
+  private var desk: some View {
     let level = station.volume.level
     let flying = station.page.sequel
       == station.volume.home
-    ZStack(alignment: .topLeading) {
+    return ZStack(alignment: .topLeading) {
       VStack(
         alignment: .leading, spacing: 18
       ) {
@@ -89,8 +104,6 @@ private struct Game: View {
         Taskbar(station: station)
       }
     }
-    .font(.body.monospaced())
-    .buttonStyle(.plain)
     .background {
       Wallpaper(level: level)
         .ignoresSafeArea()
@@ -102,9 +115,6 @@ private struct Game: View {
         .ignoresSafeArea()
         .accessibilityHidden(true)
       }
-    }
-    .task(id: station.page) {
-      await station.animate(reduced: reduced)
     }
   }
 
@@ -140,7 +150,8 @@ private struct Game: View {
     switch station.page {
     case .desktop, .second, .third, .start,
       .pest, .swarm, .scatter, .sweep,
-      .fourth, .flurry, .fifth, .tools:
+      .fourth, .flurry, .fifth, .tools,
+      .halting, .booting, .sixth, .suite:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
@@ -150,11 +161,12 @@ private struct Game: View {
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
       .jar, .stacks, .vault, .mirror,
-      .depot, .cellar, .twin, .hoard:
+      .depot, .cellar, .twin, .loft,
+      .larder, .trio:
       ExplorerView(station: station)
     case .trash, .emptied:
       BinView(station: station)
-    case .game, .cleared:
+    case .game, .crowded, .cleared:
       SweeperView(station: station)
     case .menu:
       MenuView(station: station)
@@ -169,7 +181,9 @@ private struct Game: View {
       .relic, .solution, .outcome, .junk,
       .finale, .hint, .midnight, .husk,
       .crate, .result, .tidy, .sunrise,
-      .jotting, .shell, .casing, .verdict:
+      .jotting, .shell, .casing, .verdict,
+      .pending, .frost, .notice, .peel,
+      .rind, .pith, .finding:
       DocumentView(station: station)
     }
   }

@@ -9,16 +9,20 @@ struct Sweeper {
   var trapping = false
   private var seed: UInt64
 
+  /// The first number with too many traps
+  /// next to it.
+  private var excess: Int? {
+    board.opened.sorted()
+      .first(where: board.crowded)
+      .map(board.count)
+  }
+
   /// The line under the board.
   var report: String {
     if board.won {
       String(localized: """
-        The disk is clear. The flies are \
-        in \(Volume.jar).
-        """)
-    } else if board.left == 0 {
-      String(localized: """
-        Some of the traps are empty.
+        The disk is clear. Every fly is \
+        in a trap.
         """)
     } else if board.cornered {
       String(localized: """
@@ -29,6 +33,14 @@ struct Sweeper {
       String(localized: """
         That was a fly. It has hidden \
         behind another square.
+        """)
+    } else if let excess {
+      String(localized: """
+        Too many traps next to a \(excess).
+        """)
+    } else if board.left == 0 {
+      String(localized: """
+        Some of the traps are empty.
         """)
     } else {
       String(localized: """
@@ -54,6 +66,12 @@ struct Sweeper {
   func state(of spot: Int) -> String {
     if board.opened.contains(spot) {
       let flies = board.count(at: spot)
+      if board.crowded(at: spot) {
+        return String(localized: """
+          Flies nearby: \(flies). Too many \
+          traps.
+          """)
+      }
       return String(
         localized: "Flies nearby: \(flies)"
       )
@@ -71,16 +89,13 @@ struct Sweeper {
     board = Board(seed: seed)
   }
 
-  /// A tap on a square. True when it puts
-  /// the last fly in a trap.
-  mutating func tap(_ spot: Int) -> Bool {
-    let done = board.won
+  /// A tap on a square.
+  mutating func tap(_ spot: Int) {
     if trapping {
       board.trap(spot)
     } else {
       board.look(spot)
     }
-    return board.won && !done
   }
 
   /// New Game: another board.

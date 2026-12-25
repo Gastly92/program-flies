@@ -13,6 +13,7 @@ struct Square: View {
     let board = station.sweeper.board
     let open = board.opened.contains(spot)
     let flies = board.count(at: spot)
+    let over = board.crowded(at: spot)
     Button(action: station.probe(spot)) {
       Color.clear
         .aspectRatio(1, contentMode: .fit)
@@ -20,7 +21,7 @@ struct Square: View {
           if board.traps.contains(spot) {
             Sprite(
               asset: board.won
-                ? "Bug" : "Jar",
+                ? "Bug" : "Trap",
               size: 30
             )
           } else if open, flies > 0 {
@@ -30,6 +31,12 @@ struct Square: View {
           }
         }
         .modifier(Tile(open: open))
+        .overlay {
+          Rectangle().strokeBorder(
+            Chrome.alarm,
+            lineWidth: over ? 5 : 0
+          )
+        }
         .contentShape(Rectangle())
     }
     .accessibilityLabel(

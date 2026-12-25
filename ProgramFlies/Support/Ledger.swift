@@ -18,8 +18,12 @@ struct Ledger {
   static let restored =
     "desktop.restored.v1"
   static let sweeper = "desktop.sweeper.v1"
-  /// How many flies Fly Sweeper caught.
-  static let caught = "desktop.caught.v1"
+  /// The update that installs Notepad.
+  /// Not `desktop.notepad.v1`, which
+  /// 0.5.0 kept for something else.
+  static let update = "desktop.update.v1"
+  /// What Notepad saved in the README.
+  static let text = "desktop.text.v1"
 
   let store: UserDefaults?
 
@@ -27,7 +31,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: sweeper) {
+    if store.bool(forKey: update) {
+      level = 6
+    } else if store.bool(forKey: sweeper) {
       level = 5
     } else if store.bool(forKey: bin) {
       level = 4
@@ -46,8 +52,8 @@ struct Ledger {
         forKey: restored
       )
     )
-    disk.caught = store.integer(
-      forKey: caught
+    disk.readme = store.string(
+      forKey: text
     )
     disk.fly = store.string(forKey: pest)
       ?? Volume.pest
@@ -60,7 +66,8 @@ struct Ledger {
       Self.receipt, Self.taskbar, Self.bin,
       Self.label, Self.pest, Self.jar,
       Self.junk, Self.restored,
-      Self.sweeper, Self.caught,
+      Self.sweeper, Self.update,
+      Self.text,
     ]
     for key in keys {
       store?.removeObject(forKey: key)

@@ -28,6 +28,14 @@ extension Volume {
       .sunrise, .jotting, .twin, .verdict,
     ],
     .twin: [.shell, .casing],
+    .loft: [
+      .archive, .annals, .vault, .cellar,
+      .larder,
+    ],
+    .larder: [
+      .frost, .notice, .trio, .finding,
+    ],
+    .trio: [.peel, .rind, .pith],
   ]
 
   private static let parents: [
@@ -35,7 +43,7 @@ extension Volume {
   ] = [
     .programs: .root, .history: .root,
     .shelf: .root, .stacks: .root,
-    .depot: .root,
+    .depot: .root, .loft: .root,
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
@@ -51,6 +59,10 @@ extension Volume {
     .sunrise: .cellar, .jotting: .cellar,
     .twin: .cellar, .verdict: .cellar,
     .shell: .twin, .casing: .twin,
+    .frost: .larder, .notice: .larder,
+    .trio: .larder, .finding: .larder,
+    .peel: .trio, .rind: .trio,
+    .pith: .trio,
   ]
 
   private static let names: [
@@ -58,13 +70,20 @@ extension Volume {
   ] = [
     .jar: jar, .junk: junk,
     .replica: original, .mirror: renamed,
-    .twin: renamed,
+    .twin: renamed, .trio: renamed,
     .history: "History", .shelf: "History",
     .stacks: "History", .depot: "History",
+    .loft: "History", .larder: "005",
     .archive: "001", .annals: "002",
     .vault: "003", .cellar: "004",
     .drive: "C:",
     .tidy: "README.TXT",
+    .pending: "README.TXT",
+    .notice: "README.TXT",
+    .frost: "WALLPAPER.BMP",
+    .peel: "TASKBAR.EXE", .rind: bin,
+    .pith: sweeper,
+    .finding: "SOLUTION.TXT",
     .jotting: "README.TXT",
     .sunrise: "WALLPAPER.BMP",
     .shell: "TASKBAR.EXE",
@@ -141,8 +160,10 @@ extension Volume {
       .shelf
     case 4:
       .stacks
-    default:
+    case 5:
       .depot
+    default:
+      .loft
     }
   }
 
@@ -153,7 +174,7 @@ extension Volume {
     -> ScreenID? {
     switch page {
     case .archive, .annals, .vault,
-      .cellar:
+      .cellar, .larder:
       shelf
     default:
       Self.parents[page]
@@ -168,7 +189,7 @@ extension Volume {
     case .jar:
       return "C:\\" + Self.jar
     case .history, .shelf, .stacks,
-      .depot:
+      .depot, .loft:
       return past
     case .archive:
       return past + "\\001"
@@ -184,6 +205,10 @@ extension Volume {
       return past + "\\004"
     case .twin:
       return past + "\\004\\" + Self.renamed
+    case .larder:
+      return past + "\\005"
+    case .trio:
+      return past + "\\005\\" + Self.renamed
     default:
       return "C:\\"
     }

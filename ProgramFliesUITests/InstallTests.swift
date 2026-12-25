@@ -16,6 +16,8 @@ final class InstallTests: XCTestCase {
     clear(app)
     recover(app)
     sweep(app)
+    update(app)
+    write(app)
     restart(app)
   }
 

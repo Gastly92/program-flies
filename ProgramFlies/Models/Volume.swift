@@ -30,6 +30,8 @@ struct Volume {
   static let bin = "RECYCLE.EXE"
   /// Fly Sweeper's installer.
   static let sweeper = "SWEEPER.EXE"
+  /// How many characters Notepad saves.
+  static let page = 500
   private static let states = [
     Self(level: 2),
     Self(level: 1),
@@ -52,6 +54,11 @@ struct Volume {
       folder: renamed,
       restored: true
     ),
+    Self(
+      level: 6,
+      folder: renamed,
+      restored: true
+    ),
   ]
 
   var level: Int
@@ -68,9 +75,25 @@ struct Volume {
   /// Fly Sweeper's setup from the
   /// Recycle Bin.
   var restored: Bool
-  /// How many flies Fly Sweeper has
-  /// caught. They go in C:\FLY.JAR.
-  var caught = 0
+  /// What Notepad saved in the README,
+  /// once it has saved anything.
+  var readme: String?
+
+  /// The README's text on the last
+  /// desktop, as Notepad shows it.
+  var words: String {
+    readme ?? String(localized: """
+      Notepad is installed. This is as \
+      far as the computer goes for now. \
+      More levels are being installed.
+      """)
+  }
+
+  /// Whether an update waits for the
+  /// computer to restart.
+  var outdated: Bool {
+    level == 5
+  }
 
   /// Whether a fly sits on the desktop.
   /// It turns up with 002.
@@ -108,8 +131,10 @@ struct Volume {
       .third
     case 4:
       .fourth
-    default:
+    case 5:
       .fifth
+    default:
+      .sixth
     }
   }
 
@@ -124,11 +149,16 @@ struct Volume {
       String(localized: "Level 003")
     case 4:
       String(localized: "Level 004")
-    default:
+    case 5:
       String(localized: "Level 005")
+    default:
+      String(localized: "Level 006")
     }
   }
 
+  /// The desktop holds only what its
+  /// level needs. From 003 on, programs
+  /// are in the taskbar's menu.
   var icons: [ScreenID] {
     switch level {
     case 1:
@@ -136,16 +166,20 @@ struct Volume {
     case 2:
       [.memo, .root]
     case 3:
-      [.closing, .root]
+      [.closing]
     case 4:
-      [.tidy, .root, .trash]
+      [.tidy, .trash]
+    case 5:
+      [.pending]
     default:
-      [.finale, .root, .trash, .game]
+      [.finale]
     }
   }
 
   /// What the taskbar's menu lists: the
-  /// installed programs.
+  /// installed programs. Notepad opens
+  /// the README, the one file it can
+  /// change.
   var programs: [ScreenID] {
     var items: [ScreenID] = [.root]
     if level > 3 {
@@ -153,6 +187,9 @@ struct Volume {
     }
     if level > 4 {
       items.append(.game)
+    }
+    if level > 5 {
+      items.append(.finale)
     }
     return items
   }
@@ -201,7 +238,7 @@ struct Volume {
       .pest:
       level == 2
     case .jar:
-      level > 1 && (jarred || caught > 0)
+      level > 1 && jarred
     case .junk, .confirm, .full, .drive:
       cluttered
     case .fault:
@@ -231,11 +268,16 @@ struct Volume {
     case .sweeper, .loading, .loaded,
       .emptied:
       level == 4 && restored
-    case .flurry, .fifth, .finale, .owned,
-      .tools, .game, .cleared, .hoard,
-      .depot, .cellar, .sunrise, .jotting,
-      .twin, .shell, .casing, .verdict:
+    case .flurry, .fifth, .pending, .tools,
+      .depot:
+      level == 5
+    case .owned, .game, .crowded, .cleared,
+      .cellar, .sunrise, .jotting, .twin,
+      .shell, .casing, .verdict:
       level > 4
+    default:
+      // The newest level's.
+      level > 5
     }
   }
 
@@ -271,6 +313,7 @@ extension ScreenID {
   var sealed: Bool {
     self == .archive || self == .annals
       || self == .vault || self == .cellar
+      || self == .larder
   }
 
   /// Documents and folders open with one
@@ -279,7 +322,8 @@ extension ScreenID {
     switch self {
     case .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .game:
+      .shell, .casing, .game, .peel, .rind,
+      .pith:
       2
     default:
       1
@@ -300,6 +344,12 @@ extension ScreenID {
       || self == .binned || self == .loaded
   }
 
+  /// The computer is restarting: no
+  /// desktop, only a dark screen.
+  var dark: Bool {
+    self == .halting || self == .booting
+  }
+
   /// The page an animation ends on.
   var sequel: ScreenID? {
     switch self {
@@ -315,6 +365,10 @@ extension ScreenID {
       .loaded
     case .flurry:
       .fifth
+    case .halting:
+      .booting
+    case .booting:
+      .sixth
     case .swarm:
       .second
     case .scatter:

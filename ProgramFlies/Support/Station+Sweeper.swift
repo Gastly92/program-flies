@@ -7,6 +7,11 @@ extension Station {
     { self.sweeper.trapping = trapping }
   }
 
+  /// A tap on a square of the board.
+  func probe(_ spot: Int) -> () -> Void {
+    { self.sweeper.tap(spot) }
+  }
+
   /// New Game.
   func deal() {
     sweeper.deal()
