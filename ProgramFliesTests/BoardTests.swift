@@ -80,19 +80,32 @@ final class BoardTests: XCTestCase {
   /// With every safe square open, a fly
   /// has nowhere to go and stays put.
   func testCornered() throws {
-    var board = Board(seed: 2)
+    var game = Sweeper(seed: 2)
+    let flies = game.board.flies
     for spot in 0..<36
-    where !board.flies.contains(spot) {
-      board.look(spot)
+    where !flies.contains(spot) {
+      XCTAssertFalse(game.tap(spot))
     }
-    let flies = board.flies
-    XCTAssertEqual(board.opened.count, 30)
-    let spot = try XCTUnwrap(flies.min())
-    board.look(spot)
-    XCTAssertEqual(board.flies, flies)
-    XCTAssertFalse(
-      board.opened.contains(spot)
+    XCTAssertEqual(
+      game.board.opened.count, 30
     )
+    let spot = try XCTUnwrap(flies.min())
+    XCTAssertFalse(game.tap(spot))
+    XCTAssertEqual(game.board.flies, flies)
+    XCTAssertFalse(
+      game.board.opened.contains(spot)
+    )
+    XCTAssertFalse(game.board.scared)
+    XCTAssertEqual(
+      game.report,
+      """
+      That is a fly. It has nowhere \
+      left to hide.
+      """
+    )
+    game.trapping = true
+    XCTAssertFalse(game.tap(spot))
+    XCTAssertFalse(game.board.cornered)
   }
 
   func testNear() {

@@ -20,6 +20,11 @@ struct Sweeper {
       String(localized: """
         Some of the traps are empty.
         """)
+    } else if board.cornered {
+      String(localized: """
+        That is a fly. It has nowhere \
+        left to hide.
+        """)
     } else if board.scared {
       String(localized: """
         That was a fly. It has hidden \

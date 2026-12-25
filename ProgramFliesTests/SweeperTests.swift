@@ -154,8 +154,15 @@ final class SweeperTests: XCTestCase {
       disk.size(of: .jar),
       12 * disk.size(of: .pest)
     )
+    next.sweeper.finish()
+    next.arm(true)()
     next.ask()
     next.restart()
+    let sweeper = next.sweeper
+    XCTAssertFalse(sweeper.board.won)
+    XCTAssertEqual(sweeper.board.left, 6)
+    XCTAssertFalse(sweeper.trapping)
+    XCTAssertEqual(next.volume.caught, 0)
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
     XCTAssertEqual(new.volume.caught, 0)

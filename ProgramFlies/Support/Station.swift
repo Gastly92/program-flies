@@ -192,6 +192,7 @@ final class Station: ObservableObject {
     }
     ledger.wipe()
     volume = Volume(level: 1)
+    deal()
     perch = 1
     slot.settle()
     open(volume.home)

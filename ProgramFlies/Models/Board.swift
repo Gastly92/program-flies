@@ -22,6 +22,9 @@ struct Board {
   private(set) var traps: Set<Int> = []
   /// Whether the last look scared a fly.
   private(set) var scared = false
+  /// Whether the last look found a fly
+  /// with no free square to move to.
+  private(set) var cornered = false
   private var dice: Dice
 
   /// Traps still in the player's hand.
@@ -92,11 +95,13 @@ struct Board {
     else {
       return
     }
-    scared = flies.contains(spot)
-    if scared {
+    let found = flies.contains(spot)
+    if found {
       scare(spot)
     }
-    if !flies.contains(spot) {
+    cornered = flies.contains(spot)
+    scared = found && !cornered
+    if !cornered {
       opened.insert(spot)
     }
     settle()
@@ -110,6 +115,7 @@ struct Board {
       return
     }
     scared = false
+    cornered = false
     if traps.remove(spot) == nil, left > 0 {
       traps.insert(spot)
     }
