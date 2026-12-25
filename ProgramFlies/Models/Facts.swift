@@ -33,7 +33,12 @@ extension Volume {
     .frost: 921_654, .finding: 148,
     .peel: 368_640, .rind: 245_760,
     .pith: 184_320,
-    .finale: 99, .root: 512, .game: 512,
+    .mess: 79, .smudge: 79,
+    .leaves: 921_654, .answer: 148,
+    .stub: 368_640, .chip: 245_760,
+    .shard: 184_320, .saver: 204_800,
+    .scrap: 204_800,
+    .finale: 108, .root: 512, .game: 512,
     .pest: 6,
     .trash: 0,
   ]
@@ -59,7 +64,8 @@ extension Volume {
   /// room. File Explorer on the
   /// desktop is only a shortcut. The
   /// flies' file takes all the room
-  /// left.
+  /// left. A letter in Notepad's page is
+  /// two bytes, and so are two in front.
   func size(of item: ScreenID) -> Int {
     switch item {
     case .root, .game:
@@ -68,6 +74,8 @@ extension Volume {
       let thrown = children(of: .trash)
       return weight(children(of: .root))
         + weight(thrown)
+    case .notes:
+      return 2 + 2 * words(in: item).count
     case .junk:
       let rest = children(of: .root)
         .filter { $0 != .junk }
@@ -95,7 +103,8 @@ extension ScreenID {
       .copy, .solution, .outcome, .finale,
       .hint, .result, .tidy, .jotting,
       .verdict, .pending, .notice,
-      .finding:
+      .finding, .mess, .notes, .smudge,
+      .answer:
       true
     default:
       false
@@ -109,12 +118,13 @@ extension ScreenID {
     case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,
-      .sunrise, .frost:
+      .sunrise, .frost, .leaves:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
       .relic, .pest, .bin, .husk, .crate,
       .sweeper, .shell, .casing, .peel,
-      .rind, .pith:
+      .rind, .pith, .saver, .stub, .chip,
+      .shard, .scrap:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

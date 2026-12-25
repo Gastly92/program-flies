@@ -9,16 +9,18 @@ extension Station {
   }
 
   /// Whether Notepad can change the
-  /// open file. Only the README on the
-  /// live desktop is not read-only.
+  /// open file: its own page, and the
+  /// README on the live desktop. The
+  /// rest are read-only.
   var editing: Bool {
-    page == .finale
+    literate && (page == .notes
+      || page == volume.icons[0])
   }
 
   /// Whether Notepad has nothing new to
   /// save.
   var saved: Bool {
-    text == volume.words
+    text == volume.words(in: page)
   }
 
   /// Whether the text is longer than
@@ -34,14 +36,15 @@ extension Station {
   }
 
   /// Notepad's text once `next` opens. A
-  /// dialog over the README, and going
-  /// back from it, keep what is typed.
+  /// dialog over a page, and going back
+  /// from it, keep what is typed there.
   /// Anything else drops it.
   func draft(opening next: ScreenID)
     -> String {
     let kept = next.modal
-      || page.modal && next == .finale
-    return kept ? text : volume.words
+      || page.modal && next == origin
+    return kept
+      ? text : volume.words(in: next)
   }
 
   /// A program picked in the taskbar's

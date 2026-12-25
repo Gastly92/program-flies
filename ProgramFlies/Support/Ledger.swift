@@ -22,8 +22,18 @@ struct Ledger {
   /// Not `desktop.notepad.v1`, which
   /// 0.5.0 kept for something else.
   static let update = "desktop.update.v1"
-  /// What Notepad saved in the README.
-  static let text = "desktop.text.v1"
+  /// What Notepad saved in the level's
+  /// README. Not `desktop.text.v1`: in
+  /// 0.7.0 that was the temporary end's,
+  /// and would hide the clue on 006.
+  static let text = "desktop.words.v1"
+  /// Notepad's own page, C:\NOTES.TXT.
+  static let notes = "desktop.notes.v1"
+  /// The flies' file on 006: in the
+  /// Recycle Bin, and gone for good.
+  static let tossed = "desktop.tossed.v1"
+  static let dumped = "desktop.dumped.v1"
+  static let saver = "desktop.saver.v1"
 
   let store: UserDefaults?
 
@@ -31,7 +41,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: update) {
+    if store.bool(forKey: saver) {
+      level = 7
+    } else if store.bool(forKey: update) {
       level = 6
     } else if store.bool(forKey: sweeper) {
       level = 5
@@ -50,7 +62,12 @@ struct Ledger {
       cleared: store.bool(forKey: junk),
       restored: store.bool(
         forKey: restored
-      )
+      ),
+      tossed: store.bool(forKey: tossed),
+      dumped: store.bool(forKey: dumped)
+    )
+    disk.notes = store.string(
+      forKey: notes
     )
     disk.readme = store.string(
       forKey: text
@@ -67,11 +84,15 @@ struct Ledger {
       Self.label, Self.pest, Self.jar,
       Self.junk, Self.restored,
       Self.sweeper, Self.update,
-      Self.text,
+      Self.text, Self.notes, Self.tossed,
+      Self.dumped, Self.saver,
     ]
-    for key in keys {
-      store?.removeObject(forKey: key)
-    }
+    keys.forEach(drop)
+  }
+
+  /// Forgets one thing.
+  func drop(_ key: String) {
+    store?.removeObject(forKey: key)
   }
 
   func keep(_ value: Any, _ key: String) {

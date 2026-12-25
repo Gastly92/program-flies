@@ -16,6 +16,12 @@ struct NoticeView: View {
           action: station.purge
         )
         cancel
+      case .dump:
+        Key(
+          name: "Empty",
+          action: station.dump
+        )
+        cancel
       case .reset:
         Key(
           name: "Start Over",
@@ -38,8 +44,10 @@ struct NoticeView: View {
       "File Explorer"
     case .reset:
       "Program Flies"
-    case .lost:
+    case .lost, .dump:
       "Recycle Bin"
+    case .busy:
+      "Notepad"
     default:
       "Setup"
     }
@@ -69,12 +77,26 @@ struct NoticeView: View {
         installed.
         """)
     case .lost:
-      Text("Cannot open \(Volume.sweeper).")
+      let file = station.volume.stuffed
+        ? Volume.junk : Volume.sweeper
+      Text("Cannot open \(file).")
       Text("It is in the Recycle Bin.")
     case .owned:
       Text("""
         Fly Sweeper is already installed.
         """)
+    case .again:
+      Text("""
+        The screen saver is already \
+        installed.
+        """)
+    case .busy:
+      Text("""
+        \(Volume.notes) is open in Notepad.
+        """)
+    case .dump:
+      Text("Empty the Recycle Bin?")
+      Text("This cannot be undone.")
     case .confirm:
       Text("Delete \(Volume.junk)?")
       Text("""

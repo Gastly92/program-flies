@@ -30,6 +30,10 @@ struct Volume {
   static let bin = "RECYCLE.EXE"
   /// Fly Sweeper's installer.
   static let sweeper = "SWEEPER.EXE"
+  /// The screen saver's installer.
+  static let saver = "SAVER.EXE"
+  /// Notepad's own page.
+  static let notes = "NOTES.TXT"
   /// How many characters Notepad saves.
   static let page = 500
   private static let states = [
@@ -59,6 +63,23 @@ struct Volume {
       folder: renamed,
       restored: true
     ),
+    Self(
+      level: 6,
+      folder: renamed,
+      restored: true,
+      tossed: true
+    ),
+    Self(
+      level: 6,
+      folder: renamed,
+      restored: true,
+      dumped: true
+    ),
+    Self(
+      level: 7,
+      folder: renamed,
+      restored: true
+    ),
   ]
 
   var level: Int
@@ -75,17 +96,32 @@ struct Volume {
   /// Fly Sweeper's setup from the
   /// Recycle Bin.
   var restored: Bool
-  /// What Notepad saved in the README,
-  /// once it has saved anything.
+  /// Whether the player has thrown away
+  /// the file the flies leave on 006.
+  /// It then lies in the Recycle Bin.
+  var tossed: Bool
+  /// Whether the bin was emptied since.
+  var dumped: Bool
+  /// What Notepad saved in this level's
+  /// README, once it saved anything.
   var readme: String?
+  /// What it saved in C:\NOTES.TXT, once
+  /// there is one.
+  var notes: String?
 
-  /// The README's text on the last
-  /// desktop, as Notepad shows it.
-  var words: String {
-    readme ?? String(localized: """
-      Notepad is installed. This is as \
-      far as the computer goes for now. \
-      More levels are being installed.
+  /// This level's README, as it came.
+  private var hint: String {
+    level == 6
+      ? String(localized: """
+      The flies made another mess. \
+      Throwing things away does not \
+      make them disappear.
+      """)
+      : String(localized: """
+      The screen saver is installed. \
+      This is as far as the computer \
+      goes for now. More levels are \
+      being installed.
       """)
   }
 
@@ -102,9 +138,23 @@ struct Volume {
   }
 
   /// Whether the flies' temporary file
-  /// sits in C:\. They leave it on 003.
+  /// sits in C:\. They leave it on 003,
+  /// and again on 006.
   var cluttered: Bool {
     level == 3 && !cleared
+      || level == 6 && !tossed && !dumped
+  }
+
+  /// Whether that file lies in the
+  /// Recycle Bin.
+  var stuffed: Bool {
+    level == 6 && tossed && !dumped
+  }
+
+  /// Whether that file, wherever it is,
+  /// fills the disk.
+  var full: Bool {
+    cluttered || stuffed
   }
 
   /// Whether Fly Sweeper's setup lies
@@ -133,8 +183,10 @@ struct Volume {
       .fourth
     case 5:
       .fifth
-    default:
+    case 6:
       .sixth
+    default:
+      .seventh
     }
   }
 
@@ -151,8 +203,10 @@ struct Volume {
       String(localized: "Level 004")
     case 5:
       String(localized: "Level 005")
-    default:
+    case 6:
       String(localized: "Level 006")
+    default:
+      String(localized: "Level 007")
     }
   }
 
@@ -171,6 +225,8 @@ struct Volume {
       [.tidy, .trash]
     case 5:
       [.pending]
+    case 6:
+      [.mess, .trash]
     default:
       [.finale]
     }
@@ -178,8 +234,7 @@ struct Volume {
 
   /// What the taskbar's menu lists: the
   /// installed programs. Notepad opens
-  /// the README, the one file it can
-  /// change.
+  /// its own page.
   var programs: [ScreenID] {
     var items: [ScreenID] = [.root]
     if level > 3 {
@@ -189,7 +244,10 @@ struct Volume {
       items.append(.game)
     }
     if level > 5 {
-      items.append(.finale)
+      items.append(.notes)
+    }
+    if level > 6 {
+      items.append(.screen)
     }
     return items
   }
@@ -199,13 +257,17 @@ struct Volume {
     folder: String = Self.original,
     jarred: Bool = false,
     cleared: Bool = false,
-    restored: Bool = false
+    restored: Bool = false,
+    tossed: Bool = false,
+    dumped: Bool = false
   ) {
     self.level = level
     self.folder = folder
     self.jarred = jarred
     self.cleared = cleared
     self.restored = restored
+    self.tossed = tossed
+    self.dumped = dumped
   }
 
   /// The earliest state of the game that
@@ -217,6 +279,14 @@ struct Volume {
     self = match ?? Self(level: 1)
   }
 
+  /// The text Notepad opens `page` with.
+  /// Its own page is blank until it has
+  /// saved something there.
+  func words(in page: ScreenID) -> String {
+    page == .notes
+      ? notes ?? "" : readme ?? hint
+  }
+
   /// A typed name without outer spaces,
   /// short enough to fit a window.
   static func clean(_ text: String)
@@ -225,156 +295,5 @@ struct Volume {
       in: .whitespacesAndNewlines
     )
     return String(name.prefix(32))
-  }
-
-  func contains(_ page: ScreenID) -> Bool {
-    switch page {
-    case .desktop, .note, .setup,
-      .installing, .ready:
-      level == 1
-    case .menu, .denied, .rename, .reset:
-      true
-    case .second, .memo, .swarm, .history,
-      .pest:
-      level == 2
-    case .jar:
-      level > 1 && jarred
-    case .junk, .confirm, .full, .drive:
-      cluttered
-    case .fault:
-      level == 2 && !fixed
-    case .upgrade, .fitting, .fitted:
-      level == 2 && fixed
-    case .root, .programs, .facts,
-      .archive, .original, .package,
-      .picture, .solution:
-      level > 1
-    case .third, .closing, .start, .scatter,
-      .shelf:
-      level == 3
-    case .bin, .binning, .binned:
-      level == 3 && !cluttered
-    case .present, .annals, .dusk, .copy,
-      .replica, .relic, .outcome:
-      level > 2
-    case .trash, .settled, .vault, .hint,
-      .midnight, .mirror, .husk, .crate,
-      .result:
-      level > 3
-    case .sweep, .fourth, .tidy, .stacks:
-      level == 4
-    case .lost:
-      binned
-    case .sweeper, .loading, .loaded,
-      .emptied:
-      level == 4 && restored
-    case .flurry, .fifth, .pending, .tools,
-      .depot:
-      level == 5
-    case .owned, .game, .crowded, .cleared,
-      .cellar, .sunrise, .jotting, .twin,
-      .shell, .casing, .verdict:
-      level > 4
-    default:
-      // The newest level's.
-      level > 5
-    }
-  }
-
-  /// Where opening `target` leads. The
-  /// taskbar installer only runs from a
-  /// folder with the right name, and the
-  /// Recycle Bin's only with room on the
-  /// disk. Fly Sweeper's cannot run from
-  /// the Recycle Bin. None installs twice.
-  func route(_ target: ScreenID)
-    -> ScreenID {
-    switch target {
-    case .upgrade where level > 2:
-      .present
-    case .upgrade:
-      fixed ? .upgrade : .fault
-    case .bin where level > 3:
-      .settled
-    case .bin:
-      cluttered ? .full : .bin
-    case .sweeper where level > 4:
-      .owned
-    case .sweeper:
-      binned ? .lost : .sweeper
-    default:
-      target
-    }
-  }
-}
-
-extension ScreenID {
-  /// A finished level's folder.
-  var sealed: Bool {
-    self == .archive || self == .annals
-      || self == .vault || self == .cellar
-      || self == .larder
-  }
-
-  /// Documents and folders open with one
-  /// tap. Programs need two.
-  var taps: Int {
-    switch self {
-    case .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .game, .peel, .rind,
-      .pith:
-      2
-    default:
-      1
-    }
-  }
-
-  /// Dialogs that belong to whatever
-  /// was showing before them.
-  var modal: Bool {
-    self == .menu || self == .rename
-      || self == .denied || self == .confirm
-      || self == .reset
-  }
-
-  /// An installer's last page.
-  var installed: Bool {
-    self == .ready || self == .fitted
-      || self == .binned || self == .loaded
-  }
-
-  /// The computer is restarting: no
-  /// desktop, only a dark screen.
-  var dark: Bool {
-    self == .halting || self == .booting
-  }
-
-  /// The page an animation ends on.
-  var sequel: ScreenID? {
-    switch self {
-    case .installing:
-      .ready
-    case .fitting:
-      .fitted
-    case .binning:
-      .binned
-    case .sweep:
-      .fourth
-    case .loading:
-      .loaded
-    case .flurry:
-      .fifth
-    case .halting:
-      .booting
-    case .booting:
-      .sixth
-    case .swarm:
-      .second
-    case .scatter:
-      .third
-    default:
-      nil
-    }
   }
 }

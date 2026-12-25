@@ -69,15 +69,29 @@ enum ScreenID: String, CaseIterable,
   case cellar, sunrise, jotting, twin
   case shell, casing, verdict
   // The computer restarts for the update.
-  case halting, booting
-  // Level 006: Notepad opens the README,
-  // and is in the taskbar's menu.
-  case sixth, finale, suite
+  // Then the flies lift the dark away.
+  case halting, booting, reveal
+  // Level 006: Notepad, on a new page
+  // and on one it saved.
+  case sixth, mess, blank, notes, busy
+  // The flies' file, thrown away: the
+  // bin that holds it and Empty.
+  case heap, dump
+  case saver, saving, stored, gale
   // C:\History once it holds 005 too.
   case loft
   // C:\History\005.
   case larder, frost, notice, trio
   case peel, rind, pith, finding
+  // Level 007: the screen saver, and the
+  // taskbar's menu with every program.
+  case seventh, finale, suite
+  case screen, again
+  // C:\History once it holds 006 too.
+  case mound
+  // C:\History\006.
+  case attic, leaves, smudge, quad
+  case stub, chip, shard, scrap, answer
   // Start over, from the level's badge.
   case reset
 }

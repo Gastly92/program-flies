@@ -69,6 +69,8 @@ extension Station {
         return Text("Recycle Bin")
       case .game:
         return Text("Fly Sweeper")
+      case .screen:
+        return Text("Screen Saver")
       default:
         return Text("File Explorer")
       }
@@ -82,6 +84,10 @@ extension Station {
   /// Notepad is installed, text files
   /// open in it.
   func title(_ item: ScreenID) -> Text {
+    if item == .notes,
+      volume.notes == nil {
+      return Text("Untitled - Notepad")
+    }
     guard literate, item.prose,
       let file = volume.name(of: item)
     else {
@@ -93,7 +99,10 @@ extension Station {
   /// The picture for `item`. The Recycle
   /// Bin shows when it holds something.
   func symbol(_ item: ScreenID) -> String {
-    item == .trash && volume.binned
+    let thrown = volume.children(
+      of: .trash
+    )
+    return item == .trash && !thrown.isEmpty
       ? "Stuffed" : item.symbol
   }
 }
@@ -104,11 +113,12 @@ extension ScreenID {
     case _ where prose:
       "Memo"
     case .picture, .dusk, .junk, .midnight,
-      .sunrise, .frost:
+      .sunrise, .frost, .leaves:
       "Memo"
     case .setup, .package, .upgrade,
       .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .peel, .rind, .pith:
+      .shell, .casing, .peel, .rind, .pith,
+      .saver, .stub, .chip, .shard, .scrap:
       "Setup"
     case .trash:
       "Bin"
@@ -120,6 +130,8 @@ extension ScreenID {
       "Jar"
     case .game:
       "Sweeper"
+    case .screen:
+      "Saver"
     default:
       "Folder"
     }

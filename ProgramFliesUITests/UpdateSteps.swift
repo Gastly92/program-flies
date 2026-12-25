@@ -10,7 +10,7 @@ extension InstallTests {
     let restart = app.button("update")
     XCTAssertTrue(restart.appears())
     restart.tap()
-    let note = app.button("finale")
+    let note = app.button("mess")
     XCTAssertTrue(note.appears())
     XCTAssertFalse(restart.exists)
   }
@@ -19,7 +19,7 @@ extension InstallTests {
   /// the README, and shows it again.
   @MainActor
   func write(_ app: App) {
-    let note = app.button("finale")
+    let note = app.button("mess")
     note.tap()
     let save = app.button("Save")
     XCTAssertTrue(save.appears())
@@ -41,5 +41,31 @@ extension InstallTests {
       words?.contains("zz"), true
     )
     app.button("close").tap()
+  }
+
+  /// 006: Notepad itself starts on a blank
+  /// page, saved as a file in C:\.
+  @MainActor
+  func scribble(_ app: App) {
+    app.button("fly").tap()
+    app.button("launch-notes").tap()
+    let blank = app.text(
+      "Untitled - Notepad"
+    )
+    XCTAssertTrue(blank.appears())
+    let field = app
+      .descendants(matching: .any)
+      .matching(identifier: "text")
+      .firstMatch
+    field.tap()
+    field.typeText("zz")
+    app.button("Save").tap()
+    let named = app.text(
+      "NOTES.TXT - Notepad"
+    )
+    XCTAssertTrue(named.appears())
+    app.button("Back").tap()
+    let file = app.button("notes")
+    XCTAssertTrue(file.appears())
   }
 }

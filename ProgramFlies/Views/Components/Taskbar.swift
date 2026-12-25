@@ -35,7 +35,7 @@ struct Taskbar: View {
         ) {
           entry(
             station.symbol(item),
-            item == .finale
+            item == .notes
               ? Text("Notepad")
               : station.name(item)
           )

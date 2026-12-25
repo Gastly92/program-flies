@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 final class TaskbarTests: XCTestCase {
   func testPrograms() {
-    let lists = (3...6).map {
+    let lists = (3...7).map {
       Volume(level: $0).programs
     }
     XCTAssertEqual(
@@ -13,9 +13,16 @@ final class TaskbarTests: XCTestCase {
       [
         [.root], [.root, .trash],
         [.root, .trash, .game],
-        [.root, .trash, .game, .finale],
+        [.root, .trash, .game, .notes],
+        [
+          .root, .trash, .game, .notes,
+          .screen,
+        ],
       ]
     )
+    let menu = Station(preview: .suite)
+    XCTAssertEqual(menu.page, .seventh)
+    XCTAssertTrue(menu.started)
     let game = Station(preview: .tools)
     XCTAssertEqual(game.page, .fifth)
     XCTAssertTrue(game.started)

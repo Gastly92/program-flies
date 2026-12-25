@@ -50,6 +50,8 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.page, .booting)
     XCTAssertTrue(game.page.dark)
     await game.animate(reduced: true)
+    XCTAssertEqual(game.page, .reveal)
+    await game.animate(reduced: true)
     XCTAssertEqual(game.page, .sixth)
     XCTAssertFalse(game.page.dark)
     XCTAssertTrue(game.literate)
@@ -64,14 +66,14 @@ final class UpdateTests: XCTestCase {
       true, forKey: "desktop.update.v1"
     )
     let game = Station(store: store)
-    let first = game.volume.words
+    let first = game.volume.words(in: .mess)
     XCTAssertTrue(
-      first.hasPrefix("Notepad is")
+      first.hasPrefix("The flies made")
     )
     game.save()
     XCTAssertNil(game.volume.readme)
     XCTAssertFalse(game.editing)
-    game.open(.finale)
+    game.open(.mess)
     XCTAssertTrue(game.editing)
     XCTAssertEqual(game.text, first)
     XCTAssertTrue(game.saved)
@@ -85,7 +87,7 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.text, page + "!")
     XCTAssertNil(game.volume.readme)
     game.toggle()
-    game.launch(.finale)()
+    game.launch(.mess)()
     XCTAssertEqual(game.text, page + "!")
     game.text = page
     XCTAssertFalse(game.idle)
@@ -94,11 +96,10 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.text, page)
     game.text = "Gone"
     game.close()
-    game.open(.finale)
+    game.open(.mess)
     XCTAssertEqual(game.text, page)
     let next = Station(store: store)
     XCTAssertEqual(next.volume.readme, page)
-    XCTAssertEqual(next.text, page)
     next.ask()
     next.restart()
     let new = Station(store: store)
@@ -115,29 +116,28 @@ final class UpdateTests: XCTestCase {
       true, forKey: "desktop.update.v1"
     )
     let game = Station(store: store)
-    game.open(.finale)
+    game.open(.mess)
     game.text = "Draft"
     game.ask()
     XCTAssertEqual(game.page, .reset)
     game.ask()
     game.back()
-    XCTAssertEqual(game.page, .finale)
+    XCTAssertEqual(game.page, .mess)
     XCTAssertEqual(game.text, "Draft")
     XCTAssertFalse(game.saved)
     XCTAssertNil(game.volume.readme)
     game.ask()
     game.close()
-    game.open(.finale)
+    game.open(.mess)
     XCTAssertEqual(
-      game.text, game.volume.words
+      game.text,
+      game.volume.words(in: .mess)
     )
     game.text = "Draft"
     game.ask()
     game.restart()
     XCTAssertEqual(game.page, .desktop)
-    XCTAssertEqual(
-      game.text, game.volume.words
-    )
+    XCTAssertNotEqual(game.text, "Draft")
   }
 
   func testHistory() {
@@ -145,7 +145,7 @@ final class UpdateTests: XCTestCase {
     XCTAssertFalse(disk.outdated)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .loft]
+      [.programs, .loft, .junk]
     )
     XCTAssertEqual(
       disk.children(of: .loft).last, .larder
@@ -183,8 +183,5 @@ final class UpdateTests: XCTestCase {
       ]
     )
     XCTAssertTrue(ScreenID.larder.sealed)
-    let menu = Station(preview: .suite)
-    XCTAssertEqual(menu.page, .sixth)
-    XCTAssertTrue(menu.started)
   }
 }

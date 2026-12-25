@@ -147,13 +147,12 @@ problem. Agreed so far:
 | 007 | Edit a licence | Date/Time |
 | 008 | Wait, hands off | Dial-up |
 
-001 to 005 are built. The taskbar is
-used on 005, the bin on 004, Notepad on
-007 and the screen saver on 008. On 006
-a delete no longer frees room until the
-bin is emptied. On 007 a licence says
-the program may not be installed. No
-second typo to fix, and no Find.
+001 to 006 are built. The taskbar is
+used on 005, the bin on 004 and 006,
+Notepad on 007 and the screen saver on
+008. On 007 a licence says the program
+may not be installed. No second typo to
+fix, and no Find.
 
 ## A README on every desktop
 
@@ -302,8 +301,7 @@ course the flies threw it away: it is
 the game that catches them.
 
 Restore is the bin's first verb. Empty
-waits for a level of its own. Nothing
-else can be thrown away yet.
+comes with 006.
 
 ## Fly Sweeper
 
@@ -352,18 +350,51 @@ never says the word or names the menu.
 The tap is the solve, saved at once. The
 screen goes dark, the update installs
 with a bar that fills, and 006 comes up
-with Notepad. Only the made-up computer
+with Notepad. The flies then lift the
+dark away to show 006, as on every other
+level. Only the made-up computer
 restarts. An easy level on purpose, with
 Fly Sweeper there as a distraction.
 
 ## Notepad
 
 Text files open in Notepad from 006 on.
-Only the README on the live desktop can
-change. Save keeps up to 500 characters
+Only the README on the live desktop and
+Notepad's own page can change. Each
+level brings its own README.
+
+From the taskbar's menu, Notepad opens a
+blank, untitled page. Save makes it
+`C:\NOTES.TXT`, which Notepad then opens
+from there on: a place to keep clues for
+the whole game. One page for now.
+Deleting it is refused, as it is always
+open in Notepad.
+
+Save keeps up to 500 characters
 and waits, greyed out, when there are
 more, so nothing is cut off unseen.
 Nothing needs Notepad before 007.
+
+## The full bin
+
+006 installs the screen saver, but the
+flies have filled the disk again with
+`~SWARM.TMP`. Now there is a Recycle Bin
+to catch it, so Delete only moves it:
+the bin looks full and so is the disk.
+The README says that throwing things
+away does not make them disappear.
+Empty, new on the bin's toolbar, asks
+first and is the solve. Restore puts the
+file back in `C:\`, and costs nothing.
+
+## The screen saver
+
+On 007 it is in the taskbar's menu.
+Flies drift over a dark screen until a
+tap. With Reduce Motion they hold still.
+It is the tool for 008.
 
 ## The temporary end
 

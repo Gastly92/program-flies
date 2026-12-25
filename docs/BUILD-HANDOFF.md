@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 006
+## Current build — 001 to 007
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -335,6 +335,24 @@ of 0.6.0 (14):
   takes its few seconds: nothing moves
   but the bar.
 
+What 0.8.0 changes, from the playtest
+of 0.7.0 (15):
+
+- 006 is a level: `Station.toss` moves
+  the flies' file to the Recycle Bin,
+  where it still fills the disk, and
+  `Station.dump` empties it. It installs
+  the screen saver (`SaverView`).
+- 007 is the temporary end.
+- Notepad in the taskbar's menu opens
+  its own page (`ScreenID.notes`), not
+  the README.
+- The README's saved text goes with its
+  level. It has a new key: 0.7.0's text
+  on 006 would hide the clue there.
+- After the restart, flies lift the dark
+  screen away (`ScreenID.reveal`).
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build
@@ -357,6 +375,13 @@ two fair boards looked like bugs, hence
 the warning about too many traps. No
 level is to depend on the game.
 
+Version 0.7.0 is on TestFlight as build
+15. The maintainer played it on iPhone
+and asked for a blank page in Notepad
+and the flies after the restart.
+`v0.7.0-build15` belongs on `90a55ae`:
+its tag was refused as below.
+
 Offer TestFlight after each merge and
 upload only when authorized.
 
@@ -378,7 +403,7 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 006 to 008 are planned, not built:
+- 007 and 008 are planned, not built:
   see “What each level teaches” in the
   [product plan](PRODUCT.md). Ideas
   wait in
@@ -420,8 +445,12 @@ out of their briefing.
   `desktop.swept.v1`, `desktop.bin.v1`,
   `desktop.restored.v1`,
   `desktop.sweeper.v1`,
-  `desktop.update.v1` and
-  `desktop.text.v1`.
+  `desktop.update.v1`,
+  `desktop.words.v1`,
+  `desktop.notes.v1`,
+  `desktop.tossed.v1`,
+  `desktop.dumped.v1` and
+  `desktop.saver.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts
