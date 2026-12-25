@@ -40,14 +40,14 @@ struct WizardView: View {
         what you throw away.
         """)
       install(.binning)
-    case .pad:
-      Text("Notepad Setup")
+    case .sweeper:
+      Text("Fly Sweeper Setup")
         .font(.title2.bold())
       Text("""
-        Install Notepad to change what \
-        text files say.
+        Install Fly Sweeper to find the \
+        flies hiding on this disk.
         """)
-      install(.typing)
+      install(.loading)
     case .installing:
       Text("Installing File Explorer…")
       meter
@@ -60,8 +60,8 @@ struct WizardView: View {
       Text("Installing the Recycle Bin…")
       meter
       cancel
-    case .typing:
-      Text("Installing Notepad…")
+    case .loading:
+      Text("Installing Fly Sweeper…")
       meter
       cancel
     case .ready:
@@ -74,7 +74,7 @@ struct WizardView: View {
       Text("The Recycle Bin is ready.")
       finish
     default:
-      Text("Notepad is ready.")
+      Text("Fly Sweeper is ready.")
       finish
     }
   }

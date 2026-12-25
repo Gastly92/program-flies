@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A file, folder or program the player
+/// Something on the desktop the player
 /// can open, or hold for its menu while
 /// a ring fills around its picture.
 /// VoiceOver gets both as actions.
@@ -64,25 +64,18 @@ extension Station {
   func name(_ item: ScreenID) -> Text {
     guard let name = volume.name(of: item)
     else {
-      return item == .trash
-        ? Text("Recycle Bin")
-        : Text("File Explorer")
+      switch item {
+      case .trash:
+        return Text("Recycle Bin")
+      case .game:
+        return Text("Fly Sweeper")
+      default:
+        return Text("File Explorer")
+      }
     }
     return item.sealed
       ? Text("\(name) (read-only)")
       : Text(verbatim: name)
-  }
-
-  /// The title of a file's window. Once
-  /// Notepad is installed, text files
-  /// open in it.
-  func title(_ item: ScreenID) -> Text {
-    guard literate, item.prose,
-      let file = volume.name(of: item)
-    else {
-      return name(item)
-    }
-    return Text("\(file) - Notepad")
   }
 
   /// The picture for `item`. The Recycle
@@ -103,7 +96,7 @@ extension ScreenID {
       .jotting, .verdict:
       "Memo"
     case .setup, .package, .upgrade,
-      .relic, .bin, .husk, .crate, .pad,
+      .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing:
       "Setup"
     case .trash:
@@ -114,6 +107,8 @@ extension ScreenID {
       "Bug"
     case .jar:
       "Jar"
+    case .game:
+      "Sweeper"
     default:
       "Folder"
     }

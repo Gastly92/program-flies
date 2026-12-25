@@ -1,0 +1,95 @@
+import Foundation
+
+/// A game of Fly Sweeper: the board, what
+/// a tap on it does and what it says.
+struct Sweeper {
+  private(set) var board: Board
+  /// Whether a tap on the board sets a
+  /// trap. Otherwise it looks.
+  var trapping = false
+  private var seed: UInt64
+
+  /// The line under the board.
+  var report: String {
+    if board.won {
+      String(localized: """
+        The disk is clear. The flies are \
+        in \(Volume.jar).
+        """)
+    } else if board.left == 0 {
+      String(localized: """
+        Some of the traps are empty.
+        """)
+    } else if board.cornered {
+      String(localized: """
+        That is a fly. It has nowhere \
+        left to hide.
+        """)
+    } else if board.scared {
+      String(localized: """
+        That was a fly. It has hidden \
+        behind another square.
+        """)
+    } else {
+      String(localized: """
+        Each number counts the flies \
+        hiding next to that square.
+        """)
+    }
+  }
+
+  /// A square's place on the board, for
+  /// VoiceOver.
+  static func place(
+    of spot: Int
+  ) -> String {
+    let row = spot / Board.side + 1
+    let column = spot % Board.side + 1
+    return String(localized: """
+      Row \(row), column \(column)
+      """)
+  }
+
+  /// What a square shows, for VoiceOver.
+  func state(of spot: Int) -> String {
+    if board.opened.contains(spot) {
+      let flies = board.count(at: spot)
+      return String(
+        localized: "Flies nearby: \(flies)"
+      )
+    }
+    if !board.traps.contains(spot) {
+      return String(localized: "Closed")
+    }
+    return board.won
+      ? String(localized: "Trapped fly")
+      : String(localized: "Trap")
+  }
+
+  init(seed: UInt64) {
+    self.seed = seed
+    board = Board(seed: seed)
+  }
+
+  /// A tap on a square. True when it puts
+  /// the last fly in a trap.
+  mutating func tap(_ spot: Int) -> Bool {
+    let done = board.won
+    if trapping {
+      board.trap(spot)
+    } else {
+      board.look(spot)
+    }
+    return board.won && !done
+  }
+
+  /// New Game: another board.
+  mutating func deal() {
+    self = Self(seed: seed &+ 1)
+  }
+
+  /// A trap on every fly, for previews.
+  mutating func finish() {
+    board.flies.forEach { board.trap($0) }
+  }
+}

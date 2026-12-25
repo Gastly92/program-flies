@@ -231,8 +231,8 @@ What 0.5.0 adds, level 004:
   the same Properties as the toolbar
   button. A playtester of 0.4.1 tapped
   the path on 002 to rename the folder.
-- 004 installs Notepad from
-  `NOTEPAD.EXE`. The flies have thrown
+- 004 has its installer missing (0.6.0
+  changed which). The flies have thrown
   it into the Recycle Bin, whose icon
   shows it is full (`Stuffed`,
   `Volume.binned`). The programs folder
@@ -244,23 +244,53 @@ What 0.5.0 adds, level 004:
   that it is in the Recycle Bin
   (`ScreenID.lost`). Restore is saved
   under `desktop.restored.v1`
-  (`Station.restore`), the install
-  under `desktop.notepad.v1`.
+  (`Station.restore`).
 - 004's README is about the flies
   cleaning up. `C:\History\004` keeps
   the dawn wallpaper, the README, the
   programs folder as found and a
   `SOLUTION.TXT`.
 - 005 is the temporary end, on a snowy
-  wallpaper (`Snow`). Text files open
-  in Notepad there (`Station.title`).
-  The desktop's README is a field with
-  Save (`Station.save`). Up to 500
-  characters are kept under
-  `desktop.readme.v1`. History stays
-  read-only.
+  wallpaper (`Snow`).
 - File rows are shared by File Explorer
   and the Recycle Bin (`Rows`).
+
+What 0.6.0 changes, from the playtest
+of 0.5.0 (13):
+
+- Holding is only for the desktop. In
+  File Explorer and the Recycle Bin it
+  replaced the window with the menu.
+  Rows there only open (`Rows`).
+- A tap on the fly in its jar opens its
+  Properties, so it can still be named.
+- The taskbar's menu lists each
+  installed program (`Volume.programs`,
+  `ScreenID.tools`).
+- Start over stays a tap on the level's
+  badge, as the maintainer decided. The
+  support page now says so.
+- 004 installs Fly Sweeper from
+  `SWEEPER.EXE`, in place of Notepad,
+  which is gone with its Save. The
+  install is saved under
+  `desktop.sweeper.v1`, so a save on
+  0.5.0's 005 is back on 004.
+- `Board` holds the rules, `Sleuth`
+  solves a board from its open squares
+  alone, and `Sweeper` is the game in
+  its window (`SweeperView`). After each
+  look, `Board.settle` opens safe
+  squares until `Sleuth` can finish, so
+  no board needs a guess. Deals with
+  fewer than ten safe squares left to
+  find are dealt again.
+- A cleared board adds six flies to
+  `desktop.caught.v1`. `C:\FLY.JAR`
+  shows the count and is there once it
+  is above zero.
+- The board itself is not saved: a
+  relaunch deals another.
 
 Left out on purpose:
 
@@ -277,9 +307,8 @@ Left out on purpose:
   later level is meant to teach Empty:
   a delete that no longer frees space
   until the bin is emptied.
-- Notepad has no menu bar, no Save As
-  and no new files. Only 005's README
-  can change.
+- Fly Sweeper has no timer, scores or
+  sizes to choose from.
 
 ## Next
 
@@ -290,11 +319,12 @@ the temporary file, and finds Delete.
 Nothing in 0.4.0 or 0.4.1 has been
 checked on a physical iPhone yet.
 
-Version 0.5.0 is not on TestFlight yet.
-When it is, watch whether a tester
-looks in the Recycle Bin without help,
-and whether typing in Notepad moves
-the window clear of the keyboard.
+Version 0.5.0 is on TestFlight as build
+13. The maintainer played it on iPhone:
+the path bar felt natural and 004
+worked. Still to watch: whether a
+fresh tester looks in the Recycle Bin
+without help.
 
 Offer TestFlight after each merge and
 upload only when authorized.
@@ -317,13 +347,11 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- Start over is a plain tap on the
-  level's badge. Undecided: leave it,
-  hide it behind a hold, or move it
-  into the fly's menu.
-- 005 is not designed. Notepad is
-  installed for it, so the fix can be
-  an edit to a file. Ideas wait in
+- 005 is planned, not built: clear the
+  disk in Fly Sweeper so that Setup can
+  run. First see how the game plays on
+  a phone. What 005 installs is open.
+  Ideas wait in
   `docs/ideas/`; `disk-full.md` there
   is mostly what 003 became.
 
@@ -361,8 +389,8 @@ out of their briefing.
   Finish, before the animation),
   `desktop.swept.v1`, `desktop.bin.v1`,
   `desktop.restored.v1`,
-  `desktop.notepad.v1` and
-  `desktop.readme.v1`.
+  `desktop.sweeper.v1` and
+  `desktop.caught.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

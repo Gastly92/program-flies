@@ -28,10 +28,8 @@ struct Volume {
   static let buzz = "zzZzzzZZzzzzZzz"
   /// The Recycle Bin's installer.
   static let bin = "RECYCLE.EXE"
-  /// Notepad's installer.
-  static let pad = "NOTEPAD.EXE"
-  /// How many characters Notepad saves.
-  static let page = 500
+  /// Fly Sweeper's installer.
+  static let sweeper = "SWEEPER.EXE"
   private static let states = [
     Self(level: 2),
     Self(level: 1),
@@ -67,12 +65,12 @@ struct Volume {
   /// flies' temporary file.
   var cleared: Bool
   /// Whether the player has restored
-  /// Notepad's installer from the
+  /// Fly Sweeper's setup from the
   /// Recycle Bin.
   var restored: Bool
-  /// What Notepad saved in the README,
-  /// once it has saved anything.
-  var readme: String?
+  /// How many flies Fly Sweeper has
+  /// caught. They go in C:\FLY.JAR.
+  var caught = 0
 
   /// Whether a fly sits on the desktop.
   /// It turns up with 002.
@@ -86,21 +84,11 @@ struct Volume {
     level == 3 && !cleared
   }
 
-  /// Whether Notepad's installer lies
+  /// Whether Fly Sweeper's setup lies
   /// in the Recycle Bin. The flies throw
   /// it away on 004.
   var binned: Bool {
     level == 4 && !restored
-  }
-
-  /// The README's text on the last
-  /// desktop, as Notepad shows it.
-  var words: String {
-    readme ?? String(localized: """
-      This is as far as the computer \
-      goes for now. More levels are \
-      being installed.
-      """)
   }
 
   /// Whether the folder now has the name
@@ -152,8 +140,21 @@ struct Volume {
     case 4:
       [.tidy, .root, .trash]
     default:
-      [.finale, .root, .trash]
+      [.finale, .root, .trash, .game]
     }
+  }
+
+  /// What the taskbar's menu lists: the
+  /// installed programs.
+  var programs: [ScreenID] {
+    var items: [ScreenID] = [.root]
+    if level > 3 {
+      items.append(.trash)
+    }
+    if level > 4 {
+      items.append(.game)
+    }
+    return items
   }
 
   init(
@@ -200,7 +201,7 @@ struct Volume {
       .pest:
       level == 2
     case .jar:
-      level > 1 && jarred
+      level > 1 && (jarred || caught > 0)
     case .junk, .confirm, .full, .drive:
       cluttered
     case .fault:
@@ -227,9 +228,11 @@ struct Volume {
       level == 4
     case .lost:
       binned
-    case .pad, .typing, .typed, .emptied:
+    case .sweeper, .loading, .loaded,
+      .emptied:
       level == 4 && restored
-    case .flurry, .fifth, .finale, .penned,
+    case .flurry, .fifth, .finale, .owned,
+      .tools, .game, .cleared, .hoard,
       .depot, .cellar, .sunrise, .jotting,
       .twin, .shell, .casing, .verdict:
       level > 4
@@ -240,8 +243,8 @@ struct Volume {
   /// taskbar installer only runs from a
   /// folder with the right name, and the
   /// Recycle Bin's only with room on the
-  /// disk. Notepad's cannot run from the
-  /// Recycle Bin. None installs twice.
+  /// disk. Fly Sweeper's cannot run from
+  /// the Recycle Bin. None installs twice.
   func route(_ target: ScreenID)
     -> ScreenID {
     switch target {
@@ -253,10 +256,10 @@ struct Volume {
       .settled
     case .bin:
       cluttered ? .full : .bin
-    case .pad where level > 4:
-      .penned
-    case .pad:
-      binned ? .lost : .pad
+    case .sweeper where level > 4:
+      .owned
+    case .sweeper:
+      binned ? .lost : .sweeper
     default:
       target
     }
@@ -275,8 +278,8 @@ extension ScreenID {
   var taps: Int {
     switch self {
     case .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate, .pad,
-      .shell, .casing:
+      .relic, .bin, .husk, .crate, .sweeper,
+      .shell, .casing, .game:
       2
     default:
       1
@@ -294,7 +297,7 @@ extension ScreenID {
   /// An installer's last page.
   var installed: Bool {
     self == .ready || self == .fitted
-      || self == .binned || self == .typed
+      || self == .binned || self == .loaded
   }
 
   /// The page an animation ends on.
@@ -308,8 +311,8 @@ extension ScreenID {
       .binned
     case .sweep:
       .fourth
-    case .typing:
-      .typed
+    case .loading:
+      .loaded
     case .flurry:
       .fifth
     case .swarm:

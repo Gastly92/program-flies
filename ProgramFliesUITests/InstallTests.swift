@@ -10,11 +10,12 @@ final class InstallTests: XCTestCase {
     install(app)
     swat(app)
     explore(app)
+    hold(app)
     rename(app)
     arrive(app)
     clear(app)
     recover(app)
-    write(app)
+    sweep(app)
     restart(app)
   }
 
@@ -85,8 +86,8 @@ final class InstallTests: XCTestCase {
     )
   }
 
-  /// 002: the new note, History, and a
-  /// menu that refuses to delete.
+  /// 002: the new note, the fly in its
+  /// jar, and History.
   @MainActor
   private func explore(_ app: App) {
     let memo = app.button("memo")
@@ -106,6 +107,10 @@ final class InstallTests: XCTestCase {
     app.button("jar").tap()
     let pest = app.button("pest")
     XCTAssertTrue(pest.appears())
+    pest.tap()
+    let field = app.textFields["name"]
+    XCTAssertTrue(field.appears())
+    app.button("Cancel").tap()
     app.button("Up").tap()
     past.tap()
     app.button("archive").tap()
@@ -121,10 +126,16 @@ final class InstallTests: XCTestCase {
     back.tap()
     app.button("solution").tap()
     back.tap()
-    app.button("Up").tap()
-    app.button("Up").tap()
+    app.button("close").tap()
+  }
+
+  /// 002: a hold on the desktop opens a
+  /// menu, which refuses to delete.
+  @MainActor
+  private func hold(_ app: App) {
+    let memo = app.button("memo")
     let delete = app.button("Delete")
-    past.press(forDuration: 1.5)
+    memo.press(forDuration: 1.5)
     XCTAssertTrue(delete.appears())
     let corner = CGVector(dx: 0.9, dy: 0.9)
     app.coordinate(
@@ -134,11 +145,12 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(
       delete.waitForNonExistence(timeout: 5)
     )
-    past.press(forDuration: 1.5)
+    memo.press(forDuration: 1.5)
     delete.tap()
     let denied = app.text("Access denied.")
     XCTAssertTrue(denied.appears())
     app.button("OK").tap()
+    app.button("root").doubleTap()
   }
 
   /// 002: the installer fails until the
@@ -198,7 +210,7 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(note.appears())
     let fly = app.button("fly")
     XCTAssertTrue(app.text("clock").exists)
-    let launch = app.button("launch")
+    let launch = app.button("launch-root")
     fly.tap()
     launch.tap()
     app.button("shelf").tap()

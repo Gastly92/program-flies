@@ -6,7 +6,6 @@ extension Volume {
   private static let shelves: [
     ScreenID: [ScreenID]
   ] = [
-    .jar: [.pest],
     .history: [.archive],
     .shelf: [.archive, .annals],
     .stacks: [.archive, .annals, .vault],
@@ -40,7 +39,7 @@ extension Volume {
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
-    .penned: .programs, .lost: .trash,
+    .owned: .programs, .lost: .trash,
     .original: .archive, .package: .archive,
     .picture: .archive, .solution: .archive,
     .dusk: .annals, .copy: .annals,
@@ -69,7 +68,7 @@ extension Volume {
     .jotting: "README.TXT",
     .sunrise: "WALLPAPER.BMP",
     .shell: "TASKBAR.EXE",
-    .pad: pad, .casing: bin,
+    .sweeper: sweeper, .casing: bin,
     .verdict: "SOLUTION.TXT",
     .note: "README.TXT", .memo: "README.TXT",
     .closing: "README.TXT",
@@ -102,14 +101,16 @@ extension Volume {
       if cluttered {
         items.append(.junk)
       }
-      if jarred {
+      if contains(.jar) {
         items.append(.jar)
       }
       return items
     case .programs:
-      return programs
+      return setups
+    case .jar:
+      return jarred ? [.pest] : []
     case .trash:
-      return binned ? [.pad] : []
+      return binned ? [.sweeper] : []
     default:
       return Self.shelves[page] ?? []
     }
@@ -117,15 +118,15 @@ extension Volume {
 
   /// The installers in the programs
   /// folder: one more each level. On 004
-  /// Notepad's is missing until it comes
+  /// Fly Sweeper's is gone until it comes
   /// back out of the Recycle Bin.
-  private var programs: [ScreenID] {
+  private var setups: [ScreenID] {
     var items: [ScreenID] = [.upgrade]
     if level > 2 {
       items.append(.bin)
     }
     if level > 3, !binned {
-      items.append(.pad)
+      items.append(.sweeper)
     }
     return items
   }

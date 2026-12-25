@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The bar along the bottom from 003 on:
-/// a fly that opens the programs menu,
-/// and a clock.
+/// a fly that opens a menu of what is
+/// installed, and a clock.
 struct Taskbar: View {
   /// Observed: the bar outlives each
   /// page, so it must redraw itself when
@@ -19,17 +19,36 @@ struct Taskbar: View {
   }
 
   private var programs: some View {
-    Button(action: station.show(.root)) {
-      HStack {
-        Sprite(asset: "Folder", size: 30)
-        Text("File Explorer")
+    let items = station.volume.programs
+    return VStack(spacing: 0) {
+      ForEach(items, id: \.self) { item in
+        Button(
+          action: station.show(item)
+        ) {
+          entry(
+            station.symbol(item),
+            station.name(item)
+          )
+        }
+        .testID("launch-\(item.rawValue)")
       }
-      .padding(.horizontal, 12)
-      .frame(minHeight: 48)
-      .raised()
     }
-    .testID("launch")
+    .fixedSize()
+    .raised()
     .padding(.leading, 4)
+  }
+
+  private func entry(
+    _ icon: String, _ name: Text
+  ) -> some View {
+    HStack {
+      Sprite(asset: icon, size: 30)
+      name
+    }
+    .padding(.horizontal, 12)
+    .frame(minHeight: 48)
+    .fullWidth(.leading)
+    .contentShape(Rectangle())
   }
 
   private var bar: some View {

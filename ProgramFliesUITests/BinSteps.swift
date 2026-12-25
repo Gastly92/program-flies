@@ -8,7 +8,7 @@ extension InstallTests {
   func clear(_ app: App) {
     app.button("close").tap()
     app.button("fly").tap()
-    app.button("launch").tap()
+    app.button("launch-root").tap()
     let folder = app.button("programs")
     let tool = app.button("bin")
     folder.tap()

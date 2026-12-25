@@ -34,7 +34,7 @@ final class VolumeTests: XCTestCase {
         [.note, .setup], [.memo, .root],
         [.closing, .root],
         [.tidy, .root, .trash],
-        [.finale, .root, .trash],
+        [.finale, .root, .trash, .game],
       ]
     )
   }
@@ -160,8 +160,8 @@ final class VolumeTests: XCTestCase {
   func testTapsAndSequels() {
     let programs: [ScreenID] = [
       .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate, .pad,
-      .shell, .casing,
+      .relic, .bin, .husk, .crate, .sweeper,
+      .shell, .casing, .game,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)

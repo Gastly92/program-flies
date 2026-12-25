@@ -169,23 +169,27 @@ their own icons.
 Documents and folders open with one tap.
 Programs need two. That rule starts on
 001 and holds everywhere, in Explorer
-too. Holding shows the context menu,
-whose Open is the accessible route to
-both. A ring fills around the picture
-while the player holds, so the hold is
-something they can see working. The
-ring waits a quarter of a second, so a
-plain tap never flashes it.
+too. On the desktop, holding shows the
+context menu, whose Open is the
+accessible route to both. A ring fills
+around the picture while the player
+holds, so the hold is something they
+can see working. The ring waits a
+quarter of a second, so a plain tap
+never flashes it.
 
-No level may depend on finding the
-hold. File Explorer’s toolbar has a
+Nothing inside a window is for holding:
+the menu would replace the window, and
+toolbars have the same actions. No
+level may depend on finding the hold.
+File Explorer’s toolbar has a
 Properties button for the open folder,
 in plain sight. Properties shows a
 name, type, size and share of the
 disk, and says so when something is
 read-only. The name is a field where
-it can change. Holding opens the same
-Properties for anything. So does a tap
+it can change. Holding a desktop icon
+offers Properties too. So does a tap
 on the path under the toolbar: the
 folder's name shows there, so a player
 who spots it reaches for it first.
@@ -200,6 +204,16 @@ Outside it, on the support page and the
 App Store, the word is “tap”. No arrow
 follows the finger: 0.3.1 tried one and
 it added nothing.
+
+## The programs menu
+
+The fly on the taskbar lists what is
+installed: File Explorer, then the
+Recycle Bin and Fly Sweeper as they are
+earned.
+Starting over is not in the menu: it
+is a tap on the level's badge, which
+asks first and is there on every level.
 
 ## The desktop stays
 
@@ -250,41 +264,64 @@ only afterwards, on 004.
 
 ## The tidy flies
 
-004 installs Notepad, but its installer
+004 installs Fly Sweeper, but its setup
 is not in the programs folder. The
 README says the flies have started
 cleaning up, badly. The Recycle Bin on
-the desktop looks full: `NOTEPAD.EXE`
+the desktop looks full: `SWEEPER.EXE`
 is inside, with where it came from.
 What stops Setup is that Setup is
 gone, so no error opens the level. A
 program in the bin cannot run and says
 so in character. Restore, on the bin's
 toolbar, puts it back and the bin
-empties. Then it installs as usual.
+empties. Then it installs as usual. Of
+course the flies threw it away: it is
+the game that catches them.
 
 Restore is the bin's first verb. Empty
 waits for a level of its own. Nothing
 else can be thrown away yet.
 
-## Notepad
+## Fly Sweeper
 
-Before Notepad, text files open in a
-plain read-only viewer with no
-program's name. From 005, they open in
-Notepad: the title reads
-`README.TXT - Notepad`. Where a file is
-not read-only, the text is a field and
-the toolbar has Save, greyed out until
-something changes. Closing without Save
-keeps the old text. History stays
-read-only. No File or Edit menu: 0.3.5
-dropped the File menu as unclear, and
-toolbars have worked since.
+A small logic game about this computer:
+the board is its disk, and six flies
+hide behind the squares. An open square
+counts the flies next to it. Look opens
+a square, Trap marks one. A trap on
+every fly clears the disk.
 
-On 005 only the desktop's README can
-change. A later level can make the fix
-an edit to a settings file.
+It should feel fair and calm:
+
+- Every board can be worked out without
+  a guess, whatever the player opens.
+- Looking at a fly only scares it
+  behind another square. No slip ends
+  the game, and there is no timer.
+- Counts are numbers, never only a
+  color. VoiceOver reads each square's
+  place and what it shows.
+- Every square fits a finger, so there
+  is no hold: Look and Trap are buttons.
+
+The flies it catches go in `C:\FLY.JAR`,
+which counts them. It appears even for
+a player who never caught 002's fly, as
+that was optional. New Game deals again
+for as long as the player likes.
+
+On 005 it is there to play. The plan
+for 005: Setup says its files are in
+use by flies, and clearing the disk is
+the solve. What that installs is open.
+
+It replaced Notepad, which 0.5.0 put
+here: fixing text had nothing new to
+ask after 002's misspelt folder. Notepad
+can return with a puzzle about what a
+file says, such as a licence that
+forbids installing.
 
 ## The temporary end
 

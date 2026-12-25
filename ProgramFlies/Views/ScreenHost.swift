@@ -140,27 +140,29 @@ private struct Game: View {
     switch station.page {
     case .desktop, .second, .third, .start,
       .pest, .swarm, .scatter, .sweep,
-      .fourth, .flurry, .fifth:
+      .fourth, .flurry, .fifth, .tools:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
-      .binning, .binned, .pad, .typing,
-      .typed:
+      .binning, .binned, .sweeper, .loading,
+      .loaded:
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
       .jar, .stacks, .vault, .mirror,
-      .depot, .cellar, .twin:
+      .depot, .cellar, .twin, .hoard:
       ExplorerView(station: station)
     case .trash, .emptied:
       BinView(station: station)
+    case .game, .cleared:
+      SweeperView(station: station)
     case .menu:
       MenuView(station: station)
     case .rename, .facts, .drive:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
       .settled, .confirm, .reset, .lost,
-      .penned:
+      .owned:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,

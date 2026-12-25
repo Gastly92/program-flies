@@ -45,17 +45,24 @@ enum ScreenID: String, CaseIterable,
   case junk, confirm, drive, full
   case bin, binning, binned, sweep
   // Level 004: the Recycle Bin holds
-  // Notepad's installer until Restore.
+  // Fly Sweeper's setup until Restore.
   case fourth, tidy, trash, settled
   case lost, emptied
-  case pad, typing, typed, flurry
+  case sweeper, loading, loaded, flurry
   // C:\History once it holds 003 too.
   case stacks
   // C:\History\003.
   case vault, midnight, hint, mirror
   case husk, crate, result
-  // Level 005: Notepad edits the README.
-  case fifth, finale, penned
+  // Level 005: Fly Sweeper, and a board
+  // with every fly trapped.
+  case fifth, finale, owned
+  case game, cleared
+  // C:\FLY.JAR with those flies in it.
+  case hoard
+  // The taskbar's menu, with each program
+  // installed by then.
+  case tools
   // C:\History once it holds 004 too.
   case depot
   // C:\History\004.

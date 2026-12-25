@@ -22,8 +22,9 @@ final class Station: ObservableObject {
   @Published var slot = Slot()
   /// The name being typed in Properties.
   @Published var draft = Volume.original
-  /// The text being typed in Notepad.
-  @Published var text = ""
+  /// Closing its window keeps the board,
+  /// a relaunch deals another.
+  @Published var sweeper: Sweeper
   private(set) var volume: Volume
   /// The file or folder the menu is for.
   private(set) var item = ScreenID.programs
@@ -33,7 +34,11 @@ final class Station: ObservableObject {
   /// Previews and tests hold still.
   let frozen: Bool
 
-  init(store: UserDefaults) {
+  init(
+    store: UserDefaults,
+    seed: UInt64 = .random(in: 0...(.max))
+  ) {
+    sweeper = Sweeper(seed: seed)
     ledger = Ledger(store: store)
     frozen = false
     let disk = Ledger.load(store)
@@ -45,6 +50,7 @@ final class Station: ObservableObject {
     preview: ScreenID, frozen: Bool = true
   ) {
     ledger = Ledger(store: nil)
+    sweeper = Sweeper(seed: 7)
     self.frozen = frozen
     volume = Volume(showing: preview)
     switch preview {
@@ -65,11 +71,20 @@ final class Station: ObservableObject {
       item = .junk
     case .emptied:
       page = .trash
+    case .tools:
+      page = .fifth
+    case .cleared:
+      page = .game
+      sweeper.finish()
+    case .hoard:
+      page = .jar
+      volume.jarred = true
+      volume.caught = Board.swarm
     default:
       page = preview
     }
-    text = volume.words
     started = preview == .start
+      || preview == .tools
     step = 12
   }
 
@@ -79,9 +94,15 @@ final class Station: ObservableObject {
   }
 
   /// Opening the fly only shoos it to
-  /// the next icon.
+  /// the next icon. In the jar it stays
+  /// put, and shows its Properties.
   func open(_ target: ScreenID) {
     guard target != .pest else {
+      if page == .jar {
+        pick(.pest)
+        edit()
+        return
+      }
       perch += 1
       dismiss()
       return
@@ -92,7 +113,6 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
-    text = volume.words
     page = next
   }
 
@@ -172,6 +192,7 @@ final class Station: ObservableObject {
     }
     ledger.wipe()
     volume = Volume(level: 1)
+    deal()
     perch = 1
     slot.settle()
     open(volume.home)
@@ -281,8 +302,8 @@ final class Station: ObservableObject {
     case .binned:
       key = Ledger.bin
       next = .sweep
-    case .typed:
-      key = Ledger.notepad
+    case .loaded:
+      key = Ledger.sweeper
       next = .flurry
     default:
       return
@@ -292,7 +313,9 @@ final class Station: ObservableObject {
     slot.settle()
     open(next)
   }
+}
 
+extension Station {
   /// The time the taskbar's clock shows.
   func time(_ now: Date) -> Date {
     ledger.store == nil ? Self.eve : now
@@ -323,8 +346,8 @@ final class Station: ObservableObject {
   }
 }
 
-/// The Recycle Bin and Notepad. Here, as
-/// only this file may change the save.
+/// The Recycle Bin and Fly Sweeper. Here,
+/// as only this file may change the save.
 extension Station {
   /// Restore, in the Recycle Bin: what
   /// the flies threw away goes back
@@ -339,16 +362,18 @@ extension Station {
     open(.trash)
   }
 
-  /// Save, in Notepad. The text is kept
-  /// at once and whole: more than a page
-  /// of it is not saved at all.
-  func save() {
-    guard editing, !over else {
-      return
+  /// A tap on a square of the board. With
+  /// a trap on every fly, they all go in
+  /// the jar, saved at once.
+  func probe(_ spot: Int) -> () -> Void {
+    {
+      guard self.sweeper.tap(spot) else {
+        return
+      }
+      self.volume.caught += Board.swarm
+      self.ledger.keep(
+        self.volume.caught, Ledger.caught
+      )
     }
-    let words = text
-    ledger.keep(words, Ledger.readme)
-    volume.readme = words
-    text = words
   }
 }
