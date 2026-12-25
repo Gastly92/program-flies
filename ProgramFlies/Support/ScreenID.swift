@@ -54,12 +54,12 @@ enum ScreenID: String, CaseIterable,
   // C:\History\003.
   case vault, midnight, hint, mirror
   case husk, crate, result
-  // Level 005: Fly Sweeper, and a board
-  // with every fly trapped.
-  case fifth, finale, owned
-  case game, cleared
-  // C:\FLY.JAR with those flies in it.
-  case hoard
+  // Level 005: an update waits in the
+  // taskbar's menu.
+  case fifth, pending, owned
+  // Fly Sweeper: a new board, one with
+  // too many traps and one that is won.
+  case game, crowded, cleared
   // The taskbar's menu, with each program
   // installed by then.
   case tools
@@ -68,6 +68,16 @@ enum ScreenID: String, CaseIterable,
   // C:\History\004.
   case cellar, sunrise, jotting, twin
   case shell, casing, verdict
+  // The computer restarts for the update.
+  case halting, booting
+  // Level 006: Notepad opens the README,
+  // and is in the taskbar's menu.
+  case sixth, finale, suite
+  // C:\History once it holds 005 too.
+  case loft
+  // C:\History\005.
+  case larder, frost, notice, trio
+  case peel, rind, pith, finding
   // Start over, from the level's badge.
   case reset
 }

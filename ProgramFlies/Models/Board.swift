@@ -86,6 +86,15 @@ struct Board {
       .count
   }
 
+  /// Whether an open square has more
+  /// traps next to it than flies.
+  func crowded(at spot: Int) -> Bool {
+    opened.contains(spot)
+      && Self.near(spot)
+      .intersection(traps).count
+      > count(at: spot)
+  }
+
   /// Opens a square. A fly behind it only
   /// moves to another, so a slip never
   /// ends the game.

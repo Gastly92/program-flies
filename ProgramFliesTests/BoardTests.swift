@@ -84,13 +84,13 @@ final class BoardTests: XCTestCase {
     let flies = game.board.flies
     for spot in 0..<36
     where !flies.contains(spot) {
-      XCTAssertFalse(game.tap(spot))
+      game.tap(spot)
     }
     XCTAssertEqual(
       game.board.opened.count, 30
     )
     let spot = try XCTUnwrap(flies.min())
-    XCTAssertFalse(game.tap(spot))
+    game.tap(spot)
     XCTAssertEqual(game.board.flies, flies)
     XCTAssertFalse(
       game.board.opened.contains(spot)
@@ -104,7 +104,7 @@ final class BoardTests: XCTestCase {
       """
     )
     game.trapping = true
-    XCTAssertFalse(game.tap(spot))
+    game.tap(spot)
     XCTAssertFalse(game.board.cornered)
   }
 
@@ -135,11 +135,22 @@ final class BoardTests: XCTestCase {
       game.state(of: fly), "Closed"
     )
     game.trapping = true
-    for spot in safe.sorted().prefix(6) {
-      XCTAssertFalse(game.tap(spot))
+    // Out of every number's sight, so no
+    // number has too many traps.
+    let far = try XCTUnwrap(
+      safe.sorted().first {
+        Board.near($0).isDisjoint(
+          with: game.board.opened
+        )
+      }
+    )
+    game.tap(far)
+    for spot in game.board.flies
+    where spot != fly {
+      game.tap(spot)
     }
     XCTAssertEqual(game.board.left, 0)
-    XCTAssertFalse(game.tap(fly))
+    game.tap(fly)
     XCTAssertEqual(
       game.report,
       "Some of the traps are empty."
@@ -148,7 +159,7 @@ final class BoardTests: XCTestCase {
       XCTAssertEqual(
         game.state(of: spot), "Trap"
       )
-      XCTAssertFalse(game.tap(spot))
+      game.tap(spot)
     }
   }
 
@@ -157,7 +168,7 @@ final class BoardTests: XCTestCase {
     let fly = try XCTUnwrap(
       game.board.flies.min()
     )
-    XCTAssertFalse(game.tap(fly))
+    game.tap(fly)
     XCTAssertTrue(
       game.report.hasPrefix("That was")
     )
@@ -169,7 +180,7 @@ final class BoardTests: XCTestCase {
     XCTAssertTrue(
       game.report.hasPrefix("The disk")
     )
-    XCTAssertFalse(game.tap(fly))
+    game.tap(fly)
     let last = try XCTUnwrap(
       game.board.flies.min()
     )

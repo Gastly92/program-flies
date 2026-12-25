@@ -39,7 +39,7 @@ extension InstallTests {
   /// it back, looks, and deals again.
   @MainActor
   func sweep(_ app: App) {
-    let note = app.button("finale")
+    let note = app.button("pending")
     XCTAssertTrue(note.appears())
     app.button("fly").tap()
     app.button("launch-game").tap()

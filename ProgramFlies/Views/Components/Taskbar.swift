@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The bar along the bottom from 003 on:
 /// a fly that opens a menu of what is
-/// installed, and a clock.
+/// installed, and of an update when one
+/// waits, and a clock.
 struct Taskbar: View {
   /// Observed: the bar outlives each
   /// page, so it must redraw itself when
@@ -12,7 +13,14 @@ struct Taskbar: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
       if station.started {
-        programs
+        ViewThatFits(in: .horizontal) {
+          programs.fixedSize()
+          programs.fixedSize(
+            horizontal: false,
+            vertical: true
+          )
+        }
+        .padding(.horizontal, 4)
       }
       bar
     }
@@ -23,19 +31,29 @@ struct Taskbar: View {
     return VStack(spacing: 0) {
       ForEach(items, id: \.self) { item in
         Button(
-          action: station.show(item)
+          action: station.launch(item)
         ) {
           entry(
             station.symbol(item),
-            station.name(item)
+            item == .finale
+              ? Text("Notepad")
+              : station.name(item)
           )
         }
         .testID("launch-\(item.rawValue)")
       }
+      if station.volume.outdated {
+        Chrome.ink
+          .frame(height: 1)
+        Button(action: station.update) {
+          entry("Disk", Text("""
+            Restart to install updates
+            """))
+        }
+        .testID("update")
+      }
     }
-    .fixedSize()
     .raised()
-    .padding(.leading, 4)
   }
 
   private func entry(
@@ -44,6 +62,7 @@ struct Taskbar: View {
     HStack {
       Sprite(asset: icon, size: 30)
       name
+        .wrapsText()
     }
     .padding(.horizontal, 12)
     .frame(minHeight: 48)

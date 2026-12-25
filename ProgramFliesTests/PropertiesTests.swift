@@ -31,7 +31,7 @@ final class PropertiesTests: XCTestCase {
       .relic: 368_640,
       .outcome: 148,
       .copy: 64,
-      .closing: 48,
+      .closing: 82,
       .root: 512,
       .pest: 6,
       .original: 38,

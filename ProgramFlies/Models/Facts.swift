@@ -28,8 +28,12 @@ extension Volume {
     .solution: 148, .outcome: 148,
     .result: 148,
     .memo: 64, .copy: 64,
-    .closing: 48, .hint: 48,
-    .finale: 78, .root: 512, .game: 512,
+    .closing: 82, .hint: 82,
+    .pending: 78, .notice: 78,
+    .frost: 921_654, .finding: 148,
+    .peel: 368_640, .rind: 245_760,
+    .pith: 184_320,
+    .finale: 99, .root: 512, .game: 512,
     .pest: 6,
     .trash: 0,
   ]
@@ -60,9 +64,6 @@ extension Volume {
     switch item {
     case .root, .game:
       return Self.sizes[item] ?? 38
-    case .jar:
-      return weight(children(of: item))
-        + caught * size(of: .pest)
     case .drive:
       let thrown = children(of: .trash)
       return weight(children(of: .root))
@@ -86,21 +87,34 @@ extension Volume {
 }
 
 extension ScreenID {
-  /// The kind of file, as Properties
-  /// names it.
-  var kind: String {
+  /// A text file. Notepad opens these,
+  /// once it is installed.
+  var prose: Bool {
     switch self {
     case .note, .memo, .closing, .original,
       .copy, .solution, .outcome, .finale,
       .hint, .result, .tidy, .jotting,
-      .verdict:
+      .verdict, .pending, .notice,
+      .finding:
+      true
+    default:
+      false
+    }
+  }
+
+  /// The kind of file, as Properties
+  /// names it.
+  var kind: String {
+    switch self {
+    case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,
-      .sunrise:
+      .sunrise, .frost:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
       .relic, .pest, .bin, .husk, .crate,
-      .sweeper, .shell, .casing:
+      .sweeper, .shell, .casing, .peel,
+      .rind, .pith:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

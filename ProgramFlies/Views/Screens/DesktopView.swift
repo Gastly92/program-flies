@@ -56,7 +56,7 @@ struct DesktopView: View {
       }
       .frame(width: 44, height: 44)
     }
-    .offset(x: 30, y: -14)
+    .offset(x: station.lean, y: -14)
   }
 
   private func icon(

@@ -1,12 +1,14 @@
 import SwiftUI
 
 struct DocumentView: View {
-  let station: Station
+  /// Observed: typing in Notepad changes
+  /// no page.
+  @ObservedObject var station: Station
 
   var body: some View {
     let page = station.page
     Panel(
-      title: station.name(page),
+      title: station.title(page),
       station: station
     ) {
       if let parent = station.volume.parent(
@@ -19,8 +21,41 @@ struct DocumentView: View {
           }
         }
       }
-      contents
+      if station.editing {
+        notepad
+      } else {
+        contents
+      }
     }
+  }
+
+  /// Notepad on a file it can change:
+  /// Save, greyed out until something is
+  /// typed or while it is too long, the
+  /// text as a field and its length.
+  @ViewBuilder
+  private var notepad: some View {
+    Tool(
+      name: "Save",
+      off: station.idle,
+      action: station.save
+    )
+    TextField(
+      "Text",
+      text: $station.text,
+      axis: .vertical
+    )
+    .autocorrectionDisabled()
+    .foregroundStyle(Chrome.ink)
+    .tint(Chrome.title)
+    .padding(12)
+    .fullWidth(.leading)
+    .background(.white)
+    .testID("text")
+    Text("""
+      \(station.text.count) of \
+      \(Volume.page) characters
+      """)
   }
 
   /// A file in a folder gets a toolbar.
@@ -64,11 +99,24 @@ struct DocumentView: View {
     case .sunrise:
       scene(4)
       Text("Windmills at dawn")
-    case .husk, .relic, .shell:
+    case .frost:
+      scene(5)
+      Text("Windmills in the snow")
+    case .pith:
+      Sprite(asset: "Setup", size: 54)
+      Text("Fly Sweeper installer")
+      Text("Read-only copy. Cannot run.")
+    case .finding:
+      Text("""
+        Updates were waiting. Restarted \
+        the computer from the taskbar and \
+        finished installing Notepad.
+        """)
+    case .husk, .relic, .shell, .peel:
       Sprite(asset: "Setup", size: 54)
       Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
-    case .crate, .casing:
+    case .crate, .casing, .rind:
       Sprite(asset: "Setup", size: 54)
       Text("Recycle Bin installer")
       Text("Read-only copy. Cannot run.")
@@ -119,16 +167,17 @@ struct DocumentView: View {
         """)
     case .closing, .hint:
       Text("""
-        The flies never clean up after \
-        themselves.
+        File Explorer has moved to the \
+        taskbar. The flies never clean up \
+        after themselves.
         """)
     case .junk:
       Text(verbatim: Volume.buzz)
-    case .finale:
+    case .pending, .notice:
       Text("""
-        This is as far as the computer \
-        goes for now. More levels are \
-        being installed.
+        Updates are ready. They cannot be \
+        installed while everything is \
+        still running.
         """)
     case .tidy, .jotting:
       Text("""

@@ -108,24 +108,8 @@ Possible later additions, in no fixed order:
   earlier desktops for flies missed
   there. Undecided.
 
-- A bottom taskbar and Start menu with
-  Run… and Restart. A simulated reboot
-  can change the desktop without wiping
-  progress or restarting the phone.
-- A long-press context menu on every
-  icon and file: Open, Rename, Delete
-  and later Properties. An action that
-  cannot work answers in character, such
-  as “Access denied” for a read-only
-  file. Offer the same actions to
-  VoiceOver.
-- A level that teaches Empty: with the
-  Recycle Bin installed, a delete frees
-  no room until the bin is emptied.
-- More programs to install, one a level
-  where it fits: Date/Time from the
-  taskbar's clock; Find; copying a file
-  out of History.
+- Run… in the taskbar's menu.
+- Copying a file out of History.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -142,6 +126,34 @@ readable type and generous tap targets.
 Skip the prototype’s answer ladder. If
 hints return, nudge observation without
 naming the required action or answer.
+
+## What each level teaches
+
+Every level teaches one new skill and
+installs one program. The next level
+need not use that program: a tool that
+waits keeps the player guessing. The
+README always points at the real
+problem. Agreed so far:
+
+| Level | Skill | Installs |
+| --- | --- | --- |
+| 001 | Open | File Explorer |
+| 002 | Rename | Taskbar |
+| 003 | Delete | Recycle Bin |
+| 004 | Restore | Fly Sweeper |
+| 005 | Restart | Notepad |
+| 006 | Empty the bin | Screen saver |
+| 007 | Edit a licence | Date/Time |
+| 008 | Wait, hands off | Dial-up |
+
+001 to 005 are built. The taskbar is
+used on 005, the bin on 004, Notepad on
+007 and the screen saver on 008. On 006
+a delete no longer frees room until the
+bin is emptied. On 007 a licence says
+the program may not be installed. No
+second typo to fix, and no Find.
 
 ## A README on every desktop
 
@@ -209,11 +221,20 @@ it added nothing.
 
 The fly on the taskbar lists what is
 installed: File Explorer, then the
-Recycle Bin and Fly Sweeper as they are
-earned.
+Recycle Bin, Fly Sweeper and Notepad as
+they are earned. An update that waits
+shows under them, after a line.
 Starting over is not in the menu: it
 is a tap on the level's badge, which
 asks first and is there on every level.
+
+## A clear desktop
+
+The desktop holds the README and only
+what its level needs, such as the bin on
+004. From 003 on, every program is in
+the taskbar's menu instead. 003's README
+says where File Explorer went.
 
 ## The desktop stays
 
@@ -238,10 +259,11 @@ flies get into everything, even names:
 a nudge toward the misspelt folder. The
 fly is a thing to hold for those who
 try. Open, or a tap, shoos it to
-the other icon. Rename names it and the
-name is saved. Capture, where other
-files have Delete, takes it off the
-desktop for good. Nothing announces
+the other icon, or to the other side
+when there is only one. Rename names it
+and the name is saved. Capture, where
+other files have Delete, takes it off
+the desktop for good. Nothing announces
 it: `C:\FLY.JAR` simply appears in
 Explorer with the fly inside, under
 its name. The level never requires any
@@ -305,23 +327,43 @@ It should feel fair and calm:
 - Every square fits a finger, so there
   is no hold: Look and Trap are buttons.
 
-The flies it catches go in `C:\FLY.JAR`,
-which counts them. It appears even for
-a player who never caught 002's fly, as
-that was optional. New Game deals again
-for as long as the player likes.
+A number with more traps next to it than
+flies gets a thick border, and the line
+under the board says so. It does not
+say which trap is wrong.
 
-On 005 it is there to play. The plan
-for 005: Setup says its files are in
-use by flies, and clearing the disk is
-the solve. What that installs is open.
+It is only there for fun, an extra for
+the curious. No level needs it, and it
+changes nothing on the disk: `FLY.JAR`
+is for the fly of 002. New Game deals
+again for as long as the player likes.
 
-It replaced Notepad, which 0.5.0 put
-here: fixing text had nothing new to
-ask after 002's misspelt folder. Notepad
-can return with a puzzle about what a
-file says, such as a licence that
-forbids installing.
+## The waiting update
+
+005 has nothing on its desktop but a
+README: updates are ready, but cannot be
+installed while everything is running.
+The taskbar's menu has a new last line,
+“Restart to install updates”. The full
+label matters: “Restart” alone could
+sound like losing progress. The README
+never says the word or names the menu.
+
+The tap is the solve, saved at once. The
+screen goes dark, the update installs
+with a bar that fills, and 006 comes up
+with Notepad. Only the made-up computer
+restarts. An easy level on purpose, with
+Fly Sweeper there as a distraction.
+
+## Notepad
+
+Text files open in Notepad from 006 on.
+Only the README on the live desktop can
+change. Save keeps up to 500 characters
+and waits, greyed out, when there are
+more, so nothing is cut off unseen.
+Nothing needs Notepad before 007.
 
 ## The temporary end
 

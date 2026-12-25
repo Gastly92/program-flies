@@ -43,6 +43,25 @@ final class FlyTests: XCTestCase {
     XCTAssertFalse(first.perched(.setup))
   }
 
+  /// With one icon to sit on, a shooed
+  /// fly hops to its other side.
+  func testOneIcon() throws {
+    let store = try fresh()
+    let two = Station(store: store)
+    XCTAssertEqual(two.lean, 30)
+    two.open(.pest)
+    XCTAssertEqual(two.lean, 30)
+    store.set(
+      true, forKey: "desktop.taskbar.v1"
+    )
+    let one = Station(store: store)
+    XCTAssertTrue(one.perched(.closing))
+    XCTAssertEqual(one.lean, 30)
+    one.open(.pest)
+    XCTAssertTrue(one.perched(.closing))
+    XCTAssertEqual(one.lean, -30)
+  }
+
   func testRenamingAndDeleting() throws {
     let store = try fresh()
     let game = Station(store: store)
