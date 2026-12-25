@@ -33,6 +33,17 @@ extension Station {
     saved || over
   }
 
+  /// Notepad's text once `next` opens. A
+  /// dialog over the README, and going
+  /// back from it, keep what is typed.
+  /// Anything else drops it.
+  func draft(opening next: ScreenID)
+    -> String {
+    let kept = next.modal
+      || page.modal && next == .finale
+    return kept ? text : volume.words
+  }
+
   /// A program picked in the taskbar's
   /// menu. One already open stays as it
   /// is, with whatever is typed in it.

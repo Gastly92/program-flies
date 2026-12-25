@@ -121,7 +121,7 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
-    text = volume.words
+    text = draft(opening: next)
     page = next
   }
 

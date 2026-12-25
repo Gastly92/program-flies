@@ -106,6 +106,40 @@ final class UpdateTests: XCTestCase {
     XCTAssertNil(new.volume.readme)
   }
 
+  /// Cancelling Start Over keeps what is
+  /// typed. Closing or starting over
+  /// drops it.
+  func testDraft() throws {
+    let store = try fifth()
+    store.set(
+      true, forKey: "desktop.update.v1"
+    )
+    let game = Station(store: store)
+    game.open(.finale)
+    game.text = "Draft"
+    game.ask()
+    XCTAssertEqual(game.page, .reset)
+    game.ask()
+    game.back()
+    XCTAssertEqual(game.page, .finale)
+    XCTAssertEqual(game.text, "Draft")
+    XCTAssertFalse(game.saved)
+    XCTAssertNil(game.volume.readme)
+    game.ask()
+    game.close()
+    game.open(.finale)
+    XCTAssertEqual(
+      game.text, game.volume.words
+    )
+    game.text = "Draft"
+    game.ask()
+    game.restart()
+    XCTAssertEqual(game.page, .desktop)
+    XCTAssertEqual(
+      game.text, game.volume.words
+    )
+  }
+
   func testHistory() {
     let disk = Volume(level: 6)
     XCTAssertFalse(disk.outdated)
