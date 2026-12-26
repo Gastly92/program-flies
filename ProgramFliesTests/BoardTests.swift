@@ -80,7 +80,7 @@ final class BoardTests: XCTestCase {
     }
     let board = game.board
     for other in 0..<36 {
-      game.tool = [.look, .trap, .mark][
+      game.tool = [.look, .trap, .flag][
         other % 3
       ]
       game.tap(other)
@@ -99,7 +99,7 @@ final class BoardTests: XCTestCase {
     XCTAssertEqual(slip.board.hit, spot)
   }
 
-  /// A "?" goes on a closed square, comes
+  /// A flag goes on a closed square, comes
   /// off again, gives way to a trap and
   /// goes when its square opens.
   func testMarks() throws {
@@ -116,7 +116,7 @@ final class BoardTests: XCTestCase {
     let safe = try XCTUnwrap(
       shut.subtracting(board.flies).min()
     )
-    game.tool = .mark
+    game.tool = .flag
     for spot in [open, fly, fly, fly, safe] {
       game.tap(spot)
     }
@@ -124,12 +124,12 @@ final class BoardTests: XCTestCase {
       game.board.marks, [fly, safe]
     )
     XCTAssertEqual(
-      game.state(of: fly), "Unsure"
+      game.state(of: fly), "Flagged"
     )
     XCTAssertEqual(game.board.left, 6)
     game.tool = .trap
     game.tap(fly)
-    game.tool = .mark
+    game.tool = .flag
     game.tap(fly)
     XCTAssertEqual(game.board.traps, [fly])
     game.tool = .look

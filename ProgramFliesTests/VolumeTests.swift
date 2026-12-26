@@ -191,7 +191,7 @@ final class VolumeTests: XCTestCase {
     disk.level = 2
     XCTAssertTrue(disk.infested)
     XCTAssertEqual(
-      disk.name(of: .pest), "FLY.EXE"
+      disk.name(of: .pest), "FLY_001.EXE"
     )
     disk.jarred = true
     XCTAssertFalse(disk.infested)

@@ -164,7 +164,7 @@ final class SweeperTests: XCTestCase {
     )
     let trap = board.traps.sorted()[0]
     XCTAssertFalse(board.crowded(at: trap))
-    XCTAssertEqual(game.sweeper.tool, .mark)
+    XCTAssertEqual(game.sweeper.tool, .flag)
     game.arm(.trap)()
     board.traps.forEach {
       game.probe($0)()

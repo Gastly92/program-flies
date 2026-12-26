@@ -62,4 +62,6 @@ with sound.
 - Several windows at once, `.CAB` and
   `.BAT` files, hidden files.
 - More flies on earlier desktops, and a
-  use for the jar.
+  use for the jar: a later level that
+  needs every fly caught (`FLY_001`,
+  `FLY_002`, ...).

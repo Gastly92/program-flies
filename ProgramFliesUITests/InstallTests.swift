@@ -80,7 +80,7 @@ final class InstallTests: XCTestCase {
   private func swat(_ app: App) {
     let pest = app.button("pest")
     XCTAssertTrue(pest.appears())
-    XCTAssertEqual(pest.label, "FLY.EXE")
+    XCTAssertEqual(pest.label, "FLY_001.EXE")
     let perch = pest.frame
     pest.tap()
     XCTAssertNotEqual(pest.frame, perch)

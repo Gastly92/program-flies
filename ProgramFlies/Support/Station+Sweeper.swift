@@ -1,6 +1,6 @@
 /// The buttons in Fly Sweeper's window.
 extension Station {
-  /// Look, Trap or "?": what a tap on
+  /// Look, Trap or Flag: what a tap on
   /// the board does.
   func arm(_ tool: Sweeper.Tool)
     -> () -> Void {

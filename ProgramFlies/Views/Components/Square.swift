@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A square of the board: closed, with a
-/// trap or a "?", or open with its
+/// trap or a flag, or open with its
 /// count. A 0 is left blank.
 struct Square: View {
   let spot: Int
@@ -28,7 +28,7 @@ struct Square: View {
             Sprite(asset: "Trap", size: 30)
           } else if board.marks
             .contains(spot) {
-            Text("?").bold()
+            Sprite(asset: "Flag", size: 30)
           } else if open, flies > 0 {
             Text(verbatim: "\(flies)")
               .bold()

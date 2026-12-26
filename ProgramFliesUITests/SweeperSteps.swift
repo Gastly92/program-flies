@@ -36,7 +36,7 @@ extension InstallTests {
   }
 
   /// 005: Fly Sweeper takes a trap and a
-  /// "?", takes them back, looks, and
+  /// flag, takes them back, looks, and
   /// deals again.
   @MainActor
   func sweep(_ app: App) {
@@ -58,10 +58,10 @@ extension InstallTests {
       square.value as? String, "Trap"
     )
     square.tap()
-    app.button("?").tap()
+    app.button("Flag").tap()
     square.tap()
     XCTAssertEqual(
-      square.value as? String, "Unsure"
+      square.value as? String, "Flagged"
     )
     square.tap()
     app.button("Look").tap()

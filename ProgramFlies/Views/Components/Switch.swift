@@ -12,7 +12,7 @@ struct Switch: View {
       Text(name)
         .underline(live)
         .padding(.horizontal, 9)
-        .frame(minWidth: 26, minHeight: 44)
+        .frame(minHeight: 44)
         .foregroundStyle(
           live ? .white : Chrome.ink
         )

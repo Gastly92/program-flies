@@ -21,8 +21,8 @@ struct Volume {
   static let missing = "C:\\" + renamed
   /// The fly's name until the player
   /// gives it another.
-  static let pest = "FLY.EXE"
-  static let gnat = "FLY2.EXE"
+  static let pest = "FLY_001.EXE"
+  static let gnat = "FLY_002.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
   /// The file the flies leave in C:\.

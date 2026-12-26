@@ -68,7 +68,7 @@ final class FlyTests: XCTestCase {
     game.menu(.pest)()
     game.edit()
     XCTAssertEqual(game.page, .rename)
-    XCTAssertEqual(game.draft, "FLY.EXE")
+    XCTAssertEqual(game.draft, "FLY_001.EXE")
     game.draft = " Buzz "
     game.rename()
     XCTAssertEqual(game.page, .second)
@@ -136,7 +136,7 @@ final class FlyTests: XCTestCase {
     game.open(.jar)
     game.open(.gnat)
     XCTAssertEqual(game.page, .rename)
-    XCTAssertEqual(game.draft, "FLY2.EXE")
+    XCTAssertEqual(game.draft, "FLY_002.EXE")
     game.draft = "Zip"
     game.rename()
     XCTAssertEqual(game.page, .jar)
@@ -147,7 +147,7 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(
       disk.name(of: .gnat), "Zip"
     )
-    XCTAssertEqual(disk.fly, "FLY.EXE")
+    XCTAssertEqual(disk.fly, "FLY_001.EXE")
     game.ask()
     game.restart()
     let last = Station(store: store).volume
@@ -158,7 +158,7 @@ final class FlyTests: XCTestCase {
   func testBoth() {
     let both = Station(preview: .gnat)
     XCTAssertEqual(both.page, .rename)
-    XCTAssertEqual(both.draft, "FLY2.EXE")
+    XCTAssertEqual(both.draft, "FLY_002.EXE")
     let sources = [
       ScreenID.pest, .gnat, .memo,
     ]

@@ -354,7 +354,7 @@ of 0.7.0 (15):
   the jar (`desktop.champion.v1`, name
   in `desktop.gnat.v1`). Properties
   says where a fly is from
-  (`ScreenID.source`). "?" marks a
+  (`ScreenID.source`). Flag marks a
   square (`Board.marks`). `Sleuth` no
   longer counts on knowing how many
   flies there are.

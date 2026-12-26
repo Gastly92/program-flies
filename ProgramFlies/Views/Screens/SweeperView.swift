@@ -39,9 +39,9 @@ struct SweeperView: View {
       action: station.arm(.trap)
     )
     Switch(
-      name: "?",
-      live: tool == .mark,
-      action: station.arm(.mark)
+      name: "Flag",
+      live: tool == .flag,
+      action: station.arm(.flag)
     )
   }
 

@@ -338,16 +338,17 @@ flies on the board are some flies, not
 all of them. The first win, once only,
 puts one of them in `C:\FLY.JAR`, next
 to the fly of 002 if that was caught.
-Flies are named in order: `FLY.EXE`,
-then `FLY2.EXE`. Properties says where
-each was caught (From: Desktop, From:
-Fly Sweeper), and takes a new name. New
-Game deals again for as long as the
-player likes.
+Flies are numbered like levels:
+`FLY_001.EXE`, then `FLY_002.EXE`, so a
+gap shows one is still out there.
+Properties says where each was caught
+(From: Desktop, From: Fly Sweeper), and
+takes a new name. New Game deals again
+for as long as the player likes.
 
 Nothing counts the traps left, so a
 board can be worked out from its numbers
-alone. A third button, "?", marks a
+alone. A third button, Flag, marks a
 square the player is unsure of. It
 changes nothing: it is only a note.
 

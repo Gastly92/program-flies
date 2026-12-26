@@ -5,7 +5,7 @@ import Foundation
 struct Sweeper {
   /// What a tap on the board does.
   enum Tool {
-    case look, trap, mark
+    case look, trap, flag
   }
 
   private(set) var board: Board
@@ -86,7 +86,7 @@ struct Sweeper {
       return String(localized: "Fly")
     }
     if board.marks.contains(spot) {
-      return String(localized: "Unsure")
+      return String(localized: "Flagged")
     }
     if !board.traps.contains(spot) {
       return String(localized: "Closed")
@@ -108,7 +108,7 @@ struct Sweeper {
       board.look(spot)
     case .trap:
       board.trap(spot)
-    case .mark:
+    case .flag:
       board.mark(spot)
     }
   }
@@ -125,13 +125,13 @@ struct Sweeper {
     }
   }
 
-  /// Two traps too many and a "?", for
+  /// Two traps too many and a flag, for
   /// previews.
   mutating func crowd() {
     tool = .trap
     tap(1)
     tap(7)
-    tool = .mark
+    tool = .flag
     let shut = Set(0..<36)
       .subtracting(board.opened)
       .subtracting(board.traps)
