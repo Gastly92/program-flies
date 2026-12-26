@@ -12,7 +12,9 @@ import SwiftUI
 /// twice.
 struct Sheet: View {
   let pane: Pane
-  let station: Station
+  /// Observed: which window is in front
+  /// changes without this one changing.
+  @ObservedObject var station: Station
 
   var body: some View {
     let page = pane.page

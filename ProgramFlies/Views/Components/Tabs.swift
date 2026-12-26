@@ -5,7 +5,9 @@ import SwiftUI
 /// close it. Three fit; arrows shift to
 /// the rest and back.
 struct Tabs: View {
-  let station: Station
+  /// Observed: windows open and close
+  /// with nothing else here changing.
+  @ObservedObject var station: Station
 
   var body: some View {
     HStack(spacing: 2) {

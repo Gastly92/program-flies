@@ -2,7 +2,9 @@ import SwiftUI
 
 struct ExplorerView: View {
   let page: ScreenID
-  let station: Station
+  /// Observed: a file can go while the
+  /// folder stays open behind a window.
+  @ObservedObject var station: Station
 
   var body: some View {
     let folder = page
