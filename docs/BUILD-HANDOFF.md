@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 007
+## Current build — 001 to 008
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -367,6 +367,33 @@ of 0.7.0 (15):
 - After the restart, flies lift the dark
   screen away (`ScreenID.reveal`).
 
+What 0.9.0 changes, from the playtest
+of 0.8.0 (16):
+
+- Several windows: `Station.panes`
+  (`Pane`, back to front), one a program
+  (`ScreenID.app`). `Station.page` is
+  still the front window's page, or the
+  desktop's. `Sheet` draws each, `Tabs`
+  their taskbar buttons
+  (`Station+Panes.swift`).
+- 007 is a level: the free antivirus
+  (`ScreenID.quack`) on the desktop.
+  Finish saves `desktop.infected.v1` and
+  opens `Volume.popups` (`PopupView`).
+  The flies carry three off
+  (`Station.loot`), the player closes
+  six, and `Station.relieve` saves
+  `desktop.cured.v1` and starts 008.
+- A relaunch on 007 finds the six
+  windows the flies leave.
+- 008 is the temporary end. The README
+  and the robot say the antivirus is
+  still installed.
+- Fly Sweeper: no trap count, squares
+  that look raised (`Tile`), and a
+  description that promises less.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build
@@ -417,7 +444,9 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 007 is not designed. Ideas wait in
+- 008 is not designed, beyond that the
+  antivirus must be uninstalled. Ideas
+  wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
@@ -460,8 +489,10 @@ out of their briefing.
   `desktop.update.v1`,
   `desktop.words.v1`,
   `desktop.notes.v1`,
-  `desktop.unlocked.v1` and
-  `desktop.robot.v1`.
+  `desktop.unlocked.v1`,
+  `desktop.robot.v1`,
+  `desktop.infected.v1` and
+  `desktop.cured.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

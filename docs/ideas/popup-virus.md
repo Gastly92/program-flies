@@ -1,6 +1,9 @@
 # Pop-up virus
 
-Status: Idea, for later levels.
+Status: Partly used. Level 007 has the
+pop-ups, from a free antivirus the
+player installs. Backing up and
+formatting are not used.
 
 ## Problem
 

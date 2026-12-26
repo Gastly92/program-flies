@@ -85,6 +85,8 @@ final class AppLaunchTests: XCTestCase {
     game.back()
     XCTAssertEqual(game.page, .package)
     game.close()
+    XCTAssertEqual(game.page, .archive)
+    game.close()
     XCTAssertEqual(game.page, .second)
     let empty = Volume(level: 1)
     XCTAssertTrue(

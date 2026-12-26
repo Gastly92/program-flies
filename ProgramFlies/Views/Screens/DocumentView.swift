@@ -1,27 +1,26 @@
 import SwiftUI
 
 struct DocumentView: View {
+  let page: ScreenID
   /// Observed: typing in Notepad changes
   /// no page.
   @ObservedObject var station: Station
 
   var body: some View {
-    let page = station.page
     Panel(
       title: station.title(page),
       station: station
     ) {
-      if let parent = station.volume.parent(
-        of: page
-      ) {
+      if station.volume.parent(of: page)
+        != nil {
         ViewThatFits(in: .horizontal) {
-          HStack { tools(parent) }
+          HStack { tools }
           VStack(alignment: .leading) {
-            tools(parent)
+            tools
           }
         }
       }
-      if station.editing {
+      if station.edits(page) {
         notepad
       } else {
         contents
@@ -64,14 +63,11 @@ struct DocumentView: View {
   /// Windows opened from the desktop
   /// only close.
   @ViewBuilder
-  private func tools(
-    _ parent: ScreenID
-  ) -> some View {
-    let page = station.page
+  private var tools: some View {
     Tool(
       name: "Back",
       off: false,
-      action: station.show(parent)
+      action: station.back
     )
     Tool(
       name: "Properties",
@@ -88,7 +84,7 @@ struct DocumentView: View {
 
   @ViewBuilder
   private var contents: some View {
-    switch station.page {
+    switch page {
     case .picture:
       scene(1)
       Text("Windmills in daylight")
@@ -107,6 +103,19 @@ struct DocumentView: View {
     case .leaves:
       scene(6)
       Text("Windmills in autumn")
+    case .bloom:
+      scene(7)
+      Text("Windmills in spring")
+    case .dud:
+      Sprite(asset: "Shield", size: 54)
+      Text("Antivirus installer")
+      Text("Read-only copy. Cannot run.")
+    case .reply:
+      Text("""
+        The free antivirus was a virus. \
+        The flies carried three of its \
+        windows away. Closed the rest.
+        """)
     case .answer:
       Text("""
         The product key had expired. \
@@ -114,7 +123,7 @@ struct DocumentView: View {
         \(Volume.deed) and finished \
         installing the robot.
         """)
-    case .pith, .shard:
+    case .pith, .shard, .sliver:
       Sprite(asset: "Setup", size: 54)
       Text("Fly Sweeper installer")
       Text("Read-only copy. Cannot run.")
@@ -125,11 +134,11 @@ struct DocumentView: View {
         finished installing Notepad.
         """)
     case .husk, .relic, .shell, .peel,
-      .stub:
+      .stub, .nub:
       Sprite(asset: "Setup", size: 54)
       Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
-    case .crate, .casing, .rind, .chip:
+    case .crate, .casing, .rind, .chip, .bit:
       Sprite(asset: "Setup", size: 54)
       Text("Recycle Bin installer")
       Text("Read-only copy. Cannot run.")
@@ -172,7 +181,7 @@ struct DocumentView: View {
 
   @ViewBuilder
   private var letter: some View {
-    switch station.page {
+    switch page {
     case .memo, .copy:
       Text("""
         Setup left a fly behind. Flies \
@@ -197,6 +206,11 @@ struct DocumentView: View {
         The robot by the clock wants \
         something. Nobody ever reads that \
         far.
+        """)
+    case .scrawl:
+      Text("""
+        The flies found an antivirus. It \
+        was free.
         """)
     case .deed:
       License()

@@ -5,8 +5,9 @@ enum Desk {
   /// A window `size` tall, dragged by
   /// `pull` from `spot`, kept wholly on
   /// screen in `room`. It starts under
-  /// the level and never goes above it;
-  /// sideways there is only a margin.
+  /// the level and never goes above it.
+  /// Sideways there is a margin, and
+  /// whatever room a narrow one leaves.
   static func clamp(
     _ spot: CGSize,
     plus pull: CGSize,
@@ -16,23 +17,36 @@ enum Desk {
     let drop = max(
       0, room.height - size.height
     )
+    let slack = max(
+      0, room.width - size.width
+    )
     let across = spot.width + pull.width
     let down = spot.height + pull.height
     return CGSize(
-      width: min(max(across, -32), 10),
+      width: min(
+        max(across, -32), 10 + slack
+      ),
       height: min(max(down, 0), drop)
     )
   }
 }
 
-/// Where the open window sits: how far
-/// it has been dragged from where
-/// windows start.
+/// Where a window sits: how far it is
+/// from where windows start.
 struct Slot {
-  private(set) var place = CGSize.zero
-  private var anchor = CGSize.zero
-  private var room = CGSize.zero
+  private(set) var place: CGSize
+  private var anchor: CGSize
+  private var room: CGSize
   private var pane = CGSize.zero
+
+  /// A window that opens at `spot`, with
+  /// `room` for windows as far as that is
+  /// known.
+  init(at spot: CGSize, in room: CGSize) {
+    place = spot
+    anchor = spot
+    self.room = room
+  }
 
   /// Remembers how much room windows
   /// have. When it shrinks, as under
@@ -44,15 +58,20 @@ struct Slot {
     drop()
   }
 
-  /// Remembers how big the open window
-  /// is, and keeps it wholly in view.
+  /// Remembers how big the window is,
+  /// and keeps it wholly in view.
   mutating func frame(_ size: CGSize) {
     pane = size
     move(by: .zero)
     drop()
   }
 
+  /// Until the room is known, a window
+  /// stays where it was put.
   mutating func move(by pull: CGSize) {
+    guard room != .zero else {
+      return
+    }
     place = Desk.clamp(
       anchor,
       plus: pull,
@@ -65,11 +84,16 @@ struct Slot {
   mutating func drop() {
     anchor = place
   }
+}
 
-  /// The next window opens where windows
-  /// start.
-  mutating func settle() {
-    place = .zero
-    anchor = .zero
-  }
+/// An open window: the program it belongs
+/// to (`ScreenID.app`), the page it shows
+/// and where it sits.
+struct Pane {
+  let app: ScreenID
+  var page: ScreenID
+  var slot: Slot
+  /// Its turn among the windows opened,
+  /// which orders the taskbar.
+  let born: Int
 }

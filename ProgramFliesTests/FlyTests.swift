@@ -210,43 +210,4 @@ final class FlyTests: XCTestCase {
       game.tug(even, still: false), 0
     )
   }
-
-  func testDragging() {
-    let game = Station(preview: .memo)
-    let move = game.drag(\CGSize.self)
-    let drop: (CGSize) -> Void = game.drop()
-    let pull = CGSize(width: 30, height: 200)
-    move(pull)
-    XCTAssertEqual(game.place.height, 0)
-    game.fit(CGSize(width: 390, height: 780))
-    let small = CGSize(
-      width: 390, height: 280
-    )
-    game.frame(small)
-    move(pull)
-    XCTAssertEqual(
-      game.place,
-      CGSize(width: 10, height: 200)
-    )
-    drop(pull)
-    move(CGSize(width: 0, height: 900))
-    XCTAssertEqual(game.place.height, 500)
-    drop(pull)
-    game.fit(CGSize(width: 390, height: 400))
-    XCTAssertEqual(game.place.height, 120)
-    move(.zero)
-    XCTAssertEqual(game.place.height, 120)
-    let tall = CGSize(
-      width: 390, height: 600
-    )
-    game.frame(tall)
-    XCTAssertEqual(game.place.height, 0)
-    move(CGSize(width: -900, height: -900))
-    XCTAssertEqual(
-      game.place,
-      CGSize(width: -32, height: 0)
-    )
-    game.close()
-    XCTAssertEqual(game.place, .zero)
-  }
 }

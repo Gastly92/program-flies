@@ -12,6 +12,6 @@ maintainer approves a level's design.
 | [Disk full](disk-full.md) | Done in level 003 |
 | [Corrupted files](corrupted-files.md) | Idea |
 | [Dial-up internet](dialup-internet.md) | Idea |
-| [Pop-up virus](popup-virus.md) | Idea |
+| [Pop-up virus](popup-virus.md) | Partly used |
 | [Day trading and a webcam](day-trading-webcam.md) | Idea |
 | [More programs and tricks](more.md) | Partly used |

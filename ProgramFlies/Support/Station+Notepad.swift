@@ -13,6 +13,12 @@ extension Station {
   /// README on the live desktop. The
   /// rest are read-only.
   var editing: Bool {
+    edits(page)
+  }
+
+  /// The same for any page, as Notepad
+  /// may be open behind another window.
+  func edits(_ page: ScreenID) -> Bool {
     literate && (page == .notes
       || page == volume.icons[0])
   }
@@ -20,7 +26,7 @@ extension Station {
   /// Whether Notepad has nothing new to
   /// save.
   var saved: Bool {
-    text == volume.words(in: page)
+    text == volume.words(in: sheet ?? page)
   }
 
   /// Whether the text is longer than
@@ -35,26 +41,20 @@ extension Station {
     saved || over
   }
 
-  /// Notepad's text once `next` opens. A
-  /// dialog over a page, and going back
-  /// from it, keep what is typed there.
-  /// Anything else drops it.
-  func draft(opening next: ScreenID)
-    -> String {
-    let kept = next.modal
-      || page.modal && next == origin
-    return kept
-      ? text : volume.words(in: next)
-  }
-
   /// A program picked in the taskbar's
   /// menu. One already open stays as it
   /// is, with whatever is typed in it.
+  /// Notepad on a file starts a new one.
   func launch(_ target: ScreenID)
     -> () -> Void {
     {
-      if self.page == target {
-        self.toggle()
+      let app = target.app
+      let live = self.panes.contains {
+        $0.app == app && (app != .notes
+          || $0.page == target)
+      }
+      if live {
+        self.focus(app)()
       } else {
         self.open(target)
       }

@@ -89,13 +89,35 @@ enum ScreenID: String, CaseIterable,
   // C:\History\005.
   case larder, frost, notice, trio
   case peel, rind, pith, finding
-  // Level 007: the robot, installed.
+  // Level 007: the robot, installed, and
+  // a free antivirus on the desktop.
   case seventh, finale, chat
+  case quack, dosing, dosed
+  // Its pop-ups: two that close, one that
+  // asks first, one with odd buttons, one
+  // to scroll and one with no way out.
+  case nag, plea, doubt, surely, maze
+  case fine, stuck
+  // The three the flies carry off.
+  case loot, swag, haul
+  // All nine at once, the six left with
+  // the taskbar on its second set, and a
+  // taskbar button held.
+  case outbreak, pile, offer
+  // What the robot makes of it.
+  case alarm, tally
   // C:\History once it holds 006 too.
   case mound
   // C:\History\006.
   case attic, leaves, smudge, quad
   case stub, chip, shard, answer
+  // Level 008: the temporary end.
+  case squall, eighth, epilogue, vigil
+  // C:\History once it holds 007 too.
+  case heap
+  // C:\History\007.
+  case garret, bloom, scrawl, dud, quint
+  case nub, bit, sliver, reply
   // Start over, from the level's badge.
   case reset
 }

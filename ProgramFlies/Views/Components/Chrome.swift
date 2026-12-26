@@ -38,6 +38,8 @@ extension View {
 struct Panel<Content: View>: View {
   let title: Text
   let station: Station
+  /// Some pop-ups have no Close.
+  var closable = true
   @ViewBuilder
   let content: Content
 
@@ -46,7 +48,9 @@ struct Panel<Content: View>: View {
       HStack {
         heading
         Spacer()
-        close
+        if closable {
+          close
+        }
       }
       .fullWidth(.leading)
       .padding(5)

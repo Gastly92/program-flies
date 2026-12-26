@@ -9,17 +9,23 @@ final class Station: ObservableObject {
     timeIntervalSince1970: 946_684_740
   )
 
-  @Published private(set) var page: ScreenID
-  @Published private(set) var step = 0
+  /// The page of the window in front, or
+  /// the desktop when none is open.
+  @Published var page: ScreenID
+  /// The open windows, back to front.
+  @Published var panes: [Pane] = []
+  @Published var step = 0
   /// Whether the taskbar's menu is open.
-  @Published private(set) var started = false
+  @Published var started = false
   /// What the player is holding down.
-  @Published private(set) var held:
-    ScreenID?
+  @Published var held: ScreenID?
   /// Which desktop icon the fly is on.
   @Published private(set) var perch = 1
-  /// Where the open window sits.
-  @Published var slot = Slot()
+  /// The taskbar button that was held,
+  /// which offers Close.
+  @Published var offered: ScreenID?
+  /// Which set of taskbar buttons shows.
+  @Published var shelf = 0
   /// The name being typed in Properties.
   @Published var draft = Volume.original
   /// Closing its window keeps the board,
@@ -31,12 +37,22 @@ final class Station: ObservableObject {
   @Published var code = ""
   /// How the robot asks for attention.
   @Published var notice = Notice.balloon
+  /// How often a pop-up's loud buttons
+  /// were tried.
+  @Published var bids = 0
   /// Changed only where it is saved too.
   var volume: Volume
   /// The file or folder the menu is for.
-  private(set) var item = ScreenID.programs
+  var item = ScreenID.programs
   /// Where the menu was opened.
-  private(set) var origin = ScreenID.root
+  var origin = ScreenID.root
+  /// The desktop under the windows, or
+  /// what a level change shows instead.
+  var scene: ScreenID
+  /// How much room windows have.
+  var room = CGSize.zero
+  /// How many windows have opened.
+  var born = 0
   let ledger: Ledger
   /// Previews and tests hold still.
   let frozen: Bool
@@ -51,6 +67,10 @@ final class Station: ObservableObject {
     let disk = Ledger.load(store)
     volume = disk
     page = disk.home
+    scene = disk.home
+    if disk.plagued {
+      relapse()
+    }
   }
 
   init(
@@ -60,47 +80,9 @@ final class Station: ObservableObject {
     sweeper = Sweeper(seed: 7)
     self.frozen = frozen
     volume = Volume(showing: preview)
-    switch preview {
-    case .start:
-      page = .third
-    case .pest:
-      page = .second
-      held = .pest
-    case .facts:
-      page = .rename
-      item = .archive
-      origin = .history
-    case .drive:
-      page = .rename
-      item = .drive
-    case .confirm:
-      page = .confirm
-      item = .junk
-    case .emptied:
-      page = .trash
-    case .tools:
-      page = .fifth
-    case .cleared:
-      page = .game
-      sweeper.finish()
-    case .gnat:
-      page = .rename
-      item = .gnat
-      origin = .jar
-      draft = Volume.gnat
-    case .crowded:
-      page = .game
-      sweeper.crowd()
-    case .stung:
-      page = .game
-      sweeper.slip()
-    case .suite:
-      page = .sixth
-    case .blank:
-      page = .notes
-    default:
-      page = preview
-    }
+    page = preview
+    scene = volume.home
+    stage(preview)
     text = volume.words(in: page)
     started = [.start, .tools, .suite]
       .contains(preview)
@@ -108,14 +90,21 @@ final class Station: ObservableObject {
     heed(page)
   }
 
+  /// Close, on a window's title bar. One
+  /// pop-up asks first.
   func close() {
-    slot.settle()
-    open(volume.home)
+    if page == .doubt {
+      open(.surely)
+    } else if let app = front {
+      leave(app)
+    }
   }
 
   /// Opening the fly only shoos it to
-  /// the next icon. In the jar it stays
-  /// put, and shows its Properties.
+  /// the next icon. In the jar a fly
+  /// stays put, and shows its Properties.
+  /// Notepad keeps what is typed until
+  /// it opens another file.
   func open(_ target: ScreenID) {
     if target == .gnat {
       pick(.gnat)
@@ -138,8 +127,13 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
-    text = draft(opening: next)
-    page = next
+    offered = nil
+    let fresh = next.app == .notes
+      && sheet != next
+    place(next)
+    if fresh {
+      text = volume.words(in: next)
+    }
     heed(next)
   }
 
@@ -179,7 +173,7 @@ final class Station: ObservableObject {
 
   /// What a menu or Properties is for, and
   /// where it began.
-  private func pick(_ target: ScreenID) {
+  func pick(_ target: ScreenID) {
     held = nil
     item = target
     if !page.modal {
@@ -222,98 +216,28 @@ final class Station: ObservableObject {
     deal()
     code = ""
     perch = 1
-    slot.settle()
+    bids = 0
+    text = ""
+    panes = []
     open(volume.home)
   }
 
-  /// Leaves a menu or a dialog.
+  /// Leaves a menu or a dialog. Back, on
+  /// a file's window, closes it too.
   func back() {
-    open(volume.parent(of: page) ?? origin)
+    let target = volume.parent(of: page)
+      ?? origin
+    if let app = front, app != .menu,
+      app != target.app {
+      panes.removeLast()
+    }
+    open(target)
   }
 
   /// Opens or closes the taskbar's menu
   /// over whatever window is showing.
   func toggle() {
     started.toggle()
-  }
-
-  /// Properties, from the menu or a
-  /// folder's own button. The name there
-  /// starts as the one it has.
-  func edit() {
-    draft = volume.name(of: item) ?? ""
-    open(.rename)
-  }
-
-  /// Whether Properties shows the name
-  /// as fixed. Only the live programs
-  /// folder and the flies take new names.
-  var locked: Bool {
-    ![.programs, .pest, .gnat]
-      .contains(item)
-  }
-
-  /// Whether Properties calls it
-  /// read-only. The disk and the flies'
-  /// file keep their names but are not,
-  /// and nor is Notepad's page.
-  var shut: Bool {
-    locked && item != .drive
-      && item != .junk && item != .notes
-  }
-
-  /// Delete is refused, except that the
-  /// flies' file asks first.
-  /// Notepad's page is open in Notepad
-  /// whenever it can be asked. On the fly
-  /// it is Capture: the fly leaves the
-  /// desktop for the jar, once.
-  func delete() {
-    if item == .junk {
-      open(.confirm)
-      return
-    }
-    if item == .notes {
-      open(.busy)
-      return
-    }
-    guard item == .pest, volume.infested
-    else {
-      open(.denied)
-      return
-    }
-    ledger.keep(true, Ledger.jar)
-    volume.jarred = true
-    open(origin)
-  }
-
-  /// OK, in Properties. A new name is
-  /// saved at once, so it survives a
-  /// relaunch before the installer runs
-  /// again.
-  func rename() {
-    guard page == .rename else {
-      return
-    }
-    let name = Volume.clean(draft)
-    guard !locked else {
-      open(origin)
-      return
-    }
-    guard !name.isEmpty else {
-      return
-    }
-    if item == .pest {
-      ledger.keep(name, Ledger.pest)
-      volume.fly = name
-    } else if item == .gnat {
-      ledger.keep(name, Ledger.gnat)
-      volume.second = name
-    } else {
-      ledger.keep(name, Ledger.label)
-      volume.folder = name
-    }
-    open(origin)
   }
 }
 
@@ -326,10 +250,14 @@ extension Station {
   /// ScreenHost cancels this task whenever
   /// the user leaves the current page. The
   /// restart takes its time even with
-  /// Reduce Motion: only a bar fills.
+  /// Reduce Motion: only a bar fills. The
+  /// flies' pop-ups have no next page:
+  /// they are carried off.
   func animate(reduced: Bool) async {
-    let start = page
-    guard !frozen, let next = start.sequel
+    let start = cue
+    let next = start.sequel
+    guard !frozen,
+      next != nil || start.carried
     else { return }
     if !reduced || start.dark {
       for frame in 1...32 {
@@ -337,10 +265,14 @@ extension Station {
           for: .milliseconds(40)
         )
         guard !Task.isCancelled,
-          page == start
+          cue == start
         else { return }
         step = frame
       }
+    }
+    guard let next else {
+      loot()
+      return
     }
     open(next)
     if next == volume.home {
