@@ -25,6 +25,7 @@ struct Sheet: View {
       )
       .hidden()
       Inside(page: page, station: station)
+        .environment(\.behind, behind)
         .overlay {
           if behind {
             cover
