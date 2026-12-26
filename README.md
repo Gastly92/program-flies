@@ -35,3 +35,7 @@ and [build handoff](docs/BUILD-HANDOFF.md).
 Imported [ios-template v2.4.2](https://github.com/Gastly92/ios-template/releases/tag/v2.4.2)
 at commit
 `20a6f3dcd15b08b53eb6b6434fac2d5551fa4e64`.
+CI has moved on since: it calls the
+template's shared workflows at the release
+`.github/workflows/ios-build.yml` pins. See
+[AGENTS.md](AGENTS.md), "Building".
