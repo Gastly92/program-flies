@@ -135,9 +135,10 @@ final class BoardTests: XCTestCase {
     game.tool = .look
     game.tap(safe)
     XCTAssertTrue(game.board.marks.isEmpty)
-    let still = Station(preview: .crowded)
+    var still = Sweeper(seed: 7)
+    still.crowd()
     XCTAssertEqual(
-      still.sweeper.board.marks.count, 1
+      still.board.marks.count, 1
     )
   }
 
