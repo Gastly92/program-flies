@@ -110,6 +110,19 @@ extension ScreenID {
     }
   }
 
+  /// Where a fly was caught, as
+  /// Properties tells it.
+  var source: String? {
+    switch self {
+    case .pest:
+      String(localized: "Desktop")
+    case .gnat:
+      String(localized: "Fly Sweeper")
+    default:
+      nil
+    }
+  }
+
   /// The kind of file, as Properties
   /// names it.
   var kind: String {

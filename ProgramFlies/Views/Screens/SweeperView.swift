@@ -27,15 +27,21 @@ struct SweeperView: View {
 
   @ViewBuilder
   private var modes: some View {
+    let tool = station.sweeper.tool
     Switch(
       name: "Look",
-      live: !station.sweeper.trapping,
-      action: station.arm(false)
+      live: tool == .look,
+      action: station.arm(.look)
     )
     Switch(
       name: "Trap",
-      live: station.sweeper.trapping,
-      action: station.arm(true)
+      live: tool == .trap,
+      action: station.arm(.trap)
+    )
+    Switch(
+      name: "?",
+      live: tool == .mark,
+      action: station.arm(.mark)
     )
   }
 

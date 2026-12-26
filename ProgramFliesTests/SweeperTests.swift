@@ -128,15 +128,15 @@ final class SweeperTests: XCTestCase {
     game.sweeper.finish()
     XCTAssertTrue(game.sweeper.board.won)
     game.deal()
-    XCTAssertFalse(game.sweeper.trapping)
+    XCTAssertEqual(game.sweeper.tool, .look)
     game.sweeper.finish()
-    game.arm(true)()
+    game.arm(.trap)()
     game.ask()
     game.restart()
     let sweeper = game.sweeper
     XCTAssertFalse(sweeper.board.won)
     XCTAssertEqual(sweeper.board.left, 6)
-    XCTAssertFalse(sweeper.trapping)
+    XCTAssertEqual(sweeper.tool, .look)
     XCTAssertEqual(
       Station(store: store).page, .desktop
     )
@@ -164,6 +164,8 @@ final class SweeperTests: XCTestCase {
     )
     let trap = board.traps.sorted()[0]
     XCTAssertFalse(board.crowded(at: trap))
+    XCTAssertEqual(game.sweeper.tool, .mark)
+    game.arm(.trap)()
     board.traps.forEach {
       game.probe($0)()
     }

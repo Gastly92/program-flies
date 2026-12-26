@@ -311,7 +311,7 @@ the board is its disk, and six flies
 hide behind the squares. An open square
 counts the flies next to it. Look opens
 a square, Trap marks one. A trap on
-every fly clears the disk.
+every fly wins.
 
 It should feel fair and calm:
 
@@ -338,15 +338,18 @@ flies on the board are some flies, not
 all of them. The first win, once only,
 puts one of them in `C:\FLY.JAR`, next
 to the fly of 002 if that was caught.
-Its name, `SWEEPFLY.EXE`, says where it
-came from, and can be changed. New Game
-deals again for as long as the player
-likes.
+Flies are named in order: `FLY.EXE`,
+then `FLY2.EXE`. Properties says where
+each was caught (From: Desktop, From:
+Fly Sweeper), and takes a new name. New
+Game deals again for as long as the
+player likes.
 
 Nothing counts the traps left, so a
 board can be worked out from its numbers
-alone. For the same reason there is no
-"?" mark: nobody has to guess.
+alone. A third button, "?", marks a
+square the player is unsure of. It
+changes nothing: it is only a note.
 
 ## The waiting update
 

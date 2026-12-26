@@ -38,7 +38,7 @@ final class LocalizationTests: XCTestCase {
         "README.TXT", "WALLPAPER.BMP",
         "SETUP.EXE", "TASKBAR.EXE",
         "SOLUTION.TXT", "FLY.EXE",
-        "SWEEPFLY.EXE", "FLY.JAR",
+        "FLY2.EXE", "FLY.JAR",
         "~SWARM.TMP",
         "RECYCLE.EXE", "SWEEPER.EXE",
         "LICENSE.TXT", "NOTES.TXT",

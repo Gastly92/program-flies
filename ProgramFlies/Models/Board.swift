@@ -20,6 +20,9 @@ struct Board {
   private(set) var opened: Set<Int> = []
   /// Squares the player has put a trap on.
   private(set) var traps: Set<Int> = []
+  /// Closed squares the player is unsure
+  /// of: a "?" that changes nothing.
+  private(set) var marks: Set<Int> = []
   /// The fly the player looked at, which
   /// ends the game.
   private(set) var hit: Int?
@@ -128,6 +131,20 @@ struct Board {
     }
     if traps.remove(spot) == nil, left > 0 {
       traps.insert(spot)
+      marks.remove(spot)
+    }
+  }
+
+  /// Puts a "?" on a closed square with
+  /// no trap, or takes it back.
+  mutating func mark(_ spot: Int) {
+    guard !over, !opened.contains(spot),
+      !traps.contains(spot)
+    else {
+      return
+    }
+    if marks.remove(spot) == nil {
+      marks.insert(spot)
     }
   }
 
@@ -145,6 +162,7 @@ struct Board {
       spread()
     }
     traps.subtract(opened)
+    marks.subtract(opened)
   }
 
   private mutating func spread() {

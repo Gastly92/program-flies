@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One of two buttons that swap: the one
-/// in use is dark and underlined.
+/// One of a few buttons that swap: the
+/// one in use is dark and underlined.
 struct Switch: View {
   let name: LocalizedStringKey
   let live: Bool
@@ -12,7 +12,7 @@ struct Switch: View {
       Text(name)
         .underline(live)
         .padding(.horizontal, 9)
-        .frame(minHeight: 44)
+        .frame(minWidth: 26, minHeight: 44)
         .foregroundStyle(
           live ? .white : Chrome.ink
         )

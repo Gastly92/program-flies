@@ -14,6 +14,9 @@ final class BoardTests: XCTestCase {
     XCTAssertTrue(
       shut.isDisjoint(with: board.traps)
     )
+    XCTAssertTrue(
+      shut.isDisjoint(with: board.marks)
+    )
     XCTAssertGreaterThanOrEqual(
       board.left, 0
     )
@@ -59,9 +62,9 @@ final class BoardTests: XCTestCase {
     var game = Sweeper(seed: 1)
     let flies = game.board.flies.sorted()
     let spot = flies[0]
-    game.trapping = true
+    game.tool = .trap
     game.tap(flies[1])
-    game.trapping = false
+    game.tool = .look
     XCTAssertFalse(game.board.over)
     game.tap(spot)
     XCTAssertEqual(game.board.hit, spot)
@@ -77,8 +80,10 @@ final class BoardTests: XCTestCase {
     }
     let board = game.board
     for other in 0..<36 {
+      game.tool = [.look, .trap, .mark][
+        other % 3
+      ]
       game.tap(other)
-      game.trapping.toggle()
     }
     XCTAssertEqual(
       game.board.opened, board.opened
@@ -92,6 +97,48 @@ final class BoardTests: XCTestCase {
     var slip = lost
     slip.slip()
     XCTAssertEqual(slip.board.hit, spot)
+  }
+
+  /// A "?" goes on a closed square, comes
+  /// off again, gives way to a trap and
+  /// goes when its square opens.
+  func testMarks() throws {
+    var game = Sweeper(seed: 7)
+    let board = game.board
+    let open = try XCTUnwrap(
+      board.opened.min()
+    )
+    let shut = Set(0..<36)
+      .subtracting(board.opened)
+    let fly = try XCTUnwrap(
+      board.flies.min()
+    )
+    let safe = try XCTUnwrap(
+      shut.subtracting(board.flies).min()
+    )
+    game.tool = .mark
+    for spot in [open, fly, fly, fly, safe] {
+      game.tap(spot)
+    }
+    XCTAssertEqual(
+      game.board.marks, [fly, safe]
+    )
+    XCTAssertEqual(
+      game.state(of: fly), "Unsure"
+    )
+    XCTAssertEqual(game.board.left, 6)
+    game.tool = .trap
+    game.tap(fly)
+    game.tool = .mark
+    game.tap(fly)
+    XCTAssertEqual(game.board.traps, [fly])
+    game.tool = .look
+    game.tap(safe)
+    XCTAssertTrue(game.board.marks.isEmpty)
+    let still = Station(preview: .crowded)
+    XCTAssertEqual(
+      still.sweeper.board.marks.count, 1
+    )
   }
 
   func testNear() {
@@ -120,7 +167,7 @@ final class BoardTests: XCTestCase {
     XCTAssertEqual(
       game.state(of: fly), "Closed"
     )
-    game.trapping = true
+    game.tool = .trap
     // Out of every number's sight, so no
     // number has too many traps.
     let far = try XCTUnwrap(

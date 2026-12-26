@@ -3,10 +3,13 @@ import Foundation
 /// A game of Fly Sweeper: the board, what
 /// a tap on it does and what it says.
 struct Sweeper {
+  /// What a tap on the board does.
+  enum Tool {
+    case look, trap, mark
+  }
+
   private(set) var board: Board
-  /// Whether a tap on the board sets a
-  /// trap. Otherwise it looks.
-  var trapping = false
+  var tool = Tool.look
   /// Whether this win put a fly in the
   /// jar.
   var prize = false
@@ -82,6 +85,9 @@ struct Sweeper {
       board.flies.contains(spot) {
       return String(localized: "Fly")
     }
+    if board.marks.contains(spot) {
+      return String(localized: "Unsure")
+    }
     if !board.traps.contains(spot) {
       return String(localized: "Closed")
     }
@@ -97,10 +103,13 @@ struct Sweeper {
 
   /// A tap on a square.
   mutating func tap(_ spot: Int) {
-    if trapping {
-      board.trap(spot)
-    } else {
+    switch tool {
+    case .look:
       board.look(spot)
+    case .trap:
+      board.trap(spot)
+    case .mark:
+      board.mark(spot)
     }
   }
 
@@ -114,6 +123,19 @@ struct Sweeper {
     if let fly = board.flies.min() {
       board.look(fly)
     }
+  }
+
+  /// Two traps too many and a "?", for
+  /// previews.
+  mutating func crowd() {
+    tool = .trap
+    tap(1)
+    tap(7)
+    tool = .mark
+    let shut = Set(0..<36)
+      .subtracting(board.opened)
+      .subtracting(board.traps)
+    shut.max().map { tap($0) }
   }
 
   /// The first win, for previews.

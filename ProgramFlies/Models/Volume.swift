@@ -22,7 +22,7 @@ struct Volume {
   /// The fly's name until the player
   /// gives it another.
   static let pest = "FLY.EXE"
-  static let gnat = "SWEEPFLY.EXE"
+  static let gnat = "FLY2.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
   /// The file the flies leave in C:\.
@@ -87,7 +87,7 @@ struct Volume {
   /// The fly's name.
   var fly = Self.pest
   /// The name of the one from Fly
-  /// Sweeper, which says so.
+  /// Sweeper.
   var second = Self.gnat
   /// Whether the player has ever won Fly
   /// Sweeper. A fly from the board then

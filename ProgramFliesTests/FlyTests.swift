@@ -122,7 +122,7 @@ final class FlyTests: XCTestCase {
       "Every fly is in a trap.",
     ]
     for end in ends {
-      game.arm(true)()
+      game.arm(.trap)()
       for spot in game.sweeper.board.flies {
         game.probe(spot)()
       }
@@ -136,9 +136,7 @@ final class FlyTests: XCTestCase {
     game.open(.jar)
     game.open(.gnat)
     XCTAssertEqual(game.page, .rename)
-    XCTAssertEqual(
-      game.draft, "SWEEPFLY.EXE"
-    )
+    XCTAssertEqual(game.draft, "FLY2.EXE")
     game.draft = "Zip"
     game.rename()
     XCTAssertEqual(game.page, .jar)
@@ -159,6 +157,16 @@ final class FlyTests: XCTestCase {
 
   func testBoth() {
     let both = Station(preview: .gnat)
+    XCTAssertEqual(both.page, .rename)
+    XCTAssertEqual(both.draft, "FLY2.EXE")
+    let sources = [
+      ScreenID.pest, .gnat, .memo,
+    ]
+    XCTAssertEqual(
+      sources.map(\.source),
+      ["Desktop", "Fly Sweeper", nil]
+    )
+    both.back()
     XCTAssertEqual(both.page, .jar)
     XCTAssertEqual(
       both.volume.children(of: .jar),

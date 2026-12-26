@@ -84,12 +84,13 @@ final class Station: ObservableObject {
       page = .game
       sweeper.finish()
     case .gnat:
-      page = .jar
+      page = .rename
+      item = .gnat
+      origin = .jar
+      draft = Volume.gnat
     case .crowded:
       page = .game
-      sweeper.trapping = true
-      sweeper.tap(1)
-      sweeper.tap(7)
+      sweeper.crowd()
     case .stung:
       page = .game
       sweeper.slip()

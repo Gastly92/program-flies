@@ -352,7 +352,10 @@ of 0.7.0 (15):
 - 0.8.1: the first win in Fly Sweeper
   puts a second fly (`ScreenID.gnat`) in
   the jar (`desktop.champion.v1`, name
-  in `desktop.gnat.v1`). `Sleuth` no
+  in `desktop.gnat.v1`). Properties
+  says where a fly is from
+  (`ScreenID.source`). "?" marks a
+  square (`Board.marks`). `Sleuth` no
   longer counts on knowing how many
   flies there are.
 - Notepad in the taskbar's menu opens
