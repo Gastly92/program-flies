@@ -30,11 +30,12 @@ extension Station {
   }
 
   /// The set of buttons showing: the one
-  /// asked for, or the last there is.
+  /// asked for, or the last there is,
+  /// and never before the first.
   var leaf: Int {
     let last = max(0, tabs.count - 1)
       / Self.span
-    return min(shelf, last)
+    return max(0, min(shelf, last))
   }
 
   /// The buttons of that set.
@@ -54,7 +55,7 @@ extension Station {
   /// The arrows at the ends of the
   /// taskbar's buttons.
   func turn(_ way: Int) -> () -> Void {
-    { self.shelf = self.leaf + way }
+    { self.shelf = max(0, self.leaf + way) }
   }
 
   /// Shows `next`: in its program's
