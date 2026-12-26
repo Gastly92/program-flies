@@ -394,11 +394,12 @@ print with the key as its last line.
 Only one window opens at a time and the
 key is long, so copy and paste, the
 iPhone's own, is the easy way across.
-Each line of the license is a text of
-its own: holding the key copies just
-the key. Typing it works too, in any
-case, without dashes, and with O for 0
-or I for 1. A wrong key costs nothing.
+Holding the key opens a menu with Copy,
+which takes all of it: selecting text
+would stop at a dash. Typing it works
+too, in any case, without dashes, and
+with O for 0 or I for 1. A wrong key
+costs nothing.
 
 With its key, the robot installs. It is
 the one place in the game with a box to

@@ -56,7 +56,7 @@ extension InstallTests {
       app.swipeUp()
     }
     line.press(forDuration: 1.2)
-    let copy = app.menuItems["Copy"]
+    let copy = app.button("Copy")
     XCTAssertTrue(copy.appears())
     copy.tap()
   }
