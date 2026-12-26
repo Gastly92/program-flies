@@ -29,7 +29,8 @@ struct Sheet: View {
           }
         }
         .accessibilityElement(
-          children: behind ? .ignore : .contain
+          children: behind
+            ? .ignore : .contain
         )
         .accessibilityHidden(behind)
         .overlay(alignment: .top) {
