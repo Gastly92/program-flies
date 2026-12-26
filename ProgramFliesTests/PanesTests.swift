@@ -64,7 +64,7 @@ final class PanesTests: XCTestCase {
   func testFiles() {
     let game = Station(preview: .tools)
     game.open(.pending)
-    XCTAssertEqual(game.front, .notes)
+    XCTAssertEqual(game.front, .pending)
     game.close()
     XCTAssertEqual(game.page, .fifth)
     game.open(.cellar)
@@ -132,13 +132,16 @@ final class PanesTests: XCTestCase {
       apps.map(game.label),
       [
         "File Explorer", "Recycle Bin",
-        "Fly Sweeper", "File", "Robot",
+        "Fly Sweeper", "Notepad", "Robot",
         "Setup", "TotallySafe Antivirus",
       ]
     )
-    let late = Station(preview: .seventh)
     XCTAssertEqual(
-      late.label(.notes), "Notepad"
+      game.label(.pending), "README.TXT"
+    )
+    let late = Station(preview: .notes)
+    XCTAssertEqual(
+      late.label(.notes), Volume.notes
     )
     let pages: [ScreenID] = [
       .fault, .rename, .wiring, .wired,
@@ -149,8 +152,8 @@ final class PanesTests: XCTestCase {
       pages.map(\.app),
       [
         .menu, .menu, .setup, .setup,
-        .doubt, .haul, .notes, .desktop,
-        .setup, .notes,
+        .doubt, .haul, .deed, .desktop,
+        .setup, .emptied,
       ]
     )
   }
@@ -168,7 +171,7 @@ final class PanesTests: XCTestCase {
     move(pull)
     XCTAssertEqual(try place().height, 0)
     game.fit(CGSize(width: 390, height: 780))
-    game.frame(.notes)(
+    game.frame(.memo)(
       CGSize(width: 390, height: 280)
     )
     move(pull)
@@ -182,7 +185,7 @@ final class PanesTests: XCTestCase {
     drop(pull)
     game.fit(CGSize(width: 390, height: 400))
     XCTAssertEqual(try place().height, 120)
-    game.frame(.notes)(
+    game.frame(.memo)(
       CGSize(width: 390, height: 600)
     )
     XCTAssertEqual(try place().height, 0)
@@ -191,7 +194,7 @@ final class PanesTests: XCTestCase {
       try place(),
       CGSize(width: -32, height: 0)
     )
-    game.frame(.notes)(
+    game.frame(.memo)(
       CGSize(width: 300, height: 200)
     )
     move(CGSize(width: 900, height: 0))

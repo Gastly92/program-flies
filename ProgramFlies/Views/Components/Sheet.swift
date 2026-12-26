@@ -18,6 +18,8 @@ struct Sheet: View {
   var body: some View {
     let page = pane.page
     let behind = pane.app != station.front
+    let foldable = pane.app != .menu
+      && station.volume.level > 2
     VStack(spacing: 6) {
       LevelBadge(
         level: station.volume.level
@@ -25,6 +27,7 @@ struct Sheet: View {
       .hidden()
       Inside(page: page, station: station)
         .environment(\.behind, behind)
+        .environment(\.foldable, foldable)
         .overlay {
           if behind {
             cover

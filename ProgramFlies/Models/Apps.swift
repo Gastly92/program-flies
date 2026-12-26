@@ -1,6 +1,7 @@
 /// Which window a page shows in. Each
 /// program has one window, named here by
-/// one of its pages.
+/// one of its pages, and each file its
+/// own.
 extension ScreenID {
   /// One of the three pop-ups the flies
   /// carry off.
@@ -78,7 +79,7 @@ extension ScreenID {
   private var dialog: Bool {
     switch self {
     case .fault, .present, .full,
-      .settled, .lost, .owned:
+      .settled, .lost, .owned, .hectic:
       true
     default:
       modal
@@ -87,7 +88,8 @@ extension ScreenID {
 
   /// The program a page belongs to:
   /// `.desktop` for none, `.menu` for a
-  /// dialog, `.notes` for any file.
+  /// dialog. A file is its own, so each
+  /// opens in a window of its own.
   var app: ScreenID {
     switch self {
     case _ where scenic:
@@ -105,10 +107,8 @@ extension ScreenID {
       .robot
     case .surely:
       .doubt
-    case _ where popup:
-      self
     default:
-      .notes
+      self
     }
   }
 }

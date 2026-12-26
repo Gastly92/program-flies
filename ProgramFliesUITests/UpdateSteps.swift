@@ -1,14 +1,39 @@
 import XCTest
 
 extension InstallTests {
-  /// 005: restarting from the taskbar's
-  /// menu installs Notepad, and 006
-  /// begins.
+  /// 005: the update waits until every
+  /// window left open is closed, the
+  /// minimized one too. Then restarting
+  /// from the taskbar's menu installs
+  /// Notepad, and 006 begins.
   @MainActor
   func update(_ app: App) {
-    app.button("fly").tap()
     let restart = app.button("update")
+    app.button("fly").tap()
     XCTAssertTrue(restart.appears())
+    restart.tap()
+    let stop = app.text(
+      "Close every window first."
+    )
+    XCTAssertTrue(stop.appears())
+    app.button("OK").tap()
+    app.button("close").tap()
+    let bin = app.button("tab-trash")
+    let lift = app.button("lift")
+    bin.tap()
+    XCTAssertEqual(lift.label, "Restore")
+    lift.tap()
+    let empty = app.text(
+      "The Recycle Bin is empty."
+    )
+    XCTAssertTrue(empty.appears())
+    app.button("minimize").tap()
+    XCTAssertFalse(empty.exists)
+    bin.tap()
+    XCTAssertTrue(lift.appears())
+    app.button("quit").tap()
+    XCTAssertFalse(bin.exists)
+    app.button("fly").tap()
     restart.tap()
     let note = app.button("mess")
     XCTAssertTrue(note.appears())

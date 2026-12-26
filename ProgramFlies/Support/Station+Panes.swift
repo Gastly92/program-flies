@@ -1,22 +1,29 @@
 import SwiftUI
 
-/// The open windows: one a program, in
-/// front of each other, each with a
-/// button on the taskbar.
+/// The open windows: one a program and
+/// one a file, in front of each other,
+/// each with a button on the taskbar.
 extension Station {
   /// How many taskbar buttons show at a
   /// time. An arrow shifts to the rest.
   static let span = 3
 
+  /// The window in front: the last that
+  /// is not minimized.
+  private var top: Pane? {
+    panes.last { !$0.folded }
+  }
+
   /// The program whose window is in
   /// front.
   var front: ScreenID? {
-    panes.last?.app
+    top?.app
   }
 
-  /// The file Notepad has open.
-  var sheet: ScreenID? {
-    panes.first { $0.app == .notes }?.page
+  /// The windows that show, back to
+  /// front.
+  var sheets: [Pane] {
+    panes.filter { !$0.folded }
   }
 
   /// The programs with a window, in the
@@ -78,6 +85,7 @@ extension Station {
     ) {
       var pane = panes.remove(at: index)
       pane.page = next
+      pane.folded = false
       panes.append(pane)
     } else {
       let count = CGFloat(
@@ -119,13 +127,19 @@ extension Station {
   }
 
   /// The front window's page is the one
-  /// the game is on.
+  /// the game is on. Notepad forgets
+  /// what was typed in a window that
+  /// is gone.
   func sync() {
-    page = panes.last?.page ?? scene
+    page = top?.page ?? scene
+    texts = texts.filter { text in
+      panes.contains { $0.page == text.key }
+    }
   }
 
-  /// A tap on a window behind, or on its
-  /// taskbar button, brings it forward.
+  /// A tap on a window behind brings it
+  /// forward. So does Restore, for one
+  /// that is minimized.
   func focus(_ app: ScreenID)
     -> () -> Void {
     {
@@ -139,23 +153,95 @@ extension Station {
       else {
         return
       }
-      let pane = self.panes.remove(at: index)
+      var pane = self.panes.remove(at: index)
+      pane.folded = false
       self.panes.append(pane)
       self.sync()
     }
   }
 
-  /// A hold on a taskbar button offers to
-  /// close its window.
+  /// A tap on a taskbar button offers
+  /// what can be done with its window.
+  /// Another tap takes the offer back.
   func offer(_ app: ScreenID)
     -> () -> Void {
-    { self.offered = app }
+    {
+      self.started = false
+      self.offered = self.offered == app
+        ? nil : app
+    }
   }
 
-  /// Close, from the taskbar.
+  /// Minimize: the window goes, its
+  /// taskbar button stays. A dialog over
+  /// it goes too.
+  func fold(_ app: ScreenID?)
+    -> () -> Void {
+    {
+      self.offered = nil
+      self.panes.removeAll {
+        $0.app == .menu
+      }
+      guard let index = self.panes
+        .firstIndex(where: { $0.app == app })
+      else {
+        return
+      }
+      self.panes[index].folded = true
+      self.sync()
+    }
+  }
+
+  /// Minimize, on a window's title bar.
+  func stow() {
+    fold(front)()
+  }
+
+  /// Whether a program's window is
+  /// minimized.
+  func folded(_ app: ScreenID) -> Bool {
+    panes.contains {
+      $0.app == app && $0.folded
+    }
+  }
+
+  /// What the taskbar offers first for a
+  /// window that is not in front: none
+  /// for the one that is.
+  func lift(_ app: ScreenID) -> String? {
+    if folded(app) {
+      return String(localized: "Restore")
+    }
+    return app == front
+      ? nil
+      : String(localized: "Bring forward")
+  }
+
+  /// Close, in a window's own way out.
   func quit(_ app: ScreenID)
     -> () -> Void {
     { self.leave(app) }
+  }
+
+  /// Close, from the taskbar: as the
+  /// window's own Close would. A pop-up
+  /// with a way out of its own only
+  /// comes forward, and one asks first.
+  func shut(_ app: ScreenID)
+    -> () -> Void {
+    {
+      let page = self.panes
+        .first { $0.app == app }?.page
+      switch page {
+      case .doubt:
+        self.focus(app)()
+        self.open(.surely)
+      case .surely, .maze, .fine:
+        self.focus(app)()
+      default:
+        self.leave(app)
+      }
+    }
   }
 
   /// Closes a program's window. The last
@@ -178,18 +264,18 @@ extension Station {
       String(localized: "Recycle Bin")
     case .game:
       String(localized: "Fly Sweeper")
-    case .notes where !literate:
-      String(localized: "File")
-    case .notes:
-      String(localized: "Notepad")
     case .robot:
       String(localized: "Robot")
     case .setup:
       String(localized: "Setup")
-    default:
+    case _ where app.popup:
       String(
         localized: "TotallySafe Antivirus"
       )
+    case .notes where volume.notes == nil:
+      String(localized: "Notepad")
+    default:
+      volume.name(of: app) ?? ""
     }
   }
 }

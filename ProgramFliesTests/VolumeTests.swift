@@ -185,7 +185,7 @@ final class VolumeTests: XCTestCase {
       dialogs,
       [
         .menu, .rename, .denied, .confirm,
-        .busy, .reset,
+        .hectic, .busy, .reset,
       ]
     )
     var disk = Volume(level: 1)

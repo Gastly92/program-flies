@@ -29,18 +29,18 @@ final class PropertiesTests: XCTestCase {
       .picture: 921_654,
       .package: 1_213_952,
       .relic: 368_640,
-      .outcome: 148,
-      .copy: 64,
+      .outcome: 114,
+      .copy: 63,
       .closing: 82,
       .root: 512,
       .pest: 6,
-      .original: 38,
+      .original: 37,
       .jar: 6,
       .programs: 614_400,
       .replica: 368_640,
-      .archive: 2_135_792,
-      .annals: 1_290_506,
-      .shelf: 3_426_298,
+      .archive: 2_135_698,
+      .annals: 1_290_471,
+      .shelf: 3_426_169,
     ]
     for (item, size) in sizes {
       XCTAssertEqual(
@@ -51,7 +51,7 @@ final class PropertiesTests: XCTestCase {
     }
     XCTAssertEqual(
       disk.share(of: .picture),
-      0.0549,
+      0.0137,
       accuracy: 0.0001
     )
     XCTAssertEqual(

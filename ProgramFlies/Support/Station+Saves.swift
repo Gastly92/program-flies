@@ -67,11 +67,47 @@ extension Station {
     open(.trash)
   }
 
+  /// 005 begins with windows left open:
+  /// File Explorer, the Recycle Bin,
+  /// minimized, and a game of Fly Sweeper
+  /// under way. A relaunch finds them
+  /// open again.
+  func strew() {
+    guard volume.outdated, panes.isEmpty
+    else {
+      return
+    }
+    let flies = sweeper.board.flies
+    let safe = (0..<36).first {
+      !flies.contains($0)
+    }
+    sweeper.tool = .look
+    safe.map { sweeper.tap($0) }
+    let step = CGSize(width: -10, height: 44)
+    seat(.root, at: .zero)
+    seat(.trash, at: step)
+    panes[1].folded = true
+    seat(.game, at: step)
+    sync()
+  }
+
   /// Restart, in the taskbar's menu: the
-  /// update installs Notepad. Saved
-  /// before the screen goes dark.
+  /// update installs Notepad, once every
+  /// window is closed, minimized ones
+  /// too. Saved before the screen goes
+  /// dark.
   func update() {
     guard volume.outdated else {
+      return
+    }
+    let busy = panes.contains {
+      $0.app != .menu
+    }
+    guard !busy else {
+      if !page.modal {
+        origin = page
+      }
+      open(.hectic)
       return
     }
     ledger.keep(true, Ledger.update)
