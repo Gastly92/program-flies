@@ -14,4 +14,7 @@ maintainer approves a level's design.
 | [Dial-up internet](dialup-internet.md) | Idea |
 | [Pop-up virus](popup-virus.md) | Idea |
 | [Day trading and a webcam](day-trading-webcam.md) | Idea |
+| [Homepage](homepage.md) | Idea |
+| [Web search](web-search.md) | Idea |
+| [LemonChord](lemonchord.md) | Idea |
 | [More programs and tricks](more.md) | Partly used |
