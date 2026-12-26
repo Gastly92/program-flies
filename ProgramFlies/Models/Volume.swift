@@ -270,12 +270,13 @@ struct Volume {
       ? notes ?? "" : readme ?? hint
   }
 
-  /// Whether `code` is the product key.
+  /// Whether `code` holds the product key.
   /// Case, dashes and spaces do not
-  /// matter, nor O for 0 or I for 1.
+  /// matter, nor O for 0 or I for 1, nor
+  /// a wrong guess it was pasted next to.
   static func opens(_ code: String)
     -> Bool {
-    plain(code) == plain(key)
+    plain(code).contains(plain(key))
   }
 
   private static func plain(

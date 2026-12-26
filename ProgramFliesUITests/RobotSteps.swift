@@ -21,10 +21,8 @@ extension InstallTests {
     app.button("fly").tap()
     app.button("launch-root").tap()
     app.button("deed").tap()
-    copy(
-      "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
-      from: app
-    )
+    let key = "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
+    copy(key, from: app)
     app.button("robot").tap()
     XCTAssertTrue(field.appears())
     field.tap()
@@ -35,6 +33,8 @@ extension InstallTests {
     let paste = app.menuItems["Paste"]
     XCTAssertTrue(paste.appears())
     paste.tap()
+    let typed = field.value as? String ?? ""
+    XCTAssertTrue(typed.contains(key), typed)
     app.button("OK").tap()
     let install = app.button("Install")
     XCTAssertTrue(install.appears())

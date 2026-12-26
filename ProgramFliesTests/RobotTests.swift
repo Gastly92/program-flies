@@ -30,6 +30,7 @@ final class RobotTests: XCTestCase {
       "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
       " fl1es 4te7h 3k3yl 4b3l0 ffth3\n",
       "FLIES4TE7H3K3YL4B3LOFFTH3",
+      "XFL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
     ]
     for code in good {
       XCTAssertTrue(
