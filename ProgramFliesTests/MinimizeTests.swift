@@ -68,6 +68,29 @@ final class MinimizeTests: XCTestCase {
     XCTAssertTrue(game.folded(.doubt))
   }
 
+  /// Closing a window from the taskbar
+  /// takes an open dialog with it, so OK
+  /// cannot bring the window back.
+  func testClosingUnderDialog() {
+    let game = Station(preview: .fifth)
+    game.update()
+    XCTAssertEqual(game.page, .hectic)
+    game.shut(.game)()
+    XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(
+      game.tabs, [.root, .trash]
+    )
+    game.update()
+    game.shut(.trash)()
+    XCTAssertEqual(game.page, .root)
+    game.update()
+    game.shut(.root)()
+    XCTAssertEqual(game.page, .fifth)
+    XCTAssertTrue(game.panes.isEmpty)
+    game.update()
+    XCTAssertEqual(game.page, .halting)
+  }
+
   /// Each file has a window of its own.
   /// Deleting one closes only that.
   func testWindowsStay() {

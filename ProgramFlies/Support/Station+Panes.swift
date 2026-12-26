@@ -244,12 +244,16 @@ extension Station {
     }
   }
 
-  /// Closes a program's window. The last
-  /// pop-up to go ends 007.
+  /// Closes a program's window, and any
+  /// dialog with it: one left open would
+  /// lead back to a window that is gone.
+  /// The last pop-up to go ends 007.
   func leave(_ app: ScreenID) {
     offered = nil
     started = false
-    panes.removeAll { $0.app == app }
+    panes.removeAll {
+      $0.app == app || $0.app == .menu
+    }
     sync()
     relieve()
   }
