@@ -394,6 +394,35 @@ of 0.8.0 (16):
   that look raised (`Tile`), and a
   description that promises less.
 
+What 0.10.0 changes, from the playtest
+of 0.9.0 (17):
+
+- A window for each file
+  (`ScreenID.app` is the file itself),
+  so Notepad keeps a text a file
+  (`Station.texts`).
+- Minimize: `Pane.folded`. A tap on a
+  taskbar button sets `Station.offered`,
+  and `Taskbar` shows Restore or Bring
+  forward (`Station.lift`), Minimize
+  (`fold`) and Close (`shut`).
+- Title bars have an X, and a minimize
+  button once the taskbar is installed
+  (the `foldable` environment value).
+- 005 starts with windows left open
+  (`Station.strew`), and the update
+  refuses until all are closed
+  (`ScreenID.hectic`).
+- The disk adds up (`Facts.swift`):
+  64 MB, installed programs and the
+  desktop count, text files weigh their
+  letters.
+- Desktop icons sit in cells of one
+  size, the product key's box is as wide
+  as the page, the fly holds still
+  through the restart, and the robot
+  sits in the clock's box.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build

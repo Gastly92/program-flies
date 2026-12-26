@@ -33,6 +33,7 @@ extension InstallTests {
     back.tap()
     XCTAssertTrue(more.appears())
     app.button("tab-fine").tap()
+    app.button("lift").tap()
     XCTAssertTrue(
       app.text("Terms of protection")
         .appears()
@@ -81,7 +82,7 @@ extension InstallTests {
     app.button("odd").tap()
     let last = app.button("tab-stuck")
     XCTAssertFalse(close.exists)
-    last.press(forDuration: 1.5)
+    last.tap()
     let quit = app.button("quit")
     XCTAssertTrue(quit.appears())
     quit.tap()

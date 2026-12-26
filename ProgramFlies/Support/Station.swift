@@ -21,8 +21,8 @@ final class Station: ObservableObject {
   @Published var held: ScreenID?
   /// Which desktop icon the fly is on.
   @Published private(set) var perch = 1
-  /// The taskbar button that was held,
-  /// which offers Close.
+  /// The taskbar button that was tapped,
+  /// which offers Minimize and Close.
   @Published var offered: ScreenID?
   /// Which set of taskbar buttons shows.
   @Published var shelf = 0
@@ -31,8 +31,10 @@ final class Station: ObservableObject {
   /// Closing its window keeps the board,
   /// a relaunch deals another.
   @Published var sweeper: Sweeper
-  /// The text being typed in Notepad.
-  @Published var text = ""
+  /// What is typed in Notepad, a file.
+  @Published var texts: [
+    ScreenID: String
+  ] = [:]
   /// The product key being typed.
   @Published var code = ""
   /// How the robot asks for attention.
@@ -71,6 +73,7 @@ final class Station: ObservableObject {
     if disk.plagued {
       relapse()
     }
+    strew()
   }
 
   init(
@@ -83,7 +86,9 @@ final class Station: ObservableObject {
     page = preview
     scene = volume.home
     stage(preview)
-    text = volume.words(in: page)
+    if edits(page) {
+      text = volume.words(in: page)
+    }
     started = [.start, .tools, .suite]
       .contains(preview)
     step = 12
@@ -103,8 +108,8 @@ final class Station: ObservableObject {
   /// Opening the fly only shoos it to
   /// the next icon. In the jar a fly
   /// stays put, and shows its Properties.
-  /// Notepad keeps what is typed until
-  /// it opens another file.
+  /// Notepad keeps what is typed in a
+  /// file until its window closes.
   func open(_ target: ScreenID) {
     if target == .gnat {
       pick(.gnat)
@@ -128,11 +133,9 @@ final class Station: ObservableObject {
     step = 0
     started = false
     offered = nil
-    let fresh = next.app == .notes
-      && sheet != next
     place(next)
-    if fresh {
-      text = volume.words(in: next)
+    if edits(next), texts[next] == nil {
+      texts[next] = volume.words(in: next)
     }
     heed(next)
   }
@@ -217,7 +220,6 @@ final class Station: ObservableObject {
     code = ""
     perch = 1
     bids = 0
-    text = ""
     panes = []
     open(volume.home)
   }
@@ -229,7 +231,7 @@ final class Station: ObservableObject {
       ?? origin
     if let app = front, app != .menu,
       app != target.app {
-      panes.removeLast()
+      panes.removeAll { $0.app == app }
     }
     open(target)
   }
@@ -237,6 +239,7 @@ final class Station: ObservableObject {
   /// Opens or closes the taskbar's menu
   /// over whatever window is showing.
   func toggle() {
+    offered = nil
     started.toggle()
   }
 }
@@ -276,6 +279,7 @@ extension Station {
     }
     open(next)
     if next == volume.home {
+      strew()
       notice = .balloon
       AccessibilityNotification
         .Announcement(volume.title).post()

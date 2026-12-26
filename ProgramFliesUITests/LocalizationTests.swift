@@ -43,6 +43,9 @@ final class LocalizationTests: XCTestCase {
         "RECYCLE.EXE", "SWEEPER.EXE",
         "LICENSE.TXT", "NOTES.TXT",
         "FREE_ANTIVIRUS.EXE",
+        // On the desktop, where it may
+        // break after the underscore.
+        "FREE_\u{200B}ANTIVIRUS.EXE",
         "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
         "zzZzzzZZzzzzZzz",
         "Program Files", "C:",

@@ -96,4 +96,7 @@ struct Pane {
   /// Its turn among the windows opened,
   /// which orders the taskbar.
   let born: Int
+  /// Minimized: only its taskbar button
+  /// shows.
+  var folded = false
 }

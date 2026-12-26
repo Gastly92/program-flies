@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The robot by the clock, with a red dot
-/// while it wants something.
+/// The robot in the clock's box, apart
+/// from the programs' buttons, with a red
+/// dot while it wants something.
 struct Tray: View {
   @ObservedObject var station: Station
 
   var body: some View {
     Button(action: station.show(.robot)) {
       Sprite(asset: "Robot", size: 34)
-        .padding(5)
+        .padding(.horizontal, 5)
         .overlay(alignment: .topTrailing) {
           if station.notice != .quiet {
             Circle()

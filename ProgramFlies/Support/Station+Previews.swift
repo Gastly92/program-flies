@@ -24,6 +24,12 @@ extension Station {
       item = .junk
     case .emptied:
       page = .trash
+    case .fifth:
+      strew()
+    case .stow:
+      page = .fifth
+      strew()
+      offered = .trash
     case .tools:
       page = .fifth
     case .suite:

@@ -356,14 +356,20 @@ changes nothing: it is only a note.
 
 ## The waiting update
 
-005 has nothing on its desktop but a
-README: updates are ready, but cannot be
-installed while everything is running.
-The taskbar's menu has a new last line,
-“Restart to install updates”. The full
-label matters: “Restart” alone could
-sound like losing progress. The README
-never says the word or names the menu.
+005 has a README on its desktop: updates
+are ready, but cannot be installed while
+everything is running. The level starts
+with windows left open: File Explorer, a
+game of Fly Sweeper under way and the
+Recycle Bin, minimized, so it shows only
+on the taskbar. The taskbar's menu has a
+new last line, “Restart to install
+updates”. The full label matters:
+“Restart” alone could sound like losing
+progress. It refuses until every window
+is closed, the minimized one too. The
+README never says the word or names the
+menu. A relaunch opens the windows again.
 
 The tap is the solve, saved at once. The
 screen goes dark, the update installs
@@ -371,8 +377,9 @@ with a bar that fills, and 006 comes up
 with Notepad. The flies then lift the
 dark away to show 006, as on every other
 level. Only the made-up computer
-restarts. An easy level on purpose, with
-Fly Sweeper there as a distraction.
+restarts. An easy level on purpose: it
+teaches closing windows and reading the
+taskbar, which 007 builds on.
 
 ## Notepad
 
@@ -447,14 +454,50 @@ use that name. Steps 1 and 2 are built.
 ## Several windows
 
 From 0.9.0 each program has a window,
-and several can be open at once. Only
-the front one answers; a tap on another
-brings it forward. From 003 on, each has
-a button on the taskbar. Three fit: an
+and from 0.10.0 each file its own.
+Several can be open at once. Only the
+front one answers; a tap on another
+brings it forward. Every window closes
+with an X on its title bar. From 003
+on, each has a button on the taskbar, as
+tall as the fly's, and a minimize button
+beside its X. Three buttons fit: an
 arrow at the end shifts to the next
-three, and another shifts back. Holding
-a button offers Close. A message or a
-menu goes when anything else opens.
+three, and another shifts back. A tap
+on a button offers Minimize and Close,
+with Restore for a minimized window and
+Bring forward for one behind. No
+holding: 0.9.0's hold was hard to find.
+A message or a menu goes when anything
+else opens. Deleting a file closes only
+that file's window.
+
+Close from the taskbar is the window's
+own Close. So on 007 the pop-up that
+asks first still asks, and the two with
+a way out of their own only come
+forward.
+
+## The disk adds up
+
+The disk holds 64 MB. What is used is
+the files in `C:\`, the files on the
+desktop, the Recycle Bin and the
+installed programs, which show in no
+folder. Installing the Recycle Bin
+takes exactly what its Setup asks for.
+A text file weighs a byte a letter, and
+what Notepad saves weighs what was
+typed. Properties of the disk shows
+capacity, used and free.
+
+## Icons keep their place
+
+Desktop icons sit in cells of one size,
+so an icon is in the same spot on every
+level. A long name takes two lines. The
+robot sits in the clock's box, apart
+from the programs' buttons.
 
 ## The free antivirus
 
@@ -477,8 +520,8 @@ other six, from easy to tricky:
    a price, and a small quiet one.
 4. One has its way out at the end of the
    small print.
-5. One has no way out: hold its button
-   on the taskbar.
+5. One has no way out: tap its button
+   on the taskbar, then Close.
 
 With the last one closed, 008 begins.
 The antivirus is still installed.

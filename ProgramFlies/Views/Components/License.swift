@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// C:\LICENSE.TXT: far too long, with the
-/// product key at the very end. Holding the
-/// key offers to copy all of it: a
+/// product key at the very end, in a box
+/// as wide as the page. Holding the box
+/// offers to copy all of the key: a
 /// selection would take only the part
 /// between two dashes.
 struct License: View {
@@ -16,7 +17,11 @@ struct License: View {
       Text(verbatim: Volume.key)
         .bold()
         .textSelection(.disabled)
+        .padding(.vertical, 18)
+        .fullWidth()
         .background(.white)
+        .border(Chrome.ink)
+        .contentShape(Rectangle())
         .contextMenu {
           Button(
             "Copy", action: Clipboard.fill

@@ -84,7 +84,7 @@ private struct Game: View {
         }
       }
       .padding(18)
-      ForEach(station.panes, id: \.app) {
+      ForEach(station.sheets, id: \.app) {
         Sheet(pane: $0, station: station)
       }
     }
@@ -160,7 +160,7 @@ struct Inside: View {
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
       .settled, .confirm, .reset, .lost,
-      .owned, .busy:
+      .owned, .busy, .hectic:
       NoticeView(station: station)
     case _ where page.popup:
       PopupView(

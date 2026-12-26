@@ -1,17 +1,27 @@
 import SwiftUI
 
 /// The icons on the desktop, in one
-/// column as wide as the widest of them,
-/// and the fly on whichever it picked.
+/// column of cells all the same size, so
+/// each keeps its place from level to
+/// level, and the fly on whichever it
+/// picked. A long name takes two lines.
 struct DesktopView: View {
   /// Observed: the fly hops between
   /// icons without the page changing.
   @ObservedObject var station: Station
   @Environment(\.accessibilityReduceMotion)
   private var reduced
+  /// How wide a cell is. It grows with
+  /// the text.
+  @ScaledMetric private var cell: CGFloat
+
+  init(station: Station) {
+    self.station = station
+    _cell = ScaledMetric(wrappedValue: 132)
+  }
 
   var body: some View {
-    VStack(spacing: 26) {
+    VStack(spacing: 14) {
       ForEach(
         station.volume.icons, id: \.self
       ) { item in
@@ -67,14 +77,20 @@ struct DesktopView: View {
         asset: station.symbol(item),
         size: 56
       )
-      station.name(item)
-        .font(.subheadline.monospaced())
-        .multilineTextAlignment(.center)
-        .padding(4)
-        .background(Chrome.ink)
+      ZStack(alignment: .top) {
+        // Room for two lines, whatever
+        // the name takes.
+        Text(verbatim: "\n")
+          .padding(4)
+          .hidden()
+        station.tag(item)
+          .multilineTextAlignment(.center)
+          .lineLimit(2)
+          .padding(4)
+          .background(Chrome.ink)
+      }
+      .font(.subheadline.monospaced())
     }
-    .frame(
-      minWidth: 104, maxWidth: .infinity
-    )
+    .frame(width: cell)
   }
 }

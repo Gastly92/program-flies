@@ -42,6 +42,8 @@ struct NoticeView: View {
       "Recycle Bin"
     case .busy:
       "Notepad"
+    case .hectic:
+      "Updates"
     default:
       "Setup"
     }
@@ -80,6 +82,12 @@ struct NoticeView: View {
     case .busy:
       Text("""
         \(Volume.notes) is open in Notepad.
+        """)
+    case .hectic:
+      Text("Close every window first.")
+      Text("""
+        Updates cannot be installed \
+        while programs are running.
         """)
     case .confirm:
       Text("Delete \(Volume.junk)?")

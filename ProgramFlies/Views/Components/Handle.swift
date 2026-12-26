@@ -78,6 +78,21 @@ extension Station {
       : Text(verbatim: name)
   }
 
+  /// The same under a desktop icon. A
+  /// long name may break after an
+  /// underscore.
+  func tag(_ item: ScreenID) -> Text {
+    guard let name = volume.name(of: item)
+    else {
+      return self.name(item)
+    }
+    return Text(
+      verbatim: name.replacingOccurrences(
+        of: "_", with: "_\u{200B}"
+      )
+    )
+  }
+
   /// The title of a file's window. Once
   /// Notepad is installed, text files
   /// open in it.

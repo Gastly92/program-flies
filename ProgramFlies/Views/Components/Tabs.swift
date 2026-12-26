@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// A button for each open window: a tap
-/// brings it forward, a hold offers to
-/// close it. Three fit; arrows shift to
-/// the rest and back.
+/// A button for each open window, as tall
+/// as the fly's: a tap offers to
+/// minimize or close it. A minimized
+/// one is dimmed. Three fit; arrows
+/// shift to the rest and back.
 struct Tabs: View {
   /// Observed: windows open and close
   /// with nothing else here changing.
@@ -37,7 +38,7 @@ struct Tabs: View {
   ) -> some View {
     Button(action: action) {
       Text(verbatim: mark)
-        .frame(width: 22, height: 40)
+        .frame(width: 22, height: 44)
         .raised()
     }
   }
@@ -45,27 +46,23 @@ struct Tabs: View {
   private func tab(
     _ app: ScreenID
   ) -> some View {
-    let focus = station.focus(app)
-    let offer = station.offer(app)
     let front = app == station.front
-    return Sprite(
-      asset: station.symbol(app), size: 26
-    )
-    .padding(5)
-    .background(front ? Color.white : .clear)
-    .raised()
-    .contentShape(Rectangle())
-    .onTapGesture(perform: focus)
-    .onLongPressGesture(
-      minimumDuration: 0.6, perform: offer
-    )
-    .accessibilityElement()
+    let folded = station.folded(app)
+    return Button(
+      action: station.offer(app)
+    ) {
+      Sprite(
+        asset: station.symbol(app),
+        size: 30
+      )
+      .opacity(folded ? 0.4 : 1)
+      .padding(7)
+      .background(
+        front ? Color.white : .clear
+      )
+      .raised()
+    }
     .accessibilityLabel(station.label(app))
-    .accessibilityAddTraits(.isButton)
-    .accessibilityAction(.default, focus)
-    .accessibilityAction(
-      named: Text("Close"), offer
-    )
     .testID("tab-\(app.rawValue)")
   }
 }

@@ -4,14 +4,15 @@ import Foundation
 /// folder, besides its name.
 extension Volume {
   /// How many bytes the made-up disk
-  /// holds.
-  static let capacity = 16_777_216
+  /// holds: 64 MB, room for many levels.
+  static let capacity = 67_108_864
   /// How much room the Recycle Bin's
-  /// installer asks for.
+  /// installer asks for, and the Recycle
+  /// Bin then takes.
   static let need = 1_048_576
 
-  /// Sizes of files, in bytes. The rest
-  /// weigh 38.
+  /// Sizes of files, in bytes. A text
+  /// file weighs a byte a letter.
   private static let sizes: [
     ScreenID: Int
   ] = [
@@ -23,29 +24,41 @@ extension Volume {
     .bin: 245_760, .crate: 245_760,
     .casing: 245_760, .shell: 368_640,
     .sweeper: 184_320, .sunrise: 921_654,
-    .verdict: 148, .tidy: 66,
-    .jotting: 66,
-    .solution: 148, .outcome: 148,
-    .result: 148,
-    .memo: 64, .copy: 64,
+    .note: 37, .original: 37,
+    .verdict: 84, .tidy: 60,
+    .jotting: 60,
+    .solution: 55, .outcome: 114,
+    .result: 78,
+    .memo: 63, .copy: 63,
     .closing: 82, .hint: 82,
     .pending: 78, .notice: 78,
-    .frost: 921_654, .finding: 148,
+    .frost: 921_654, .finding: 115,
     .peel: 368_640, .rind: 245_760,
     .pith: 184_320,
-    .mess: 73, .smudge: 73, .deed: 1914,
-    .leaves: 921_654, .answer: 148,
+    .smudge: 67, .deed: 1832,
+    .leaves: 921_654, .answer: 107,
     .stub: 368_640, .chip: 245_760,
-    .shard: 184_320, .finale: 43,
+    .shard: 184_320,
     .quack: 666_666, .dud: 666_666,
-    .bloom: 921_654, .scrawl: 43,
-    .epilogue: 139, .reply: 148,
+    .bloom: 921_654, .scrawl: 42,
+    .reply: 93,
     .nub: 368_640, .bit: 245_760,
     .sliver: 184_320,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,
-    .trash: 0,
   ]
+
+  /// How much room each installed program
+  /// takes, in the order they arrive:
+  /// File Explorer, the taskbar, the
+  /// Recycle Bin, Fly Sweeper, Notepad
+  /// and the robot.
+  private static let footprints = [
+    1_474_560, 409_600, need, 286_720,
+    69_632, 819_200,
+  ]
+  /// The free antivirus is the biggest.
+  private static let bloat = 3_000_000
 
   /// How much of the disk a file or
   /// folder takes, from 0 to 1.
@@ -60,36 +73,60 @@ extension Volume {
     Self.capacity - size(of: .drive)
   }
 
+  /// How many bytes the installed
+  /// programs take. They show in no
+  /// folder, only in what the disk has
+  /// left.
+  var installed: Int {
+    Self.footprints.prefix(level - 1)
+      .reduce(infected ? Self.bloat : 0, +)
+  }
+
+  /// How many bytes the files on the
+  /// desktop take. The Recycle Bin there
+  /// is counted with the disk.
+  private var surface: Int {
+    weight(icons.filter { $0 != .trash })
+  }
+
   /// A size in bytes: made up, but the
   /// same every time. A folder weighs
-  /// what it holds, and the disk what
-  /// C:\ and the Recycle Bin hold: a
+  /// what it holds. The disk holds C:\,
+  /// the desktop, the Recycle Bin (a
   /// thrown-away file still takes its
-  /// room. File Explorer on the
-  /// desktop is only a shortcut. The
-  /// flies' file takes all the room
-  /// left. A letter in Notepad's page is
-  /// two bytes, and so are two in front.
+  /// room) and the installed programs.
+  /// File Explorer on the desktop is
+  /// only a shortcut. The flies' file
+  /// takes all the room left. What
+  /// Notepad can change weighs what was
+  /// last saved.
   func size(of item: ScreenID) -> Int {
     switch item {
     case .root, .game:
-      return Self.sizes[item] ?? 38
+      return Self.sizes[item] ?? 0
     case .drive:
-      let thrown = children(of: .trash)
-      return weight(children(of: .root))
-        + weight(thrown)
-    case .notes:
-      return 2 + 2 * words(in: item).count
+      return cluttered
+        ? Self.capacity : rest
+    case .notes, .mess, .finale, .epilogue:
+      return words(in: item).utf8.count
     case .junk:
-      let rest = children(of: .root)
-        .filter { $0 != .junk }
-      return Self.capacity - weight(rest)
+      return Self.capacity - rest
     default:
       let inside = children(of: item)
       return inside.isEmpty
-        ? Self.sizes[item] ?? 38
+        ? Self.sizes[item] ?? 0
         : weight(inside)
     }
+  }
+
+  /// Everything on the disk but the
+  /// flies' file.
+  private var rest: Int {
+    let files = children(of: .root)
+      .filter { $0 != .junk }
+    let thrown = children(of: .trash)
+    return weight(files) + weight(thrown)
+      + surface + installed
   }
 
   private func weight(_ items: [ScreenID])

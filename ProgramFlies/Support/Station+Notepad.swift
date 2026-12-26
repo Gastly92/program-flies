@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Notepad, once it is installed.
 extension Station {
@@ -23,10 +23,28 @@ extension Station {
       || page == volume.icons[0])
   }
 
+  /// What is typed in the file in
+  /// front.
+  var text: String {
+    get { texts[page] ?? "" }
+    set { texts[page] = newValue }
+  }
+
+  /// The same for any file, for its
+  /// window's field.
+  func typing(_ page: ScreenID)
+    -> Binding<String> {
+    Binding {
+      self.texts[page] ?? ""
+    } set: {
+      self.texts[page] = $0
+    }
+  }
+
   /// Whether Notepad has nothing new to
   /// save.
   var saved: Bool {
-    text == volume.words(in: sheet ?? page)
+    text == volume.words(in: page)
   }
 
   /// Whether the text is longer than
@@ -44,14 +62,12 @@ extension Station {
   /// A program picked in the taskbar's
   /// menu. One already open stays as it
   /// is, with whatever is typed in it.
-  /// Notepad on a file starts a new one.
   func launch(_ target: ScreenID)
     -> () -> Void {
     {
       let app = target.app
       let live = self.panes.contains {
-        $0.app == app && (app != .notes
-          || $0.page == target)
+        $0.app == app
       }
       if live {
         self.focus(app)()

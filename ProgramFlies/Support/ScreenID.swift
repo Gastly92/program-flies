@@ -55,8 +55,12 @@ enum ScreenID: String, CaseIterable,
   case vault, midnight, hint, mirror
   case husk, crate, result
   // Level 005: an update waits in the
-  // taskbar's menu.
-  case fifth, pending, owned
+  // taskbar's menu, with windows left
+  // open that it will not install over.
+  case fifth, pending, owned, hectic
+  // A tap on a taskbar button: what it
+  // offers for a minimized window.
+  case stow
   // Fly Sweeper: a new board, one with
   // too many traps, one that is won and
   // one lost to a fly.
@@ -102,7 +106,7 @@ enum ScreenID: String, CaseIterable,
   case loot, swag, haul
   // All nine at once, the six left with
   // the taskbar on its second set, and a
-  // taskbar button held.
+  // taskbar button tapped.
   case outbreak, pile, offer
   // What the robot makes of it.
   case alarm, tally
