@@ -186,7 +186,9 @@ final class InstallTests: XCTestCase {
     )
     tail.tap()
     let bar = app.text("title")
-    XCTAssertTrue(bar.isHittable)
+    XCTAssertTrue(
+      bar.isHittable, app.debugDescription
+    )
     XCTAssertTrue(field.isHittable)
     let erase = String(
       repeating: XCUIKeyboardKey.delete
