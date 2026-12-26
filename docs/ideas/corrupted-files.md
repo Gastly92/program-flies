@@ -1,5 +1,7 @@
 # Corrupted files
 
+Status: Idea, for later levels.
+
 ## Problem
 
 Late-’90s computers broke files all the

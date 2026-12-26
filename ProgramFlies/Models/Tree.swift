@@ -43,9 +43,7 @@ extension Volume {
     .attic: [
       .leaves, .smudge, .quad, .answer,
     ],
-    .quad: [
-      .stub, .chip, .shard, .scrap,
-    ],
+    .quad: [.stub, .chip, .shard],
   ]
 
   private static let parents: [
@@ -58,8 +56,8 @@ extension Volume {
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
-    .owned: .programs, .again: .programs,
-    .lost: .trash, .dump: .trash,
+    .owned: .programs, .lost: .trash,
+    .deed: .root,
     .original: .archive, .package: .archive,
     .picture: .archive, .solution: .archive,
     .dusk: .annals, .copy: .annals,
@@ -78,7 +76,7 @@ extension Volume {
     .leaves: .attic, .smudge: .attic,
     .quad: .attic, .answer: .attic,
     .stub: .quad, .chip: .quad,
-    .shard: .quad, .scrap: .quad,
+    .shard: .quad,
   ]
 
   private static let names: [
@@ -106,8 +104,7 @@ extension Volume {
     .smudge: "README.TXT",
     .leaves: "WALLPAPER.BMP",
     .stub: "TASKBAR.EXE", .chip: bin,
-    .shard: sweeper,
-    .saver: saver, .scrap: saver,
+    .shard: sweeper, .deed: deed,
     .answer: "SOLUTION.TXT",
     .jotting: "README.TXT",
     .sunrise: "WALLPAPER.BMP",
@@ -148,6 +145,9 @@ extension Volume {
       if contains(.jar) {
         items.append(.jar)
       }
+      if contains(.deed) {
+        items.append(.deed)
+      }
       if notes != nil {
         items.append(.notes)
       }
@@ -157,9 +157,6 @@ extension Volume {
     case .jar:
       return jarred ? [.pest] : []
     case .trash:
-      if stuffed {
-        return [.junk]
-      }
       return binned ? [.sweeper] : []
     default:
       return Self.shelves[page] ?? []
@@ -177,9 +174,6 @@ extension Volume {
     }
     if level > 3, !binned {
       items.append(.sweeper)
-    }
-    if level > 5 {
-      items.append(.saver)
     }
     return items
   }

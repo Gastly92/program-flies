@@ -40,7 +40,8 @@ final class LocalizationTests: XCTestCase {
         "SOLUTION.TXT", "FLY.EXE",
         "FLY.JAR", "~SWARM.TMP",
         "RECYCLE.EXE", "SWEEPER.EXE",
-        "SAVER.EXE", "NOTES.TXT",
+        "LICENSE.TXT", "NOTES.TXT",
+        "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
         "zzZzzzZZzzzzZzz",
         "Program Files", "C:",
       ]

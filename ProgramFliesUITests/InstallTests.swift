@@ -19,8 +19,8 @@ final class InstallTests: XCTestCase {
     update(app)
     write(app)
     scribble(app)
-    empty(app)
-    rest(app)
+    unlock(app)
+    chat(app)
     restart(app)
   }
 

@@ -1,3 +1,5 @@
+import Foundation
+
 /// The fictional disk: which level the
 /// player is on and what the one folder
 /// they can rename is called, and the
@@ -30,8 +32,11 @@ struct Volume {
   static let bin = "RECYCLE.EXE"
   /// Fly Sweeper's installer.
   static let sweeper = "SWEEPER.EXE"
-  /// The screen saver's installer.
-  static let saver = "SAVER.EXE"
+  /// The license nobody reads.
+  static let deed = "LICENSE.TXT"
+  /// The product key at the end of it.
+  static let key =
+    "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
   /// Notepad's own page.
   static let notes = "NOTES.TXT"
   /// How many characters Notepad saves.
@@ -67,13 +72,7 @@ struct Volume {
       level: 6,
       folder: renamed,
       restored: true,
-      tossed: true
-    ),
-    Self(
-      level: 6,
-      folder: renamed,
-      restored: true,
-      dumped: true
+      unlocked: true
     ),
     Self(
       level: 7,
@@ -96,12 +95,8 @@ struct Volume {
   /// Fly Sweeper's setup from the
   /// Recycle Bin.
   var restored: Bool
-  /// Whether the player has thrown away
-  /// the file the flies leave on 006.
-  /// It then lies in the Recycle Bin.
-  var tossed: Bool
-  /// Whether the bin was emptied since.
-  var dumped: Bool
+  /// Whether the robot has its key.
+  var unlocked: Bool
   /// What Notepad saved in this level's
   /// README, once it saved anything.
   var readme: String?
@@ -113,15 +108,15 @@ struct Volume {
   private var hint: String {
     level == 6
       ? String(localized: """
-      The flies made another mess. \
-      Throwing things away does not \
-      make them disappear.
+      The robot by the clock wants \
+      something. Nobody ever reads that \
+      far.
       """)
       : String(localized: """
-      The screen saver is installed. \
-      This is as far as the computer \
-      goes for now. More levels are \
-      being installed.
+      The robot is installed. This is \
+      as far as the computer goes for \
+      now. More levels are being \
+      installed.
       """)
   }
 
@@ -138,23 +133,16 @@ struct Volume {
   }
 
   /// Whether the flies' temporary file
-  /// sits in C:\. They leave it on 003,
-  /// and again on 006.
+  /// sits in C:\ and fills the disk.
+  /// They leave it on 003.
   var cluttered: Bool {
     level == 3 && !cleared
-      || level == 6 && !tossed && !dumped
   }
 
-  /// Whether that file lies in the
-  /// Recycle Bin.
-  var stuffed: Bool {
-    level == 6 && tossed && !dumped
-  }
-
-  /// Whether that file, wherever it is,
-  /// fills the disk.
-  var full: Bool {
-    cluttered || stuffed
+  /// Whether the robot sits by the clock.
+  /// The update on 005 brings it.
+  var staffed: Bool {
+    level > 5
   }
 
   /// Whether Fly Sweeper's setup lies
@@ -226,7 +214,7 @@ struct Volume {
     case 5:
       [.pending]
     case 6:
-      [.mess, .trash]
+      [.mess]
     default:
       [.finale]
     }
@@ -246,9 +234,6 @@ struct Volume {
     if level > 5 {
       items.append(.notes)
     }
-    if level > 6 {
-      items.append(.screen)
-    }
     return items
   }
 
@@ -258,16 +243,14 @@ struct Volume {
     jarred: Bool = false,
     cleared: Bool = false,
     restored: Bool = false,
-    tossed: Bool = false,
-    dumped: Bool = false
+    unlocked: Bool = false
   ) {
     self.level = level
     self.folder = folder
     self.jarred = jarred
     self.cleared = cleared
     self.restored = restored
-    self.tossed = tossed
-    self.dumped = dumped
+    self.unlocked = unlocked
   }
 
   /// The earliest state of the game that
@@ -285,6 +268,27 @@ struct Volume {
   func words(in page: ScreenID) -> String {
     page == .notes
       ? notes ?? "" : readme ?? hint
+  }
+
+  /// Whether `code` is the product key.
+  /// Case, dashes and spaces do not
+  /// matter, nor O for 0 or I for 1.
+  static func opens(_ code: String)
+    -> Bool {
+    plain(code) == plain(key)
+  }
+
+  private static func plain(
+    _ code: String
+  ) -> String {
+    code.uppercased()
+      .filter { $0.isLetter || $0.isNumber }
+      .replacingOccurrences(
+        of: "O", with: "0"
+      )
+      .replacingOccurrences(
+        of: "I", with: "1"
+      )
   }
 
   /// A typed name without outer spaces,

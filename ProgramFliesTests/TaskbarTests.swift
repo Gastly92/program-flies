@@ -14,14 +14,11 @@ final class TaskbarTests: XCTestCase {
         [.root], [.root, .trash],
         [.root, .trash, .game],
         [.root, .trash, .game, .notes],
-        [
-          .root, .trash, .game, .notes,
-          .screen,
-        ],
+        [.root, .trash, .game, .notes],
       ]
     )
     let menu = Station(preview: .suite)
-    XCTAssertEqual(menu.page, .seventh)
+    XCTAssertEqual(menu.page, .sixth)
     XCTAssertTrue(menu.started)
     let game = Station(preview: .tools)
     XCTAssertEqual(game.page, .fifth)

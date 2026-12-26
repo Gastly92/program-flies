@@ -1,5 +1,7 @@
 # Day trading and a webcam
 
+Status: Idea, for later levels.
+
 ## Problem
 
 Nothing in the game's computer costs

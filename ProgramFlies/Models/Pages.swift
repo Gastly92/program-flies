@@ -13,10 +13,8 @@ extension Volume {
       level == 2
     case .jar:
       level > 1 && jarred
-    case .junk, .full, .drive:
-      full
-    case .confirm:
-      level == 3 && cluttered
+    case .junk, .full, .drive, .confirm:
+      cluttered
     case .fault:
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
@@ -40,7 +38,7 @@ extension Volume {
     case .sweep, .fourth, .tidy, .stacks:
       level == 4
     case .lost:
-      binned || stuffed
+      binned
     case .sweeper, .loading, .loaded,
       .emptied:
       level == 4 && restored
@@ -57,19 +55,19 @@ extension Volume {
     -> Bool {
     switch page {
     case .owned, .game, .crowded, .cleared,
-      .cellar, .sunrise, .jotting, .twin,
-      .shell, .casing, .verdict:
+      .stung, .cellar, .sunrise, .jotting,
+      .twin, .shell, .casing, .verdict:
       level > 4
     case .halting, .booting, .reveal,
-      .sixth, .mess, .loft:
+      .sixth, .mess, .loft, .suite:
       level == 6
-    case .heap, .dump:
-      stuffed
-    case .saver, .saving, .stored:
-      level == 6 && !full
-    case .blank, .notes, .busy, .larder,
-      .frost, .notice, .trio, .peel, .rind,
-      .pith, .finding:
+    case .robot, .wrong:
+      level == 6 && !unlocked
+    case .helper, .wiring, .wired:
+      level == 6 && unlocked
+    case .blank, .notes, .busy, .deed,
+      .larder, .frost, .notice, .trio,
+      .peel, .rind, .pith, .finding:
       level > 5
     default:
       // The newest level's.
@@ -80,10 +78,11 @@ extension Volume {
   /// Where opening `target` leads. The
   /// taskbar installer only runs from a
   /// folder with the right name, and the
-  /// Recycle Bin's and the screen saver's
-  /// only with room on the disk. Nothing
-  /// opens inside the Recycle Bin. None
-  /// installs twice.
+  /// Recycle Bin's only with room on the
+  /// disk. Nothing opens inside the
+  /// Recycle Bin. None installs twice.
+  /// The robot asks for its key, then to
+  /// be installed, then only talks.
   func route(_ target: ScreenID)
     -> ScreenID {
     switch target {
@@ -94,17 +93,15 @@ extension Volume {
     case .bin where level > 3:
       .settled
     case .bin:
-      full ? .full : .bin
+      cluttered ? .full : .bin
     case .sweeper where level > 4:
       .owned
     case .sweeper:
       binned ? .lost : .sweeper
-    case .junk where stuffed:
-      .lost
-    case .saver where level > 6:
-      .again
-    case .saver:
-      full ? .full : .saver
+    case .robot where level > 6:
+      .chat
+    case .robot:
+      unlocked ? .helper : .robot
     default:
       target
     }
@@ -126,8 +123,7 @@ extension ScreenID {
     case .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .game, .peel, .rind,
-      .pith, .saver, .stub, .chip, .shard,
-      .scrap:
+      .pith, .stub, .chip, .shard:
       2
     default:
       1
@@ -146,7 +142,7 @@ extension ScreenID {
   var installed: Bool {
     self == .ready || self == .fitted
       || self == .binned || self == .loaded
-      || self == .stored
+      || self == .wired
   }
 
   /// The computer is restarting: no
@@ -176,8 +172,8 @@ extension ScreenID {
       .reveal
     case .reveal:
       .sixth
-    case .saving:
-      .stored
+    case .wiring:
+      .wired
     case .gale:
       .seventh
     case .swarm:

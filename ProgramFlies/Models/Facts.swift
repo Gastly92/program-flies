@@ -33,12 +33,11 @@ extension Volume {
     .frost: 921_654, .finding: 148,
     .peel: 368_640, .rind: 245_760,
     .pith: 184_320,
-    .mess: 79, .smudge: 79,
+    .mess: 73, .smudge: 73, .deed: 1914,
     .leaves: 921_654, .answer: 148,
     .stub: 368_640, .chip: 245_760,
-    .shard: 184_320, .saver: 204_800,
-    .scrap: 204_800,
-    .finale: 108, .root: 512, .game: 512,
+    .shard: 184_320, .finale: 101,
+    .root: 512, .game: 512,
     .pest: 6,
     .trash: 0,
   ]
@@ -104,7 +103,7 @@ extension ScreenID {
       .hint, .result, .tidy, .jotting,
       .verdict, .pending, .notice,
       .finding, .mess, .notes, .smudge,
-      .answer:
+      .answer, .deed:
       true
     default:
       false
@@ -123,8 +122,7 @@ extension ScreenID {
     case .setup, .package, .upgrade,
       .relic, .pest, .bin, .husk, .crate,
       .sweeper, .shell, .casing, .peel,
-      .rind, .pith, .saver, .stub, .chip,
-      .shard, .scrap:
+      .rind, .pith, .stub, .chip, .shard:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

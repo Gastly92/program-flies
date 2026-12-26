@@ -68,7 +68,7 @@ final class UpdateTests: XCTestCase {
     let game = Station(store: store)
     let first = game.volume.words(in: .mess)
     XCTAssertTrue(
-      first.hasPrefix("The flies made")
+      first.hasPrefix("The robot by")
     )
     game.save()
     XCTAssertNil(game.volume.readme)
@@ -145,7 +145,7 @@ final class UpdateTests: XCTestCase {
     XCTAssertFalse(disk.outdated)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .loft, .junk]
+      [.programs, .loft, .deed]
     )
     XCTAssertEqual(
       disk.children(of: .loft).last, .larder

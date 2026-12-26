@@ -34,8 +34,7 @@ final class VolumeTests: XCTestCase {
       [
         [.note, .setup], [.memo, .root],
         [.closing], [.tidy, .trash],
-        [.pending], [.mess, .trash],
-        [.finale],
+        [.pending], [.mess], [.finale],
       ]
     )
   }
@@ -163,8 +162,7 @@ final class VolumeTests: XCTestCase {
       .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .game, .peel, .rind,
-      .pith, .saver, .stub, .chip, .shard,
-      .scrap,
+      .pith, .stub, .chip, .shard,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)

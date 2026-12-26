@@ -48,14 +48,6 @@ struct WizardView: View {
         flies hiding on this disk.
         """)
       install(.loading)
-    case .saver:
-      Text("Screen Saver Setup")
-        .font(.title2.bold())
-      Text("""
-        Install the screen saver to rest \
-        the screen while nobody is there.
-        """)
-      install(.saving)
     case .installing:
       Text("Installing File Explorer…")
       meter
@@ -72,8 +64,8 @@ struct WizardView: View {
       Text("Installing Fly Sweeper…")
       meter
       cancel
-    case .saving:
-      Text("Installing the screen saver…")
+    case .wiring:
+      Text("Installing the robot…")
       meter
       cancel
     case .ready:
@@ -85,8 +77,8 @@ struct WizardView: View {
     case .binned:
       Text("The Recycle Bin is ready.")
       finish
-    case .stored:
-      Text("The screen saver is ready.")
+    case .wired:
+      Text("The robot is ready.")
       finish
     default:
       Text("Fly Sweeper is ready.")

@@ -107,16 +107,12 @@ struct DocumentView: View {
     case .leaves:
       scene(6)
       Text("Windmills in autumn")
-    case .scrap:
-      Sprite(asset: "Setup", size: 54)
-      Text("Screen saver installer")
-      Text("Read-only copy. Cannot run.")
     case .answer:
       Text("""
-        The disk was full again. Deleted \
-        \(Volume.junk), emptied the \
-        Recycle Bin and finished \
-        installing the screen saver.
+        The product key had expired. \
+        Found the new one at the end of \
+        \(Volume.deed) and finished \
+        installing the robot.
         """)
     case .pith, .shard:
       Sprite(asset: "Setup", size: 54)
@@ -198,10 +194,12 @@ struct DocumentView: View {
         """)
     case .smudge:
       Text("""
-        The flies made another mess. \
-        Throwing things away does not \
-        make them disappear.
+        The robot by the clock wants \
+        something. Nobody ever reads that \
+        far.
         """)
+    case .deed:
+      License()
     case .tidy, .jotting:
       Text("""
         The flies have started cleaning \

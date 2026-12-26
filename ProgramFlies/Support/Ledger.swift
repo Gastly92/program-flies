@@ -29,11 +29,11 @@ struct Ledger {
   static let text = "desktop.words.v1"
   /// Notepad's own page, C:\NOTES.TXT.
   static let notes = "desktop.notes.v1"
-  /// The flies' file on 006: in the
-  /// Recycle Bin, and gone for good.
-  static let tossed = "desktop.tossed.v1"
-  static let dumped = "desktop.dumped.v1"
-  static let saver = "desktop.saver.v1"
+  /// The robot on 006: given its key, and
+  /// installed.
+  static let unlocked =
+    "desktop.unlocked.v1"
+  static let robot = "desktop.robot.v1"
 
   let store: UserDefaults?
 
@@ -41,7 +41,7 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: saver) {
+    if store.bool(forKey: robot) {
       level = 7
     } else if store.bool(forKey: update) {
       level = 6
@@ -63,8 +63,9 @@ struct Ledger {
       restored: store.bool(
         forKey: restored
       ),
-      tossed: store.bool(forKey: tossed),
-      dumped: store.bool(forKey: dumped)
+      unlocked: store.bool(
+        forKey: unlocked
+      )
     )
     disk.notes = store.string(
       forKey: notes
@@ -84,8 +85,8 @@ struct Ledger {
       Self.label, Self.pest, Self.jar,
       Self.junk, Self.restored,
       Self.sweeper, Self.update,
-      Self.text, Self.notes, Self.tossed,
-      Self.dumped, Self.saver,
+      Self.text, Self.notes,
+      Self.unlocked, Self.robot,
     ]
     keys.forEach(drop)
   }

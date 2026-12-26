@@ -69,8 +69,6 @@ extension Station {
         return Text("Recycle Bin")
       case .game:
         return Text("Fly Sweeper")
-      case .screen:
-        return Text("Screen Saver")
       default:
         return Text("File Explorer")
       }
@@ -118,7 +116,7 @@ extension ScreenID {
     case .setup, .package, .upgrade,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .peel, .rind, .pith,
-      .saver, .stub, .chip, .shard, .scrap:
+      .stub, .chip, .shard:
       "Setup"
     case .trash:
       "Bin"
@@ -130,8 +128,6 @@ extension ScreenID {
       "Jar"
     case .game:
       "Sweeper"
-    case .screen:
-      "Saver"
     default:
       "Folder"
     }

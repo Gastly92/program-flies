@@ -54,8 +54,6 @@ private struct Game: View {
     ZStack {
       if station.page.dark {
         RestartView(station: station)
-      } else if station.page == .screen {
-        SaverView(station: station)
       } else {
         desk
       }
@@ -155,12 +153,12 @@ private struct Game: View {
       .pest, .swarm, .scatter, .sweep,
       .fourth, .flurry, .fifth, .tools,
       .halting, .booting, .sixth, .suite,
-      .reveal, .gale, .seventh, .screen:
+      .reveal, .gale, .seventh:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
       .binning, .binned, .sweeper, .loading,
-      .loaded, .saver, .saving, .stored:
+      .loaded, .wiring, .wired:
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
@@ -169,17 +167,19 @@ private struct Game: View {
       .larder, .trio, .mound, .attic,
       .quad:
       ExplorerView(station: station)
-    case .trash, .emptied, .heap:
+    case .trash, .emptied:
       BinView(station: station)
-    case .game, .crowded, .cleared:
+    case .game, .crowded, .cleared, .stung:
       SweeperView(station: station)
+    case .robot, .wrong, .helper, .chat:
+      RobotView(station: station)
     case .menu:
       MenuView(station: station)
     case .rename, .facts, .drive:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
       .settled, .confirm, .reset, .lost,
-      .owned, .dump, .again, .busy:
+      .owned, .busy:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,
@@ -190,8 +190,8 @@ private struct Game: View {
       .pending, .frost, .notice, .peel,
       .rind, .pith, .finding, .mess,
       .blank, .notes, .leaves, .smudge,
-      .stub, .chip, .shard, .scrap,
-      .answer:
+      .stub, .chip, .shard, .answer,
+      .deed:
       DocumentView(station: station)
     }
   }

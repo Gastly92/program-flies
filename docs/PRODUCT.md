@@ -134,7 +134,10 @@ installs one program. The next level
 need not use that program: a tool that
 waits keeps the player guessing. The
 README always points at the real
-problem. Agreed so far:
+problem. The first 10 to 20 levels set
+up the computer and show the player
+around, one easy thing at a time. Built
+so far:
 
 | Level | Skill | Installs |
 | --- | --- | --- |
@@ -143,16 +146,13 @@ problem. Agreed so far:
 | 003 | Delete | Recycle Bin |
 | 004 | Restore | Fly Sweeper |
 | 005 | Restart | Notepad |
-| 006 | Empty the bin | Screen saver |
-| 007 | Edit a licence | Date/Time |
-| 008 | Wait, hands off | Dial-up |
+| 006 | Scroll, copy, paste | Robot |
 
-001 to 006 are built. The taskbar is
-used on 005, the bin on 004 and 006,
-Notepad on 007 and the screen saver on
-008. On 007 a licence says the program
-may not be installed. No second typo to
-fix, and no Find.
+No level after 006 is agreed. Ideas wait
+in [docs/ideas](ideas/README.md). The
+maintainer approves each level's design
+before it is built. No second typo to
+fix, no Find, and no sound for now.
 
 ## A README on every desktop
 
@@ -301,7 +301,8 @@ course the flies threw it away: it is
 the game that catches them.
 
 Restore is the bin's first verb. Empty
-comes with 006.
+waits for a level of its own. Nothing
+else can be thrown away yet.
 
 ## Fly Sweeper
 
@@ -316,9 +317,10 @@ It should feel fair and calm:
 
 - Every board can be worked out without
   a guess, whatever the player opens.
-- Looking at a fly only scares it
-  behind another square. No slip ends
-  the game, and there is no timer.
+- Looking at a fly ends the game and
+  shows where they all were. That is
+  fair, as nobody had to guess. New Game
+  deals again. There is no timer.
 - Counts are numbers, never only a
   color. VoiceOver reads each square's
   place and what it shows.
@@ -376,25 +378,53 @@ and waits, greyed out, when there are
 more, so nothing is cut off unseen.
 Nothing needs Notepad before 007.
 
-## The full bin
+## The robot by the clock
 
-006 installs the screen saver, but the
-flies have filled the disk again with
-`~SWARM.TMP`. Now there is a Recycle Bin
-to catch it, so Delete only moves it:
-the bin looks full and so is the disk.
-The README says that throwing things
-away does not make them disappear.
-Empty, new on the bin's toolbar, asks
-first and is the solve. Restore puts the
-file back in `C:\`, and costs nothing.
+006 comes up after the restart with a
+robot next to the clock. Its balloon
+says that your attention is required,
+and shrinks to a red dot once anything
+opens. The product key has expired, it
+says, and the flies have eaten the
+sticker with the new one. There is a
+copy in the license agreement.
 
-## The screen saver
+That is `C:\LICENSE.TXT`, pages of small
+print with the key as its last line.
+Only one window opens at a time and the
+key is long, so copy and paste, the
+iPhone's own, is the easy way across.
+Each line of the license is a text of
+its own: holding the key copies just
+the key. Typing it works too, in any
+case, without dashes, and with O for 0
+or I for 1. A wrong key costs nothing.
 
-On 007 it is in the taskbar's menu.
-Flies drift over a dark screen until a
-tap. With Reduce Motion they hold still.
-It is the tool for 008.
+With its key, the robot installs. It is
+the one place in the game with a box to
+type an answer in. Keep it that way for
+a good while.
+
+## The robot and the flies
+
+The robot is this computer's Clippy. It
+has no name, and never says so. It is a
+foil to the flies: they make every mess
+and it takes it personally. Over the
+levels it slowly gets attached to them:
+
+1. 006 and 007: furious. "This is not in
+   my manual."
+2. A few levels on: it keeps count.
+3. Later: curious about them.
+4. Around 015: it makes excuses.
+5. Around 020: it will not have them
+   deleted. "I don't see any flies."
+
+It can nudge on later levels, but never
+names the action or the answer. If the
+player named the fly of 002, it could
+use that name. Only step 1 is built.
 
 ## The temporary end
 

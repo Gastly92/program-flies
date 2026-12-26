@@ -1,5 +1,7 @@
 # Disk full
 
+Status: Done in level 003.
+
 ## Problem
 
 A late-’90s computer with a small disk

@@ -33,9 +33,9 @@ final class BoardTests: XCTestCase {
     }
   }
 
-  /// No order of taps, slips included,
-  /// leaves a board that needs a guess.
-  func testSlips() {
+  /// No order of taps leaves a board that
+  /// needs a guess.
+  func testTaps() {
     for seed in deals {
       var board = Board(seed: seed)
       var dice = Dice(state: seed)
@@ -53,59 +53,45 @@ final class BoardTests: XCTestCase {
     }
   }
 
-  func testScare() throws {
-    var board = Board(seed: 1)
-    let spot = try XCTUnwrap(
-      board.flies.min()
-    )
-    board.look(spot)
-    XCTAssertTrue(board.scared)
-    XCTAssertFalse(
-      board.flies.contains(spot)
-    )
+  /// Looking at a fly ends the game, and
+  /// shows where they all were.
+  func testHit() {
+    var game = Sweeper(seed: 1)
+    let flies = game.board.flies.sorted()
+    let spot = flies[0]
+    game.trapping = true
+    game.tap(flies[1])
+    game.trapping = false
+    XCTAssertFalse(game.board.over)
+    game.tap(spot)
+    XCTAssertEqual(game.board.hit, spot)
+    XCTAssertTrue(game.board.over)
+    XCTAssertFalse(game.board.won)
     XCTAssertTrue(
-      board.opened.contains(spot)
+      game.report.hasPrefix("That was")
     )
-    let fly = try XCTUnwrap(
-      board.flies.min()
-    )
-    board.trap(fly)
-    XCTAssertFalse(board.scared)
-    board.look(fly)
-    XCTAssertFalse(
-      board.opened.contains(fly)
-    )
-  }
-
-  /// With every safe square open, a fly
-  /// has nowhere to go and stays put.
-  func testCornered() throws {
-    var game = Sweeper(seed: 2)
-    let flies = game.board.flies
-    for spot in 0..<36
-    where !flies.contains(spot) {
-      game.tap(spot)
+    for fly in flies {
+      XCTAssertEqual(
+        game.state(of: fly), "Fly"
+      )
+    }
+    let board = game.board
+    for other in 0..<36 {
+      game.tap(other)
+      game.trapping.toggle()
     }
     XCTAssertEqual(
-      game.board.opened.count, 30
+      game.board.opened, board.opened
     )
-    let spot = try XCTUnwrap(flies.min())
-    game.tap(spot)
-    XCTAssertEqual(game.board.flies, flies)
-    XCTAssertFalse(
-      game.board.opened.contains(spot)
-    )
-    XCTAssertFalse(game.board.scared)
     XCTAssertEqual(
-      game.report,
-      """
-      That is a fly. It has nowhere \
-      left to hide.
-      """
+      game.board.traps, board.traps
     )
-    game.trapping = true
-    game.tap(spot)
-    XCTAssertFalse(game.board.cornered)
+    game.deal()
+    XCTAssertFalse(game.board.over)
+    let lost = Sweeper(seed: 1)
+    var slip = lost
+    slip.slip()
+    XCTAssertEqual(slip.board.hit, spot)
   }
 
   func testNear() {
@@ -168,12 +154,11 @@ final class BoardTests: XCTestCase {
     let fly = try XCTUnwrap(
       game.board.flies.min()
     )
-    game.tap(fly)
-    XCTAssertTrue(
-      game.report.hasPrefix("That was")
+    let open = try XCTUnwrap(
+      game.board.opened.min()
     )
     XCTAssertTrue(
-      game.state(of: fly)
+      game.state(of: open)
         .hasPrefix("Flies nearby: ")
     )
     game.finish()
@@ -181,11 +166,8 @@ final class BoardTests: XCTestCase {
       game.report.hasPrefix("The disk")
     )
     game.tap(fly)
-    let last = try XCTUnwrap(
-      game.board.flies.min()
-    )
     XCTAssertEqual(
-      game.state(of: last), "Trapped fly"
+      game.state(of: fly), "Trapped fly"
     )
     XCTAssertEqual(
       Sweeper.place(of: 8),

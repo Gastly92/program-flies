@@ -35,8 +35,8 @@ extension Station {
     case .loaded:
       key = Ledger.sweeper
       next = .flurry
-    case .stored:
-      key = Ledger.saver
+    case .wired:
+      key = Ledger.robot
       next = .gale
     default:
       return
@@ -57,33 +57,10 @@ extension Station {
     guard page == .trash else {
       return
     }
-    if volume.stuffed {
-      ledger.drop(Ledger.tossed)
-      volume.tossed = false
-    } else if volume.binned {
+    if volume.binned {
       ledger.keep(true, Ledger.restored)
       volume.restored = true
     }
-    open(.trash)
-  }
-
-  /// Delete, with a Recycle Bin to catch
-  /// the flies' file: it only moves, and
-  /// still fills the disk.
-  func toss() {
-    ledger.keep(true, Ledger.tossed)
-    volume.tossed = true
-    open(.root)
-  }
-
-  /// Empty, once confirmed: the flies'
-  /// file goes for good.
-  func dump() {
-    guard page == .dump else {
-      return
-    }
-    ledger.keep(true, Ledger.dumped)
-    volume.dumped = true
     open(.trash)
   }
 

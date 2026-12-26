@@ -338,12 +338,17 @@ of 0.6.0 (14):
 What 0.8.0 changes, from the playtest
 of 0.7.0 (15):
 
-- 006 is a level: `Station.toss` moves
-  the flies' file to the Recycle Bin,
-  where it still fills the disk, and
-  `Station.dump` empties it. It installs
-  the screen saver (`SaverView`).
-- 007 is the temporary end.
+- 006 is a level: the robot by the clock
+  (`Tray`, `RobotView`) wants the key at
+  the end of `C:\LICENSE.TXT`
+  (`License`). `Volume.opens` checks it,
+  `Station.enter` saves it.
+- `Station.heed` keeps the balloon and
+  the red dot (`Notice`).
+- 007 is the temporary end. The robot
+  only complains there.
+- Looking at a fly in Fly Sweeper ends
+  the game (`Board.hit`).
 - Notepad in the taskbar's menu opens
   its own page (`ScreenID.notes`), not
   the README.
@@ -403,12 +408,10 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 007 and 008 are planned, not built:
-  see “What each level teaches” in the
-  [product plan](PRODUCT.md). Ideas
-  wait in
-  `docs/ideas/`; `disk-full.md` there
-  is mostly what 003 became.
+- 007 is not designed. Ideas wait in
+  [docs/ideas](ideas/README.md), each
+  with a status. Agree the design with
+  the maintainer before building it.
 
 ## Still pending — blind playtest
 
@@ -448,9 +451,8 @@ out of their briefing.
   `desktop.update.v1`,
   `desktop.words.v1`,
   `desktop.notes.v1`,
-  `desktop.tossed.v1`,
-  `desktop.dumped.v1` and
-  `desktop.saver.v1`.
+  `desktop.unlocked.v1` and
+  `desktop.robot.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

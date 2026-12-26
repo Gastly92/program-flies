@@ -27,6 +27,10 @@ final class Station: ObservableObject {
   @Published var sweeper: Sweeper
   /// The text being typed in Notepad.
   @Published var text = ""
+  /// The product key being typed.
+  @Published var code = ""
+  /// How the robot asks for attention.
+  @Published var notice = Notice.balloon
   /// Changed only where it is saved too.
   var volume: Volume
   /// The file or folder the menu is for.
@@ -84,23 +88,24 @@ final class Station: ObservableObject {
       sweeper.trapping = true
       sweeper.tap(1)
       sweeper.tap(7)
+    case .stung:
+      page = .game
+      sweeper.slip()
     case .suite:
-      page = .seventh
+      page = .sixth
     case .blank:
       page = .notes
     case .notes:
       page = .notes
       volume.notes = Volume.buzz
-    case .heap:
-      page = .trash
     default:
       page = preview
     }
     text = volume.words(in: page)
-    started = preview == .start
-      || preview == .tools
-      || preview == .suite
+    started = [.start, .tools, .suite]
+      .contains(preview)
     step = 12
+    heed(page)
   }
 
   func close() {
@@ -130,6 +135,7 @@ final class Station: ObservableObject {
     started = false
     text = draft(opening: next)
     page = next
+    heed(next)
   }
 
   func show(_ target: ScreenID)
@@ -209,6 +215,7 @@ final class Station: ObservableObject {
     ledger.wipe()
     volume = Volume(level: 1)
     deal()
+    code = ""
     perch = 1
     slot.settle()
     open(volume.home)
@@ -250,19 +257,14 @@ final class Station: ObservableObject {
   }
 
   /// Delete is refused, except that the
-  /// flies' file asks first, or goes in
-  /// the Recycle Bin if there is one.
+  /// flies' file asks first.
   /// Notepad's page is open in Notepad
   /// whenever it can be asked. On the fly
   /// it is Capture: the fly leaves the
   /// desktop for the jar, once.
   func delete() {
     if item == .junk {
-      if volume.level == 3 {
-        open(.confirm)
-      } else {
-        toss()
-      }
+      open(.confirm)
       return
     }
     if item == .notes {
@@ -333,6 +335,7 @@ extension Station {
     }
     open(next)
     if next == volume.home {
+      notice = .balloon
       AccessibilityNotification
         .Announcement(volume.title).post()
     }

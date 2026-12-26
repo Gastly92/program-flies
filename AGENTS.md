@@ -518,10 +518,9 @@ Client-side answers cannot stay secret.
   restructure the code or ask the user.
 - Station saves the Explorer, taskbar,
   Recycle Bin, Fly Sweeper, update and
-  screen saver receipts, the README's
-  text, Notepad's notes, whether 006's
-  file was thrown away and the bin
-  emptied,
+  robot receipts, whether the robot has
+  its key, the README's text, Notepad's
+  notes,
   the renamed folder's name, the fly's name,
   whether it is in the jar, whether the
   temporary file was deleted and whether
