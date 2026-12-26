@@ -36,9 +36,14 @@ extension Volume {
     .mess: 73, .smudge: 73, .deed: 1914,
     .leaves: 921_654, .answer: 148,
     .stub: 368_640, .chip: 245_760,
-    .shard: 184_320, .finale: 101,
+    .shard: 184_320, .finale: 43,
+    .quack: 666_666, .dud: 666_666,
+    .bloom: 921_654, .scrawl: 43,
+    .epilogue: 139, .reply: 148,
+    .nub: 368_640, .bit: 245_760,
+    .sliver: 184_320,
     .root: 512, .game: 512,
-    .pest: 6,
+    .pest: 6, .gnat: 6,
     .trash: 0,
   ]
 
@@ -103,10 +108,24 @@ extension ScreenID {
       .hint, .result, .tidy, .jotting,
       .verdict, .pending, .notice,
       .finding, .mess, .notes, .smudge,
-      .answer, .deed:
+      .answer, .deed, .epilogue, .scrawl,
+      .reply:
       true
     default:
       false
+    }
+  }
+
+  /// Where a fly was caught, as
+  /// Properties tells it.
+  var source: String? {
+    switch self {
+    case .pest:
+      String(localized: "Desktop")
+    case .gnat:
+      String(localized: "Fly Sweeper")
+    default:
+      nil
     }
   }
 
@@ -117,12 +136,14 @@ extension ScreenID {
     case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,
-      .sunrise, .frost, .leaves:
+      .sunrise, .frost, .leaves, .bloom:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
-      .relic, .pest, .bin, .husk, .crate,
-      .sweeper, .shell, .casing, .peel,
-      .rind, .pith, .stub, .chip, .shard:
+      .relic, .pest, .gnat, .bin, .husk,
+      .crate, .sweeper, .shell, .casing,
+      .peel, .rind, .pith, .stub, .chip,
+      .shard, .quack, .dud, .nub, .bit,
+      .sliver:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

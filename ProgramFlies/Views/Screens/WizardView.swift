@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WizardView: View {
+  let page: ScreenID
   @ObservedObject var station: Station
 
   var body: some View {
@@ -15,7 +16,7 @@ struct WizardView: View {
 
   @ViewBuilder
   private var steps: some View {
-    switch station.page {
+    switch page {
     case .setup:
       Text("Welcome to Program Flies")
         .font(.title2.bold())
@@ -44,10 +45,26 @@ struct WizardView: View {
       Text("Fly Sweeper Setup")
         .font(.title2.bold())
       Text("""
-        Install Fly Sweeper to find the \
+        Install Fly Sweeper to find \
         flies hiding on this disk.
         """)
       install(.loading)
+    case .quack:
+      Text("TotallySafe Antivirus Setup")
+        .font(.title2.bold())
+      Text("""
+        Install TotallySafe Antivirus. \
+        It is totally safe. Totally. Do \
+        not ask anyone.
+        """)
+      install(.dosing)
+    case .dosing:
+      Text("Installing something…")
+      meter
+      cancel
+    case .dosed:
+      Text("Too late. It is ready.")
+      finish
     case .installing:
       Text("Installing File Explorer…")
       meter
@@ -103,7 +120,7 @@ struct WizardView: View {
   }
 
   private var transfer: some View {
-    let done = station.page.installed
+    let done = page.installed
     return HStack {
       Sprite(asset: "Disk", size: 40)
       GeometryReader { box in

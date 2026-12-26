@@ -11,7 +11,7 @@ Give each wallpaper a clear three-digit
 number in a consistent corner. Expose it
 to VoiceOver too. The number shows progress.
 The programs the player keeps change what
-they can do next. A player on 007 can still
+they can do next. A player on 008 can still
 use the tools they earned on 002.
 
 Take inspiration from the curiosity that
@@ -147,8 +147,10 @@ so far:
 | 004 | Restore | Fly Sweeper |
 | 005 | Restart | Notepad |
 | 006 | Scroll, copy, paste | Robot |
+| 007 | Close windows | A virus |
 
-No level after 006 is agreed. Ideas wait
+008 will be about uninstalling it. Its
+design is not agreed yet. Ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
 before it is built. No second typo to
@@ -311,7 +313,7 @@ the board is its disk, and six flies
 hide behind the squares. An open square
 counts the flies next to it. Look opens
 a square, Trap marks one. A trap on
-every fly clears the disk.
+every fly wins.
 
 It should feel fair and calm:
 
@@ -333,10 +335,24 @@ under the board says so. It does not
 say which trap is wrong.
 
 It is only there for fun, an extra for
-the curious. No level needs it, and it
-changes nothing on the disk: `FLY.JAR`
-is for the fly of 002. New Game deals
-again for as long as the player likes.
+the curious, and no level needs it. The
+flies on the board are some flies, not
+all of them. The first win, once only,
+puts one of them in `C:\FLY.JAR`, next
+to the fly of 002 if that was caught.
+Flies are numbered like levels:
+`FLY_001.EXE`, then `FLY_002.EXE`, so a
+gap shows one is still out there.
+Properties says where each was caught
+(From: Desktop, From: Fly Sweeper), and
+takes a new name. New Game deals again
+for as long as the player likes.
+
+Nothing counts the traps left, so a
+board can be worked out from its numbers
+alone. A third button, Flag, marks a
+square the player is unsure of. It
+changes nothing: it is only a note.
 
 ## The waiting update
 
@@ -414,9 +430,10 @@ foil to the flies: they make every mess
 and it takes it personally. Over the
 levels it slowly gets attached to them:
 
-1. 006 and 007: furious. "This is not in
-   my manual."
-2. A few levels on: it keeps count.
+1. 006: furious. "This is not in my
+   manual."
+2. 007: it keeps count. "They took
+   three. I counted."
 3. Later: curious about them.
 4. Around 015: it makes excuses.
 5. Around 020: it will not have them
@@ -425,7 +442,46 @@ levels it slowly gets attached to them:
 It can nudge on later levels, but never
 names the action or the answer. If the
 player named the fly of 002, it could
-use that name. Only step 1 is built.
+use that name. Steps 1 and 2 are built.
+
+## Several windows
+
+From 0.9.0 each program has a window,
+and several can be open at once. Only
+the front one answers; a tap on another
+brings it forward. From 003 on, each has
+a button on the taskbar. Three fit: an
+arrow at the end shifts to the next
+three, and another shifts back. Holding
+a button offers Close. A message or a
+menu goes when anything else opens.
+
+## The free antivirus
+
+007 starts with a README and an
+installer on the desktop. The flies
+found an antivirus, and it was free. It
+installs like any program. On Finish the
+robot says "Virus detected." and nine
+windows open, all from the antivirus
+itself: nothing comes from the internet,
+which the player has not seen yet.
+
+The flies carry three windows away. The
+robot counts them. The player closes the
+other six, from easy to tricky:
+
+1. Two close with Close.
+2. One asks "Are you sure?" first.
+3. One has loud buttons that only raise
+   a price, and a small quiet one.
+4. One has its way out at the end of the
+   small print.
+5. One has no way out: hold its button
+   on the taskbar.
+
+With the last one closed, 008 begins.
+The antivirus is still installed.
 
 ## The temporary end
 

@@ -1,10 +1,13 @@
 import SwiftUI
 
 struct ExplorerView: View {
-  let station: Station
+  let page: ScreenID
+  /// Observed: a file can go while the
+  /// folder stays open behind a window.
+  @ObservedObject var station: Station
 
   var body: some View {
-    let folder = station.page
+    let folder = page
     let disk = station.volume
     let path = disk.path(of: folder)
     Panel(
@@ -43,7 +46,7 @@ struct ExplorerView: View {
   /// there and Properties is the disk's.
   @ViewBuilder
   private var tools: some View {
-    let folder = station.page
+    let folder = page
     let above = station.volume.parent(
       of: folder
     )
@@ -65,7 +68,7 @@ struct ExplorerView: View {
   /// path opens them too: the name shows
   /// there, so players try it first.
   private var inspect: () -> Void {
-    let folder = station.page
+    let folder = page
     let top = station.volume.parent(
       of: folder
     ) == nil

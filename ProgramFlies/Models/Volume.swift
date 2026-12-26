@@ -21,7 +21,8 @@ struct Volume {
   static let missing = "C:\\" + renamed
   /// The fly's name until the player
   /// gives it another.
-  static let pest = "FLY.EXE"
+  static let pest = "FLY_001.EXE"
+  static let gnat = "FLY_002.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
   /// The file the flies leave in C:\.
@@ -37,6 +38,14 @@ struct Volume {
   /// The product key at the end of it.
   static let key =
     "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
+  /// The antivirus the flies found.
+  static let quack = "FREE_ANTIVIRUS.EXE"
+  /// The windows it opens, back to front.
+  /// The flies carry the last three off.
+  static let popups: [ScreenID] = [
+    .stuck, .fine, .maze, .doubt, .plea,
+    .nag, .loot, .swag, .haul,
+  ]
   /// Notepad's own page.
   static let notes = "NOTES.TXT"
   /// How many characters Notepad saves.
@@ -79,12 +88,31 @@ struct Volume {
       folder: renamed,
       restored: true
     ),
+    Self(
+      level: 7,
+      folder: renamed,
+      restored: true,
+      infected: true
+    ),
+    Self(
+      level: 8,
+      folder: renamed,
+      restored: true,
+      infected: true
+    ),
   ]
 
   var level: Int
   var folder: String
   /// The fly's name.
   var fly = Self.pest
+  /// The name of the one from Fly
+  /// Sweeper.
+  var second = Self.gnat
+  /// Whether the player has ever won Fly
+  /// Sweeper. A fly from the board then
+  /// lives in C:\FLY.JAR too.
+  var champion = false
   /// Whether the player has caught the
   /// fly. It then lives in C:\FLY.JAR.
   var jarred: Bool
@@ -97,28 +125,19 @@ struct Volume {
   var restored: Bool
   /// Whether the robot has its key.
   var unlocked: Bool
+  /// Whether the free antivirus is
+  /// installed. It is a virus.
+  var infected: Bool
+  /// Whether the flies have carried off
+  /// their share of its windows. Not
+  /// saved: a relaunch leaves the rest.
+  var looted = false
   /// What Notepad saved in this level's
   /// README, once it saved anything.
   var readme: String?
   /// What it saved in C:\NOTES.TXT, once
   /// there is one.
   var notes: String?
-
-  /// This level's README, as it came.
-  private var hint: String {
-    level == 6
-      ? String(localized: """
-      The robot by the clock wants \
-      something. Nobody ever reads that \
-      far.
-      """)
-      : String(localized: """
-      The robot is installed. This is \
-      as far as the computer goes for \
-      now. More levels are being \
-      installed.
-      """)
-  }
 
   /// Whether an update waits for the
   /// computer to restart.
@@ -173,8 +192,10 @@ struct Volume {
       .fifth
     case 6:
       .sixth
-    default:
+    case 7:
       .seventh
+    default:
+      .eighth
     }
   }
 
@@ -193,8 +214,10 @@ struct Volume {
       String(localized: "Level 005")
     case 6:
       String(localized: "Level 006")
-    default:
+    case 7:
       String(localized: "Level 007")
+    default:
+      String(localized: "Level 008")
     }
   }
 
@@ -215,8 +238,11 @@ struct Volume {
       [.pending]
     case 6:
       [.mess]
+    case 7:
+      infected
+        ? [.finale] : [.finale, .quack]
     default:
-      [.finale]
+      [.epilogue]
     }
   }
 
@@ -243,7 +269,8 @@ struct Volume {
     jarred: Bool = false,
     cleared: Bool = false,
     restored: Bool = false,
-    unlocked: Bool = false
+    unlocked: Bool = false,
+    infected: Bool = false
   ) {
     self.level = level
     self.folder = folder
@@ -251,6 +278,7 @@ struct Volume {
     self.cleared = cleared
     self.restored = restored
     self.unlocked = unlocked
+    self.infected = infected
   }
 
   /// The earliest state of the game that
@@ -260,6 +288,10 @@ struct Volume {
       $0.contains(page)
     }
     self = match ?? Self(level: 1)
+    champion = page == .gnat
+    jarred = jarred || champion
+    notes = page == .notes ? Self.buzz : nil
+    looted = page == .tally || page == .pile
   }
 
   /// The text Notepad opens `page` with.

@@ -60,16 +60,25 @@ extension XCUIApplication {
     }
   }
 
+  /// What is not in a window behind
+  /// another: the app names those
+  /// `behind`.
+  private var live: NSPredicate {
+    NSPredicate(
+      format: "identifier != %@", "behind"
+    )
+  }
+
   /// A static text, by label or identifier.
   @MainActor
   func text(_ id: String) -> XCUIElement {
-    staticTexts[id]
+    staticTexts.matching(live)[id]
   }
 
   /// A button, by label or identifier.
   @MainActor
   func button(_ id: String) -> XCUIElement {
-    buttons[id]
+    buttons.matching(live)[id]
   }
 }
 

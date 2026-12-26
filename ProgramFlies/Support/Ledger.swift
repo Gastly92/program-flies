@@ -34,6 +34,16 @@ struct Ledger {
   static let unlocked =
     "desktop.unlocked.v1"
   static let robot = "desktop.robot.v1"
+  /// The free antivirus on 007:
+  /// installed, and its windows closed.
+  static let infected =
+    "desktop.infected.v1"
+  static let cured = "desktop.cured.v1"
+  /// The first win in Fly Sweeper, and
+  /// the name of the fly it caught.
+  static let champion =
+    "desktop.champion.v1"
+  static let gnat = "desktop.gnat.v1"
 
   let store: UserDefaults?
 
@@ -41,7 +51,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: robot) {
+    if store.bool(forKey: cured) {
+      level = 8
+    } else if store.bool(forKey: robot) {
       level = 7
     } else if store.bool(forKey: update) {
       level = 6
@@ -65,6 +77,9 @@ struct Ledger {
       ),
       unlocked: store.bool(
         forKey: unlocked
+      ),
+      infected: store.bool(
+        forKey: infected
       )
     )
     disk.notes = store.string(
@@ -75,6 +90,11 @@ struct Ledger {
     )
     disk.fly = store.string(forKey: pest)
       ?? Volume.pest
+    disk.champion = store.bool(
+      forKey: champion
+    )
+    disk.second = store.string(forKey: gnat)
+      ?? Volume.gnat
     return disk
   }
 
@@ -87,6 +107,8 @@ struct Ledger {
       Self.sweeper, Self.update,
       Self.text, Self.notes,
       Self.unlocked, Self.robot,
+      Self.champion, Self.gnat,
+      Self.infected, Self.cured,
     ]
     keys.forEach(drop)
   }

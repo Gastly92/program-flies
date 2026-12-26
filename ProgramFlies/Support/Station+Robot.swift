@@ -10,10 +10,12 @@ extension Station {
   /// opens, the dot until the robot does.
   func heed(_ page: ScreenID) {
     switch page {
-    case .robot, .wrong, .helper, .chat:
+    case .robot, .wrong, .helper, .chat,
+      .alarm, .tally, .vigil:
       notice = .quiet
     case _ where notice == .balloon
-      && page != volume.home:
+      && page != volume.home
+      && !page.popup:
       notice = .dot
     default:
       break

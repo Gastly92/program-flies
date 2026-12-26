@@ -16,9 +16,7 @@ struct PropertiesView: View {
     let item = station.item
     let disk = station.volume
     let icon = station.symbol(item)
-    let size = disk.size(of: item)
     let share = disk.share(of: item)
-    let free = disk.free
     let part = share.formatted(Self.percent)
     let still = station.frozen || reduced
     Panel(
@@ -33,20 +31,7 @@ struct PropertiesView: View {
           field
         }
       }
-      Text("Type: \(item.kind)")
-      Text("""
-        Size: \(size, format: .number) \
-        bytes
-        """)
-      if item == .drive {
-        Text("""
-          Free: \(free, format: .number) \
-          bytes
-          """)
-      }
-      if station.shut {
-        Text("Read-only")
-      }
+      facts
       HStack(spacing: 12) {
         Pie(share: share, still: still)
         Text("\(part) of disk")
@@ -55,6 +40,33 @@ struct PropertiesView: View {
       Key(
         name: "Cancel", action: station.back
       )
+    }
+  }
+
+  /// Its kind, where a fly is from, and
+  /// its size.
+  @ViewBuilder
+  private var facts: some View {
+    let item = station.item
+    let disk = station.volume
+    let size = disk.size(of: item)
+    let free = disk.free
+    Text("Type: \(item.kind)")
+    if let source = item.source {
+      Text("From: \(source)")
+    }
+    Text("""
+      Size: \(size, format: .number) \
+      bytes
+      """)
+    if item == .drive {
+      Text("""
+        Free: \(free, format: .number) \
+        bytes
+        """)
+    }
+    if station.shut {
+      Text("Read-only")
     }
   }
 

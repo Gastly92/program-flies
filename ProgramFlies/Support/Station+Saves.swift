@@ -18,7 +18,8 @@ extension Station {
 
   /// Finish, on an installer's last page:
   /// the next level, saved before the
-  /// animation.
+  /// animation. The antivirus brings
+  /// trouble, not a level.
   func finish() {
     let key: String
     let next: ScreenID
@@ -38,6 +39,9 @@ extension Station {
     case .wired:
       key = Ledger.robot
       next = .gale
+    case .dosed:
+      infect()
+      return
     default:
       return
     }
@@ -46,7 +50,6 @@ extension Station {
     ledger.drop(Ledger.text)
     volume.readme = nil
     volume.level += 1
-    slot.settle()
     open(next)
   }
 
@@ -73,7 +76,6 @@ extension Station {
     }
     ledger.keep(true, Ledger.update)
     volume.level += 1
-    slot.settle()
     open(.halting)
   }
 

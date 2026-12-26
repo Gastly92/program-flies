@@ -10,14 +10,14 @@ final class VolumeTests: XCTestCase {
       )
       XCTAssertEqual(disk.route(page), page)
     }
-    let levels = (1...7).map {
+    let levels = (1...8).map {
       Volume(level: $0)
     }
     XCTAssertEqual(
       levels.map(\.home),
       [
         .desktop, .second, .third, .fourth,
-        .fifth, .sixth, .seventh,
+        .fifth, .sixth, .seventh, .eighth,
       ]
     )
     XCTAssertEqual(
@@ -26,7 +26,7 @@ final class VolumeTests: XCTestCase {
         "Level 001", "Level 002",
         "Level 003", "Level 004",
         "Level 005", "Level 006",
-        "Level 007",
+        "Level 007", "Level 008",
       ]
     )
     XCTAssertEqual(
@@ -34,7 +34,8 @@ final class VolumeTests: XCTestCase {
       [
         [.note, .setup], [.memo, .root],
         [.closing], [.tidy, .trash],
-        [.pending], [.mess], [.finale],
+        [.pending], [.mess],
+        [.finale, .quack], [.epilogue],
       ]
     )
   }
@@ -162,7 +163,8 @@ final class VolumeTests: XCTestCase {
       .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .game, .peel, .rind,
-      .pith, .stub, .chip, .shard,
+      .pith, .stub, .chip, .shard, .quack,
+      .dud, .nub, .bit, .sliver,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)
@@ -191,7 +193,7 @@ final class VolumeTests: XCTestCase {
     disk.level = 2
     XCTAssertTrue(disk.infested)
     XCTAssertEqual(
-      disk.name(of: .pest), "FLY.EXE"
+      disk.name(of: .pest), "FLY_001.EXE"
     )
     disk.jarred = true
     XCTAssertFalse(disk.infested)

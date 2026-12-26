@@ -21,6 +21,9 @@ final class InstallTests: XCTestCase {
     scribble(app)
     unlock(app)
     chat(app)
+    infect(app)
+    shut(app)
+    linger(app)
     restart(app)
   }
 
@@ -80,7 +83,7 @@ final class InstallTests: XCTestCase {
   private func swat(_ app: App) {
     let pest = app.button("pest")
     XCTAssertTrue(pest.appears())
-    XCTAssertEqual(pest.label, "FLY.EXE")
+    XCTAssertEqual(pest.label, "FLY_001.EXE")
     let perch = pest.frame
     pest.tap()
     XCTAssertNotEqual(pest.frame, perch)
@@ -183,7 +186,9 @@ final class InstallTests: XCTestCase {
     )
     tail.tap()
     let bar = app.text("title")
-    XCTAssertTrue(bar.isHittable)
+    XCTAssertTrue(
+      bar.isHittable, app.debugDescription
+    )
     XCTAssertTrue(field.isHittable)
     let erase = String(
       repeating: XCUIKeyboardKey.delete
@@ -245,7 +250,14 @@ final class InstallTests: XCTestCase {
     app.button("Up").tap()
     app.button("outcome").tap()
     XCTAssertTrue(back.appears())
-    app.button("close").tap()
+    let close = app.button("close")
+    close.tap()
+    XCTAssertTrue(
+      back.waitForNonExistence(timeout: 5)
+    )
+    let tab = app.button("tab-root")
+    XCTAssertTrue(tab.exists)
+    close.tap()
     note.tap()
     XCTAssertFalse(back.exists)
     XCTAssertTrue(fly.exists)

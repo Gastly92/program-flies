@@ -87,7 +87,7 @@ final class RobotTests: XCTestCase {
     last.open(.finale)
     XCTAssertTrue(last.editing)
     XCTAssertTrue(
-      last.text.hasPrefix("The robot is")
+      last.text.hasPrefix("The flies found")
     )
     last.ask()
     last.restart()

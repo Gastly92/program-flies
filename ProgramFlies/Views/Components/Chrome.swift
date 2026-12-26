@@ -7,6 +7,9 @@ enum Chrome {
   static let plate = Color(
     red: 0.8, green: 0.82, blue: 0.84
   )
+  static let shade = Color(
+    red: 0.47, green: 0.51, blue: 0.57
+  )
   static let glow = Color(
     red: 1, green: 0.86, blue: 0.41
   )
@@ -35,6 +38,8 @@ extension View {
 struct Panel<Content: View>: View {
   let title: Text
   let station: Station
+  /// Some pop-ups have no Close.
+  var closable = true
   @ViewBuilder
   let content: Content
 
@@ -43,7 +48,9 @@ struct Panel<Content: View>: View {
       HStack {
         heading
         Spacer()
-        close
+        if closable {
+          close
+        }
       }
       .fullWidth(.leading)
       .padding(5)

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One of two buttons that swap: the one
-/// in use is dark and underlined.
+/// One of a few buttons that swap: the
+/// one in use is dark and underlined.
 struct Switch: View {
   let name: LocalizedStringKey
   let live: Bool

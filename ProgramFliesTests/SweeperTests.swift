@@ -116,8 +116,6 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(last.page, .programs)
   }
 
-  /// The game is only for fun: a win
-  /// changes nothing on the disk, and
   /// Start Over deals another board.
   func testPlaying() throws {
     let store = try fourth()
@@ -127,26 +125,18 @@ final class SweeperTests: XCTestCase {
     let game = Station(store: store, seed: 3)
     game.open(.game)
     XCTAssertEqual(game.page, .game)
-    game.arm(true)()
-    let flies = game.sweeper.board.flies
-    for spot in flies {
-      game.probe(spot)()
-    }
-    XCTAssertTrue(game.sweeper.board.won)
-    XCTAssertEqual(
-      game.volume.children(of: .root),
-      [.programs, .depot]
-    )
-    game.deal()
-    XCTAssertFalse(game.sweeper.trapping)
     game.sweeper.finish()
-    game.arm(true)()
+    XCTAssertTrue(game.sweeper.board.won)
+    game.deal()
+    XCTAssertEqual(game.sweeper.tool, .look)
+    game.sweeper.finish()
+    game.arm(.trap)()
     game.ask()
     game.restart()
     let sweeper = game.sweeper
     XCTAssertFalse(sweeper.board.won)
     XCTAssertEqual(sweeper.board.left, 6)
-    XCTAssertFalse(sweeper.trapping)
+    XCTAssertEqual(sweeper.tool, .look)
     XCTAssertEqual(
       Station(store: store).page, .desktop
     )
@@ -174,6 +164,8 @@ final class SweeperTests: XCTestCase {
     )
     let trap = board.traps.sorted()[0]
     XCTAssertFalse(board.crowded(at: trap))
+    XCTAssertEqual(game.sweeper.tool, .flag)
+    game.arm(.trap)()
     board.traps.forEach {
       game.probe($0)()
     }

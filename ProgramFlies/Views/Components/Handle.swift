@@ -111,18 +111,25 @@ extension ScreenID {
     case _ where prose:
       "Memo"
     case .picture, .dusk, .junk, .midnight,
-      .sunrise, .frost, .leaves:
+      .sunrise, .frost, .leaves, .bloom:
       "Memo"
     case .setup, .package, .upgrade,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .peel, .rind, .pith,
-      .stub, .chip, .shard:
+      .stub, .chip, .shard, .nub, .bit,
+      .sliver:
       "Setup"
+    case .quack, .dud:
+      "Shield"
+    case .robot:
+      "Robot"
+    case _ where popup:
+      "Shield"
     case .trash:
       "Bin"
     case .drive:
       "Disk"
-    case .pest:
+    case .pest, .gnat:
       "Bug"
     case .jar:
       "Jar"

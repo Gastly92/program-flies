@@ -43,7 +43,7 @@ struct ScreenHost: View {
   }
 }
 
-/// The desktop, its window and the
+/// The desktop, its windows and the
 /// taskbar, as `station` has them.
 private struct Game: View {
   @ObservedObject var station: Station
@@ -60,7 +60,7 @@ private struct Game: View {
     }
     .font(.body.monospaced())
     .buttonStyle(.plain)
-    .task(id: station.page) {
+    .task(id: station.cue) {
       await station.animate(reduced: reduced)
     }
   }
@@ -84,7 +84,9 @@ private struct Game: View {
         }
       }
       .padding(18)
-      pane
+      ForEach(station.panes, id: \.app) {
+        Sheet(pane: $0, station: station)
+      }
     }
     .frame(
       maxWidth: .infinity,
@@ -118,81 +120,57 @@ private struct Game: View {
       }
     }
   }
+}
 
-  /// The window opens over the icons,
-  /// under the level (an unseen copy of
-  /// the badge keeps that room at any
-  /// text size), and follows its title
-  /// bar anywhere it still fits.
-  private var pane: some View {
-    VStack(spacing: 6) {
-      LevelBadge(
-        level: station.volume.level
-      )
-      .hidden()
-      window
-        .padding(.leading, 18)
-    }
-    .padding([.top, .leading], 18)
-    .padding([.trailing, .bottom], 14)
-    .onGeometryChange(
-      for: CGSize.self,
-      of: \.size,
-      action: station.frame
-    )
-    .offset(station.place)
-    .id(station.page)
-  }
+/// What a window shows.
+struct Inside: View {
+  let page: ScreenID
+  let station: Station
 
-  /// The window over the desktop: one at
-  /// a time for now.
-  @ViewBuilder
-  private var window: some View {
-    switch station.page {
-    case .desktop, .second, .third, .start,
-      .pest, .swarm, .scatter, .sweep,
-      .fourth, .flurry, .fifth, .tools,
-      .halting, .booting, .sixth, .suite,
-      .reveal, .gale, .seventh:
-      EmptyView()
+  var body: some View {
+    switch page {
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
       .binning, .binned, .sweeper, .loading,
-      .loaded, .wiring, .wired:
-      WizardView(station: station)
+      .loaded, .wiring, .wired, .quack,
+      .dosing, .dosed:
+      WizardView(
+        page: page, station: station
+      )
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
       .jar, .stacks, .vault, .mirror,
       .depot, .cellar, .twin, .loft,
       .larder, .trio, .mound, .attic,
-      .quad:
-      ExplorerView(station: station)
-    case .trash, .emptied:
+      .quad, .heap, .garret, .quint:
+      ExplorerView(
+        page: page, station: station
+      )
+    case .trash:
       BinView(station: station)
-    case .game, .crowded, .cleared, .stung:
+    case .game:
       SweeperView(station: station)
-    case .robot, .wrong, .helper, .chat:
-      RobotView(station: station)
+    case _ where page.app == .robot:
+      RobotView(
+        page: page, station: station
+      )
     case .menu:
       MenuView(station: station)
-    case .rename, .facts, .drive:
+    case .rename:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
       .settled, .confirm, .reset, .lost,
       .owned, .busy:
       NoticeView(station: station)
-    case .note, .memo, .closing, .original,
-      .copy, .picture, .dusk, .package,
-      .relic, .solution, .outcome, .junk,
-      .finale, .hint, .midnight, .husk,
-      .crate, .result, .tidy, .sunrise,
-      .jotting, .shell, .casing, .verdict,
-      .pending, .frost, .notice, .peel,
-      .rind, .pith, .finding, .mess,
-      .blank, .notes, .leaves, .smudge,
-      .stub, .chip, .shard, .answer,
-      .deed:
-      DocumentView(station: station)
+    case _ where page.popup:
+      PopupView(
+        page: page, station: station
+      )
+    default:
+      // Every file.
+      DocumentView(
+        page: page, station: station
+      )
     }
   }
 }

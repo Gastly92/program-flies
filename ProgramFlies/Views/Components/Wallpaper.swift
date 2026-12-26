@@ -88,8 +88,10 @@ struct LevelBadge: View {
         Text("Level 005")
       case 6:
         Text("Level 006")
-      default:
+      case 7:
         Text("Level 007")
+      default:
+        Text("Level 008")
       }
     }
     .textCase(.uppercase)

@@ -7,7 +7,6 @@ struct SweeperView: View {
   @ObservedObject var station: Station
 
   var body: some View {
-    let left = station.sweeper.board.left
     Panel(
       title: Text("Fly Sweeper"),
       station: station
@@ -16,8 +15,6 @@ struct SweeperView: View {
         HStack { modes }
         VStack(alignment: .leading) { modes }
       }
-      Text("Traps left: \(left)")
-        .testID("left")
       grid
       Text(station.sweeper.report)
         .testID("report")
@@ -30,23 +27,29 @@ struct SweeperView: View {
 
   @ViewBuilder
   private var modes: some View {
+    let tool = station.sweeper.tool
     Switch(
       name: "Look",
-      live: !station.sweeper.trapping,
-      action: station.arm(false)
+      live: tool == .look,
+      action: station.arm(.look)
     )
     Switch(
       name: "Trap",
-      live: station.sweeper.trapping,
-      action: station.arm(true)
+      live: tool == .trap,
+      action: station.arm(.trap)
+    )
+    Switch(
+      name: "Flag",
+      live: tool == .flag,
+      action: station.arm(.flag)
     )
   }
 
   private var grid: some View {
     let side = Board.side
-    return VStack(spacing: 2) {
+    return VStack(spacing: 1) {
       ForEach(0..<side, id: \.self) { row in
-        HStack(spacing: 2) {
+        HStack(spacing: 1) {
           ForEach(0..<side, id: \.self) {
             Square(
               spot: row * side + $0,
@@ -56,7 +59,8 @@ struct SweeperView: View {
         }
       }
     }
-    .padding(2)
-    .background(Chrome.ink)
+    .padding(1)
+    .background(Chrome.shade)
+    .border(Chrome.ink)
   }
 }

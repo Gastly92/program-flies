@@ -128,6 +128,8 @@ final class UpdateTests: XCTestCase {
     XCTAssertNil(game.volume.readme)
     game.ask()
     game.close()
+    XCTAssertEqual(game.page, .mess)
+    game.close()
     game.open(.mess)
     XCTAssertEqual(
       game.text,

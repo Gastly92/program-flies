@@ -4,14 +4,15 @@ import SwiftUI
 /// key, then to be installed. After that
 /// it mostly complains about the flies.
 struct RobotView: View {
+  let page: ScreenID
   /// Observed: typing the key changes no
   /// page.
   @ObservedObject var station: Station
 
   var body: some View {
-    let glad = station.page == .helper
+    let glad = page == .helper
     Panel(
-      title: Text("Robot"),
+      title: Text("Attention"),
       station: station
     ) {
       Sprite(
@@ -19,37 +20,67 @@ struct RobotView: View {
         size: 84
       )
       .fullWidth()
-      switch station.page {
-      case .helper:
-        Text("""
-          Thank you. I can be installed now.
-          """)
-        Key(
-          name: "Install",
-          action: station.show(.wiring)
-        )
-        Key(
-          name: "Cancel",
-          action: station.close
-        )
-      case .chat:
-        Text("""
-          There are FLIES in this \
-          computer. This is not in my \
-          manual.
-          """)
-        Key(
-          name: "OK", action: station.close
-        )
-      default:
-        question
-      }
+      speech
+    }
+  }
+
+  @ViewBuilder
+  private var speech: some View {
+    switch page {
+    case .helper:
+      Text("""
+        Thank you. I can be installed now.
+        """)
+      Key(
+        name: "Install",
+        action: station.show(.wiring)
+      )
+      Key(
+        name: "Cancel",
+        action: station.close
+      )
+    case .robot, .wrong:
+      question
+    default:
+      remark
+      Key(name: "OK", action: station.close)
+    }
+  }
+
+  /// What it has to say once installed.
+  private var remark: Text {
+    switch page {
+    case .chat:
+      Text("""
+        There are FLIES in this \
+        computer. This is not in my \
+        manual.
+        """)
+    case .alarm:
+      Text("""
+        VIRUS DETECTED. For once it is \
+        not the flies. It is the \
+        antivirus.
+        """)
+    case .tally:
+      Text("""
+        The flies carried three windows \
+        away. They took three. I counted. \
+        Close the rest. I have no hands.
+        """)
+    default:
+      Text("""
+        The windows are gone. The \
+        antivirus is still installed. A \
+        virus has to be uninstalled. I \
+        do not know how yet.
+        """)
     }
   }
 
   @ViewBuilder
   private var question: some View {
-    if station.page == .wrong {
+    if page == .wrong {
       Text("""
         That is not it. I checked twice.
         """)

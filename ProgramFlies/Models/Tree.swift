@@ -44,6 +44,15 @@ extension Volume {
       .leaves, .smudge, .quad, .answer,
     ],
     .quad: [.stub, .chip, .shard],
+    .heap: [
+      .archive, .annals, .vault, .cellar,
+      .larder, .attic, .garret,
+    ],
+    .garret: [
+      .bloom, .scrawl, .dud, .quint,
+      .reply,
+    ],
+    .quint: [.nub, .bit, .sliver],
   ]
 
   private static let parents: [
@@ -52,7 +61,12 @@ extension Volume {
     .programs: .root, .history: .root,
     .shelf: .root, .stacks: .root,
     .depot: .root, .loft: .root,
-    .mound: .root,
+    .mound: .root, .heap: .root,
+    .bloom: .garret, .scrawl: .garret,
+    .dud: .garret, .quint: .garret,
+    .reply: .garret,
+    .nub: .quint, .bit: .quint,
+    .sliver: .quint,
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
@@ -86,6 +100,15 @@ extension Volume {
     .replica: original, .mirror: renamed,
     .twin: renamed, .trio: renamed,
     .quad: renamed, .notes: notes,
+    .quint: renamed, .heap: "History",
+    .garret: "007", .quack: quack,
+    .dud: quack,
+    .bloom: "WALLPAPER.BMP",
+    .scrawl: "README.TXT",
+    .epilogue: "README.TXT",
+    .nub: "TASKBAR.EXE", .bit: bin,
+    .sliver: sweeper,
+    .reply: "SOLUTION.TXT",
     .history: "History", .shelf: "History",
     .stacks: "History", .depot: "History",
     .loft: "History", .larder: "005",
@@ -155,7 +178,8 @@ extension Volume {
     case .programs:
       return setups
     case .jar:
-      return jarred ? [.pest] : []
+      return (jarred ? [.pest] : [])
+        + (champion ? [.gnat] : [])
     case .trash:
       return binned ? [.sweeper] : []
     default:
@@ -192,8 +216,10 @@ extension Volume {
       .depot
     case 6:
       .loft
-    default:
+    case 7:
       .mound
+    default:
+      .heap
     }
   }
 
@@ -204,7 +230,7 @@ extension Volume {
     -> ScreenID? {
     switch page {
     case .archive, .annals, .vault,
-      .cellar, .larder, .attic:
+      .cellar, .larder, .attic, .garret:
       shelf
     case .notes:
       notes == nil ? nil : .root
@@ -221,7 +247,7 @@ extension Volume {
     case .jar:
       return "C:\\" + Self.jar
     case .history, .shelf, .stacks,
-      .depot, .loft, .mound:
+      .depot, .loft, .mound, .heap:
       return past
     case .archive:
       return past + "\\001"
@@ -245,6 +271,10 @@ extension Volume {
       return past + "\\006"
     case .quad:
       return past + "\\006\\" + Self.renamed
+    case .garret:
+      return past + "\\007"
+    case .quint:
+      return past + "\\007\\" + Self.renamed
     default:
       return "C:\\"
     }
@@ -265,6 +295,8 @@ extension Volume {
       folder
     case .pest:
       fly
+    case .gnat:
+      second
     default:
       Self.names[item]
     }

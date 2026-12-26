@@ -12,7 +12,7 @@ extension Volume {
       .pest:
       level == 2
     case .jar:
-      level > 1 && jarred
+      level > 1 && (jarred || champion)
     case .junk, .full, .drive, .confirm:
       cluttered
     case .fault:
@@ -55,7 +55,8 @@ extension Volume {
     -> Bool {
     switch page {
     case .owned, .game, .crowded, .cleared,
-      .stung, .cellar, .sunrise, .jotting,
+      .stung, .gnat, .cellar, .sunrise,
+      .jotting,
       .twin, .shell, .casing, .verdict:
       level > 4
     case .halting, .booting, .reveal,
@@ -70,8 +71,29 @@ extension Volume {
       .peel, .rind, .pith, .finding:
       level > 5
     default:
-      // The newest level's.
+      newest(page)
+    }
+  }
+
+  /// The same, for pages from 007 on.
+  private func newest(_ page: ScreenID)
+    -> Bool {
+    switch page {
+    case .gale, .seventh, .finale, .mound:
+      level == 7
+    case .chat, .quack, .dosing, .dosed:
+      level == 7 && !infected
+    case .attic, .leaves, .smudge, .quad,
+      .stub, .chip, .shard, .answer:
       level > 6
+    case _ where page.popup:
+      plagued
+    case .outbreak, .pile, .offer, .alarm,
+      .tally:
+      plagued
+    default:
+      // The newest level's.
+      level > 7
     }
   }
 
@@ -98,13 +120,27 @@ extension Volume {
       .owned
     case .sweeper:
       binned ? .lost : .sweeper
-    case .robot where level > 6:
-      .chat
     case .robot:
-      unlocked ? .helper : .robot
+      robot
     default:
       target
     }
+  }
+
+  /// What the robot has to say. It asks
+  /// for its key, then to be installed,
+  /// then only talks.
+  private var robot: ScreenID {
+    if level > 7 {
+      return .vigil
+    }
+    if plagued {
+      return looted ? .tally : .alarm
+    }
+    if level > 6 {
+      return .chat
+    }
+    return unlocked ? .helper : .robot
   }
 }
 
@@ -114,6 +150,7 @@ extension ScreenID {
     self == .archive || self == .annals
       || self == .vault || self == .cellar
       || self == .larder || self == .attic
+      || self == .garret
   }
 
   /// Documents and folders open with one
@@ -123,7 +160,8 @@ extension ScreenID {
     case .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .game, .peel, .rind,
-      .pith, .stub, .chip, .shard:
+      .pith, .stub, .chip, .shard, .quack,
+      .dud, .nub, .bit, .sliver:
       2
     default:
       1
@@ -142,7 +180,7 @@ extension ScreenID {
   var installed: Bool {
     self == .ready || self == .fitted
       || self == .binned || self == .loaded
-      || self == .wired
+      || self == .wired || self == .dosed
   }
 
   /// The computer is restarting: no
@@ -176,6 +214,10 @@ extension ScreenID {
       .wired
     case .gale:
       .seventh
+    case .dosing:
+      .dosed
+    case .squall:
+      .eighth
     case .swarm:
       .second
     case .scatter:

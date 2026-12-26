@@ -4,7 +4,8 @@ import SwiftUI
 /// a fly that opens a menu of what is
 /// installed, and of an update when one
 /// waits, a clock and, from 006 on, a
-/// robot next to it.
+/// robot next to it. Between them, a
+/// button for each open window.
 struct Taskbar: View {
   /// Observed: the bar outlives each
   /// page, so it must redraw itself when
@@ -22,6 +23,15 @@ struct Taskbar: View {
           )
         }
         .padding(.horizontal, 4)
+      } else if let app = station.offered {
+        Button(action: station.quit(app)) {
+          Text("Close")
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .raised()
+        }
+        .padding(.horizontal, 4)
+        .testID("quit")
       } else if station.volume.staffed,
         station.notice == .balloon {
         Balloon(station: station)
@@ -83,7 +93,8 @@ struct Taskbar: View {
       }
       .accessibilityLabel(Text("Programs"))
       .testID("fly")
-      Spacer()
+      Tabs(station: station)
+      Spacer(minLength: 0)
       if station.volume.staffed {
         Tray(station: station)
       }

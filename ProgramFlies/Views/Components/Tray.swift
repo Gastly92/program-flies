@@ -28,11 +28,13 @@ struct Tray: View {
 /// begins, over the bar and pointing at
 /// it. A tap opens the robot.
 struct Balloon: View {
-  let station: Station
+  /// Observed: on 007 the words change
+  /// while the balloon stays up.
+  @ObservedObject var station: Station
 
   var body: some View {
     Button(action: station.show(.robot)) {
-      words
+      Text(station.motto)
         .wrapsText()
         .foregroundStyle(Chrome.ink)
         .padding(14)
@@ -46,12 +48,6 @@ struct Balloon: View {
     .fullWidth(.trailing)
     .padding(.horizontal, 12)
     .testID("balloon")
-  }
-
-  private var words: Text {
-    station.volume.level == 6
-      ? Text("Your attention is required.")
-      : Text("FLIES. In MY computer.")
   }
 }
 

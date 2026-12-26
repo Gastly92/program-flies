@@ -12,6 +12,7 @@ struct Key: View {
         .fullWidth()
         .raised()
     }
+    .dimmed()
   }
 }
 
@@ -30,6 +31,7 @@ struct Tool: View {
         .frame(minHeight: 44)
         .raised()
     }
+    .dimmed()
     .disabled(off)
     .opacity(off ? 0.45 : 1)
   }

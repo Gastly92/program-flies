@@ -3,10 +3,16 @@ import Foundation
 /// A game of Fly Sweeper: the board, what
 /// a tap on it does and what it says.
 struct Sweeper {
+  /// What a tap on the board does.
+  enum Tool {
+    case look, trap, flag
+  }
+
   private(set) var board: Board
-  /// Whether a tap on the board sets a
-  /// trap. Otherwise it looks.
-  var trapping = false
+  var tool = Tool.look
+  /// Whether this win put a fly in the
+  /// jar.
+  var prize = false
   private var seed: UInt64
 
   /// The first number with too many traps
@@ -19,10 +25,14 @@ struct Sweeper {
 
   /// The line under the board.
   var report: String {
-    if board.won {
+    if board.won, prize {
       String(localized: """
-        The disk is clear. Every fly is \
-        in a trap.
+        You win. One of the flies is now \
+        in \(Volume.jar).
+        """)
+    } else if board.won {
+      String(localized: """
+        You win. Every fly is in a trap.
         """)
     } else if board.hit != nil {
       String(localized: """
@@ -75,6 +85,9 @@ struct Sweeper {
       board.flies.contains(spot) {
       return String(localized: "Fly")
     }
+    if board.marks.contains(spot) {
+      return String(localized: "Flagged")
+    }
     if !board.traps.contains(spot) {
       return String(localized: "Closed")
     }
@@ -90,10 +103,13 @@ struct Sweeper {
 
   /// A tap on a square.
   mutating func tap(_ spot: Int) {
-    if trapping {
-      board.trap(spot)
-    } else {
+    switch tool {
+    case .look:
       board.look(spot)
+    case .trap:
+      board.trap(spot)
+    case .flag:
+      board.mark(spot)
     }
   }
 
@@ -109,8 +125,22 @@ struct Sweeper {
     }
   }
 
-  /// A trap on every fly, for previews.
+  /// Two traps too many and a flag, for
+  /// previews.
+  mutating func crowd() {
+    tool = .trap
+    tap(1)
+    tap(7)
+    tool = .flag
+    let shut = Set(0..<36)
+      .subtracting(board.opened)
+      .subtracting(board.traps)
+    shut.max().map { tap($0) }
+  }
+
+  /// The first win, for previews.
   mutating func finish() {
+    prize = true
     board.flies.forEach { board.trap($0) }
   }
 }

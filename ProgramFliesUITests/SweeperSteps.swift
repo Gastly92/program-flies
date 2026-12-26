@@ -35,16 +35,17 @@ extension InstallTests {
     finish.tap()
   }
 
-  /// 005: Fly Sweeper takes a trap, takes
-  /// it back, looks, and deals again.
+  /// 005: Fly Sweeper takes a trap and a
+  /// flag, takes them back, looks, and
+  /// deals again.
   @MainActor
   func sweep(_ app: App) {
     let note = app.button("pending")
     XCTAssertTrue(note.appears())
     app.button("fly").tap()
     app.button("launch-game").tap()
-    let left = app.staticTexts["left"]
-    XCTAssertTrue(left.appears())
+    let report = app.staticTexts["report"]
+    XCTAssertTrue(report.appears())
     let shut = NSPredicate(
       format: "value == %@", "Closed"
     )
@@ -56,8 +57,11 @@ extension InstallTests {
     XCTAssertEqual(
       square.value as? String, "Trap"
     )
+    square.tap()
+    app.button("Flag").tap()
+    square.tap()
     XCTAssertEqual(
-      left.label, "Traps left: 5"
+      square.value as? String, "Flagged"
     )
     square.tap()
     app.button("Look").tap()
@@ -66,9 +70,7 @@ extension InstallTests {
       square.value as? String, "Trap"
     )
     app.button("New Game").tap()
-    XCTAssertEqual(
-      left.label, "Traps left: 6"
-    )
+    XCTAssertTrue(square.appears())
     app.button("close").tap()
   }
 }

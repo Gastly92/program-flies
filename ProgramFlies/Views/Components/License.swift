@@ -121,8 +121,8 @@ struct License: View {
       """)
     Text("""
       17. The author of this license \
-      would like to say hello to their \
-      mother.
+      would like to say hello. It gets \
+      quiet down here.
       """)
     Text("""
       18. The robot by the clock came \
