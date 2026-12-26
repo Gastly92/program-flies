@@ -13,6 +13,9 @@ enum Chrome {
   static let alarm = Color(
     red: 0.75, green: 0.16, blue: 0.13
   )
+  static let note = Color(
+    red: 1, green: 0.99, blue: 0.86
+  )
   static let title = Color(
     red: 0.14, green: 0.19, blue: 0.47
   )

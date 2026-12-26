@@ -27,12 +27,17 @@ final class Station: ObservableObject {
   @Published var sweeper: Sweeper
   /// The text being typed in Notepad.
   @Published var text = ""
-  private(set) var volume: Volume
+  /// The product key being typed.
+  @Published var code = ""
+  /// How the robot asks for attention.
+  @Published var notice = Notice.balloon
+  /// Changed only where it is saved too.
+  var volume: Volume
   /// The file or folder the menu is for.
   private(set) var item = ScreenID.programs
   /// Where the menu was opened.
-  private var origin = ScreenID.root
-  private let ledger: Ledger
+  private(set) var origin = ScreenID.root
+  let ledger: Ledger
   /// Previews and tests hold still.
   let frozen: Bool
 
@@ -45,7 +50,6 @@ final class Station: ObservableObject {
     frozen = false
     let disk = Ledger.load(store)
     volume = disk
-    text = disk.words
     page = disk.home
   }
 
@@ -84,16 +88,24 @@ final class Station: ObservableObject {
       sweeper.trapping = true
       sweeper.tap(1)
       sweeper.tap(7)
+    case .stung:
+      page = .game
+      sweeper.slip()
     case .suite:
       page = .sixth
+    case .blank:
+      page = .notes
+    case .notes:
+      page = .notes
+      volume.notes = Volume.buzz
     default:
       page = preview
     }
-    text = volume.words
-    started = preview == .start
-      || preview == .tools
-      || preview == .suite
+    text = volume.words(in: page)
+    started = [.start, .tools, .suite]
+      .contains(preview)
     step = 12
+    heed(page)
   }
 
   func close() {
@@ -123,6 +135,7 @@ final class Station: ObservableObject {
     started = false
     text = draft(opening: next)
     page = next
+    heed(next)
   }
 
   func show(_ target: ScreenID)
@@ -202,6 +215,7 @@ final class Station: ObservableObject {
     ledger.wipe()
     volume = Volume(level: 1)
     deal()
+    code = ""
     perch = 1
     slot.settle()
     open(volume.home)
@@ -235,19 +249,26 @@ final class Station: ObservableObject {
 
   /// Whether Properties calls it
   /// read-only. The disk and the flies'
-  /// file keep their names but are not.
+  /// file keep their names but are not,
+  /// and nor is Notepad's page.
   var shut: Bool {
     locked && item != .drive
-      && item != .junk
+      && item != .junk && item != .notes
   }
 
   /// Delete is refused, except that the
-  /// flies' file asks first. On the fly
+  /// flies' file asks first.
+  /// Notepad's page is open in Notepad
+  /// whenever it can be asked. On the fly
   /// it is Capture: the fly leaves the
   /// desktop for the jar, once.
   func delete() {
     if item == .junk {
       open(.confirm)
+      return
+    }
+    if item == .notes {
+      open(.busy)
       return
     }
     guard item == .pest, volume.infested
@@ -258,18 +279,6 @@ final class Station: ObservableObject {
     ledger.keep(true, Ledger.jar)
     volume.jarred = true
     open(origin)
-  }
-
-  /// Delete, once confirmed: the flies'
-  /// file goes for good, as no Recycle
-  /// Bin is there to catch it.
-  func purge() {
-    guard page == .confirm else {
-      return
-    }
-    ledger.keep(true, Ledger.junk)
-    volume.cleared = true
-    open(.root)
   }
 
   /// OK, in Properties. A new name is
@@ -296,31 +305,6 @@ final class Station: ObservableObject {
       volume.folder = name
     }
     open(origin)
-  }
-
-  func finish() {
-    let key: String
-    let next: ScreenID
-    switch page {
-    case .ready:
-      key = Ledger.receipt
-      next = .swarm
-    case .fitted:
-      key = Ledger.taskbar
-      next = .scatter
-    case .binned:
-      key = Ledger.bin
-      next = .sweep
-    case .loaded:
-      key = Ledger.sweeper
-      next = .flurry
-    default:
-      return
-    }
-    ledger.keep(true, key)
-    volume.level += 1
-    slot.settle()
-    open(next)
   }
 }
 
@@ -351,50 +335,9 @@ extension Station {
     }
     open(next)
     if next == volume.home {
+      notice = .balloon
       AccessibilityNotification
         .Announcement(volume.title).post()
     }
-  }
-}
-
-/// Restore, the update and Notepad. Here,
-/// as only this file may change the save.
-extension Station {
-  /// Restore, in the Recycle Bin: what
-  /// the flies threw away goes back
-  /// where it was. Saved at once.
-  func restore() {
-    guard page == .trash, volume.binned
-    else {
-      return
-    }
-    ledger.keep(true, Ledger.restored)
-    volume.restored = true
-    open(.trash)
-  }
-
-  /// Restart, in the taskbar's menu: the
-  /// update installs Notepad. Saved
-  /// before the screen goes dark.
-  func update() {
-    guard volume.outdated else {
-      return
-    }
-    ledger.keep(true, Ledger.update)
-    volume.level += 1
-    slot.settle()
-    open(.halting)
-  }
-
-  /// Save, in Notepad: the whole text, or
-  /// none of it past a page.
-  func save() {
-    guard editing, !over else {
-      return
-    }
-    let words = text
-    ledger.keep(words, Ledger.text)
-    volume.readme = words
-    text = words
   }
 }

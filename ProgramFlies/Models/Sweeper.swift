@@ -24,15 +24,10 @@ struct Sweeper {
         The disk is clear. Every fly is \
         in a trap.
         """)
-    } else if board.cornered {
+    } else if board.hit != nil {
       String(localized: """
-        That is a fly. It has nowhere \
-        left to hide.
-        """)
-    } else if board.scared {
-      String(localized: """
-        That was a fly. It has hidden \
-        behind another square.
+        That was a fly. The rest got away. \
+        Try another game.
         """)
     } else if let excess {
       String(localized: """
@@ -76,6 +71,10 @@ struct Sweeper {
         localized: "Flies nearby: \(flies)"
       )
     }
+    if board.hit != nil,
+      board.flies.contains(spot) {
+      return String(localized: "Fly")
+    }
     if !board.traps.contains(spot) {
       return String(localized: "Closed")
     }
@@ -101,6 +100,13 @@ struct Sweeper {
   /// New Game: another board.
   mutating func deal() {
     self = Self(seed: seed &+ 1)
+  }
+
+  /// A look at a fly, for previews.
+  mutating func slip() {
+    if let fly = board.flies.min() {
+      board.look(fly)
+    }
   }
 
   /// A trap on every fly, for previews.

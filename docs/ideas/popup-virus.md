@@ -1,5 +1,7 @@
 # Pop-up virus
 
+Status: Idea, for later levels.
+
 ## Problem
 
 The levels so far teach single tools:

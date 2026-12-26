@@ -134,7 +134,10 @@ installs one program. The next level
 need not use that program: a tool that
 waits keeps the player guessing. The
 README always points at the real
-problem. Agreed so far:
+problem. The first 10 to 20 levels set
+up the computer and show the player
+around, one easy thing at a time. Built
+so far:
 
 | Level | Skill | Installs |
 | --- | --- | --- |
@@ -143,17 +146,13 @@ problem. Agreed so far:
 | 003 | Delete | Recycle Bin |
 | 004 | Restore | Fly Sweeper |
 | 005 | Restart | Notepad |
-| 006 | Empty the bin | Screen saver |
-| 007 | Edit a licence | Date/Time |
-| 008 | Wait, hands off | Dial-up |
+| 006 | Scroll, copy, paste | Robot |
 
-001 to 005 are built. The taskbar is
-used on 005, the bin on 004, Notepad on
-007 and the screen saver on 008. On 006
-a delete no longer frees room until the
-bin is emptied. On 007 a licence says
-the program may not be installed. No
-second typo to fix, and no Find.
+No level after 006 is agreed. Ideas wait
+in [docs/ideas](ideas/README.md). The
+maintainer approves each level's design
+before it is built. No second typo to
+fix, no Find, and no sound for now.
 
 ## A README on every desktop
 
@@ -318,9 +317,10 @@ It should feel fair and calm:
 
 - Every board can be worked out without
   a guess, whatever the player opens.
-- Looking at a fly only scares it
-  behind another square. No slip ends
-  the game, and there is no timer.
+- Looking at a fly ends the game and
+  shows where they all were. That is
+  fair, as nobody had to guess. New Game
+  deals again. There is no timer.
 - Counts are numbers, never only a
   color. VoiceOver reads each square's
   place and what it shows.
@@ -352,18 +352,80 @@ never says the word or names the menu.
 The tap is the solve, saved at once. The
 screen goes dark, the update installs
 with a bar that fills, and 006 comes up
-with Notepad. Only the made-up computer
+with Notepad. The flies then lift the
+dark away to show 006, as on every other
+level. Only the made-up computer
 restarts. An easy level on purpose, with
 Fly Sweeper there as a distraction.
 
 ## Notepad
 
 Text files open in Notepad from 006 on.
-Only the README on the live desktop can
-change. Save keeps up to 500 characters
+Only the README on the live desktop and
+Notepad's own page can change. Each
+level brings its own README.
+
+From the taskbar's menu, Notepad opens a
+blank, untitled page. Save makes it
+`C:\NOTES.TXT`, which Notepad then opens
+from there on: a place to keep clues for
+the whole game. One page for now.
+Deleting it is refused, as it is always
+open in Notepad.
+
+Save keeps up to 500 characters
 and waits, greyed out, when there are
 more, so nothing is cut off unseen.
 Nothing needs Notepad before 007.
+
+## The robot by the clock
+
+006 comes up after the restart with a
+robot next to the clock. Its balloon
+says that your attention is required,
+and shrinks to a red dot once anything
+opens. The product key has expired, it
+says, and the flies have eaten the
+sticker with the new one. There is a
+copy in the license agreement.
+
+That is `C:\LICENSE.TXT`, pages of small
+print with the key as its last line.
+Only one window opens at a time and the
+key is long, so copy and paste, the
+iPhone's own, is the easy way across.
+Holding the key opens a menu with Copy,
+which takes all of it: selecting text
+would stop at a dash. Typing it works
+too, in any case, without dashes, and
+with O for 0 or I for 1. A wrong key
+costs nothing.
+
+With its key, the robot installs. It is
+the one place in the game with a box to
+type an answer in. Keep it that way for
+a good while.
+
+## The robot and the flies
+
+The robot is this computer's Clippy. It
+has no name, and never says so. It is a
+foil to the flies: they make every mess
+and it takes it personally. Over the
+levels it slowly gets attached to them:
+
+1. 006 and 007: furious. "This is not in
+   my manual."
+2. A few levels on: it keeps count.
+3. Later: curious about them.
+4. Around 015: it makes excuses.
+5. Around 020: it will not have them
+   deleted. "I don't see any flies."
+
+It can nudge on later levels, but never
+names the action or the answer. If the
+player named the fly of 002, it could
+use that name. Only step 1 is built.
 
 ## The temporary end
 

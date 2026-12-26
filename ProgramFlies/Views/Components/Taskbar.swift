@@ -3,7 +3,8 @@ import SwiftUI
 /// The bar along the bottom from 003 on:
 /// a fly that opens a menu of what is
 /// installed, and of an update when one
-/// waits, and a clock.
+/// waits, a clock and, from 006 on, a
+/// robot next to it.
 struct Taskbar: View {
   /// Observed: the bar outlives each
   /// page, so it must redraw itself when
@@ -21,6 +22,9 @@ struct Taskbar: View {
           )
         }
         .padding(.horizontal, 4)
+      } else if station.volume.staffed,
+        station.notice == .balloon {
+        Balloon(station: station)
       }
       bar
     }
@@ -35,7 +39,7 @@ struct Taskbar: View {
         ) {
           entry(
             station.symbol(item),
-            item == .finale
+            item == .notes
               ? Text("Notepad")
               : station.name(item)
           )
@@ -80,6 +84,9 @@ struct Taskbar: View {
       .accessibilityLabel(Text("Programs"))
       .testID("fly")
       Spacer()
+      if station.volume.staffed {
+        Tray(station: station)
+      }
       clock
     }
     .padding(4)

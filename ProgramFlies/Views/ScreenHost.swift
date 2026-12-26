@@ -110,7 +110,8 @@ private struct Game: View {
       if flying, !reduced {
         SwarmView(
           step: station.step,
-          level: level - 1
+          level: level - 1,
+          dark: station.page == .reveal
         )
         .ignoresSafeArea()
         .accessibilityHidden(true)
@@ -151,30 +152,34 @@ private struct Game: View {
     case .desktop, .second, .third, .start,
       .pest, .swarm, .scatter, .sweep,
       .fourth, .flurry, .fifth, .tools,
-      .halting, .booting, .sixth, .suite:
+      .halting, .booting, .sixth, .suite,
+      .reveal, .gale, .seventh:
       EmptyView()
     case .setup, .installing, .ready,
       .upgrade, .fitting, .fitted, .bin,
       .binning, .binned, .sweeper, .loading,
-      .loaded:
+      .loaded, .wiring, .wired:
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
       .jar, .stacks, .vault, .mirror,
       .depot, .cellar, .twin, .loft,
-      .larder, .trio:
+      .larder, .trio, .mound, .attic,
+      .quad:
       ExplorerView(station: station)
     case .trash, .emptied:
       BinView(station: station)
-    case .game, .crowded, .cleared:
+    case .game, .crowded, .cleared, .stung:
       SweeperView(station: station)
+    case .robot, .wrong, .helper, .chat:
+      RobotView(station: station)
     case .menu:
       MenuView(station: station)
     case .rename, .facts, .drive:
       PropertiesView(station: station)
     case .denied, .fault, .present, .full,
       .settled, .confirm, .reset, .lost,
-      .owned:
+      .owned, .busy:
       NoticeView(station: station)
     case .note, .memo, .closing, .original,
       .copy, .picture, .dusk, .package,
@@ -183,7 +188,10 @@ private struct Game: View {
       .crate, .result, .tidy, .sunrise,
       .jotting, .shell, .casing, .verdict,
       .pending, .frost, .notice, .peel,
-      .rind, .pith, .finding:
+      .rind, .pith, .finding, .mess,
+      .blank, .notes, .leaves, .smudge,
+      .stub, .chip, .shard, .answer,
+      .deed:
       DocumentView(station: station)
     }
   }

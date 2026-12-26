@@ -13,17 +13,19 @@ struct Square: View {
     let board = station.sweeper.board
     let open = board.opened.contains(spot)
     let flies = board.count(at: spot)
-    let over = board.crowded(at: spot)
+    let bad = board.crowded(at: spot)
+      || board.hit == spot
+    let bug = board.over
+      && board.flies.contains(spot)
     Button(action: station.probe(spot)) {
       Color.clear
         .aspectRatio(1, contentMode: .fit)
         .overlay {
-          if board.traps.contains(spot) {
-            Sprite(
-              asset: board.won
-                ? "Bug" : "Trap",
-              size: 30
-            )
+          if bug {
+            Sprite(asset: "Bug", size: 30)
+          } else if board.traps
+            .contains(spot) {
+            Sprite(asset: "Trap", size: 30)
           } else if open, flies > 0 {
             Text(verbatim: "\(flies)")
               .bold()
@@ -34,7 +36,7 @@ struct Square: View {
         .overlay {
           Rectangle().strokeBorder(
             Chrome.alarm,
-            lineWidth: over ? 5 : 0
+            lineWidth: bad ? 5 : 0
           )
         }
         .contentShape(Rectangle())

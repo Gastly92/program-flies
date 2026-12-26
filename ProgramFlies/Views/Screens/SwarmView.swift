@@ -6,6 +6,9 @@ struct SwarmView: View {
   let step: Int
   /// The level being left.
   let level: Int
+  /// After the restart: the dark screen
+  /// lifts away, not the old scene.
+  let dark: Bool
 
   var body: some View {
     GeometryReader { box in
@@ -20,6 +23,15 @@ struct SwarmView: View {
     .clipped()
   }
 
+  @ViewBuilder
+  private var scene: some View {
+    if dark {
+      Color.black
+    } else {
+      Wallpaper(level: level)
+    }
+  }
+
   private func strip(
     _ row: Int, _ size: CGSize
   ) -> some View {
@@ -30,7 +42,7 @@ struct SwarmView: View {
       / 19
     let sign: CGFloat = row.isMultiple(of: 2)
       ? 1 : -1
-    return Wallpaper(level: level)
+    return scene
       .mask(alignment: .top) {
         Rectangle()
           .frame(height: height + 1)

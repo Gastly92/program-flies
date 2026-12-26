@@ -43,8 +43,10 @@ struct DocumentView: View {
     TextField(
       "Text",
       text: $station.text,
+      prompt: Text(verbatim: ""),
       axis: .vertical
     )
+    .lineLimit(6...)
     .autocorrectionDisabled()
     .foregroundStyle(Chrome.ink)
     .tint(Chrome.title)
@@ -102,7 +104,17 @@ struct DocumentView: View {
     case .frost:
       scene(5)
       Text("Windmills in the snow")
-    case .pith:
+    case .leaves:
+      scene(6)
+      Text("Windmills in autumn")
+    case .answer:
+      Text("""
+        The product key had expired. \
+        Found the new one at the end of \
+        \(Volume.deed) and finished \
+        installing the robot.
+        """)
+    case .pith, .shard:
       Sprite(asset: "Setup", size: 54)
       Text("Fly Sweeper installer")
       Text("Read-only copy. Cannot run.")
@@ -112,11 +124,12 @@ struct DocumentView: View {
         the computer from the taskbar and \
         finished installing Notepad.
         """)
-    case .husk, .relic, .shell, .peel:
+    case .husk, .relic, .shell, .peel,
+      .stub:
       Sprite(asset: "Setup", size: 54)
       Text("Taskbar installer")
       Text("Read-only copy. Cannot run.")
-    case .crate, .casing, .rind:
+    case .crate, .casing, .rind, .chip:
       Sprite(asset: "Setup", size: 54)
       Text("Recycle Bin installer")
       Text("Read-only copy. Cannot run.")
@@ -179,6 +192,14 @@ struct DocumentView: View {
         installed while everything is \
         still running.
         """)
+    case .smudge:
+      Text("""
+        The robot by the clock wants \
+        something. Nobody ever reads that \
+        far.
+        """)
+    case .deed:
+      License()
     case .tidy, .jotting:
       Text("""
         The flies have started cleaning \

@@ -20,11 +20,9 @@ struct Board {
   private(set) var opened: Set<Int> = []
   /// Squares the player has put a trap on.
   private(set) var traps: Set<Int> = []
-  /// Whether the last look scared a fly.
-  private(set) var scared = false
-  /// Whether the last look found a fly
-  /// with no free square to move to.
-  private(set) var cornered = false
+  /// The fly the player looked at, which
+  /// ends the game.
+  private(set) var hit: Int?
   private var dice: Dice
 
   /// Traps still in the player's hand.
@@ -41,6 +39,11 @@ struct Board {
   /// Every trap is on a fly.
   var won: Bool {
     traps == flies
+  }
+
+  /// The game has ended, either way.
+  var over: Bool {
+    won || hit != nil
   }
 
   /// The board `seed` always deals: the
@@ -95,59 +98,33 @@ struct Board {
       > count(at: spot)
   }
 
-  /// Opens a square. A fly behind it only
-  /// moves to another, so a slip never
-  /// ends the game.
+  /// Opens a square. A fly behind it ends
+  /// the game: the player could have
+  /// worked it out.
   mutating func look(_ spot: Int) {
-    guard !won, !opened.contains(spot),
+    guard !over, !opened.contains(spot),
       !traps.contains(spot)
     else {
       return
     }
-    let found = flies.contains(spot)
-    if found {
-      scare(spot)
-    }
-    cornered = flies.contains(spot)
-    scared = found && !cornered
-    if !cornered {
+    if flies.contains(spot) {
+      hit = spot
+    } else {
       opened.insert(spot)
+      settle()
     }
-    settle()
   }
 
   /// Puts a trap on a closed square, or
   /// takes it back.
   mutating func trap(_ spot: Int) {
-    guard !won, !opened.contains(spot)
+    guard !over, !opened.contains(spot)
     else {
       return
     }
-    scared = false
-    cornered = false
     if traps.remove(spot) == nil, left > 0 {
       traps.insert(spot)
     }
-  }
-
-  /// Moves the fly at `spot` to a closed
-  /// square, if any is free, and one with
-  /// no trap on it if it can.
-  private mutating func scare(
-    _ spot: Int
-  ) {
-    let free = Self.all
-      .subtracting(opened)
-      .subtracting(flies)
-    let bare = free.subtracting(traps)
-    let holes = bare.isEmpty ? free : bare
-    guard let hole = holes.sorted()
-      .randomElement(using: &dice)
-    else {
-      return
-    }
-    flies.remove(spot)
-    flies.insert(hole)
   }
 
   /// Opens what a 0 makes obvious, then a

@@ -1,5 +1,7 @@
 # Dial-up internet
 
+Status: Idea, for later levels.
+
 ## Problem
 
 Getting online was one of the defining

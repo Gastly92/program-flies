@@ -40,6 +40,8 @@ struct NoticeView: View {
       "Program Flies"
     case .lost:
       "Recycle Bin"
+    case .busy:
+      "Notepad"
     default:
       "Setup"
     }
@@ -74,6 +76,10 @@ struct NoticeView: View {
     case .owned:
       Text("""
         Fly Sweeper is already installed.
+        """)
+    case .busy:
+      Text("""
+        \(Volume.notes) is open in Notepad.
         """)
     case .confirm:
       Text("Delete \(Volume.junk)?")

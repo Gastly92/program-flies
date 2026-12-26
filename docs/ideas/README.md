@@ -1,0 +1,17 @@
+# Ideas
+
+One file per idea. Each starts with a
+status line: `Idea`, `Partly used` or
+`Done in level NNN`. Change it, and this
+table, when a level uses the idea.
+Nothing here is agreed until the
+maintainer approves a level's design.
+
+| Idea | Status |
+| --- | --- |
+| [Disk full](disk-full.md) | Done in level 003 |
+| [Corrupted files](corrupted-files.md) | Idea |
+| [Dial-up internet](dialup-internet.md) | Idea |
+| [Pop-up virus](popup-virus.md) | Idea |
+| [Day trading and a webcam](day-trading-webcam.md) | Idea |
+| [More programs and tricks](more.md) | Partly used |

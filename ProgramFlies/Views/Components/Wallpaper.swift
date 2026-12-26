@@ -29,8 +29,10 @@ struct Wallpaper: View {
       "Dawn"
     case 5:
       "Snow"
-    default:
+    case 6:
       "Autumn"
+    default:
+      "Spring"
     }
   }
 
@@ -56,9 +58,13 @@ struct Wallpaper: View {
       Color(
         red: 0.435, green: 0.498, blue: 0.624
       )
-    default:
+    case 6:
       Color(
         red: 0.122, green: 0.435, blue: 0.471
+      )
+    default:
+      Color(
+        red: 0.478, green: 0.435, blue: 0.722
       )
     }
   }
@@ -80,8 +86,10 @@ struct LevelBadge: View {
         Text("Level 004")
       case 5:
         Text("Level 005")
-      default:
+      case 6:
         Text("Level 006")
+      default:
+        Text("Level 007")
       }
     }
     .textCase(.uppercase)

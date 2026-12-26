@@ -251,5 +251,8 @@ final class SweeperTests: XCTestCase {
     let done = Station(preview: .cleared)
     XCTAssertEqual(done.page, .game)
     XCTAssertTrue(done.sweeper.board.won)
+    let lost = Station(preview: .stung)
+    XCTAssertEqual(lost.page, .game)
+    XCTAssertNotNil(lost.sweeper.board.hit)
   }
 }

@@ -29,7 +29,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-prototype ends at 006, a temporary end.
+prototype ends at 007, a temporary end.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
@@ -517,8 +517,10 @@ Client-side answers cannot stay secret.
   comments. For a real false positive,
   restructure the code or ask the user.
 - Station saves the Explorer, taskbar,
-  Recycle Bin, Fly Sweeper and update
-  receipts, the README's text,
+  Recycle Bin, Fly Sweeper, update and
+  robot receipts, whether the robot has
+  its key, the README's text, Notepad's
+  notes,
   the renamed folder's name, the fly's name,
   whether it is in the jar, whether the
   temporary file was deleted and whether

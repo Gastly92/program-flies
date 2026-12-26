@@ -36,6 +36,14 @@ extension Volume {
       .frost, .notice, .trio, .finding,
     ],
     .trio: [.peel, .rind, .pith],
+    .mound: [
+      .archive, .annals, .vault, .cellar,
+      .larder, .attic,
+    ],
+    .attic: [
+      .leaves, .smudge, .quad, .answer,
+    ],
+    .quad: [.stub, .chip, .shard],
   ]
 
   private static let parents: [
@@ -44,10 +52,12 @@ extension Volume {
     .programs: .root, .history: .root,
     .shelf: .root, .stacks: .root,
     .depot: .root, .loft: .root,
+    .mound: .root,
     .jar: .root, .junk: .root,
     .fault: .programs, .present: .programs,
     .full: .programs, .settled: .programs,
     .owned: .programs, .lost: .trash,
+    .deed: .root,
     .original: .archive, .package: .archive,
     .picture: .archive, .solution: .archive,
     .dusk: .annals, .copy: .annals,
@@ -63,6 +73,10 @@ extension Volume {
     .trio: .larder, .finding: .larder,
     .peel: .trio, .rind: .trio,
     .pith: .trio,
+    .leaves: .attic, .smudge: .attic,
+    .quad: .attic, .answer: .attic,
+    .stub: .quad, .chip: .quad,
+    .shard: .quad,
   ]
 
   private static let names: [
@@ -71,9 +85,11 @@ extension Volume {
     .jar: jar, .junk: junk,
     .replica: original, .mirror: renamed,
     .twin: renamed, .trio: renamed,
+    .quad: renamed, .notes: notes,
     .history: "History", .shelf: "History",
     .stacks: "History", .depot: "History",
     .loft: "History", .larder: "005",
+    .mound: "History", .attic: "006",
     .archive: "001", .annals: "002",
     .vault: "003", .cellar: "004",
     .drive: "C:",
@@ -84,6 +100,12 @@ extension Volume {
     .peel: "TASKBAR.EXE", .rind: bin,
     .pith: sweeper,
     .finding: "SOLUTION.TXT",
+    .mess: "README.TXT",
+    .smudge: "README.TXT",
+    .leaves: "WALLPAPER.BMP",
+    .stub: "TASKBAR.EXE", .chip: bin,
+    .shard: sweeper, .deed: deed,
+    .answer: "SOLUTION.TXT",
     .jotting: "README.TXT",
     .sunrise: "WALLPAPER.BMP",
     .shell: "TASKBAR.EXE",
@@ -122,6 +144,12 @@ extension Volume {
       }
       if contains(.jar) {
         items.append(.jar)
+      }
+      if contains(.deed) {
+        items.append(.deed)
+      }
+      if notes != nil {
+        items.append(.notes)
       }
       return items
     case .programs:
@@ -162,8 +190,10 @@ extension Volume {
       .stacks
     case 5:
       .depot
-    default:
+    case 6:
       .loft
+    default:
+      .mound
     }
   }
 
@@ -174,8 +204,10 @@ extension Volume {
     -> ScreenID? {
     switch page {
     case .archive, .annals, .vault,
-      .cellar, .larder:
+      .cellar, .larder, .attic:
       shelf
+    case .notes:
+      notes == nil ? nil : .root
     default:
       Self.parents[page]
     }
@@ -189,7 +221,7 @@ extension Volume {
     case .jar:
       return "C:\\" + Self.jar
     case .history, .shelf, .stacks,
-      .depot, .loft:
+      .depot, .loft, .mound:
       return past
     case .archive:
       return past + "\\001"
@@ -209,6 +241,10 @@ extension Volume {
       return past + "\\005"
     case .trio:
       return past + "\\005\\" + Self.renamed
+    case .attic:
+      return past + "\\006"
+    case .quad:
+      return past + "\\006\\" + Self.renamed
     default:
       return "C:\\"
     }

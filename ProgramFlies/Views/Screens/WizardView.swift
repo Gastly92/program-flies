@@ -64,6 +64,10 @@ struct WizardView: View {
       Text("Installing Fly Sweeper…")
       meter
       cancel
+    case .wiring:
+      Text("Installing the robot…")
+      meter
+      cancel
     case .ready:
       Text("File Explorer is ready.")
       finish
@@ -72,6 +76,9 @@ struct WizardView: View {
       finish
     case .binned:
       Text("The Recycle Bin is ready.")
+      finish
+    case .wired:
+      Text("The robot is ready.")
       finish
     default:
       Text("Fly Sweeper is ready.")

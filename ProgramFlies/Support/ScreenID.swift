@@ -58,8 +58,9 @@ enum ScreenID: String, CaseIterable,
   // taskbar's menu.
   case fifth, pending, owned
   // Fly Sweeper: a new board, one with
-  // too many traps and one that is won.
-  case game, crowded, cleared
+  // too many traps, one that is won and
+  // one lost to a fly.
+  case game, crowded, cleared, stung
   // The taskbar's menu, with each program
   // installed by then.
   case tools
@@ -69,15 +70,29 @@ enum ScreenID: String, CaseIterable,
   case cellar, sunrise, jotting, twin
   case shell, casing, verdict
   // The computer restarts for the update.
-  case halting, booting
-  // Level 006: Notepad opens the README,
-  // and is in the taskbar's menu.
-  case sixth, finale, suite
+  // Then the flies lift the dark away.
+  case halting, booting, reveal
+  // Level 006: Notepad, on a new page
+  // and on one it saved.
+  case sixth, mess, blank, notes, busy
+  // C:\LICENSE.TXT, and the robot by the
+  // clock that wants the key in it.
+  case deed, robot, wrong, helper
+  case wiring, wired, gale
+  // The taskbar's menu, with Notepad.
+  case suite
   // C:\History once it holds 005 too.
   case loft
   // C:\History\005.
   case larder, frost, notice, trio
   case peel, rind, pith, finding
+  // Level 007: the robot, installed.
+  case seventh, finale, chat
+  // C:\History once it holds 006 too.
+  case mound
+  // C:\History\006.
+  case attic, leaves, smudge, quad
+  case stub, chip, shard, answer
   // Start over, from the level's badge.
   case reset
 }
