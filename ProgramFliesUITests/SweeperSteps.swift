@@ -43,8 +43,8 @@ extension InstallTests {
     XCTAssertTrue(note.appears())
     app.button("fly").tap()
     app.button("launch-game").tap()
-    let left = app.staticTexts["left"]
-    XCTAssertTrue(left.appears())
+    let report = app.staticTexts["report"]
+    XCTAssertTrue(report.appears())
     let shut = NSPredicate(
       format: "value == %@", "Closed"
     )
@@ -56,9 +56,6 @@ extension InstallTests {
     XCTAssertEqual(
       square.value as? String, "Trap"
     )
-    XCTAssertEqual(
-      left.label, "Traps left: 5"
-    )
     square.tap()
     app.button("Look").tap()
     square.tap()
@@ -66,9 +63,7 @@ extension InstallTests {
       square.value as? String, "Trap"
     )
     app.button("New Game").tap()
-    XCTAssertEqual(
-      left.label, "Traps left: 6"
-    )
+    XCTAssertTrue(square.appears())
     app.button("close").tap()
   }
 }

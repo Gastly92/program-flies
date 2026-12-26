@@ -163,7 +163,7 @@ final class BoardTests: XCTestCase {
     )
     game.finish()
     XCTAssertTrue(
-      game.report.hasPrefix("The disk")
+      game.report.hasPrefix("You win.")
     )
     game.tap(fly)
     XCTAssertEqual(

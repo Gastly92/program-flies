@@ -83,6 +83,8 @@ final class Station: ObservableObject {
     case .cleared:
       page = .game
       sweeper.finish()
+    case .gnat:
+      page = .jar
     case .crowded:
       page = .game
       sweeper.trapping = true
@@ -95,9 +97,6 @@ final class Station: ObservableObject {
       page = .sixth
     case .blank:
       page = .notes
-    case .notes:
-      page = .notes
-      volume.notes = Volume.buzz
     default:
       page = preview
     }
@@ -117,6 +116,11 @@ final class Station: ObservableObject {
   /// the next icon. In the jar it stays
   /// put, and shows its Properties.
   func open(_ target: ScreenID) {
+    if target == .gnat {
+      pick(.gnat)
+      edit()
+      return
+    }
     guard target != .pest else {
       if page == .jar {
         pick(.pest)
@@ -242,9 +246,10 @@ final class Station: ObservableObject {
 
   /// Whether Properties shows the name
   /// as fixed. Only the live programs
-  /// folder and the fly take new names.
+  /// folder and the flies take new names.
   var locked: Bool {
-    item != .programs && item != .pest
+    ![.programs, .pest, .gnat]
+      .contains(item)
   }
 
   /// Whether Properties calls it
@@ -300,6 +305,9 @@ final class Station: ObservableObject {
     if item == .pest {
       ledger.keep(name, Ledger.pest)
       volume.fly = name
+    } else if item == .gnat {
+      ledger.keep(name, Ledger.gnat)
+      volume.second = name
     } else {
       ledger.keep(name, Ledger.label)
       volume.folder = name

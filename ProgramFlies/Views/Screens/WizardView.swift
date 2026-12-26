@@ -44,7 +44,7 @@ struct WizardView: View {
       Text("Fly Sweeper Setup")
         .font(.title2.bold())
       Text("""
-        Install Fly Sweeper to find the \
+        Install Fly Sweeper to find \
         flies hiding on this disk.
         """)
       install(.loading)

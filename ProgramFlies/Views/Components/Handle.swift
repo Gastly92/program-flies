@@ -122,7 +122,7 @@ extension ScreenID {
       "Bin"
     case .drive:
       "Disk"
-    case .pest:
+    case .pest, .gnat:
       "Bug"
     case .jar:
       "Jar"

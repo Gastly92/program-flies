@@ -103,6 +103,69 @@ final class FlyTests: XCTestCase {
     XCTAssertEqual(last.volume.fly, "Hum")
   }
 
+  /// The first win in Fly Sweeper puts a
+  /// fly in the jar, once. It takes a new
+  /// name. Start Over forgets both.
+  func testPrize() throws {
+    let store = try fresh()
+    let keys = [
+      "desktop.sweeper.v1",
+      "desktop.restored.v1",
+    ]
+    for key in keys {
+      store.set(true, forKey: key)
+    }
+    let game = Station(store: store, seed: 3)
+    game.open(.game)
+    let ends = [
+      "One of the flies is now in FLY.JAR.",
+      "Every fly is in a trap.",
+    ]
+    for end in ends {
+      game.arm(true)()
+      for spot in game.sweeper.board.flies {
+        game.probe(spot)()
+      }
+      XCTAssertEqual(
+        game.sweeper.report,
+        "You win. \(end)"
+      )
+      game.deal()
+    }
+    XCTAssertTrue(game.volume.infested)
+    game.open(.jar)
+    game.open(.gnat)
+    XCTAssertEqual(game.page, .rename)
+    XCTAssertEqual(
+      game.draft, "SWEEPFLY.EXE"
+    )
+    game.draft = "Zip"
+    game.rename()
+    XCTAssertEqual(game.page, .jar)
+    let disk = Station(store: store).volume
+    XCTAssertEqual(
+      disk.children(of: .jar), [.gnat]
+    )
+    XCTAssertEqual(
+      disk.name(of: .gnat), "Zip"
+    )
+    XCTAssertEqual(disk.fly, "FLY.EXE")
+    game.ask()
+    game.restart()
+    let last = Station(store: store).volume
+    XCTAssertFalse(last.champion)
+    XCTAssertEqual(last.second, Volume.gnat)
+  }
+
+  func testBoth() {
+    let both = Station(preview: .gnat)
+    XCTAssertEqual(both.page, .jar)
+    XCTAssertEqual(
+      both.volume.children(of: .jar),
+      [.pest, .gnat]
+    )
+  }
+
   func testRing() throws {
     let game = try Station(store: fresh())
     XCTAssertNil(game.pace)

@@ -51,19 +51,40 @@ struct Square: View {
   }
 }
 
-/// Closed squares stand out, open ones
-/// lie flat.
+/// Closed squares stand out: light from
+/// the top left, so their other edges
+/// are in shade. Open ones lie flat, and
+/// both kinds fill the same space.
 private struct Tile: ViewModifier {
   let open: Bool
 
   func body(content: Content) -> some View {
-    if open {
-      content
-        .foregroundStyle(Chrome.ink)
-        .padding(2)
-        .background(.white)
-    } else {
-      content.raised()
+    content
+      .foregroundStyle(Chrome.ink)
+      .background(
+        open ? .white : Chrome.plate
+      )
+      .padding(3)
+      .background {
+        Slope()
+          .fill(open ? .white : Chrome.shade)
+      }
+      .background(.white)
+  }
+}
+
+/// The half of a square below its rising
+/// diagonal, so the edges meet in neat
+/// corners.
+private struct Slope: Shape {
+  func path(in rect: CGRect) -> Path {
+    Path { path in
+      path.addLines([
+        CGPoint(x: rect.maxX, y: rect.minY),
+        CGPoint(x: rect.maxX, y: rect.maxY),
+        CGPoint(x: rect.minX, y: rect.maxY),
+      ])
+      path.closeSubpath()
     }
   }
 }

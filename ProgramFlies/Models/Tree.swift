@@ -155,7 +155,8 @@ extension Volume {
     case .programs:
       return setups
     case .jar:
-      return jarred ? [.pest] : []
+      return (jarred ? [.pest] : [])
+        + (champion ? [.gnat] : [])
     case .trash:
       return binned ? [.sweeper] : []
     default:
@@ -265,6 +266,8 @@ extension Volume {
       folder
     case .pest:
       fly
+    case .gnat:
+      second
     default:
       Self.names[item]
     }

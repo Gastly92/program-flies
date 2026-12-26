@@ -12,7 +12,7 @@ extension Volume {
       .pest:
       level == 2
     case .jar:
-      level > 1 && jarred
+      level > 1 && (jarred || champion)
     case .junk, .full, .drive, .confirm:
       cluttered
     case .fault:
@@ -55,7 +55,8 @@ extension Volume {
     -> Bool {
     switch page {
     case .owned, .game, .crowded, .cleared,
-      .stung, .cellar, .sunrise, .jotting,
+      .stung, .gnat, .cellar, .sunrise,
+      .jotting,
       .twin, .shell, .casing, .verdict:
       level > 4
     case .halting, .booting, .reveal,

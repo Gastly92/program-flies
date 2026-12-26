@@ -349,6 +349,12 @@ of 0.7.0 (15):
   only complains there.
 - Looking at a fly in Fly Sweeper ends
   the game (`Board.hit`).
+- 0.8.1: the first win in Fly Sweeper
+  puts a second fly (`ScreenID.gnat`) in
+  the jar (`desktop.champion.v1`, name
+  in `desktop.gnat.v1`). `Sleuth` no
+  longer counts on knowing how many
+  flies there are.
 - Notepad in the taskbar's menu opens
   its own page (`ScreenID.notes`), not
   the README.

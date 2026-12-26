@@ -162,7 +162,7 @@ private struct Game: View {
       WizardView(station: station)
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
-      .jar, .stacks, .vault, .mirror,
+      .jar, .gnat, .stacks, .vault, .mirror,
       .depot, .cellar, .twin, .loft,
       .larder, .trio, .mound, .attic,
       .quad:

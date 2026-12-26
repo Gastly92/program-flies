@@ -11,7 +11,7 @@ struct RobotView: View {
   var body: some View {
     let glad = station.page == .helper
     Panel(
-      title: Text("Robot"),
+      title: Text("Attention"),
       station: station
     ) {
       Sprite(

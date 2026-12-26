@@ -61,6 +61,9 @@ enum ScreenID: String, CaseIterable,
   // too many traps, one that is won and
   // one lost to a fly.
   case game, crowded, cleared, stung
+  // The jar, with the fly of the first
+  // win.
+  case gnat
   // The taskbar's menu, with each program
   // installed by then.
   case tools

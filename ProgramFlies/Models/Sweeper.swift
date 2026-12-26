@@ -7,6 +7,9 @@ struct Sweeper {
   /// Whether a tap on the board sets a
   /// trap. Otherwise it looks.
   var trapping = false
+  /// Whether this win put a fly in the
+  /// jar.
+  var prize = false
   private var seed: UInt64
 
   /// The first number with too many traps
@@ -19,10 +22,14 @@ struct Sweeper {
 
   /// The line under the board.
   var report: String {
-    if board.won {
+    if board.won, prize {
       String(localized: """
-        The disk is clear. Every fly is \
-        in a trap.
+        You win. One of the flies is now \
+        in \(Volume.jar).
+        """)
+    } else if board.won {
+      String(localized: """
+        You win. Every fly is in a trap.
         """)
     } else if board.hit != nil {
       String(localized: """
@@ -109,8 +116,9 @@ struct Sweeper {
     }
   }
 
-  /// A trap on every fly, for previews.
+  /// The first win, for previews.
   mutating func finish() {
+    prize = true
     board.flies.forEach { board.trap($0) }
   }
 }

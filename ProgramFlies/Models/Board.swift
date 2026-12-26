@@ -30,10 +30,14 @@ struct Board {
     Self.swarm - traps.count
   }
 
+  /// Closed squares with no fly.
+  private var safe: Set<Int> {
+    Self.all.subtracting(opened)
+      .subtracting(flies)
+  }
+
   private var easy: Bool {
-    let closed = Self.all.count
-      - opened.count - Self.swarm
-    return closed < Self.least
+    safe.count < Self.least
   }
 
   /// Every trap is on a fly.
@@ -64,11 +68,11 @@ struct Board {
       .shuffled(using: &dice)
     flies = Set(mix.prefix(Self.swarm))
     self.dice = dice
-    let safe = mix.dropFirst(Self.swarm)
-    let calm = safe.first {
+    let rest = mix.dropFirst(Self.swarm)
+    let calm = rest.first {
       count(at: $0) == 0
     }
-    opened = Set([calm ?? safe[Self.swarm]])
+    opened = Set([calm ?? rest[Self.swarm]])
     settle()
   }
 
@@ -129,17 +133,15 @@ struct Board {
 
   /// Opens what a 0 makes obvious, then a
   /// safe square at a time until the rest
-  /// can be worked out.
+  /// can be worked out. A fly with only
+  /// flies around it never can: then all
+  /// of it opens, too easy to be dealt.
   private mutating func settle() {
     spread()
-    while !Sleuth(self).solves {
-      let safe = Self.all
-        .subtracting(opened)
-        .subtracting(flies)
-      if let spot = safe.sorted()
+    while !Sleuth(self).solves,
+      let spot = safe.sorted()
         .randomElement(using: &dice) {
-        opened.insert(spot)
-      }
+      opened.insert(spot)
       spread()
     }
     traps.subtract(opened)
@@ -176,7 +178,8 @@ struct Dice: RandomNumberGenerator {
 }
 
 /// Works a board out as a player would,
-/// from its open squares alone.
+/// from its open squares alone: nothing
+/// says how many flies there are.
 struct Sleuth {
   /// Among `spots` there are `flies`.
   private struct Clue {
@@ -225,12 +228,7 @@ struct Sleuth {
     )
     .subtracting(seen)
     .subtracting(found)
-    var clues = [
-      Clue(
-        spots: shut,
-        flies: Board.swarm - found.count
-      ),
-    ]
+    var clues: [Clue] = []
     for spot in seen.sorted() {
       let near = Board.near(spot)
       let caught = near.intersection(found)

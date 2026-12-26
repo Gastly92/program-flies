@@ -34,6 +34,11 @@ struct Ledger {
   static let unlocked =
     "desktop.unlocked.v1"
   static let robot = "desktop.robot.v1"
+  /// The first win in Fly Sweeper, and
+  /// the name of the fly it caught.
+  static let champion =
+    "desktop.champion.v1"
+  static let gnat = "desktop.gnat.v1"
 
   let store: UserDefaults?
 
@@ -75,6 +80,11 @@ struct Ledger {
     )
     disk.fly = store.string(forKey: pest)
       ?? Volume.pest
+    disk.champion = store.bool(
+      forKey: champion
+    )
+    disk.second = store.string(forKey: gnat)
+      ?? Volume.gnat
     return disk
   }
 
@@ -87,6 +97,7 @@ struct Ledger {
       Self.sweeper, Self.update,
       Self.text, Self.notes,
       Self.unlocked, Self.robot,
+      Self.champion, Self.gnat,
     ]
     keys.forEach(drop)
   }

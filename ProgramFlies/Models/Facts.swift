@@ -38,7 +38,7 @@ extension Volume {
     .stub: 368_640, .chip: 245_760,
     .shard: 184_320, .finale: 101,
     .root: 512, .game: 512,
-    .pest: 6,
+    .pest: 6, .gnat: 6,
     .trash: 0,
   ]
 
@@ -120,9 +120,10 @@ extension ScreenID {
       .sunrise, .frost, .leaves:
       String(localized: "Bitmap Image")
     case .setup, .package, .upgrade,
-      .relic, .pest, .bin, .husk, .crate,
-      .sweeper, .shell, .casing, .peel,
-      .rind, .pith, .stub, .chip, .shard:
+      .relic, .pest, .gnat, .bin, .husk,
+      .crate, .sweeper, .shell, .casing,
+      .peel, .rind, .pith, .stub, .chip,
+      .shard:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

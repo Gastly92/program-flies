@@ -522,7 +522,9 @@ Client-side answers cannot stay secret.
   its key, the README's text, Notepad's
   notes,
   the renamed folder's name, the fly's name,
-  whether it is in the jar, whether the
+  whether it is in the jar, whether Fly
+  Sweeper was ever won and the name of
+  the fly that put there, whether the
   temporary file was deleted and whether
   Fly Sweeper's setup was restored
   (`Ledger`).

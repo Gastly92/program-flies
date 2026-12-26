@@ -22,6 +22,7 @@ struct Volume {
   /// The fly's name until the player
   /// gives it another.
   static let pest = "FLY.EXE"
+  static let gnat = "SWEEPFLY.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
   /// The file the flies leave in C:\.
@@ -85,6 +86,13 @@ struct Volume {
   var folder: String
   /// The fly's name.
   var fly = Self.pest
+  /// The name of the one from Fly
+  /// Sweeper, which says so.
+  var second = Self.gnat
+  /// Whether the player has ever won Fly
+  /// Sweeper. A fly from the board then
+  /// lives in C:\FLY.JAR too.
+  var champion = false
   /// Whether the player has caught the
   /// fly. It then lives in C:\FLY.JAR.
   var jarred: Bool
@@ -260,6 +268,9 @@ struct Volume {
       $0.contains(page)
     }
     self = match ?? Self(level: 1)
+    champion = page == .gnat
+    jarred = jarred || champion
+    notes = page == .notes ? Self.buzz : nil
   }
 
   /// The text Notepad opens `page` with.
