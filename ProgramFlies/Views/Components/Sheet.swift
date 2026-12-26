@@ -6,7 +6,10 @@ import SwiftUI
 /// text size), following its title bar
 /// anywhere it still fits. Only the one
 /// in front answers; a tap on another
-/// brings it forward.
+/// brings it forward. One behind is a
+/// single hidden element: hiding alone
+/// left its buttons for UI tests to find
+/// twice.
 struct Sheet: View {
   let pane: Pane
   let station: Station
@@ -25,6 +28,9 @@ struct Sheet: View {
             cover
           }
         }
+        .accessibilityElement(
+          children: behind ? .ignore : .contain
+        )
         .accessibilityHidden(behind)
         .overlay(alignment: .top) {
           if page.carried {
