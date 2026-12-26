@@ -178,7 +178,7 @@ final class RobotTests: XCTestCase {
       disk.parent(of: .notes), .root
     )
     XCTAssertEqual(
-      disk.size(of: .notes), 10
+      disk.size(of: .notes), 4
     )
   }
 

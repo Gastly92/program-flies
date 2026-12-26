@@ -55,13 +55,23 @@ struct PropertiesView: View {
     if let source = item.source {
       Text("From: \(source)")
     }
-    Text("""
-      Size: \(size, format: .number) \
-      bytes
-      """)
     if item == .drive {
+      let whole = Volume.capacity
+      Text("""
+        Capacity: \
+        \(whole, format: .number) bytes
+        """)
+      Text("""
+        Used: \(size, format: .number) \
+        bytes
+        """)
       Text("""
         Free: \(free, format: .number) \
+        bytes
+        """)
+    } else {
+      Text("""
+        Size: \(size, format: .number) \
         bytes
         """)
     }

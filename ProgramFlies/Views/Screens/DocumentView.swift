@@ -41,7 +41,7 @@ struct DocumentView: View {
     )
     TextField(
       "Text",
-      text: $station.text,
+      text: station.typing(page),
       prompt: Text(verbatim: ""),
       axis: .vertical
     )
@@ -53,8 +53,10 @@ struct DocumentView: View {
     .fullWidth(.leading)
     .background(.white)
     .testID("text")
+    let count = station.typing(page)
+      .wrappedValue.count
     Text("""
-      \(station.text.count) of \
+      \(count) of \
       \(Volume.page) characters
       """)
   }
@@ -129,8 +131,9 @@ struct DocumentView: View {
       Text("Read-only copy. Cannot run.")
     case .finding:
       Text("""
-        Updates were waiting. Restarted \
-        the computer from the taskbar and \
+        Updates were waiting. Closed \
+        every window, restarted the \
+        computer from the taskbar and \
         finished installing Notepad.
         """)
     case .husk, .relic, .shell, .peel,

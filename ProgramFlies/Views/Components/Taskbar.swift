@@ -4,8 +4,9 @@ import SwiftUI
 /// a fly that opens a menu of what is
 /// installed, and of an update when one
 /// waits, a clock and, from 006 on, a
-/// robot next to it. Between them, a
-/// button for each open window.
+/// robot in the clock's box. Between
+/// them, a button for each open window,
+/// which offers what to do with it.
 struct Taskbar: View {
   /// Observed: the bar outlives each
   /// page, so it must redraw itself when
@@ -24,14 +25,9 @@ struct Taskbar: View {
         }
         .padding(.horizontal, 4)
       } else if let app = station.offered {
-        Button(action: station.quit(app)) {
-          Text("Close")
-            .padding(.horizontal, 14)
-            .frame(minHeight: 48)
-            .raised()
-        }
-        .padding(.horizontal, 4)
-        .testID("quit")
+        offer(app)
+          .fixedSize()
+          .padding(.horizontal, 4)
       } else if station.volume.staffed,
         station.notice == .balloon {
         Balloon(station: station)
@@ -70,6 +66,33 @@ struct Taskbar: View {
     .raised()
   }
 
+  /// What a tap on a taskbar button
+  /// offers for its window.
+  private func offer(
+    _ app: ScreenID
+  ) -> some View {
+    let icon = station.symbol(app)
+    return VStack(spacing: 0) {
+      if let lift = station.lift(app) {
+        Button(action: station.focus(app)) {
+          entry(icon, Text(lift))
+        }
+        .testID("lift")
+      }
+      if !station.folded(app) {
+        Button(action: station.fold(app)) {
+          entry(icon, Text("Minimize"))
+        }
+        .testID("fold")
+      }
+      Button(action: station.shut(app)) {
+        entry(icon, Text("Close"))
+      }
+      .testID("quit")
+    }
+    .raised()
+  }
+
   private func entry(
     _ icon: String, _ name: Text
   ) -> some View {
@@ -95,10 +118,14 @@ struct Taskbar: View {
       .testID("fly")
       Tabs(station: station)
       Spacer(minLength: 0)
-      if station.volume.staffed {
-        Tray(station: station)
+      HStack(spacing: 0) {
+        if station.volume.staffed {
+          Tray(station: station)
+        }
+        clock
       }
-      clock
+      .frame(minHeight: 48)
+      .border(Chrome.ink)
     }
     .padding(4)
     .background(Chrome.plate)
@@ -116,8 +143,6 @@ struct Taskbar: View {
       )
       .foregroundStyle(Chrome.ink)
       .padding(.horizontal, 10)
-      .frame(minHeight: 44)
-      .border(Chrome.ink)
       .testID("clock")
     }
   }

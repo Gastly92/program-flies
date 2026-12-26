@@ -42,14 +42,23 @@ struct Panel<Content: View>: View {
   var closable = true
   @ViewBuilder
   let content: Content
+  @Environment(\.foldable)
+  private var foldable
 
   var body: some View {
     VStack(spacing: 0) {
       HStack {
         heading
         Spacer()
+        if closable, foldable {
+          knob(
+            "_", "Minimize", station.stow
+          )
+          .testID("minimize")
+        }
         if closable {
-          close
+          knob("X", "Close", station.close)
+            .testID("close")
         }
       }
       .fullWidth(.leading)
@@ -100,14 +109,19 @@ struct Panel<Content: View>: View {
       .testID("title")
   }
 
-  private var close: some View {
-    Button(action: station.close) {
-      Text("Close")
-        .padding(.horizontal, 9)
-        .frame(minHeight: 44)
+  /// A square button on the title bar.
+  private func knob(
+    _ mark: String,
+    _ name: LocalizedStringKey,
+    _ action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      Text(verbatim: mark)
+        .bold()
+        .frame(width: 40, height: 40)
         .raised()
     }
-    .testID("close")
+    .accessibilityLabel(Text(name))
   }
 }
 

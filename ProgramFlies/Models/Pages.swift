@@ -43,7 +43,7 @@ extension Volume {
       .emptied:
       level == 4 && restored
     case .flurry, .fifth, .pending, .tools,
-      .depot:
+      .depot, .hectic, .stow:
       level == 5
     default:
       late(page)
@@ -174,6 +174,7 @@ extension ScreenID {
     self == .menu || self == .rename
       || self == .denied || self == .confirm
       || self == .reset || self == .busy
+      || self == .hectic
   }
 
   /// An installer's last page.

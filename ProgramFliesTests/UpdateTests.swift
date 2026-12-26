@@ -32,9 +32,48 @@ final class UpdateTests: XCTestCase {
     return store
   }
 
+  /// 005 begins with windows left open,
+  /// one of them minimized. The update
+  /// waits until all are closed.
+  private func leftOpen(_ game: Station) {
+    XCTAssertEqual(game.page, .game)
+    XCTAssertEqual(
+      game.tabs, [.root, .trash, .game]
+    )
+    XCTAssertEqual(
+      game.sheets.map(\.app), [.root, .game]
+    )
+    XCTAssertTrue(game.folded(.trash))
+    XCTAssertFalse(
+      game.sweeper.board.opened.isEmpty
+    )
+    game.strew()
+    XCTAssertEqual(game.panes.count, 3)
+    game.toggle()
+    game.update()
+    XCTAssertEqual(game.page, .hectic)
+    XCTAssertFalse(game.started)
+    XCTAssertEqual(game.volume.level, 5)
+    game.update()
+    XCTAssertEqual(game.page, .hectic)
+    game.back()
+    XCTAssertEqual(game.page, .game)
+    game.close()
+    game.close()
+    XCTAssertEqual(game.page, .fifth)
+    game.update()
+    XCTAssertEqual(game.page, .hectic)
+    game.back()
+    XCTAssertEqual(game.page, .fifth)
+    XCTAssertEqual(game.tabs, [.trash])
+    game.shut(.trash)()
+    XCTAssertTrue(game.panes.isEmpty)
+  }
+
   func testRestarting() async throws {
     let store = try fifth()
     let game = Station(store: store)
+    leftOpen(game)
     XCTAssertEqual(game.page, .fifth)
     XCTAssertTrue(game.volume.outdated)
     XCTAssertFalse(game.literate)

@@ -81,3 +81,17 @@ extension EnvironmentValues {
     set { self[BehindKey.self] = newValue }
   }
 }
+
+private struct FoldableKey: EnvironmentKey {
+  static let defaultValue = false
+}
+
+extension EnvironmentValues {
+  /// Whether the view's window can be
+  /// minimized: it has a taskbar button,
+  /// and the taskbar is installed.
+  var foldable: Bool {
+    get { self[FoldableKey.self] }
+    set { self[FoldableKey.self] = newValue }
+  }
+}
