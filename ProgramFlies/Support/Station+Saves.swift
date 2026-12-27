@@ -112,7 +112,11 @@ extension Station {
     guard editing, !over else {
       return
     }
-    ledger.keep(text, Ledger.notes)
-    volume.notes = text
+    let words = text
+    ledger.keep(words, Ledger.notes)
+    volume.notes = words
+    // `volume` publishes nothing: this
+    // redraws the window, Save greyed.
+    text = words
   }
 }
