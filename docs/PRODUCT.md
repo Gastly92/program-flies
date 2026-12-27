@@ -35,8 +35,10 @@ Open action.
 The wizard welcomes the player to Program
 Flies. Pixel flies carry files between
 folders as File Explorer installs. Cancel
-leaves 001 playable. Finish commits the
-install and advances exactly once.
+leaves 001 playable. On the final page,
+Finish and Close commit the install
+and advance exactly once. Closing before
+that page cancels the install.
 
 **002.** The new wallpaper says 002. File
 Explorer now opens a filesystem with a
