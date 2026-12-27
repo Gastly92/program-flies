@@ -48,8 +48,10 @@ extension ScreenID {
   }
 
   /// A folder File Explorer shows.
-  private var folder: Bool {
+  var folder: Bool {
     switch self {
+    case _ where installedFolder:
+      true
     case .root, .programs, .history,
       .shelf, .archive, .annals, .replica,
       .jar, .stacks, .vault, .mirror,

@@ -37,6 +37,9 @@ extension Station {
     case .blank:
       page = .notes
     default:
+      if preview.installedFile {
+        page = volume.route(preview)
+      }
       play(preview)
     }
     if panes.isEmpty {

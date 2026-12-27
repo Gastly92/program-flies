@@ -423,6 +423,25 @@ of 0.9.0 (17):
   through the restart, and the robot
   sits in the clock's box.
 
+What 0.10.2 changes:
+
+- Each installed program has a folder
+  and EXE in the live programs folder
+  (`Models/Installs.swift`). Existing
+  receipts determine which ones appear,
+  including the antivirus on 007.
+- The EXEs take up the installed space
+  instead of adding it a second time.
+  Setup files and History are unchanged.
+- Opening an earned tool runs it, while
+  the taskbar and antivirus EXEs open
+  for inspection. No uninstall action
+  yet: 008 still awaits its design.
+- Model and playthrough regressions cover
+  presence, paths, opening, cancellation
+  and reload; iOS CI and a device check
+  are still needed.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build

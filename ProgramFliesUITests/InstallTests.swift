@@ -112,6 +112,23 @@ final class InstallTests: XCTestCase {
     explorer.tap()
     XCTAssertFalse(past.appears(within: 1))
     explorer.doubleTap()
+    app.button("programs").tap()
+    let installed = app.button("explorerDir")
+    XCTAssertTrue(installed.appears())
+    XCTAssertEqual(
+      installed.label, "File Explorer"
+    )
+    XCTAssertFalse(
+      app.button("taskbarDir").exists
+    )
+    installed.tap()
+    let exe = app.button("explorerExe")
+    XCTAssertTrue(exe.appears())
+    XCTAssertEqual(exe.label, "EXPLORER.EXE")
+    exe.tap()
+    XCTAssertFalse(past.exists)
+    exe.doubleTap()
+    XCTAssertTrue(past.appears())
     app.button("jar").tap()
     let pest = app.button("pest")
     XCTAssertTrue(pest.appears())

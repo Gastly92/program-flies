@@ -134,13 +134,17 @@ extension ScreenID {
       .stub, .chip, .shard, .nub, .bit,
       .sliver:
       "Setup"
-    case .quack, .dud:
+    case .taskbarExe:
+      "Setup"
+    case .notepadExe:
+      "Memo"
+    case .quack, .dud, .antivirusExe:
       "Shield"
-    case .robot:
+    case .robot, .robotExe:
       "Robot"
     case _ where popup:
       "Shield"
-    case .trash:
+    case .trash, .recycleExe:
       "Bin"
     case .drive:
       "Disk"
@@ -148,7 +152,7 @@ extension ScreenID {
       "Bug"
     case .jar:
       "Jar"
-    case .game:
+    case .game, .sweeperExe:
       "Sweeper"
     default:
       "Folder"

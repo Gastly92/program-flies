@@ -122,6 +122,14 @@ enum ScreenID: String, CaseIterable,
   // C:\History\007.
   case garret, bloom, scrawl, dud, quint
   case nub, bit, sliver, reply
+  // Installed folders and executables.
+  case explorerDir, explorerExe
+  case taskbarDir, taskbarExe
+  case recycleDir, recycleExe
+  case sweeperDir, sweeperExe
+  case notepadDir, notepadExe
+  case robotDir, robotExe
+  case antivirusDir, antivirusExe
   // Start over, from the level's badge.
   case reset
 }
