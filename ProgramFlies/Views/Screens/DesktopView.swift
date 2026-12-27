@@ -83,7 +83,7 @@ struct DesktopView: View {
         Text(verbatim: "\n")
           .padding(4)
           .hidden()
-        station.tag(item)
+        station.name(item)
           .multilineTextAlignment(.center)
           .lineLimit(2)
           .padding(4)

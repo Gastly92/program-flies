@@ -187,7 +187,7 @@ final class VirusTests: XCTestCase {
         .map(disk.name(of:)),
       [
         "WALLPAPER.BMP", "README.TXT",
-        "FREE_ANTIVIRUS.EXE",
+        "FREE ANTIVIRUS.EXE",
         "Program Files", "SOLUTION.TXT",
       ]
     )

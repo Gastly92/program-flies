@@ -39,7 +39,7 @@ struct Volume {
   static let key =
     "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
   /// The antivirus the flies found.
-  static let quack = "FREE_ANTIVIRUS.EXE"
+  static let quack = "FREE ANTIVIRUS.EXE"
   /// The windows it opens, back to front.
   /// The flies carry the last three off.
   static let popups: [ScreenID] = [

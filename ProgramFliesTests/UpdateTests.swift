@@ -36,19 +36,16 @@ final class UpdateTests: XCTestCase {
   /// one of them minimized. The update
   /// waits until all are closed.
   private func leftOpen(_ game: Station) {
-    XCTAssertEqual(game.page, .game)
+    XCTAssertEqual(game.page, .root)
     XCTAssertEqual(
-      game.tabs, [.root, .trash, .game]
+      game.tabs, [.root, .trash]
     )
     XCTAssertEqual(
-      game.sheets.map(\.app), [.root, .game]
+      game.sheets.map(\.app), [.root]
     )
     XCTAssertTrue(game.folded(.trash))
-    XCTAssertFalse(
-      game.sweeper.board.opened.isEmpty
-    )
     game.strew()
-    XCTAssertEqual(game.panes.count, 3)
+    XCTAssertEqual(game.panes.count, 2)
     game.toggle()
     game.update()
     XCTAssertEqual(game.page, .hectic)
@@ -57,8 +54,7 @@ final class UpdateTests: XCTestCase {
     game.update()
     XCTAssertEqual(game.page, .hectic)
     game.back()
-    XCTAssertEqual(game.page, .game)
-    game.close()
+    XCTAssertEqual(game.page, .root)
     game.close()
     XCTAssertEqual(game.page, .fifth)
     game.update()

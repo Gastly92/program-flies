@@ -359,10 +359,11 @@ changes nothing: it is only a note.
 005 has a README on its desktop: updates
 are ready, but cannot be installed while
 everything is running. The level starts
-with windows left open: File Explorer, a
-game of Fly Sweeper under way and the
-Recycle Bin, minimized, so it shows only
-on the taskbar. The taskbar's menu has a
+with windows left open: File Explorer and
+the Recycle Bin, minimized, so it shows
+only on the taskbar. Fly Sweeper stays
+shut: a game left under way read as the
+thing to solve. The taskbar's menu has a
 new last line, “Restart to install
 updates”. The full label matters:
 “Restart” alone could sound like losing
@@ -502,7 +503,8 @@ from the programs' buttons.
 ## The free antivirus
 
 007 starts with a README and an
-installer on the desktop. The flies
+installer on the desktop,
+`FREE ANTIVIRUS.EXE`. The flies
 found an antivirus, and it was free. It
 installs like any program. On Finish the
 robot says "Virus detected." and nine

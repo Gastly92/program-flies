@@ -423,6 +423,40 @@ of 0.9.0 (17):
   through the restart, and the robot
   sits in the clock's box.
 
+What 0.10.1 changes, from the playtest
+of 0.10.0:
+
+- 005 no longer leaves Fly Sweeper open
+  (`Station.strew`): a player took the
+  game under way for the puzzle. File
+  Explorer and the minimized Recycle Bin
+  stay.
+- The antivirus is `FREE ANTIVIRUS.EXE`,
+  with a space. Desktop names no longer
+  need a place to break after an
+  underscore (`Station.tag` is gone).
+- The X was measured on a screenshot of
+  0.10.0: centred in its button and in
+  the title bar, to half a pixel.
+  Nothing to change.
+
+## Open decisions
+
+- [ ] **README read-only.** From 006 on
+  the README on the live desktop opens
+  in Notepad and can be changed and
+  saved, so a player can erase the
+  level's clue. Options: keep it
+  editable, or make every README
+  read-only and leave writing to
+  `NOTES.TXT`. Recommended: read-only.
+  The README is the game's voice, it is
+  already read-only on 001 to 005, and
+  no level needs it changed. It would
+  drop `desktop.words.v1` and the
+  README's part of `Station.edits`.
+  Blocks nothing. Asked on 2026-12-27.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build
