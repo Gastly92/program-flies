@@ -9,9 +9,9 @@ extension Station {
   }
 
   /// Whether Notepad can change the
-  /// open file: its own page, and the
-  /// README on the live desktop. The
-  /// rest are read-only.
+  /// open file: only its own page. The
+  /// rest are read-only, every README
+  /// too.
   var editing: Bool {
     edits(page)
   }
@@ -19,8 +19,7 @@ extension Station {
   /// The same for any page, as Notepad
   /// may be open behind another window.
   func edits(_ page: ScreenID) -> Bool {
-    literate && (page == .notes
-      || page == volume.icons[0])
+    literate && page == .notes
   }
 
   /// What is typed in the file in
@@ -44,7 +43,7 @@ extension Station {
   /// Whether Notepad has nothing new to
   /// save.
   var saved: Bool {
-    text == volume.words(in: page)
+    text == volume.written
   }
 
   /// Whether the text is longer than

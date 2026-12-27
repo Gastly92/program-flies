@@ -22,11 +22,10 @@ struct Ledger {
   /// Not `desktop.notepad.v1`, which
   /// 0.5.0 kept for something else.
   static let update = "desktop.update.v1"
-  /// What Notepad saved in the level's
-  /// README. Not `desktop.text.v1`: in
-  /// 0.7.0 that was the temporary end's,
-  /// and would hide the clue on 006.
-  static let text = "desktop.words.v1"
+  /// What 0.10.0 saved in a README, when
+  /// one could change. Never read now,
+  /// only forgotten on Start Over.
+  static let words = "desktop.words.v1"
   /// Notepad's own page, C:\NOTES.TXT.
   static let notes = "desktop.notes.v1"
   /// The robot on 006: given its key, and
@@ -85,9 +84,6 @@ struct Ledger {
     disk.notes = store.string(
       forKey: notes
     )
-    disk.readme = store.string(
-      forKey: text
-    )
     disk.fly = store.string(forKey: pest)
       ?? Volume.pest
     disk.champion = store.bool(
@@ -105,7 +101,7 @@ struct Ledger {
       Self.label, Self.pest, Self.jar,
       Self.junk, Self.restored,
       Self.sweeper, Self.update,
-      Self.text, Self.notes,
+      Self.words, Self.notes,
       Self.unlocked, Self.robot,
       Self.champion, Self.gnat,
       Self.infected, Self.cured,

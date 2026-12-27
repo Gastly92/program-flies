@@ -36,19 +36,16 @@ final class UpdateTests: XCTestCase {
   /// one of them minimized. The update
   /// waits until all are closed.
   private func leftOpen(_ game: Station) {
-    XCTAssertEqual(game.page, .game)
+    XCTAssertEqual(game.page, .root)
     XCTAssertEqual(
-      game.tabs, [.root, .trash, .game]
+      game.tabs, [.root, .trash]
     )
     XCTAssertEqual(
-      game.sheets.map(\.app), [.root, .game]
+      game.sheets.map(\.app), [.root]
     )
     XCTAssertTrue(game.folded(.trash))
-    XCTAssertFalse(
-      game.sweeper.board.opened.isEmpty
-    )
     game.strew()
-    XCTAssertEqual(game.panes.count, 3)
+    XCTAssertEqual(game.panes.count, 2)
     game.toggle()
     game.update()
     XCTAssertEqual(game.page, .hectic)
@@ -57,8 +54,7 @@ final class UpdateTests: XCTestCase {
     game.update()
     XCTAssertEqual(game.page, .hectic)
     game.back()
-    XCTAssertEqual(game.page, .game)
-    game.close()
+    XCTAssertEqual(game.page, .root)
     game.close()
     XCTAssertEqual(game.page, .fifth)
     game.update()
@@ -104,17 +100,17 @@ final class UpdateTests: XCTestCase {
     store.set(
       true, forKey: "desktop.update.v1"
     )
+    store.set("Old", forKey: Ledger.words)
     let game = Station(store: store)
-    let first = game.volume.words(in: .mess)
-    XCTAssertTrue(
-      first.hasPrefix("The robot by")
-    )
     game.save()
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     XCTAssertFalse(game.editing)
     game.open(.mess)
+    XCTAssertFalse(game.editing)
+    game.save()
+    XCTAssertNil(game.volume.notes)
+    game.launch(.notes)()
     XCTAssertTrue(game.editing)
-    XCTAssertEqual(game.text, first)
     XCTAssertTrue(game.saved)
     let page = String(
       repeating: "z", count: 500
@@ -124,9 +120,9 @@ final class UpdateTests: XCTestCase {
     XCTAssertTrue(game.idle)
     game.save()
     XCTAssertEqual(game.text, page + "!")
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     game.toggle()
-    game.launch(.mess)()
+    game.launch(.notes)()
     XCTAssertEqual(game.text, page + "!")
     game.text = page
     XCTAssertFalse(game.idle)
@@ -135,15 +131,18 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.text, page)
     game.text = "Gone"
     game.close()
-    game.open(.mess)
+    game.open(.notes)
     XCTAssertEqual(game.text, page)
     let next = Station(store: store)
-    XCTAssertEqual(next.volume.readme, page)
+    XCTAssertEqual(next.volume.notes, page)
     next.ask()
     next.restart()
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
-    XCTAssertNil(new.volume.readme)
+    XCTAssertNil(new.volume.notes)
+    XCTAssertNil(
+      store.string(forKey: Ledger.words)
+    )
   }
 
   /// Cancelling Start Over keeps what is
@@ -155,25 +154,22 @@ final class UpdateTests: XCTestCase {
       true, forKey: "desktop.update.v1"
     )
     let game = Station(store: store)
-    game.open(.mess)
+    game.launch(.notes)()
     game.text = "Draft"
     game.ask()
     XCTAssertEqual(game.page, .reset)
     game.ask()
     game.back()
-    XCTAssertEqual(game.page, .mess)
+    XCTAssertEqual(game.page, .notes)
     XCTAssertEqual(game.text, "Draft")
     XCTAssertFalse(game.saved)
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     game.ask()
     game.close()
-    XCTAssertEqual(game.page, .mess)
+    XCTAssertEqual(game.page, .notes)
     game.close()
-    game.open(.mess)
-    XCTAssertEqual(
-      game.text,
-      game.volume.words(in: .mess)
-    )
+    game.launch(.notes)()
+    XCTAssertEqual(game.text, "")
     game.text = "Draft"
     game.ask()
     game.restart()

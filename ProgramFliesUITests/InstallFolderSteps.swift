@@ -20,7 +20,9 @@ extension InstallTests {
     XCTAssertTrue(exe.appears())
     XCTAssertEqual(exe.label, "EXPLORER.EXE")
     exe.tap()
-    XCTAssertFalse(past.exists)
+    // Waits, so this tap cannot pair up
+    // with the double tap that follows.
+    XCTAssertFalse(past.appears(within: 1))
     exe.doubleTap()
     XCTAssertTrue(past.appears())
   }

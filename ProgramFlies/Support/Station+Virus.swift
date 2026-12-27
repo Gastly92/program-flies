@@ -73,8 +73,6 @@ extension Station {
       return
     }
     ledger.keep(true, Ledger.cured)
-    ledger.drop(Ledger.text)
-    volume.readme = nil
     volume.level += 1
     open(.squall)
   }

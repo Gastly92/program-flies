@@ -35,12 +35,13 @@ extension Volume {
     .frost: 921_654, .finding: 115,
     .peel: 368_640, .rind: 245_760,
     .pith: 184_320,
-    .smudge: 67, .deed: 1832,
+    .smudge: 67, .mess: 67, .deed: 1832,
     .leaves: 921_654, .answer: 107,
     .stub: 368_640, .chip: 245_760,
     .shard: 184_320,
     .quack: 666_666, .dud: 666_666,
     .bloom: 921_654, .scrawl: 42,
+    .finale: 42, .epilogue: 133,
     .reply: 93,
     .nub: 368_640, .bit: 245_760,
     .sliver: 184_320,
@@ -89,8 +90,8 @@ extension Volume {
     case .drive:
       return cluttered
         ? Self.capacity : rest
-    case .notes, .mess, .finale, .epilogue:
-      return words(in: item).utf8.count
+    case .notes:
+      return written.utf8.count
     case .junk:
       return Self.capacity - rest
     default:

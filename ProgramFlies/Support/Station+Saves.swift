@@ -46,9 +46,6 @@ extension Station {
       return
     }
     ledger.keep(true, key)
-    // The next level has its own README.
-    ledger.drop(Ledger.text)
-    volume.readme = nil
     volume.level += 1
     open(next)
   }
@@ -68,26 +65,20 @@ extension Station {
   }
 
   /// 005 begins with windows left open:
-  /// File Explorer, the Recycle Bin,
-  /// minimized, and a game of Fly Sweeper
-  /// under way. A relaunch finds them
+  /// File Explorer and the Recycle Bin,
+  /// minimized. Fly Sweeper stays shut:
+  /// a game under way read as the thing
+  /// to solve. A relaunch finds them
   /// open again.
   func strew() {
     guard volume.outdated, panes.isEmpty
     else {
       return
     }
-    let flies = sweeper.board.flies
-    let safe = (0..<36).first {
-      !flies.contains($0)
-    }
-    sweeper.tool = .look
-    safe.map { sweeper.tap($0) }
     let step = CGSize(width: -10, height: 44)
     seat(.root, at: .zero)
     seat(.trash, at: step)
     panes[1].folded = true
-    seat(.game, at: step)
     sync()
   }
 
@@ -122,13 +113,10 @@ extension Station {
       return
     }
     let words = text
-    if page == .notes {
-      ledger.keep(words, Ledger.notes)
-      volume.notes = words
-    } else {
-      ledger.keep(words, Ledger.text)
-      volume.readme = words
-    }
+    ledger.keep(words, Ledger.notes)
+    volume.notes = words
+    // `volume` publishes nothing: this
+    // redraws the window, Save greyed.
     text = words
   }
 }

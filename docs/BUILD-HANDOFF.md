@@ -452,6 +452,38 @@ What 0.10.2 changes:
   and reload; iOS CI and a device check
   are still needed.
 
+What 0.10.3 changes, from the playtest
+of 0.10.0:
+
+- 005 no longer leaves Fly Sweeper open
+  (`Station.strew`): a player took the
+  game under way for the puzzle. File
+  Explorer and the minimized Recycle Bin
+  stay.
+- The antivirus is `FREE ANTIVIRUS.EXE`,
+  with a space. Desktop names no longer
+  need a place to break after an
+  underscore (`Station.tag` is gone).
+- Every README is read-only. Notepad
+  changes only its own page
+  (`Station.edits`). `Volume.hint` is
+  gone. `desktop.words.v1` is no longer
+  read, only cleared by Start Over.
+- The X was measured on a screenshot of
+  0.10.0: centred in its button and in
+  the title bar, to half a pixel.
+  Nothing to change.
+
+## Open decisions
+
+- [x] **README read-only.** From 006 on
+  the README on the live desktop opened
+  in Notepad and could be changed and
+  saved, so a player could erase the
+  level's clue. Decided 2026-12-27:
+  read-only, as on 001 to 005. Writing
+  is for `NOTES.TXT`. Built in 0.10.3.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build
@@ -545,7 +577,6 @@ out of their briefing.
   `desktop.restored.v1`,
   `desktop.sweeper.v1`,
   `desktop.update.v1`,
-  `desktop.words.v1`,
   `desktop.notes.v1`,
   `desktop.unlocked.v1`,
   `desktop.robot.v1`,

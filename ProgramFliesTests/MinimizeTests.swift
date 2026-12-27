@@ -15,12 +15,14 @@ final class MinimizeTests: XCTestCase {
     XCTAssertEqual(
       game.lift(.trash), "Restore"
     )
+    XCTAssertNil(game.lift(.root))
+    game.offer(.trash)()
+    XCTAssertNil(game.offered)
+    game.open(.game)
     XCTAssertEqual(
       game.lift(.root), "Bring forward"
     )
     XCTAssertNil(game.lift(.game))
-    game.offer(.trash)()
-    XCTAssertNil(game.offered)
     game.offer(.root)()
     game.toggle()
     XCTAssertNil(game.offered)
@@ -75,14 +77,9 @@ final class MinimizeTests: XCTestCase {
     let game = Station(preview: .fifth)
     game.update()
     XCTAssertEqual(game.page, .hectic)
-    game.shut(.game)()
-    XCTAssertEqual(game.page, .root)
-    XCTAssertEqual(
-      game.tabs, [.root, .trash]
-    )
-    game.update()
     game.shut(.trash)()
     XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(game.tabs, [.root])
     game.update()
     game.shut(.root)()
     XCTAssertEqual(game.page, .fifth)
@@ -109,25 +106,23 @@ final class MinimizeTests: XCTestCase {
     )
   }
 
-  /// Notepad keeps what is typed in each
-  /// file while its window is open.
-  func testTwoPages() {
+  /// Notepad keeps what is typed while
+  /// its window is open, also behind
+  /// another. A README cannot change.
+  func testTypedStays() {
     let game = Station(preview: .mess)
-    game.text = "One"
+    XCTAssertFalse(game.editing)
     game.launch(.notes)()
     XCTAssertEqual(game.text, "")
     game.text = "Two"
-    game.typing(.mess).wrappedValue += "!"
-    XCTAssertEqual(
-      game.typing(.mess).wrappedValue,
-      "One!"
-    )
     game.focus(.mess)()
-    XCTAssertEqual(game.text, "One!")
+    XCTAssertEqual(game.text, "")
+    game.typing(.notes).wrappedValue += "!"
+    game.close()
+    XCTAssertEqual(game.text, "Two!")
     XCTAssertFalse(game.saved)
     game.close()
-    XCTAssertEqual(game.text, "Two")
-    game.open(.mess)
+    game.launch(.notes)()
     XCTAssertTrue(game.saved)
   }
 
@@ -167,8 +162,8 @@ final class MinimizeTests: XCTestCase {
       late.size(of: .drive) - used,
       3_000_000 - 666_666
     )
-    late.readme = "Mine"
-    XCTAssertEqual(late.size(of: .finale), 4)
+    late.notes = "Mine"
+    XCTAssertEqual(late.size(of: .notes), 4)
     XCTAssertEqual(
       late.size(of: .drive) + late.free,
       Volume.capacity
