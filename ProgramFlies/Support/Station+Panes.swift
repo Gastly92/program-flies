@@ -247,8 +247,16 @@ extension Station {
   /// Closes a program's window, and any
   /// dialog with it: one left open would
   /// lead back to a window that is gone.
+  /// A completed installer saves instead.
   /// The last pop-up to go ends 007.
   func leave(_ app: ScreenID) {
+    if panes.contains(where: {
+      $0.app == app && $0.page.installed
+    }) {
+      focus(app)()
+      finish()
+      return
+    }
     offered = nil
     started = false
     panes.removeAll {
