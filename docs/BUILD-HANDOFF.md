@@ -437,8 +437,9 @@ of 0.10.0:
   underscore (`Station.tag` is gone).
 - Every README is read-only. Notepad
   changes only its own page
-  (`Station.edits`). `desktop.words.v1`
-  and `Volume.hint` are gone.
+  (`Station.edits`). `Volume.hint` is
+  gone. `desktop.words.v1` is no longer
+  read, only cleared by Start Over.
 - The X was measured on a screenshot of
   0.10.0: centred in its button and in
   the title bar, to half a pixel.

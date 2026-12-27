@@ -100,6 +100,7 @@ final class UpdateTests: XCTestCase {
     store.set(
       true, forKey: "desktop.update.v1"
     )
+    store.set("Old", forKey: Ledger.words)
     let game = Station(store: store)
     game.save()
     XCTAssertNil(game.volume.notes)
@@ -139,6 +140,9 @@ final class UpdateTests: XCTestCase {
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
     XCTAssertNil(new.volume.notes)
+    XCTAssertNil(
+      store.string(forKey: Ledger.words)
+    )
   }
 
   /// Cancelling Start Over keeps what is
