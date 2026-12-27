@@ -156,8 +156,14 @@ so far:
 | 006 | Scroll, copy, paste | Robot |
 | 007 | Close windows | A virus |
 
-008 will be about uninstalling it. Its
-design is not agreed yet. Ideas wait
+008 will not be about the antivirus. It
+stays installed: the computer has a
+villain now. 008 is a puzzle of its own
+and installs something new. Most players
+should get through the first ten levels
+easily, so puzzles that need History
+come after them. 008's design is not
+agreed yet. Ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
 before it is built. No second typo to

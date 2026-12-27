@@ -593,9 +593,18 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 008 is not designed, beyond that the
-  antivirus must be uninstalled. Ideas
-  wait in
+- 008 is not designed. Decided
+  2026-12-27 by the maintainer: it is
+  not about the antivirus, which stays
+  installed as the villain; it is an
+  unrelated puzzle that installs
+  something new. Most players should
+  get through the first ten levels
+  easily, so puzzles that use History
+  come later. 008's README and the
+  robot still say the antivirus has to
+  be uninstalled: change both when 008
+  is built. Ideas wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
