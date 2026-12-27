@@ -107,6 +107,16 @@ final class InstallFolderTests: XCTestCase {
       XCTAssertEqual(game.page, app)
       XCTAssertEqual(game.volume.level, 8)
     }
+    XCTAssertEqual(
+      game.volume.children(of: .programs),
+      folders + [.antivirusDir]
+    )
+    game.open(.taskbarExe)
+    game.back()
+    XCTAssertEqual(game.page, .taskbarDir)
+    game.open(.antivirusExe)
+    game.close()
+    XCTAssertEqual(game.page, .taskbarDir)
     game.open(.recycleDir)
     XCTAssertEqual(game.page, .recycleDir)
     game.inspect(.recycleDir)()

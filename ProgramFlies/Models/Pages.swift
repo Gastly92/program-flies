@@ -24,19 +24,17 @@ extension Volume {
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
     case .root, .programs, .facts,
-      .archive, .original, .package,
-      .picture, .solution:
+      .archive, .original, .picture,
+      .solution:
       level > 1
     case .third, .closing, .start, .scatter,
       .shelf:
       level == 3
     case .bin, .binning, .binned:
       level == 3 && !cluttered
-    case .present, .annals, .dusk, .copy,
-      .replica, .relic, .outcome:
+    case .annals, .dusk, .copy, .outcome:
       level > 2
-    case .trash, .settled, .vault, .hint,
-      .midnight, .mirror, .husk, .crate,
+    case .trash, .vault, .hint, .midnight,
       .result:
       level > 3
     case .sweep, .fourth, .tidy, .stacks:
@@ -58,10 +56,9 @@ extension Volume {
   private func late(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .owned, .game, .crowded, .cleared,
+    case .game, .crowded, .cleared,
       .stung, .gnat, .cellar, .sunrise,
-      .jotting,
-      .twin, .shell, .casing, .verdict:
+      .jotting, .verdict:
       level > 4
     case .halting, .booting, .reveal,
       .sixth, .mess, .loft, .suite:
@@ -71,8 +68,7 @@ extension Volume {
     case .helper, .wiring, .wired:
       level == 6 && unlocked
     case .blank, .notes, .busy, .deed,
-      .larder, .frost, .notice, .trio,
-      .peel, .rind, .pith, .finding:
+      .larder, .frost, .notice, .finding:
       level > 5
     default:
       newest(page)
@@ -87,8 +83,7 @@ extension Volume {
       level == 7
     case .chat, .quack, .dosing, .dosed:
       level == 7 && !infected
-    case .attic, .leaves, .smudge, .quad,
-      .stub, .chip, .shard, .answer:
+    case .attic, .leaves, .smudge, .answer:
       level > 6
     case _ where page.popup:
       plagued
@@ -102,13 +97,15 @@ extension Volume {
   }
 
   /// Where opening `target` leads. The
-  /// taskbar installer only runs from a
-  /// folder with the right name, and the
-  /// Recycle Bin's only with room on the
-  /// disk. Nothing opens inside the
-  /// Recycle Bin. None installs twice.
-  /// The robot asks for its key, then to
-  /// be installed, then only talks.
+  /// taskbar installer only runs once the
+  /// programs folder has the right name,
+  /// and the Recycle Bin's only with room
+  /// on the disk. Nothing opens inside
+  /// the Recycle Bin. None installs
+  /// twice: an installer is gone with its
+  /// level. The robot asks for its key,
+  /// then to be installed, then only
+  /// talks.
   func route(_ target: ScreenID)
     -> ScreenID {
     if target.installedFile,
@@ -118,16 +115,10 @@ extension Volume {
         ? robot : launch
     }
     return switch target {
-    case .upgrade where level > 2:
-      .present
     case .upgrade:
       fixed ? .upgrade : .fault
-    case .bin where level > 3:
-      .settled
     case .bin:
       cluttered ? .full : .bin
-    case .sweeper where level > 4:
-      .owned
     case .sweeper:
       binned ? .lost : .sweeper
     case .robot:
@@ -169,11 +160,8 @@ extension ScreenID {
     switch self {
     case _ where installedFile:
       2
-    case .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .game, .peel, .rind,
-      .pith, .stub, .chip, .shard, .quack,
-      .dud, .nub, .bit, .sliver:
+    case .setup, .root, .upgrade, .bin,
+      .sweeper, .game, .quack:
       2
     default:
       1

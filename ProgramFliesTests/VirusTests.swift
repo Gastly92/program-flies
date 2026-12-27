@@ -185,34 +185,21 @@ final class VirusTests: XCTestCase {
         .map(disk.name(of:)),
       [
         "WALLPAPER.BMP", "README.TXT",
-        "FREE ANTIVIRUS.EXE",
-        "Program Files", "SOLUTION.TXT",
+        "SOLUTION.TXT",
       ]
     )
-    XCTAssertEqual(
-      disk.children(of: .quint)
-        .map(disk.name(of:)),
-      disk.children(of: .programs)
-        .filter { !$0.installedFolder }
-        .map(disk.name(of:))
-    )
-    let pages = [
-      ScreenID.heap, .garret, .quint,
-    ]
+    let pages = [ScreenID.heap, .garret]
     XCTAssertEqual(
       pages.map(disk.path(of:)),
-      [
-        "C:\\History", "C:\\History\\007",
-        "C:\\History\\007\\Program Files",
-      ]
+      ["C:\\History", "C:\\History\\007"]
     )
     XCTAssertEqual(
       pages.map(disk.parent(of:)),
-      [.root, .heap, .garret]
+      [.root, .heap]
     )
     XCTAssertTrue(ScreenID.garret.sealed)
     XCTAssertEqual(
-      ScreenID.dud.kind, "Application"
+      ScreenID.quack.kind, "Application"
     )
     XCTAssertEqual(disk.title, "Level 008")
     XCTAssertEqual(ScreenID.quack.taps, 2)

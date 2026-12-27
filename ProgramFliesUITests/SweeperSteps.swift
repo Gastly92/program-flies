@@ -3,8 +3,8 @@ import XCTest
 extension InstallTests {
   /// 004: Fly Sweeper's setup is in the
   /// Recycle Bin, where it cannot run.
-  /// Restore puts it back, it installs,
-  /// and 005 begins.
+  /// Restore puts it back on the desktop,
+  /// it installs, and 005 begins.
   @MainActor
   func recover(_ app: App) {
     app.button("fly").tap()
@@ -18,15 +18,13 @@ extension InstallTests {
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
+    XCTAssertTrue(app.text("Desktop").exists)
     app.button("Restore").tap()
     let empty = app.text(
       "The Recycle Bin is empty."
     )
     XCTAssertTrue(empty.appears())
     app.button("close").tap()
-    app.button("fly").tap()
-    app.button("launch-root").tap()
-    app.button("programs").tap()
     XCTAssertTrue(file.appears())
     file.doubleTap()
     app.button("Install").tap()

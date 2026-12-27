@@ -1,6 +1,10 @@
 /// One installed program, in the order
 /// the computer earns them. Its file is
 /// separate from its setup and shortcut.
+/// Opening the file runs the program.
+/// The taskbar and the antivirus are
+/// running already and say so: their
+/// files are the pages that do.
 struct Install: Sendable {
   let folder: ScreenID
   let file: ScreenID

@@ -42,9 +42,13 @@ final class RenameTests: XCTestCase {
     }
     let game = launch()
     XCTAssertEqual(game.page, .second)
-    game.open(.programs)
     game.open(.upgrade)
     XCTAssertEqual(game.page, .fault)
+    game.open(.upgrade)
+    game.back()
+    XCTAssertEqual(game.page, .second)
+    game.open(.programs)
+    game.open(.upgrade)
     game.back()
     XCTAssertEqual(game.page, .programs)
     game.rename()
@@ -148,7 +152,7 @@ final class RenameTests: XCTestCase {
     XCTAssertEqual(still.page, .history)
   }
 
-  func testHistoryKeepsTheAnomaly() throws {
+  func testHistoryHoldsNoPrograms() throws {
     let store = try fresh()
     store.set(
       true, forKey: "desktop.taskbar.v1"
@@ -165,19 +169,20 @@ final class RenameTests: XCTestCase {
       "C:\\Program Files"
     )
     XCTAssertEqual(
-      disk.path(of: .replica),
-      "C:\\History\\002\\Program Flies"
-    )
-    XCTAssertEqual(
-      disk.name(of: .replica),
-      "Program Flies"
+      disk.children(of: .programs),
+      [.explorerDir, .taskbarDir]
     )
     XCTAssertEqual(
       disk.children(of: .shelf),
       [.archive, .annals]
     )
     XCTAssertEqual(
-      disk.children(of: .replica), [.relic]
+      disk.children(of: .archive),
+      [.picture, .original, .solution]
+    )
+    XCTAssertEqual(
+      disk.children(of: .annals),
+      [.dusk, .copy, .outcome]
     )
     XCTAssertEqual(
       disk.children(of: .root),
@@ -187,16 +192,17 @@ final class RenameTests: XCTestCase {
       disk.parent(of: .annals), .shelf
     )
     game.open(.annals)
-    game.menu(.replica)()
+    game.menu(.dusk)()
     game.edit()
     XCTAssertEqual(game.page, .rename)
     XCTAssertTrue(game.locked)
     game.back()
     XCTAssertEqual(game.page, .annals)
+    XCTAssertEqual(
+      disk.icons, [.closing, .bin]
+    )
     game.open(.upgrade)
-    XCTAssertEqual(game.page, .present)
-    game.back()
-    XCTAssertEqual(game.page, .programs)
+    XCTAssertEqual(game.page, .annals)
   }
 
   func testTaskbar() throws {

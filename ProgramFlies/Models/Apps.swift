@@ -53,11 +53,10 @@ extension ScreenID {
     case _ where installedFolder:
       true
     case .root, .programs, .history,
-      .shelf, .archive, .annals, .replica,
-      .jar, .stacks, .vault, .mirror,
-      .depot, .cellar, .twin, .loft,
-      .larder, .trio, .mound, .attic,
-      .quad, .heap, .garret, .quint:
+      .shelf, .archive, .annals, .jar,
+      .stacks, .vault, .depot, .cellar,
+      .loft, .larder, .mound, .attic,
+      .heap, .garret:
       true
     default:
       false
@@ -80,8 +79,8 @@ extension ScreenID {
   /// goes when anything else opens.
   private var dialog: Bool {
     switch self {
-    case .fault, .present, .full,
-      .settled, .lost, .owned, .hectic:
+    case .fault, .full, .lost, .hectic,
+      .taskbarExe, .antivirusExe:
       true
     default:
       modal

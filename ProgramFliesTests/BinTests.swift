@@ -102,16 +102,15 @@ final class BinTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .programs),
-      [
-        .upgrade, .bin, .explorerDir,
-        .taskbarDir,
-      ]
+      [.explorerDir, .taskbarDir]
     )
-    game.open(.programs)
+    XCTAssertEqual(
+      disk.icons, [.closing, .bin]
+    )
     game.open(.bin)
     XCTAssertEqual(game.page, .full)
     game.back()
-    XCTAssertEqual(game.page, .programs)
+    XCTAssertEqual(game.page, .third)
     game.open(.root)
     game.inspect(.drive)()
     XCTAssertEqual(game.page, .rename)
@@ -163,8 +162,6 @@ final class BinTests: XCTestCase {
     XCTAssertEqual(last.page, .fourth)
     last.open(.programs)
     last.open(.bin)
-    XCTAssertEqual(last.page, .settled)
-    last.back()
     XCTAssertEqual(last.page, .programs)
     last.open(.root)
     last.inspect(.programs)()
@@ -173,12 +170,8 @@ final class BinTests: XCTestCase {
     let disk = Station(store: store).volume
     XCTAssertEqual(disk.folder, "Anything")
     XCTAssertEqual(
-      disk.name(of: .mirror),
-      "Program Files"
-    )
-    XCTAssertEqual(
-      disk.path(of: .mirror),
-      "C:\\History\\003\\Program Files"
+      disk.path(of: .recycleDir),
+      "C:\\Anything\\Recycle Bin"
     )
     last.open(.trash)
     XCTAssertEqual(last.page, .trash)
@@ -224,33 +217,24 @@ final class BinTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .vault),
-      [.midnight, .hint, .mirror, .result]
+      [.midnight, .hint, .result]
     )
-    XCTAssertEqual(
-      disk.children(of: .mirror),
-      [.husk, .crate]
-    )
-    let pages = [
-      ScreenID.stacks, .vault, .mirror,
-    ]
+    let pages = [ScreenID.stacks, .vault]
     XCTAssertEqual(
       pages.map(disk.path(of:)),
-      [
-        "C:\\History", "C:\\History\\003",
-        "C:\\History\\003\\Program Files",
-      ]
+      ["C:\\History", "C:\\History\\003"]
     )
     XCTAssertEqual(
       pages.map(disk.parent(of:)),
-      [.root, .stacks, .vault]
+      [.root, .stacks]
     )
     XCTAssertEqual(
       pages.map(disk.name(of:)),
-      ["History", "003", "Program Files"]
+      ["History", "003"]
     )
     XCTAssertTrue(ScreenID.vault.sealed)
     XCTAssertEqual(
-      disk.name(of: .crate), "RECYCLE.EXE"
+      disk.name(of: .bin), "RECYCLE.EXE"
     )
     XCTAssertNil(disk.name(of: .trash))
     let ask = Station(preview: .confirm)

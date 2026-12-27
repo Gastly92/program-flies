@@ -12,7 +12,9 @@ struct Volume {
   /// finds it on 002.
   static let original = "Program Flies"
   /// The name the taskbar installer
-  /// looks for, in any letter case.
+  /// looks for, in any letter case. Every
+  /// installed program has a folder in
+  /// it, and nothing else is there.
   static let renamed = "Program Files"
   /// The first installer's file name.
   static let setup = "SETUP.EXE"
@@ -220,17 +222,22 @@ struct Volume {
 
   /// The desktop holds only what its
   /// level needs. From 003 on, programs
-  /// are in the taskbar's menu.
+  /// are in the taskbar's menu. The flies
+  /// leave each installer here, and on
+  /// 004 throw it away: it is back once
+  /// restored.
   var icons: [ScreenID] {
     switch level {
     case 1:
       [.note, .setup]
     case 2:
-      [.memo, .root]
+      [.memo, .root, .upgrade]
     case 3:
-      [.closing]
+      [.closing, .bin]
     case 4:
-      [.tidy, .trash]
+      binned
+        ? [.tidy, .trash]
+        : [.tidy, .trash, .sweeper]
     case 5:
       [.pending]
     case 6:

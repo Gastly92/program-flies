@@ -474,7 +474,66 @@ of 0.10.0:
   the title bar, to half a pixel.
   Nothing to change.
 
+What 0.10.4 changes, from the
+maintainer's look at 0.10.2's programs
+folder:
+
+- Installers are on the desktop, left by
+  the flies: `TASKBAR.EXE` on 002,
+  `RECYCLE.EXE` on 003 and `SWEEPER.EXE`
+  on 004 (`Volume.icons`). Each is gone
+  on the next level, so none can run
+  twice and the "already installed"
+  messages are gone.
+- The live programs folder holds only
+  installed programs, a folder each. On
+  002 that is `File Explorer` alone.
+- 002: the installer still cannot find
+  `C:\Program Files`. The player opens
+  File Explorer to look, renames the
+  folder there and runs the installer
+  from the desktop again.
+- 004: Restore puts `SWEEPER.EXE` back
+  on the desktop. The Recycle Bin names
+  "Desktop" as its original location.
+- History keeps each level's wallpaper,
+  README and `SOLUTION.TXT`, and nothing
+  else: no installer and no copy of the
+  programs folder.
+- `TASKBAR.EXE` in its folder, and the
+  installed `ANTIVIRUS.EXE`, answer that
+  they are already running. Those two
+  `ScreenID`s are the messages.
+- A message with OK goes back to what
+  it opened over (`Station.mark`), the
+  desktop included.
+- The disk no longer counts used
+  installers.
+- Not built or run yet when this was
+  written: CI and a device check are
+  still needed. Watch on a phone:
+  whether three icons fit the desktop
+  of 002 and 004 at large text sizes,
+  and whether a fresh tester connects
+  the error on 002 to the folder in
+  File Explorer.
+
 ## Open decisions
+
+- [x] **Where installers live.** They
+  sat loose in the programs folder,
+  beside the installed programs, and
+  `TASKBAR.EXE` was there twice. Options
+  weighed: a `C:\Setup` folder (002 gets
+  harder, and 001 already has
+  `SETUP.EXE`), installers that vanish
+  once used, a `Setup` folder inside the
+  programs folder, and the desktop.
+  Decided 2026-12-27: the flies drop
+  each installer on the desktop, and
+  History keeps no installers and no
+  copy of the programs folder. Built in
+  0.10.4.
 
 - [x] **README read-only.** From 006 on
   the README on the live desktop opened
@@ -597,9 +656,9 @@ out of their briefing.
   the installer: the new name is still
   there and the level is still 002.
   After the solve, History for 002
-  still shows `Program Flies` and the
-  error, whatever the live folder is
-  called.
+  still quotes the error and both
+  names in its `SOLUTION.TXT`, whatever
+  the live folder is called.
 - Exercise the full path in UI tests.
   Cover each visible state in snapshots
   and localization. Freeze animation for

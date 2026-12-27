@@ -11,7 +11,6 @@ struct BinView: View {
   var body: some View {
     let disk = station.volume
     let items = disk.children(of: .trash)
-    let home = disk.path(of: .programs)
     Panel(
       title: Text("Recycle Bin"),
       station: station
@@ -26,7 +25,7 @@ struct BinView: View {
       } else {
         Rows(items: items, station: station)
         Text("Original location:")
-        Text(verbatim: home)
+        Text("Desktop")
           .testID("path")
       }
     }

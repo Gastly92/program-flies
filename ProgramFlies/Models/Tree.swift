@@ -10,49 +10,31 @@ extension Volume {
     .shelf: [.archive, .annals],
     .stacks: [.archive, .annals, .vault],
     .archive: [
-      .picture, .original, .package,
-      .solution,
+      .picture, .original, .solution,
     ],
-    .annals: [
-      .dusk, .copy, .replica, .outcome,
-    ],
-    .replica: [.relic],
-    .vault: [
-      .midnight, .hint, .mirror, .result,
-    ],
-    .mirror: [.husk, .crate],
+    .annals: [.dusk, .copy, .outcome],
+    .vault: [.midnight, .hint, .result],
     .depot: [
       .archive, .annals, .vault, .cellar,
     ],
     .cellar: [
-      .sunrise, .jotting, .twin, .verdict,
+      .sunrise, .jotting, .verdict,
     ],
-    .twin: [.shell, .casing],
     .loft: [
       .archive, .annals, .vault, .cellar,
       .larder,
     ],
-    .larder: [
-      .frost, .notice, .trio, .finding,
-    ],
-    .trio: [.peel, .rind, .pith],
+    .larder: [.frost, .notice, .finding],
     .mound: [
       .archive, .annals, .vault, .cellar,
       .larder, .attic,
     ],
-    .attic: [
-      .leaves, .smudge, .quad, .answer,
-    ],
-    .quad: [.stub, .chip, .shard],
+    .attic: [.leaves, .smudge, .answer],
     .heap: [
       .archive, .annals, .vault, .cellar,
       .larder, .attic, .garret,
     ],
-    .garret: [
-      .bloom, .scrawl, .dud, .quint,
-      .reply,
-    ],
-    .quint: [.nub, .bit, .sliver],
+    .garret: [.bloom, .scrawl, .reply],
   ]
 
   private static let parents: [
@@ -63,51 +45,33 @@ extension Volume {
     .depot: .root, .loft: .root,
     .mound: .root, .heap: .root,
     .bloom: .garret, .scrawl: .garret,
-    .dud: .garret, .quint: .garret,
     .reply: .garret,
-    .nub: .quint, .bit: .quint,
-    .sliver: .quint,
     .jar: .root, .junk: .root,
-    .fault: .programs, .present: .programs,
-    .full: .programs, .settled: .programs,
-    .owned: .programs, .lost: .trash,
-    .deed: .root,
-    .original: .archive, .package: .archive,
+    .lost: .trash, .deed: .root,
+    .original: .archive,
     .picture: .archive, .solution: .archive,
     .dusk: .annals, .copy: .annals,
-    .replica: .annals, .outcome: .annals,
-    .relic: .replica,
+    .outcome: .annals,
     .midnight: .vault, .hint: .vault,
-    .mirror: .vault, .result: .vault,
-    .husk: .mirror, .crate: .mirror,
+    .result: .vault,
     .sunrise: .cellar, .jotting: .cellar,
-    .twin: .cellar, .verdict: .cellar,
-    .shell: .twin, .casing: .twin,
+    .verdict: .cellar,
     .frost: .larder, .notice: .larder,
-    .trio: .larder, .finding: .larder,
-    .peel: .trio, .rind: .trio,
-    .pith: .trio,
+    .finding: .larder,
     .leaves: .attic, .smudge: .attic,
-    .quad: .attic, .answer: .attic,
-    .stub: .quad, .chip: .quad,
-    .shard: .quad,
+    .answer: .attic,
   ]
 
   private static let names: [
     ScreenID: String
   ] = [
     .jar: jar, .junk: junk,
-    .replica: original, .mirror: renamed,
-    .twin: renamed, .trio: renamed,
-    .quad: renamed, .notes: notes,
-    .quint: renamed, .heap: "History",
+    .notes: notes,
+    .heap: "History",
     .garret: "007", .quack: quack,
-    .dud: quack,
     .bloom: "WALLPAPER.BMP",
     .scrawl: "README.TXT",
     .epilogue: "README.TXT",
-    .nub: "TASKBAR.EXE", .bit: bin,
-    .sliver: sweeper,
     .reply: "SOLUTION.TXT",
     .history: "History", .shelf: "History",
     .stacks: "History", .depot: "History",
@@ -120,19 +84,15 @@ extension Volume {
     .pending: "README.TXT",
     .notice: "README.TXT",
     .frost: "WALLPAPER.BMP",
-    .peel: "TASKBAR.EXE", .rind: bin,
-    .pith: sweeper,
     .finding: "SOLUTION.TXT",
     .mess: "README.TXT",
     .smudge: "README.TXT",
     .leaves: "WALLPAPER.BMP",
-    .stub: "TASKBAR.EXE", .chip: bin,
-    .shard: sweeper, .deed: deed,
+    .deed: deed,
     .answer: "SOLUTION.TXT",
     .jotting: "README.TXT",
     .sunrise: "WALLPAPER.BMP",
-    .shell: "TASKBAR.EXE",
-    .sweeper: sweeper, .casing: bin,
+    .sweeper: sweeper,
     .verdict: "SOLUTION.TXT",
     .note: "README.TXT", .memo: "README.TXT",
     .closing: "README.TXT",
@@ -142,11 +102,9 @@ extension Volume {
     .picture: "WALLPAPER.BMP",
     .dusk: "WALLPAPER.BMP",
     .midnight: "WALLPAPER.BMP",
-    .setup: setup, .package: setup,
+    .setup: setup,
     .upgrade: "TASKBAR.EXE",
-    .relic: "TASKBAR.EXE",
-    .husk: "TASKBAR.EXE",
-    .bin: bin, .crate: bin,
+    .bin: bin,
     .solution: "SOLUTION.TXT",
     .outcome: "SOLUTION.TXT",
     .result: "SOLUTION.TXT",
@@ -176,7 +134,7 @@ extension Volume {
       }
       return items
     case .programs:
-      return setups + installs.map(\.folder)
+      return installs.map(\.folder)
     case _ where page.installedFolder:
       return installs
         .filter { $0.folder == page }
@@ -189,21 +147,6 @@ extension Volume {
     default:
       return Self.shelves[page] ?? []
     }
-  }
-
-  /// The installers in the programs
-  /// folder: one more each level. On 004
-  /// Fly Sweeper's is gone until it comes
-  /// back out of the Recycle Bin.
-  private var setups: [ScreenID] {
-    var items: [ScreenID] = [.upgrade]
-    if level > 2 {
-      items.append(.bin)
-    }
-    if level > 3, !binned {
-      items.append(.sweeper)
-    }
-    return items
   }
 
   /// C:\History. It gains a folder, and
@@ -267,35 +210,19 @@ extension Volume {
       return past + "\\002"
     case .vault:
       return past + "\\003"
-    case .replica:
-      return past + "\\002\\" + Self.original
-    case .mirror:
-      return past + "\\003\\" + Self.renamed
     case .cellar:
       return past + "\\004"
-    case .twin:
-      return past + "\\004\\" + Self.renamed
     case .larder:
       return past + "\\005"
-    case .trio:
-      return past + "\\005\\" + Self.renamed
     case .attic:
       return past + "\\006"
-    case .quad:
-      return past + "\\006\\" + Self.renamed
     case .garret:
       return past + "\\007"
-    case .quint:
-      return past + "\\007\\" + Self.renamed
     default:
       return "C:\\"
     }
   }
 
-  /// History keeps each level's folder
-  /// under the name it had then, however
-  /// the live one is renamed later.
-  ///
   /// A file's or folder's name, which is
   /// never translated. Paths and typed
   /// answers depend on it. File Explorer's

@@ -47,6 +47,9 @@ can immediately explore 001. Leave the
 desktop’s own files out of Explorer for
 now.
 The 002 solve is a rename. No answer box.
+The flies leave the taskbar's installer
+on the desktop, and it cannot find
+`C:\Program Files`.
 It installs the taskbar: a fly where the
 Start button would be, and a clock in
 the tray. Both must work. Filenames are
@@ -73,15 +76,17 @@ guesses and canceled actions cost nothing.
 ## History is evidence
 
 Open `C:\History\001\` to inspect the
-original wallpaper, both desktop files and
-a record of the action that solved 001.
+original wallpaper, the README and a
+record of the action that solved 001.
 Keep each completed level as it appeared
 to that player, including variant details.
 Never expose future levels or solutions.
+History keeps no installers and no copy
+of the programs folder: a used installer
+is gone with its level.
 
-Archived files stay read-only. A program
-in History can be inspected without
-reinstalling it. Let a player open an old
+Archived files stay read-only. Let a
+player open an old
 image in a newly earned editor and work
 on a copy. Leaving History returns to the
 current level without replaying a solve.
@@ -171,15 +176,17 @@ Programs install under one folder on
 `C:`, each in its own subfolder. Here
 the folder begins as `C:\Program Flies`
 and is renamed on 002. Each installed
-program has its own folder and EXE.
-The setup files stay separate.
+program has its own folder and EXE,
+and the folder holds nothing else.
+Installers are never in it: the flies
+leave each one on the desktop of the
+level that needs it, and it is gone on
+the next.
 Open an installed tool from its EXE
-or the taskbar. Taskbar and antivirus
-EXEs can be inspected: neither has a
-separate program window. The antivirus
-does not reinstall when inspected.
-History keeps its archived setup files
-unchanged. The wizard can show the
+or the taskbar. The taskbar and the
+antivirus have no window of their own:
+their EXEs answer that they are already
+running. The wizard can show the
 destination, as installers of the time
 did.
 
@@ -244,8 +251,9 @@ asks first and is there on every level.
 ## A clear desktop
 
 The desktop holds the README and only
-what its level needs, such as the bin on
-004. From 003 on, every program is in
+what its level needs: the installer the
+flies left, or the bin on 004. From 003
+on, every program is in
 the taskbar's menu instead. 003's README
 says where File Explorer went.
 
@@ -286,8 +294,8 @@ follows to later desktops.
 ## The full disk
 
 003 installs the Recycle Bin. Its
-installer sits beside the taskbar’s,
-but Setup says the disk is full. The
+installer is on the desktop, but Setup
+says the disk is full. The
 flies have left a temporary file in
 `C:\` that fills what was free. It is
 not there on 002. Properties shows
@@ -300,7 +308,7 @@ only afterwards, on 004.
 ## The tidy flies
 
 004 installs Fly Sweeper, but its setup
-is not in the programs folder. The
+is not on the desktop. The
 README says the flies have started
 cleaning up, badly. The Recycle Bin on
 the desktop looks full: `SWEEPER.EXE`
@@ -309,8 +317,9 @@ What stops Setup is that Setup is
 gone, so no error opens the level. A
 program in the bin cannot run and says
 so in character. Restore, on the bin's
-toolbar, puts it back and the bin
-empties. Then it installs as usual. Of
+toolbar, puts it back on the desktop,
+in view, and the bin empties. Then it
+installs as usual. Of
 course the flies threw it away: it is
 the game that catches them.
 

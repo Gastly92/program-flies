@@ -40,11 +40,25 @@ final class VolumeTests: XCTestCase {
     XCTAssertEqual(
       levels.map(\.icons),
       [
-        [.note, .setup], [.memo, .root],
-        [.closing], [.tidy, .trash],
+        [.note, .setup],
+        [.memo, .root, .upgrade],
+        [.closing, .bin], [.tidy, .trash],
         [.pending], [.mess],
         [.finale, .quack], [.epilogue],
       ]
+    )
+  }
+
+  func testRestoredToTheDesktop() {
+    let restored = Volume(
+      level: 4, restored: true
+    )
+    XCTAssertEqual(
+      restored.icons,
+      [.tidy, .trash, .sweeper]
+    )
+    XCTAssertEqual(
+      restored.route(.sweeper), .sweeper
     )
   }
 
@@ -93,7 +107,7 @@ final class VolumeTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .programs),
-      [.upgrade, .explorerDir]
+      [.explorerDir]
     )
     XCTAssertEqual(
       disk.children(of: .history),
@@ -121,9 +135,7 @@ final class VolumeTests: XCTestCase {
         .history,
       ]
     )
-    XCTAssertEqual(
-      disk.parent(of: .relic), .replica
-    )
+    XCTAssertNil(disk.parent(of: .upgrade))
     XCTAssertEqual(
       disk.parent(of: .dusk), .annals
     )
@@ -146,7 +158,8 @@ final class VolumeTests: XCTestCase {
     )
     let names = [
       ScreenID.history, .archive, .annals,
-      .note, .dusk, .setup, .relic, .outcome,
+      .note, .dusk, .setup, .upgrade,
+      .outcome,
     ]
     XCTAssertEqual(
       names.map(disk.name(of:)),
@@ -168,11 +181,8 @@ final class VolumeTests: XCTestCase {
 
   func testTapsAndSequels() {
     let programs: [ScreenID] = [
-      .setup, .root, .upgrade, .package,
-      .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .game, .peel, .rind,
-      .pith, .stub, .chip, .shard, .quack,
-      .dud, .nub, .bit, .sliver,
+      .setup, .root, .upgrade, .bin,
+      .sweeper, .game, .quack,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)

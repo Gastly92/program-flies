@@ -44,6 +44,10 @@ struct NoticeView: View {
       "Notepad"
     case .hectic:
       "Updates"
+    case .taskbarExe:
+      "Taskbar"
+    case .antivirusExe:
+      "TotallySafe Antivirus"
     default:
       "Setup"
     }
@@ -55,11 +59,16 @@ struct NoticeView: View {
     case .fault:
       Text("Cannot find \(Volume.missing).")
       Text("Setup cannot continue.")
-    case .present:
+    case .taskbarExe:
       Text("""
-        The taskbar is already \
-        installed.
+        The taskbar is already running.
         """)
+    case .antivirusExe:
+      Text("""
+        TotallySafe Antivirus is already \
+        running.
+        """)
+      Text("It never stops.")
     case .full:
       Text("Not enough disk space.")
       Text("""
@@ -67,18 +76,9 @@ struct NoticeView: View {
         \(Volume.need, format: .number) \
         bytes.
         """)
-    case .settled:
-      Text("""
-        The Recycle Bin is already \
-        installed.
-        """)
     case .lost:
       Text("Cannot open \(Volume.sweeper).")
       Text("It is in the Recycle Bin.")
-    case .owned:
-      Text("""
-        Fly Sweeper is already installed.
-        """)
     case .busy:
       Text("""
         \(Volume.notes) is open in Notepad.

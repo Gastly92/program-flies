@@ -87,9 +87,6 @@ struct DocumentView: View {
   @ViewBuilder
   private var contents: some View {
     switch page {
-    case .taskbarExe, .antivirusExe:
-      Sprite(asset: page.symbol, size: 54)
-      Text("Application")
     case .picture:
       scene(1)
       Text("Windmills in daylight")
@@ -111,10 +108,6 @@ struct DocumentView: View {
     case .bloom:
       scene(7)
       Text("Windmills in spring")
-    case .dud:
-      Sprite(asset: "Shield", size: 54)
-      Text("Antivirus installer")
-      Text("Read-only copy. Cannot run.")
     case .reply:
       Text("""
         The free antivirus was a virus. \
@@ -128,10 +121,6 @@ struct DocumentView: View {
         \(Volume.deed) and finished \
         installing the robot.
         """)
-    case .pith, .shard, .sliver:
-      Sprite(asset: "Setup", size: 54)
-      Text("Fly Sweeper installer")
-      Text("Read-only copy. Cannot run.")
     case .finding:
       Text("""
         Updates were waiting. Closed \
@@ -139,15 +128,6 @@ struct DocumentView: View {
         computer from the taskbar and \
         finished installing Notepad.
         """)
-    case .husk, .relic, .shell, .peel,
-      .stub, .nub:
-      Sprite(asset: "Setup", size: 54)
-      Text("Taskbar installer")
-      Text("Read-only copy. Cannot run.")
-    case .crate, .casing, .rind, .chip, .bit:
-      Sprite(asset: "Setup", size: 54)
-      Text("Recycle Bin installer")
-      Text("Read-only copy. Cannot run.")
     case .verdict:
       Text("""
         \(Volume.sweeper) was in the \
@@ -160,10 +140,6 @@ struct DocumentView: View {
         \(Volume.junk) and finished \
         installing the Recycle Bin.
         """)
-    case .package:
-      Sprite(asset: "Setup", size: 54)
-      Text("File Explorer installer")
-      Text("Read-only copy. Cannot run.")
     case .solution:
       Text("""
         Opened \(Volume.setup) and finished \

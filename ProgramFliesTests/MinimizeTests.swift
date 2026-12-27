@@ -147,6 +147,7 @@ final class MinimizeTests: XCTestCase {
       + disk.size(of: .sweeper)
       - disk.size(of: .closing)
       + disk.size(of: .tidy)
+      - disk.size(of: .bin)
     XCTAssertEqual(
       before - disk.free,
       Volume.need + grown

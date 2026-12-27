@@ -18,11 +18,8 @@ extension Volume {
   ] = [
     .picture: 921_654, .dusk: 921_654,
     .midnight: 921_654,
-    .setup: 1_213_952, .package: 1_213_952,
-    .upgrade: 368_640, .relic: 368_640,
-    .husk: 368_640,
-    .bin: 245_760, .crate: 245_760,
-    .casing: 245_760, .shell: 368_640,
+    .setup: 1_213_952, .upgrade: 368_640,
+    .bin: 245_760,
     .sweeper: 184_320, .sunrise: 921_654,
     .note: 37, .original: 37,
     .verdict: 84, .tidy: 60,
@@ -33,18 +30,12 @@ extension Volume {
     .closing: 82, .hint: 82,
     .pending: 78, .notice: 78,
     .frost: 921_654, .finding: 115,
-    .peel: 368_640, .rind: 245_760,
-    .pith: 184_320,
     .smudge: 67, .mess: 67, .deed: 1832,
     .leaves: 921_654, .answer: 107,
-    .stub: 368_640, .chip: 245_760,
-    .shard: 184_320,
-    .quack: 666_666, .dud: 666_666,
+    .quack: 666_666,
     .bloom: 921_654, .scrawl: 42,
     .finale: 42, .epilogue: 133,
     .reply: 93,
-    .nub: 368_640, .bit: 245_760,
-    .sliver: 184_320,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,
   ]
@@ -160,12 +151,8 @@ extension ScreenID {
     case .picture, .dusk, .midnight,
       .sunrise, .frost, .leaves, .bloom:
       String(localized: "Bitmap Image")
-    case .setup, .package, .upgrade,
-      .relic, .pest, .gnat, .bin, .husk,
-      .crate, .sweeper, .shell, .casing,
-      .peel, .rind, .pith, .stub, .chip,
-      .shard, .quack, .dud, .nub, .bit,
-      .sliver:
+    case .setup, .upgrade, .pest, .gnat,
+      .bin, .sweeper, .quack:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

@@ -153,9 +153,9 @@ struct Inside: View {
       MenuView(station: station)
     case .rename:
       PropertiesView(station: station)
-    case .denied, .fault, .present, .full,
-      .settled, .confirm, .reset, .lost,
-      .owned, .busy, .hectic:
+    case .denied, .fault, .full, .confirm,
+      .reset, .lost, .busy, .hectic,
+      .taskbarExe, .antivirusExe:
       NoticeView(station: station)
     case _ where page.popup:
       PopupView(

@@ -92,22 +92,19 @@ final class AppLaunchTests: XCTestCase {
     let disk = game.volume
     XCTAssertEqual(
       disk.children(of: .archive),
-      [
-        .picture, .original, .package,
-        .solution,
-      ]
+      [.picture, .original, .solution]
     )
-    game.open(.package)
+    game.open(.original)
     game.finish()
-    XCTAssertEqual(game.page, .package)
+    XCTAssertEqual(game.page, .original)
     XCTAssertTrue(
-      disk.children(of: .package).isEmpty
+      disk.children(of: .original).isEmpty
     )
-    game.menu(.package)()
+    game.menu(.original)()
     game.delete()
     XCTAssertEqual(game.page, .denied)
     game.back()
-    XCTAssertEqual(game.page, .package)
+    XCTAssertEqual(game.page, .original)
     game.close()
     XCTAssertEqual(game.page, .archive)
     game.close()

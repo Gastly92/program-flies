@@ -197,31 +197,23 @@ final class RobotTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .attic),
-      [.leaves, .smudge, .quad, .answer]
+      [.leaves, .smudge, .answer]
     )
-    XCTAssertEqual(
-      disk.children(of: .quad)
-        .map(disk.name(of:)),
+    XCTAssertTrue(
       disk.children(of: .programs)
-        .filter { !$0.installedFolder }
-        .map(disk.name(of:))
+        .allSatisfy(\.installedFolder)
     )
     XCTAssertEqual(
       disk.name(of: .deed), "LICENSE.TXT"
     )
-    let pages = [
-      ScreenID.mound, .attic, .quad,
-    ]
+    let pages = [ScreenID.mound, .attic]
     XCTAssertEqual(
       pages.map(disk.path(of:)),
-      [
-        "C:\\History", "C:\\History\\006",
-        "C:\\History\\006\\Program Files",
-      ]
+      ["C:\\History", "C:\\History\\006"]
     )
     XCTAssertEqual(
       pages.map(disk.parent(of:)),
-      [.root, .mound, .attic]
+      [.root, .mound]
     )
     XCTAssertTrue(ScreenID.attic.sealed)
     XCTAssertEqual(
