@@ -132,9 +132,6 @@ struct Volume {
   /// their share of its windows. Not
   /// saved: a relaunch leaves the rest.
   var looted = false
-  /// What Notepad saved in this level's
-  /// README, once it saved anything.
-  var readme: String?
   /// What it saved in C:\NOTES.TXT, once
   /// there is one.
   var notes: String?
@@ -294,12 +291,11 @@ struct Volume {
     looted = page == .tally || page == .pile
   }
 
-  /// The text Notepad opens `page` with.
-  /// Its own page is blank until it has
-  /// saved something there.
-  func words(in page: ScreenID) -> String {
-    page == .notes
-      ? notes ?? "" : readme ?? hint
+  /// The text Notepad opens its own page
+  /// with: blank until it has saved
+  /// something there.
+  var written: String {
+    notes ?? ""
   }
 
   /// Whether `code` holds the product key.

@@ -433,8 +433,7 @@ Client-side answers cannot stay secret.
 - Station saves the Explorer, taskbar,
   Recycle Bin, Fly Sweeper, update and
   robot receipts, whether the robot has
-  its key, the README's text, Notepad's
-  notes,
+  its key, Notepad's notes,
   the renamed folder's name, the fly's name,
   whether it is in the jar, whether Fly
   Sweeper was ever won and the name of

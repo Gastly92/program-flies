@@ -101,16 +101,15 @@ final class UpdateTests: XCTestCase {
       true, forKey: "desktop.update.v1"
     )
     let game = Station(store: store)
-    let first = game.volume.words(in: .mess)
-    XCTAssertTrue(
-      first.hasPrefix("The robot by")
-    )
     game.save()
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     XCTAssertFalse(game.editing)
     game.open(.mess)
+    XCTAssertFalse(game.editing)
+    game.save()
+    XCTAssertNil(game.volume.notes)
+    game.launch(.notes)()
     XCTAssertTrue(game.editing)
-    XCTAssertEqual(game.text, first)
     XCTAssertTrue(game.saved)
     let page = String(
       repeating: "z", count: 500
@@ -120,9 +119,9 @@ final class UpdateTests: XCTestCase {
     XCTAssertTrue(game.idle)
     game.save()
     XCTAssertEqual(game.text, page + "!")
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     game.toggle()
-    game.launch(.mess)()
+    game.launch(.notes)()
     XCTAssertEqual(game.text, page + "!")
     game.text = page
     XCTAssertFalse(game.idle)
@@ -131,15 +130,15 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.text, page)
     game.text = "Gone"
     game.close()
-    game.open(.mess)
+    game.open(.notes)
     XCTAssertEqual(game.text, page)
     let next = Station(store: store)
-    XCTAssertEqual(next.volume.readme, page)
+    XCTAssertEqual(next.volume.notes, page)
     next.ask()
     next.restart()
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
-    XCTAssertNil(new.volume.readme)
+    XCTAssertNil(new.volume.notes)
   }
 
   /// Cancelling Start Over keeps what is
@@ -151,25 +150,22 @@ final class UpdateTests: XCTestCase {
       true, forKey: "desktop.update.v1"
     )
     let game = Station(store: store)
-    game.open(.mess)
+    game.launch(.notes)()
     game.text = "Draft"
     game.ask()
     XCTAssertEqual(game.page, .reset)
     game.ask()
     game.back()
-    XCTAssertEqual(game.page, .mess)
+    XCTAssertEqual(game.page, .notes)
     XCTAssertEqual(game.text, "Draft")
     XCTAssertFalse(game.saved)
-    XCTAssertNil(game.volume.readme)
+    XCTAssertNil(game.volume.notes)
     game.ask()
     game.close()
-    XCTAssertEqual(game.page, .mess)
+    XCTAssertEqual(game.page, .notes)
     game.close()
-    game.open(.mess)
-    XCTAssertEqual(
-      game.text,
-      game.volume.words(in: .mess)
-    )
+    game.launch(.notes)()
+    XCTAssertEqual(game.text, "")
     game.text = "Draft"
     game.ask()
     game.restart()

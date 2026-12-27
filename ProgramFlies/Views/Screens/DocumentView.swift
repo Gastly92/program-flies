@@ -204,16 +204,24 @@ struct DocumentView: View {
         installed while everything is \
         still running.
         """)
-    case .smudge:
+    case .mess, .smudge:
       Text("""
         The robot by the clock wants \
         something. Nobody ever reads that \
         far.
         """)
-    case .scrawl:
+    case .finale, .scrawl:
       Text("""
         The flies found an antivirus. It \
         was free.
+        """)
+    case .epilogue:
+      Text("""
+        The windows are gone. The \
+        antivirus is still installed. \
+        This is as far as the computer \
+        goes for now. More levels are \
+        being installed.
         """)
     case .deed:
       License()

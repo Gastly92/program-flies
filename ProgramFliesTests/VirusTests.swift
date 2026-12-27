@@ -139,9 +139,7 @@ final class VirusTests: XCTestCase {
     next.open(.robot)
     XCTAssertEqual(next.page, .vigil)
     next.open(.epilogue)
-    XCTAssertTrue(
-      next.text.hasPrefix("The windows")
-    )
+    XCTAssertFalse(next.editing)
     next.ask()
     next.restart()
     XCTAssertFalse(

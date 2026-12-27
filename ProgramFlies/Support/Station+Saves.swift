@@ -46,9 +46,6 @@ extension Station {
       return
     }
     ledger.keep(true, key)
-    // The next level has its own README.
-    ledger.drop(Ledger.text)
-    volume.readme = nil
     volume.level += 1
     open(next)
   }
@@ -115,14 +112,7 @@ extension Station {
     guard editing, !over else {
       return
     }
-    let words = text
-    if page == .notes {
-      ledger.keep(words, Ledger.notes)
-      volume.notes = words
-    } else {
-      ledger.keep(words, Ledger.text)
-      volume.readme = words
-    }
-    text = words
+    ledger.keep(text, Ledger.notes)
+    volume.notes = text
   }
 }

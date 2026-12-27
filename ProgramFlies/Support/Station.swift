@@ -87,7 +87,7 @@ final class Station: ObservableObject {
     scene = volume.home
     stage(preview)
     if edits(page) {
-      text = volume.words(in: page)
+      text = volume.written
     }
     started = [.start, .tools, .suite]
       .contains(preview)
@@ -135,7 +135,7 @@ final class Station: ObservableObject {
     offered = nil
     place(next)
     if edits(next), texts[next] == nil {
-      texts[next] = volume.words(in: next)
+      texts[next] = volume.written
     }
     heed(next)
   }

@@ -435,6 +435,10 @@ of 0.10.0:
   with a space. Desktop names no longer
   need a place to break after an
   underscore (`Station.tag` is gone).
+- Every README is read-only. Notepad
+  changes only its own page
+  (`Station.edits`). `desktop.words.v1`
+  and `Volume.hint` are gone.
 - The X was measured on a screenshot of
   0.10.0: centred in its button and in
   the title bar, to half a pixel.
@@ -442,20 +446,13 @@ of 0.10.0:
 
 ## Open decisions
 
-- [ ] **README read-only.** From 006 on
-  the README on the live desktop opens
-  in Notepad and can be changed and
-  saved, so a player can erase the
-  level's clue. Options: keep it
-  editable, or make every README
-  read-only and leave writing to
-  `NOTES.TXT`. Recommended: read-only.
-  The README is the game's voice, it is
-  already read-only on 001 to 005, and
-  no level needs it changed. It would
-  drop `desktop.words.v1` and the
-  README's part of `Station.edits`.
-  Blocks nothing. Asked on 2026-12-27.
+- [x] **README read-only.** From 006 on
+  the README on the live desktop opened
+  in Notepad and could be changed and
+  saved, so a player could erase the
+  level's clue. Decided 2026-12-27:
+  read-only, as on 001 to 005. Writing
+  is for `NOTES.TXT`. Built in 0.10.1.
 
 ## Next
 
@@ -550,7 +547,6 @@ out of their briefing.
   `desktop.restored.v1`,
   `desktop.sweeper.v1`,
   `desktop.update.v1`,
-  `desktop.words.v1`,
   `desktop.notes.v1`,
   `desktop.unlocked.v1`,
   `desktop.robot.v1`,

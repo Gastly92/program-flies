@@ -85,10 +85,7 @@ final class RobotTests: XCTestCase {
     last.open(.robot)
     XCTAssertEqual(last.page, .chat)
     last.open(.finale)
-    XCTAssertTrue(last.editing)
-    XCTAssertTrue(
-      last.text.hasPrefix("The flies found")
-    )
+    XCTAssertFalse(last.editing)
     last.ask()
     last.restart()
     XCTAssertFalse(
@@ -123,27 +120,6 @@ final class RobotTests: XCTestCase {
     XCTAssertEqual(menu.notice, .dot)
   }
 
-  /// Each level brings its own README.
-  func testReadme() throws {
-    let store = try sixth()
-    store.set(
-      true, forKey: "desktop.unlocked.v1"
-    )
-    let game = Station(store: store)
-    game.open(.mess)
-    game.text = "Mine"
-    game.save()
-    XCTAssertEqual(
-      Station(store: store).volume.readme,
-      "Mine"
-    )
-    game.open(.wired)
-    game.finish()
-    XCTAssertNil(
-      Station(store: store).volume.readme
-    )
-  }
-
   /// Notepad's page is blank until it is
   /// saved. Then it is a file in C:\.
   func testNotes() throws {
@@ -161,14 +137,11 @@ final class RobotTests: XCTestCase {
     game.back()
     XCTAssertEqual(game.text, "Clue")
     game.open(.mess)
-    XCTAssertTrue(
-      game.text.hasPrefix("The robot")
-    )
+    XCTAssertFalse(game.editing)
     game.launch(.notes)()
     game.text = "Clue"
     game.save()
     XCTAssertTrue(game.saved)
-    XCTAssertNil(game.volume.readme)
     let disk = Station(store: store).volume
     XCTAssertEqual(
       disk.children(of: .root),

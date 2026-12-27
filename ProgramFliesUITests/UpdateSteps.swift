@@ -40,31 +40,16 @@ extension InstallTests {
     XCTAssertFalse(restart.exists)
   }
 
-  /// 006: Notepad saves what is typed in
-  /// the README, and shows it again.
+  /// 006: the README opens in Notepad,
+  /// read-only: nothing to save.
   @MainActor
   func write(_ app: App) {
-    let note = app.button("mess")
-    note.tap()
-    let save = app.button("Save")
-    XCTAssertTrue(save.appears())
-    XCTAssertFalse(save.isEnabled)
-    let field = app
-      .descendants(matching: .any)
-      .matching(identifier: "text")
-      .firstMatch
-    field.tap()
-    field.typeText("zz")
-    XCTAssertTrue(save.isEnabled)
-    save.tap()
-    XCTAssertFalse(save.isEnabled)
-    app.button("close").tap()
-    note.tap()
-    XCTAssertTrue(field.appears())
-    let words = field.value as? String
-    XCTAssertEqual(
-      words?.contains("zz"), true
+    app.button("mess").tap()
+    let named = app.text(
+      "README.TXT - Notepad"
     )
+    XCTAssertTrue(named.appears())
+    XCTAssertFalse(app.button("Save").exists)
     app.button("close").tap()
   }
 
@@ -82,9 +67,13 @@ extension InstallTests {
       .descendants(matching: .any)
       .matching(identifier: "text")
       .firstMatch
+    let save = app.button("Save")
+    XCTAssertFalse(save.isEnabled)
     field.tap()
     field.typeText("zz")
-    app.button("Save").tap()
+    XCTAssertTrue(save.isEnabled)
+    save.tap()
+    XCTAssertFalse(save.isEnabled)
     let named = app.text(
       "NOTES.TXT - Notepad"
     )

@@ -385,8 +385,10 @@ taskbar, which 007 builds on.
 ## Notepad
 
 Text files open in Notepad from 006 on.
-Only the README on the live desktop and
-Notepad's own page can change. Each
+Only Notepad's own page can change.
+Every README is read-only: it is the
+game's voice, and a player could
+otherwise erase a level's clue. Each
 level brings its own README.
 
 From the taskbar's menu, Notepad opens a
