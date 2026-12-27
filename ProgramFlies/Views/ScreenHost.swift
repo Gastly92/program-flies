@@ -137,12 +137,7 @@ struct Inside: View {
       WizardView(
         page: page, station: station
       )
-    case .root, .programs, .history,
-      .shelf, .archive, .annals, .replica,
-      .jar, .stacks, .vault, .mirror,
-      .depot, .cellar, .twin, .loft,
-      .larder, .trio, .mound, .attic,
-      .quad, .heap, .garret, .quint:
+    case _ where page.folder:
       ExplorerView(
         page: page, station: station
       )

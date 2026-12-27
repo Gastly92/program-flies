@@ -3,6 +3,10 @@
 extension Volume {
   func contains(_ page: ScreenID) -> Bool {
     switch page {
+    case _ where page.install != nil:
+      installs.contains {
+        $0.folder == page || $0.file == page
+      }
     case .desktop, .note, .setup,
       .installing, .ready:
       level == 1
@@ -107,7 +111,13 @@ extension Volume {
   /// be installed, then only talks.
   func route(_ target: ScreenID)
     -> ScreenID {
-    switch target {
+    if target.installedFile,
+      contains(target),
+      let launch = target.install?.launch {
+      return launch == .robot
+        ? robot : launch
+    }
+    return switch target {
     case .upgrade where level > 2:
       .present
     case .upgrade:
@@ -157,6 +167,8 @@ extension ScreenID {
   /// tap. Programs need two.
   var taps: Int {
     switch self {
+    case _ where installedFile:
+      2
     case .setup, .root, .upgrade, .package,
       .relic, .bin, .husk, .crate, .sweeper,
       .shell, .casing, .game, .peel, .rind,

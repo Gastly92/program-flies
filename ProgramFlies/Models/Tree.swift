@@ -176,7 +176,11 @@ extension Volume {
       }
       return items
     case .programs:
-      return setups
+      return setups + installs.map(\.folder)
+    case _ where page.installedFolder:
+      return installs
+        .filter { $0.folder == page }
+        .map(\.file)
     case .jar:
       return (jarred ? [.pest] : [])
         + (champion ? [.gnat] : [])
@@ -232,6 +236,11 @@ extension Volume {
     case .archive, .annals, .vault,
       .cellar, .larder, .attic, .garret:
       shelf
+    case _ where page.installedFolder:
+      contains(page) ? .programs : nil
+    case _ where page.installedFile:
+      contains(page)
+        ? page.install?.folder : nil
     case .notes:
       notes == nil ? nil : .root
     default:
@@ -242,6 +251,9 @@ extension Volume {
   func path(of page: ScreenID) -> String {
     let past = "C:\\History"
     switch page {
+    case _ where page.installedFolder:
+      return path(of: .programs) + "\\"
+        + (page.install?.names.folder ?? "")
     case .programs:
       return "C:\\" + folder
     case .jar:
@@ -291,6 +303,10 @@ extension Volume {
   /// none.
   func name(of item: ScreenID) -> String? {
     switch item {
+    case _ where item.installedFolder:
+      item.install?.names.folder
+    case _ where item.installedFile:
+      item.install?.names.file
     case .programs:
       folder
     case .pest:

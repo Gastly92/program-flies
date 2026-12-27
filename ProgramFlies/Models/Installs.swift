@@ -1,0 +1,96 @@
+/// One installed program, in the order
+/// the computer earns them. Its file is
+/// separate from its setup and shortcut.
+struct Install: Sendable {
+  let folder: ScreenID
+  let file: ScreenID
+  let names: (folder: String, file: String)
+  let bytes: Int
+  let launch: ScreenID
+
+  static let all = [
+    Self(
+      folder: .explorerDir,
+      file: .explorerExe,
+      names: (
+        "File Explorer", "EXPLORER.EXE"
+      ),
+      bytes: 1_474_560,
+      launch: .root
+    ),
+    Self(
+      folder: .taskbarDir,
+      file: .taskbarExe,
+      names: ("Taskbar", "TASKBAR.EXE"),
+      bytes: 409_600,
+      launch: .taskbarExe
+    ),
+    Self(
+      folder: .recycleDir,
+      file: .recycleExe,
+      names: ("Recycle Bin", "BIN.EXE"),
+      bytes: Volume.need,
+      launch: .trash
+    ),
+    Self(
+      folder: .sweeperDir,
+      file: .sweeperExe,
+      names: (
+        "Fly Sweeper", "FLYSWEEPER.EXE"
+      ),
+      bytes: 286_720,
+      launch: .game
+    ),
+    Self(
+      folder: .notepadDir,
+      file: .notepadExe,
+      names: ("Notepad", "NOTEPAD.EXE"),
+      bytes: 69_632,
+      launch: .notes
+    ),
+    Self(
+      folder: .robotDir,
+      file: .robotExe,
+      names: ("Robot", "ROBOT.EXE"),
+      bytes: 819_200,
+      launch: .robot
+    ),
+  ]
+
+  static let virus = Self(
+    folder: .antivirusDir,
+    file: .antivirusExe,
+    names: (
+      "TotallySafe Antivirus",
+      "ANTIVIRUS.EXE"
+    ),
+    bytes: 3_000_000,
+    launch: .antivirusExe
+  )
+}
+
+extension ScreenID {
+  var install: Install? {
+    (Install.all + [Install.virus]).first {
+      $0.folder == self || $0.file == self
+    }
+  }
+
+  var installedFile: Bool {
+    install?.file == self
+  }
+
+  var installedFolder: Bool {
+    install?.folder == self
+  }
+}
+
+extension Volume {
+  /// The existing receipts determine
+  /// level and infected. No extra saves
+  /// are needed for the installed files.
+  var installs: [Install] {
+    Array(Install.all.prefix(level - 1))
+      + (infected ? [Install.virus] : [])
+  }
+}

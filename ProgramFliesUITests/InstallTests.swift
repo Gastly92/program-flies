@@ -112,6 +112,7 @@ final class InstallTests: XCTestCase {
     explorer.tap()
     XCTAssertFalse(past.appears(within: 1))
     explorer.doubleTap()
+    verifyExplorerInstall(app)
     app.button("jar").tap()
     let pest = app.button("pest")
     XCTAssertTrue(pest.appears())
