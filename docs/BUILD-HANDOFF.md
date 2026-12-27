@@ -423,6 +423,16 @@ of 0.9.0 (17):
   through the restart, and the robot
   sits in the clock's box.
 
+What 0.10.1 fixes:
+
+- Closing a completed installer with X
+  or the taskbar's Close saves the same
+  progress as Finish. Closing before
+  completion still cancels. Unit tests
+  cover the Recycle Bin save and both
+  Close paths; the playthrough uses X
+  on its final page.
+
 ## Next
 
 Version 0.4.1 is on TestFlight as build

@@ -63,6 +63,30 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertEqual(game.volume.level, 1)
   }
 
+  func testCloseOtherInstallers() {
+    let pages: [(ScreenID, ScreenID)] = [
+      (.ready, .swarm), (.fitted, .scatter),
+      (.loaded, .flurry), (.wired, .gale),
+    ]
+    for (ready, next) in pages {
+      let game = Station(preview: ready)
+      let level = game.volume.level
+      game.close()
+      XCTAssertEqual(game.page, next)
+      game.finish()
+      game.close()
+      XCTAssertEqual(game.page, next)
+      XCTAssertEqual(
+        game.volume.level, level + 1
+      )
+    }
+    let game = Station(preview: .dosed)
+    game.close()
+    XCTAssertTrue(game.volume.infected)
+    game.finish()
+    XCTAssertEqual(game.tabs.count, 9)
+  }
+
   func testReadOnlyFiles() {
     let game = Station(preview: .archive)
     let disk = game.volume

@@ -2,7 +2,7 @@
 import XCTest
 
 /// Level 002: the rename is saved at
-/// once, and only the installer's Finish
+/// once, and finishing the installer
 /// saves the solve.
 @MainActor
 final class RenameTests: XCTestCase {
