@@ -49,18 +49,6 @@ extension Volume {
     .pest: 6, .gnat: 6,
   ]
 
-  /// How much room each installed program
-  /// takes, in the order they arrive:
-  /// File Explorer, the taskbar, the
-  /// Recycle Bin, Fly Sweeper, Notepad
-  /// and the robot.
-  private static let footprints = [
-    1_474_560, 409_600, need, 286_720,
-    69_632, 819_200,
-  ]
-  /// The free antivirus is the biggest.
-  private static let bloat = 3_000_000
-
   /// How much of the disk a file or
   /// folder takes, from 0 to 1.
   func share(of item: ScreenID) -> Double {
@@ -72,15 +60,6 @@ extension Volume {
   /// unused.
   var free: Int {
     Self.capacity - size(of: .drive)
-  }
-
-  /// How many bytes the installed
-  /// programs take. They show in no
-  /// folder, only in what the disk has
-  /// left.
-  var installed: Int {
-    Self.footprints.prefix(level - 1)
-      .reduce(infected ? Self.bloat : 0, +)
   }
 
   /// How many bytes the files on the
@@ -103,6 +82,9 @@ extension Volume {
   /// last saved.
   func size(of item: ScreenID) -> Int {
     switch item {
+    case _ where item.installedFile:
+      return contains(item)
+        ? item.install?.bytes ?? 0 : 0
     case .root, .game:
       return Self.sizes[item] ?? 0
     case .drive:
@@ -127,7 +109,7 @@ extension Volume {
       .filter { $0 != .junk }
     let thrown = children(of: .trash)
     return weight(files) + weight(thrown)
-      + surface + installed
+      + surface
   }
 
   private func weight(_ items: [ScreenID])
@@ -171,6 +153,8 @@ extension ScreenID {
   /// names it.
   var kind: String {
     switch self {
+    case _ where installedFile:
+      String(localized: "Application")
     case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,

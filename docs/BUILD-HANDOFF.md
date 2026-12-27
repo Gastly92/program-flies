@@ -423,7 +423,36 @@ of 0.9.0 (17):
   through the restart, and the robot
   sits in the clock's box.
 
-What 0.10.1 changes, from the playtest
+What 0.10.1 fixes:
+
+- Closing a completed installer with X
+  or the taskbar's Close saves the same
+  progress as Finish. Closing before
+  completion still cancels. Unit tests
+  cover the Recycle Bin save and both
+  Close paths; the playthrough uses X
+  on its final page.
+
+What 0.10.2 changes:
+
+- Each installed program has a folder
+  and EXE in the live programs folder
+  (`Models/Installs.swift`). Existing
+  receipts determine which ones appear,
+  including the antivirus on 007.
+- The EXEs take up the installed space
+  instead of adding it a second time.
+  Setup files and History are unchanged.
+- Opening an earned tool runs it, while
+  the taskbar and antivirus EXEs open
+  for inspection. No uninstall action
+  yet: 008 still awaits its design.
+- Model and playthrough regressions cover
+  presence, paths, opening, cancellation
+  and reload; iOS CI and a device check
+  are still needed.
+
+What 0.10.3 changes, from the playtest
 of 0.10.0:
 
 - 005 no longer leaves Fly Sweeper open
@@ -453,7 +482,7 @@ of 0.10.0:
   saved, so a player could erase the
   level's clue. Decided 2026-12-27:
   read-only, as on 001 to 005. Writing
-  is for `NOTES.TXT`. Built in 0.10.1.
+  is for `NOTES.TXT`. Built in 0.10.3.
 
 ## Next
 

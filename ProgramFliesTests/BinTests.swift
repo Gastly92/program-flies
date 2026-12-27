@@ -102,7 +102,10 @@ final class BinTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .programs),
-      [.upgrade, .bin]
+      [
+        .upgrade, .bin, .explorerDir,
+        .taskbarDir,
+      ]
     )
     game.open(.programs)
     game.open(.bin)

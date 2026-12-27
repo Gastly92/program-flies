@@ -42,7 +42,10 @@ final class SweeperTests: XCTestCase {
     XCTAssertTrue(disk.binned)
     XCTAssertEqual(
       disk.children(of: .programs),
-      [.upgrade, .bin]
+      [
+        .upgrade, .bin, .explorerDir,
+        .taskbarDir, .recycleDir,
+      ]
     )
     XCTAssertEqual(
       disk.children(of: .trash), [.sweeper]
@@ -74,11 +77,21 @@ final class SweeperTests: XCTestCase {
       game.symbol(.trash), "Bin"
     )
     game.restore()
+    verifyRestored(store)
+  }
+
+  private func verifyRestored(
+    _ store: UserDefaults
+  ) {
     let next = Station(store: store)
     XCTAssertEqual(next.page, .fourth)
     XCTAssertEqual(
       next.volume.children(of: .programs),
-      [.upgrade, .bin, .sweeper]
+      [
+        .upgrade, .bin, .sweeper,
+        .explorerDir, .taskbarDir,
+        .recycleDir,
+      ]
     )
     XCTAssertEqual(
       next.volume.size(of: .trash), 0

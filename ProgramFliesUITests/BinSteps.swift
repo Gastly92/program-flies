@@ -43,7 +43,7 @@ extension InstallTests {
     app.button("Install").tap()
     let finish = app.button("Finish")
     XCTAssertTrue(finish.appears())
-    finish.tap()
+    app.button("close").tap()
     let trash = app.button("trash")
     XCTAssertTrue(trash.appears())
     XCTAssertEqual(

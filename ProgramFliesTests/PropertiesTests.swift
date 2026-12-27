@@ -36,7 +36,7 @@ final class PropertiesTests: XCTestCase {
       .pest: 6,
       .original: 37,
       .jar: 6,
-      .programs: 614_400,
+      .programs: 2_498_560,
       .replica: 368_640,
       .archive: 2_135_698,
       .annals: 1_290_471,

@@ -8,7 +8,15 @@ final class VolumeTests: XCTestCase {
       XCTAssertTrue(
         disk.contains(page), page.rawValue
       )
-      XCTAssertEqual(disk.route(page), page)
+      if page.installedFile {
+        XCTAssertTrue(
+          disk.contains(disk.route(page))
+        )
+      } else {
+        XCTAssertEqual(
+          disk.route(page), page
+        )
+      }
     }
     let levels = (1...8).map {
       Volume(level: $0)
@@ -85,7 +93,7 @@ final class VolumeTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .programs),
-      [.upgrade]
+      [.upgrade, .explorerDir]
     )
     XCTAssertEqual(
       disk.children(of: .history),
@@ -168,6 +176,7 @@ final class VolumeTests: XCTestCase {
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)
+        || page.installedFile
       XCTAssertEqual(
         page.taps, twice ? 2 : 1
       )

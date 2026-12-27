@@ -46,6 +46,13 @@ final class LocalizationTests: XCTestCase {
         "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
         "zzZzzzZZzzzzZzz",
         "Program Files", "C:",
+        "File Explorer", "EXPLORER.EXE",
+        "Taskbar", "Recycle Bin", "BIN.EXE",
+        "Fly Sweeper", "FLYSWEEPER.EXE",
+        "Notepad", "NOTEPAD.EXE",
+        "Robot", "ROBOT.EXE",
+        "TotallySafe Antivirus",
+        "ANTIVIRUS.EXE",
       ]
     ).run(screens, launch: launch)
   }

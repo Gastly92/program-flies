@@ -35,8 +35,10 @@ Open action.
 The wizard welcomes the player to Program
 Flies. Pixel flies carry files between
 folders as File Explorer installs. Cancel
-leaves 001 playable. Finish commits the
-install and advances exactly once.
+leaves 001 playable. On the final page,
+Finish and Close commit the install
+and advance exactly once. Closing before
+that page cancels the install.
 
 **002.** The new wallpaper says 002. File
 Explorer now opens a filesystem with a
@@ -167,9 +169,19 @@ History keeps each one.
 
 Programs install under one folder on
 `C:`, each in its own subfolder. Here
-that folder is `C:\Program Flies`. The
-wizard can show the destination, as
-installers of the time did.
+the folder begins as `C:\Program Flies`
+and is renamed on 002. Each installed
+program has its own folder and EXE.
+The setup files stay separate.
+Open an installed tool from its EXE
+or the taskbar. Taskbar and antivirus
+EXEs can be inspected: neither has a
+separate program window. The antivirus
+does not reinstall when inspected.
+History keeps its archived setup files
+unchanged. The wizard can show the
+destination, as installers of the time
+did.
 
 A floppy disk reads as a drive or as
 Save, not as a program. Give `SETUP.EXE`
@@ -486,8 +498,10 @@ forward.
 The disk holds 64 MB. What is used is
 the files in `C:\`, the files on the
 desktop, the Recycle Bin and the
-installed programs, which show in no
-folder. Installing the Recycle Bin
+installed programs. Each installed EXE
+accounts for its size in its folder,
+so it is counted only once.
+Installing the Recycle Bin
 takes exactly what its Setup asks for.
 A text file weighs a byte a letter, and
 what Notepad saves weighs what was

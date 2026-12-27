@@ -131,7 +131,7 @@ final class MinimizeTests: XCTestCase {
   /// the installed programs.
   func testDiskAddsUp() {
     let first = Volume(level: 1)
-    XCTAssertEqual(first.installed, 0)
+    XCTAssertTrue(first.installs.isEmpty)
     XCTAssertEqual(
       first.size(of: .drive), 1_213_989
     )

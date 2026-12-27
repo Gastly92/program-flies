@@ -193,6 +193,7 @@ final class VirusTests: XCTestCase {
       disk.children(of: .quint)
         .map(disk.name(of:)),
       disk.children(of: .programs)
+        .filter { !$0.installedFolder }
         .map(disk.name(of:))
     )
     let pages = [

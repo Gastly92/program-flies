@@ -87,6 +87,9 @@ struct DocumentView: View {
   @ViewBuilder
   private var contents: some View {
     switch page {
+    case .taskbarExe, .antivirusExe:
+      Sprite(asset: page.symbol, size: 54)
+      Text("Application")
     case .picture:
       scene(1)
       Text("Windmills in daylight")
