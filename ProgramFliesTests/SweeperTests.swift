@@ -77,6 +77,12 @@ final class SweeperTests: XCTestCase {
       game.symbol(.trash), "Bin"
     )
     game.restore()
+    verifyRestored(store)
+  }
+
+  private func verifyRestored(
+    _ store: UserDefaults
+  ) {
     let next = Station(store: store)
     XCTAssertEqual(next.page, .fourth)
     XCTAssertEqual(

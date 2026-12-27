@@ -23,24 +23,28 @@ final class InstallFolderTests: XCTestCase {
       )
       for folder in folders {
         check(
-          folder, on: disk,
+          folder,
+          on: disk,
           earned: earned.contains(folder)
         )
       }
       check(
-        .antivirusDir, on: disk,
+        .antivirusDir,
+        on: disk,
         earned: false
       )
       disk.infected = level > 6
       check(
-        .antivirusDir, on: disk,
+        .antivirusDir,
+        on: disk,
         earned: level > 6
       )
     }
   }
 
   private func check(
-    _ folder: ScreenID, on disk: Volume,
+    _ folder: ScreenID,
+    on disk: Volume,
     earned: Bool
   ) {
     let file = folder.install?.file
@@ -50,7 +54,8 @@ final class InstallFolderTests: XCTestCase {
     }
     XCTAssertEqual(
       disk.children(of: .programs)
-        .contains(folder), earned
+        .contains(folder),
+      earned
     )
     XCTAssertEqual(
       disk.contains(folder), earned

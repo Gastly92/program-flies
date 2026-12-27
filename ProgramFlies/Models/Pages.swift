@@ -2,12 +2,11 @@
 /// where opening something leads.
 extension Volume {
   func contains(_ page: ScreenID) -> Bool {
-    if let install = page.install {
-      return installs.contains {
-        $0.folder == install.folder
+    switch page {
+    case _ where page.install != nil:
+      installs.contains {
+        $0.folder == page || $0.file == page
       }
-    }
-    return switch page {
     case .desktop, .note, .setup,
       .installing, .ready:
       level == 1

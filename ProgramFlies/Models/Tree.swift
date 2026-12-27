@@ -178,9 +178,9 @@ extension Volume {
     case .programs:
       return setups + installs.map(\.folder)
     case _ where page.installedFolder:
-      return installs.filter {
-        $0.folder == page
-      }.map(\.file)
+      return installs
+        .filter { $0.folder == page }
+        .map(\.file)
     case .jar:
       return (jarred ? [.pest] : [])
         + (champion ? [.gnat] : [])
