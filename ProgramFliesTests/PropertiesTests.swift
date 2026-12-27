@@ -27,8 +27,7 @@ final class PropertiesTests: XCTestCase {
     )
     let sizes: [ScreenID: Int] = [
       .picture: 921_654,
-      .package: 1_213_952,
-      .relic: 368_640,
+      .upgrade: 368_640,
       .outcome: 114,
       .copy: 63,
       .closing: 82,
@@ -36,11 +35,10 @@ final class PropertiesTests: XCTestCase {
       .pest: 6,
       .original: 37,
       .jar: 6,
-      .programs: 2_498_560,
-      .replica: 368_640,
-      .archive: 2_135_698,
-      .annals: 1_290_471,
-      .shelf: 3_426_169,
+      .programs: 1_884_160,
+      .archive: 921_746,
+      .annals: 921_831,
+      .shelf: 1_843_577,
     ]
     for (item, size) in sizes {
       XCTAssertEqual(

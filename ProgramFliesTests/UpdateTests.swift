@@ -189,35 +189,21 @@ final class UpdateTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .larder),
-      [.frost, .notice, .trio, .finding]
+      [.frost, .notice, .finding]
     )
-    XCTAssertEqual(
-      disk.children(of: .trio),
-      [.peel, .rind, .pith]
-    )
-    let pages = [
-      ScreenID.loft, .larder, .trio,
-    ]
+    let pages = [ScreenID.loft, .larder]
     XCTAssertEqual(
       pages.map(disk.path(of:)),
-      [
-        "C:\\History", "C:\\History\\005",
-        "C:\\History\\005\\Program Files",
-      ]
+      ["C:\\History", "C:\\History\\005"]
     )
     XCTAssertEqual(
       pages.map(disk.parent(of:)),
-      [.root, .loft, .larder]
+      [.root, .loft]
     )
-    let kinds = [
-      ScreenID.frost, .finding, .pith,
-    ]
+    let kinds = [ScreenID.frost, .finding]
     XCTAssertEqual(
       kinds.map(\.kind),
-      [
-        "Bitmap Image", "Text Document",
-        "Application",
-      ]
+      ["Bitmap Image", "Text Document"]
     )
     XCTAssertTrue(ScreenID.larder.sealed)
   }

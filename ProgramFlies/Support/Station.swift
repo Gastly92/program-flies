@@ -133,6 +133,9 @@ final class Station: ObservableObject {
     step = 0
     started = false
     offered = nil
+    if next.app == .menu {
+      mark()
+    }
     place(next)
     if edits(next), texts[next] == nil {
       texts[next] = volume.written
@@ -179,7 +182,14 @@ final class Station: ObservableObject {
   func pick(_ target: ScreenID) {
     held = nil
     item = target
-    if !page.modal {
+    mark()
+  }
+
+  /// Remembers the page a dialog opens
+  /// over, to go back to. One opened from
+  /// another keeps the first one's.
+  private func mark() {
+    if page.app != .menu {
       origin = page
     }
   }
@@ -202,9 +212,6 @@ final class Station: ObservableObject {
   /// A tap on the level's badge asks
   /// whether to start over.
   func ask() {
-    if !page.modal {
-      origin = page
-    }
     open(.reset)
   }
 

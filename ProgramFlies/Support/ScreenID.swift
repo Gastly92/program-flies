@@ -31,33 +31,31 @@ enum ScreenID: String, CaseIterable,
   // C:\FLY.JAR, once the fly is caught.
   case jar
   // C:\History\001.
-  case archive, original, package
-  case picture, solution
+  case archive, original, picture
+  case solution
   // Level 003.
-  case third, closing, start, present
+  case third, closing, start
   // C:\History once it holds 002 too.
   case shelf
   // C:\History\002.
-  case annals, dusk, copy, replica
-  case relic, outcome
+  case annals, dusk, copy, outcome
   // 003: the flies' temporary file, the
   // full disk and the Recycle Bin.
   case junk, confirm, drive, full
   case bin, binning, binned, sweep
   // Level 004: the Recycle Bin holds
   // Fly Sweeper's setup until Restore.
-  case fourth, tidy, trash, settled
-  case lost, emptied
+  case fourth, tidy, trash, lost
+  case emptied
   case sweeper, loading, loaded, flurry
   // C:\History once it holds 003 too.
   case stacks
   // C:\History\003.
-  case vault, midnight, hint, mirror
-  case husk, crate, result
+  case vault, midnight, hint, result
   // Level 005: an update waits in the
   // taskbar's menu, with windows left
   // open that it will not install over.
-  case fifth, pending, owned, hectic
+  case fifth, pending, hectic
   // A tap on a taskbar button: what it
   // offers for a minimized window.
   case stow
@@ -74,8 +72,8 @@ enum ScreenID: String, CaseIterable,
   // C:\History once it holds 004 too.
   case depot
   // C:\History\004.
-  case cellar, sunrise, jotting, twin
-  case shell, casing, verdict
+  case cellar, sunrise, jotting
+  case verdict
   // The computer restarts for the update.
   // Then the flies lift the dark away.
   case halting, booting, reveal
@@ -91,8 +89,7 @@ enum ScreenID: String, CaseIterable,
   // C:\History once it holds 005 too.
   case loft
   // C:\History\005.
-  case larder, frost, notice, trio
-  case peel, rind, pith, finding
+  case larder, frost, notice, finding
   // Level 007: the robot, installed, and
   // a free antivirus on the desktop.
   case seventh, finale, chat
@@ -113,16 +110,16 @@ enum ScreenID: String, CaseIterable,
   // C:\History once it holds 006 too.
   case mound
   // C:\History\006.
-  case attic, leaves, smudge, quad
-  case stub, chip, shard, answer
+  case attic, leaves, smudge, answer
   // Level 008: the temporary end.
   case squall, eighth, epilogue, vigil
   // C:\History once it holds 007 too.
   case heap
   // C:\History\007.
-  case garret, bloom, scrawl, dud, quint
-  case nub, bit, sliver, reply
+  case garret, bloom, scrawl, reply
   // Installed folders and executables.
+  // The taskbar's and the antivirus's
+  // only say they are already running.
   case explorerDir, explorerExe
   case taskbarDir, taskbarExe
   case recycleDir, recycleExe

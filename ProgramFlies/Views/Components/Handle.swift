@@ -113,17 +113,13 @@ extension ScreenID {
     case .picture, .dusk, .junk, .midnight,
       .sunrise, .frost, .leaves, .bloom:
       "Memo"
-    case .setup, .package, .upgrade,
-      .relic, .bin, .husk, .crate, .sweeper,
-      .shell, .casing, .peel, .rind, .pith,
-      .stub, .chip, .shard, .nub, .bit,
-      .sliver:
+    case .setup, .upgrade, .bin, .sweeper:
       "Setup"
     case .taskbarExe:
       "Setup"
     case .notepadExe:
       "Memo"
-    case .quack, .dud, .antivirusExe:
+    case .quack, .antivirusExe:
       "Shield"
     case .robot, .robotExe:
       "Robot"

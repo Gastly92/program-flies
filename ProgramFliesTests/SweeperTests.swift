@@ -43,9 +43,12 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(
       disk.children(of: .programs),
       [
-        .upgrade, .bin, .explorerDir,
-        .taskbarDir, .recycleDir,
+        .explorerDir, .taskbarDir,
+        .recycleDir,
       ]
+    )
+    XCTAssertEqual(
+      disk.icons, [.tidy, .trash]
     )
     XCTAssertEqual(
       disk.children(of: .trash), [.sweeper]
@@ -86,9 +89,12 @@ final class SweeperTests: XCTestCase {
     let next = Station(store: store)
     XCTAssertEqual(next.page, .fourth)
     XCTAssertEqual(
+      next.volume.icons,
+      [.tidy, .trash, .sweeper]
+    )
+    XCTAssertEqual(
       next.volume.children(of: .programs),
       [
-        .upgrade, .bin, .sweeper,
         .explorerDir, .taskbarDir,
         .recycleDir,
       ]
@@ -107,7 +113,6 @@ final class SweeperTests: XCTestCase {
       true, forKey: "desktop.restored.v1"
     )
     let game = Station(store: store)
-    game.open(.programs)
     game.open(.sweeper)
     XCTAssertEqual(game.page, .sweeper)
     game.open(.loading)
@@ -125,8 +130,6 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(last.page, .root)
     last.open(.programs)
     last.open(.sweeper)
-    XCTAssertEqual(last.page, .owned)
-    last.back()
     XCTAssertEqual(last.page, .programs)
   }
 
@@ -208,32 +211,23 @@ final class SweeperTests: XCTestCase {
     )
     XCTAssertEqual(
       disk.children(of: .cellar),
-      [.sunrise, .jotting, .twin, .verdict]
-    )
-    XCTAssertEqual(
-      disk.children(of: .twin),
-      [.shell, .casing]
+      [.sunrise, .jotting, .verdict]
     )
     XCTAssertTrue(
       disk.children(of: .stacks).isEmpty
     )
-    let pages = [
-      ScreenID.depot, .cellar, .twin,
-    ]
+    let pages = [ScreenID.depot, .cellar]
     XCTAssertEqual(
       pages.map(disk.path(of:)),
-      [
-        "C:\\History", "C:\\History\\004",
-        "C:\\History\\004\\Program Files",
-      ]
+      ["C:\\History", "C:\\History\\004"]
     )
     XCTAssertEqual(
       pages.map(disk.parent(of:)),
-      [.root, .depot, .cellar]
+      [.root, .depot]
     )
     XCTAssertEqual(
       pages.map(disk.name(of:)),
-      ["History", "004", "Program Files"]
+      ["History", "004"]
     )
   }
 
@@ -244,7 +238,7 @@ final class SweeperTests: XCTestCase {
       "SWEEPER.EXE"
     )
     let kinds = [
-      ScreenID.sunrise, .verdict, .shell,
+      ScreenID.sunrise, .verdict, .bin,
       .sweeper,
     ]
     XCTAssertEqual(

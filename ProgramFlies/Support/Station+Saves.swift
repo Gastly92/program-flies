@@ -51,8 +51,8 @@ extension Station {
   }
 
   /// Restore, in the Recycle Bin: what
-  /// was thrown away goes back where it
-  /// was.
+  /// was thrown away goes back to the
+  /// desktop, where it was.
   func restore() {
     guard page == .trash else {
       return
@@ -95,9 +95,6 @@ extension Station {
       $0.app != .menu
     }
     guard !busy else {
-      if !page.modal {
-        origin = page
-      }
       open(.hectic)
       return
     }

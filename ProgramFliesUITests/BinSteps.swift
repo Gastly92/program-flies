@@ -3,22 +3,22 @@ import XCTest
 extension InstallTests {
   /// 003: the disk is full until the
   /// flies' file goes. Then the Recycle
-  /// Bin installs, and 004 begins.
+  /// Bin installs from the desktop, and
+  /// 004 begins.
   @MainActor
   func clear(_ app: App) {
     app.button("close").tap()
-    app.button("fly").tap()
-    app.button("launch-root").tap()
     let folder = app.button("programs")
     let tool = app.button("bin")
-    folder.tap()
+    XCTAssertEqual(tool.label, "RECYCLE.EXE")
     tool.doubleTap()
     let full = app.text(
       "Not enough disk space."
     )
     XCTAssertTrue(full.appears())
     app.button("OK").tap()
-    app.button("Up").tap()
+    app.button("fly").tap()
+    app.button("launch-root").tap()
     app.button("properties").tap()
     let kind = app.text("Type: Local Disk")
     XCTAssertTrue(kind.appears())
@@ -38,7 +38,7 @@ extension InstallTests {
     delete.tap()
     XCTAssertTrue(folder.appears())
     XCTAssertFalse(junk.exists)
-    folder.tap()
+    app.button("close").tap()
     tool.doubleTap()
     app.button("Install").tap()
     let finish = app.button("Finish")

@@ -30,7 +30,7 @@ final class FlyTests: XCTestCase {
     XCTAssertTrue(game.perched(.root))
     game.open(.pest)
     XCTAssertEqual(game.page, .second)
-    XCTAssertTrue(game.perched(.memo))
+    XCTAssertTrue(game.perched(.upgrade))
     game.open(.root)
     game.menu(.pest)()
     XCTAssertEqual(game.page, .menu)
@@ -38,7 +38,7 @@ final class FlyTests: XCTestCase {
     game.menu(.pest)()
     game.show(.pest)()
     XCTAssertEqual(game.page, .root)
-    XCTAssertTrue(game.perched(.root))
+    XCTAssertTrue(game.perched(.memo))
     let first = Station(preview: .desktop)
     XCTAssertFalse(first.perched(.setup))
   }
@@ -52,13 +52,13 @@ final class FlyTests: XCTestCase {
     two.open(.pest)
     XCTAssertEqual(two.lean, 30)
     store.set(
-      true, forKey: "desktop.taskbar.v1"
+      true, forKey: "desktop.sweeper.v1"
     )
     let one = Station(store: store)
-    XCTAssertTrue(one.perched(.closing))
+    XCTAssertTrue(one.perched(.pending))
     XCTAssertEqual(one.lean, 30)
     one.open(.pest)
-    XCTAssertTrue(one.perched(.closing))
+    XCTAssertTrue(one.perched(.pending))
     XCTAssertEqual(one.lean, -30)
   }
 

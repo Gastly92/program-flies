@@ -124,17 +124,16 @@ final class InstallTests: XCTestCase {
     past.tap()
     app.button("archive").tap()
     let back = app.button("Back")
-    for file in ["original", "picture"] {
+    let files = [
+      "original", "picture", "solution",
+    ]
+    for file in files {
       app.button(file).tap()
       back.tap()
     }
-    app.button("package").doubleTap()
-    let install = app.button("Install")
-    XCTAssertTrue(back.appears())
-    XCTAssertFalse(install.exists)
-    back.tap()
-    app.button("solution").tap()
-    back.tap()
+    XCTAssertFalse(
+      app.button("package").exists
+    )
     app.button("close").tap()
   }
 
@@ -159,24 +158,26 @@ final class InstallTests: XCTestCase {
     let denied = app.text("Access denied.")
     XCTAssertTrue(denied.appears())
     app.button("OK").tap()
-    app.button("root").doubleTap()
   }
 
-  /// 002: the installer fails until the
+  /// 002: the installer the flies left on
+  /// the desktop fails until the programs
   /// folder has the name it looks for.
   @MainActor
   private func rename(_ app: App) {
     let folder = app.button("programs")
     let tool = app.button("upgrade")
     let install = app.button("Install")
-    XCTAssertTrue(folder.appears())
-    folder.tap()
+    XCTAssertEqual(tool.label, "TASKBAR.EXE")
     tool.doubleTap()
     let stop = app.text(
       "Setup cannot continue."
     )
     XCTAssertTrue(stop.appears())
     app.button("OK").tap()
+    app.button("root").doubleTap()
+    XCTAssertTrue(folder.appears())
+    folder.tap()
     app.button("path").tap()
     let field = app.textFields["name"]
     XCTAssertTrue(field.appears())
@@ -204,7 +205,7 @@ final class InstallTests: XCTestCase {
       folder.label.lowercased(),
       "program files"
     )
-    folder.tap()
+    app.button("close").tap()
     tool.doubleTap()
     XCTAssertTrue(install.appears())
     install.tap()
@@ -214,7 +215,7 @@ final class InstallTests: XCTestCase {
   }
 
   /// 003: the taskbar, and 002 kept in
-  /// History as the player found it.
+  /// History.
   @MainActor
   private func arrive(_ app: App) {
     let note = app.button("closing")
@@ -236,19 +237,7 @@ final class InstallTests: XCTestCase {
     XCTAssertEqual(
       path.label, "C:\\History\\002"
     )
-    let copy = app.button("replica")
-    XCTAssertEqual(
-      copy.label, "Program Flies"
-    )
-    copy.tap()
-    XCTAssertEqual(
-      path.label,
-      "C:\\History\\002\\Program Flies"
-    )
-    app.button("relic").doubleTap()
     let back = app.button("Back")
-    back.tap()
-    app.button("Up").tap()
     app.button("outcome").tap()
     XCTAssertTrue(back.appears())
     let close = app.button("close")
