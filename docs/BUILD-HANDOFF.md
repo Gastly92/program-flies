@@ -641,19 +641,24 @@ Decided 2026-12-28, not built yet:
 
 Still to decide:
 
-- [ ] **D8: `C:\TEMP` after 004.** The
-  maintainer: a temp folder makes sense
-  to clear out. Options: the folder
-  arrives on 003 holding the flies'
-  `~SWARM.TMP`, takes the restored
-  setup on 004, and stays, empty, from
-  005 on (recommended: the player has
-  been there before the bin names it,
-  003 gets a little harder too, and
-  later levels have a place to drop
-  things); it arrives on 004 and stays
-  empty; it is gone once 004 is
-  solved. Blocks building 004.
+- [ ] **D8: `C:\TEMP` after 004.**
+  Direction agreed 2026-12-28: the
+  folder arrives on 003 holding the
+  flies' `~SWARM.TMP`, takes the
+  restored setup on 004, and stays,
+  empty, from 005 on. Open: its name.
+  Options: `C:\TEMP` (recommended:
+  common on machines of the time,
+  short in the path bar, and needs no
+  system folder); a temp folder inside
+  a system folder, the later default,
+  which means inventing that folder.
+  Blocks the build.
+
+Everything above goes in one pull
+request, 0.11.1, once D8 is settled:
+the maintainer asked for one, to spare
+the shared Mac runners.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
