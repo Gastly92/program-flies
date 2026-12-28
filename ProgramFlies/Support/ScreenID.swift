@@ -111,12 +111,31 @@ enum ScreenID: String, CaseIterable,
   case mound
   // C:\History\006.
   case attic, leaves, smudge, answer
-  // Level 008: the temporary end.
-  case squall, eighth, epilogue, vigil
+  // Level 008: the clock has stopped,
+  // and Paint's setup will not run
+  // without the time.
+  case squall, eighth, tardy
+  case easel, unset, priming, primed
+  // The wizard in the clock, his Magic
+  // 101, a wrong answer and a pass.
+  case mage, planet, knock, naming
+  case banish, flunk, adept
+  // What the robot makes of him.
+  case skeptic
   // C:\History once it holds 007 too.
   case heap
   // C:\History\007.
   case garret, bloom, scrawl, reply
+  // Level 009: the temporary end, with
+  // Paint: a blank page and a drawing.
+  case drift, ninth, epilogue, vigil
+  case paint, doodle
+  // The taskbar's menu, with Paint.
+  case studio
+  // C:\History once it holds 008 too.
+  case trove
+  // C:\History\008.
+  case nook, drizzle, missive, upshot
   // Installed folders and executables.
   // The taskbar's and the antivirus's
   // only say they are already running.
@@ -127,6 +146,7 @@ enum ScreenID: String, CaseIterable,
   case notepadDir, notepadExe
   case robotDir, robotExe
   case antivirusDir, antivirusExe
+  case paintDir, paintExe
   // Start over, from the level's badge.
   case reset
 }

@@ -1,9 +1,9 @@
 @testable import ProgramFlies
 import XCTest
 
-/// 007 and 008: the free antivirus, its
-/// windows, the flies that carry three
-/// off and what is left installed.
+/// 007: the free antivirus, its windows,
+/// the flies that carry three off, and
+/// 008 beginning with it still there.
 @MainActor
 final class VirusTests: XCTestCase {
   /// A save that has reached 007.
@@ -122,23 +122,21 @@ final class VirusTests: XCTestCase {
     await end(game, store)
   }
 
-  /// 008, for now the end.
+  /// 008 begins.
   private func end(
     _ game: Station, _ store: UserDefaults
   ) async {
     await game.animate(reduced: true)
     XCTAssertEqual(game.page, .eighth)
     XCTAssertEqual(
-      game.motto, "It is still installed."
+      game.volume.icons, [.tardy, .easel]
     )
     let next = Station(store: store)
     XCTAssertEqual(next.page, .eighth)
-    XCTAssertEqual(
-      next.volume.icons, [.epilogue]
-    )
+    XCTAssertTrue(next.volume.infected)
     next.open(.robot)
-    XCTAssertEqual(next.page, .vigil)
-    next.open(.epilogue)
+    XCTAssertEqual(next.page, .skeptic)
+    next.open(.tardy)
     XCTAssertFalse(next.editing)
     next.ask()
     next.restart()

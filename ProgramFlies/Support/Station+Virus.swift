@@ -114,6 +114,15 @@ extension Station {
       String(localized: """
         They took three. I counted.
         """)
+    case 8 where volume.stopped:
+      String(localized: """
+        The clock has stopped. I did not \
+        touch it.
+        """)
+    case 8:
+      String(localized: """
+        The clock runs. It was not me.
+        """)
     default:
       String(localized: """
         It is still installed.

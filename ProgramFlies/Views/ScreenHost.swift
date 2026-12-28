@@ -133,7 +133,8 @@ struct Inside: View {
       .upgrade, .fitting, .fitted, .bin,
       .binning, .binned, .sweeper, .loading,
       .loaded, .wiring, .wired, .quack,
-      .dosing, .dosed:
+      .dosing, .dosed, .easel, .priming,
+      .primed:
       WizardView(
         page: page, station: station
       )
@@ -145,6 +146,12 @@ struct Inside: View {
       BinView(station: station)
     case .game:
       SweeperView(station: station)
+    case .paint:
+      PaintView(station: station)
+    case _ where page.app == .mage:
+      MageView(
+        page: page, station: station
+      )
     case _ where page.app == .robot:
       RobotView(
         page: page, station: station
@@ -155,7 +162,7 @@ struct Inside: View {
       PropertiesView(station: station)
     case .denied, .fault, .full, .confirm,
       .reset, .lost, .busy, .hectic,
-      .taskbarExe, .antivirusExe:
+      .taskbarExe, .antivirusExe, .unset:
       NoticeView(station: station)
     case _ where page.popup:
       PopupView(

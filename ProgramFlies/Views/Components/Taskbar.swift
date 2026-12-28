@@ -4,7 +4,8 @@ import SwiftUI
 /// a fly that opens a menu of what is
 /// installed, and of an update when one
 /// waits, a clock and, from 006 on, a
-/// robot in the clock's box. Between
+/// robot in the clock's box. From 008
+/// on the clock is a button. Between
 /// them, a button for each open window,
 /// which offers what to do with it.
 struct Taskbar: View {
@@ -135,15 +136,43 @@ struct Taskbar: View {
     }
   }
 
+  /// The clock. From 008 on a wizard
+  /// lives in it, and a tap finds him.
   private var clock: some View {
     TimelineView(.everyMinute) { tick in
-      Text(
-        station.time(tick.date),
-        style: .time
-      )
-      .foregroundStyle(Chrome.ink)
-      .padding(.horizontal, 10)
-      .testID("clock")
+      if station.volume.haunted {
+        Button(
+          action: station.launch(.mage)
+        ) {
+          face(tick.date)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .testID("clock")
+      } else {
+        face(tick.date)
+          .testID("clock")
+      }
+    }
+  }
+
+  /// The time, or none while the clock
+  /// is not set.
+  @ViewBuilder
+  private func face(
+    _ now: Date
+  ) -> some View {
+    if station.volume.stopped {
+      Text(verbatim: Volume.blank)
+        .foregroundStyle(Chrome.ink)
+        .padding(.horizontal, 10)
+        .accessibilityLabel(
+          Text("Clock, not set")
+        )
+    } else {
+      Text(station.time(now), style: .time)
+        .foregroundStyle(Chrome.ink)
+        .padding(.horizontal, 10)
     }
   }
 }

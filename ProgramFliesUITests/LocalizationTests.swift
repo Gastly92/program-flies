@@ -53,6 +53,8 @@ final class LocalizationTests: XCTestCase {
         "Robot", "ROBOT.EXE",
         "TotallySafe Antivirus",
         "ANTIVIRUS.EXE",
+        "PAINT.EXE", "Paint",
+        "Program Fleas",
       ]
     ).run(screens, launch: launch)
   }

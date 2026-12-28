@@ -43,6 +43,11 @@ struct Ledger {
   static let champion =
     "desktop.champion.v1"
   static let gnat = "desktop.gnat.v1"
+  /// 008: the clock, set by the wizard
+  /// who lives in it, and Paint,
+  /// installed.
+  static let clock = "desktop.clock.v1"
+  static let paint = "desktop.paint.v1"
 
   let store: UserDefaults?
 
@@ -50,7 +55,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: cured) {
+    if store.bool(forKey: paint) {
+      level = 9
+    } else if store.bool(forKey: cured) {
       level = 8
     } else if store.bool(forKey: robot) {
       level = 7
@@ -79,7 +86,8 @@ struct Ledger {
       ),
       infected: store.bool(
         forKey: infected
-      )
+      ),
+      timed: store.bool(forKey: clock)
     )
     disk.notes = store.string(
       forKey: notes
@@ -105,6 +113,7 @@ struct Ledger {
       Self.unlocked, Self.robot,
       Self.champion, Self.gnat,
       Self.infected, Self.cured,
+      Self.clock, Self.paint,
     ]
     keys.forEach(drop)
   }

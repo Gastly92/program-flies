@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 008
+## Current build — 001 to 009
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -518,7 +518,64 @@ folder:
   the error on 002 to the folder in
   File Explorer.
 
+What 0.11.0 adds, level 008:
+
+- 008 is a level. `PAINT.EXE`
+  (`ScreenID.easel`) is on the desktop
+  and refuses (`ScreenID.unset`) while
+  the clock shows `--:--`
+  (`Volume.stopped`).
+- From 008 on the taskbar's clock is a
+  button (`Volume.haunted`) that opens
+  the Clock Wizard (`MageView`,
+  `ScreenID.mage`). His four questions
+  and their answers are in
+  `Models/Lessons.swift`.
+  `Station.answer` judges a pick: a
+  wrong one opens `ScreenID.flunk`, the
+  last right one saves
+  `desktop.clock.v1` and opens
+  `ScreenID.adept`.
+- Paint then installs as usual. Finish
+  saves `desktop.paint.v1` and starts
+  009 (`ScreenID.drift`).
+- 009 is the temporary end, with Paint
+  in the taskbar's menu and in the
+  programs folder (`Install.paint`).
+  `PaintView` draws `Sketch`, 12 by 12
+  squares, kept in `Station.sketch` and
+  never saved.
+- `C:\History\008` keeps a rainy
+  wallpaper (`Rain`), the README and a
+  `SOLUTION.TXT`.
+- The robot calls the wizard a dialog
+  box on 008, and on 009 no longer says
+  the antivirus has to be uninstalled.
+- `Key` takes a name that is never
+  translated (`Key(text:)`), for the
+  folder names among the answers.
+- `Volume`'s preview states moved to
+  `Models/States.swift`.
+- Checked so far: the unit tests for the
+  models and `Station`, run on Linux
+  with stand-ins for SwiftUI. Views, UI
+  tests and snapshots only run in CI.
+  Nothing in 0.11.0 has been played on
+  an iPhone yet.
+
 ## Open decisions
+
+- [x] **008's design.** Decided
+  2026-12-27 with the maintainer: the
+  antivirus stays installed as the
+  villain, 008 is an unrelated puzzle,
+  the clock is unset, a wizard in the
+  clock asks Magic 101, a wrong answer
+  starts the quiz again, a pass sets the
+  clock and makes a level 2 mage, and
+  Paint then installs as normal. History
+  puzzles come after the first ten
+  levels. Built in 0.11.0.
 
 - [x] **Where installers live.** They
   sat loose in the programs folder,
@@ -593,12 +650,26 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 008 is not designed, beyond that the
-  antivirus must be uninstalled. Ideas
-  wait in
+- 009 is not designed. Ideas wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
+- Chosen while building 008, for the
+  maintainer to confirm on the phone:
+  four questions (the planet opener and
+  three from earlier levels) where
+  three were first suggested; the mage
+  level shows only in the wizard's
+  window, with no diploma file; Paint
+  is 12 by 12 squares in three inks and
+  is not saved; its installer and its
+  program are both `PAINT.EXE`.
+- Watch on a phone: whether a fresh
+  tester taps the clock without help,
+  whether painting with a finger feels
+  right inside the window, and whether
+  Paint's window fits small phones at
+  large text sizes.
 
 ## Still pending — blind playtest
 
@@ -639,8 +710,10 @@ out of their briefing.
   `desktop.notes.v1`,
   `desktop.unlocked.v1`,
   `desktop.robot.v1`,
-  `desktop.infected.v1` and
-  `desktop.cured.v1`.
+  `desktop.infected.v1`,
+  `desktop.cured.v1`,
+  `desktop.clock.v1` and
+  `desktop.paint.v1`.
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts

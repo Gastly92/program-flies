@@ -87,20 +87,4 @@ extension InstallTests {
     XCTAssertTrue(quit.appears())
     quit.tap()
   }
-
-  /// 008: the windows are gone, the
-  /// antivirus is not.
-  @MainActor
-  func linger(_ app: App) {
-    let note = app.button("epilogue")
-    XCTAssertTrue(note.appears(within: 15))
-    let balloon = app.button("balloon")
-    XCTAssertEqual(
-      balloon.label, "It is still installed."
-    )
-    balloon.tap()
-    XCTAssertTrue(app.button("OK").appears())
-    app.button("OK").tap()
-    XCTAssertFalse(balloon.exists)
-  }
 }

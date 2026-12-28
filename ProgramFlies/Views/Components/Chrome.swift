@@ -22,6 +22,10 @@ enum Chrome {
   static let title = Color(
     red: 0.14, green: 0.19, blue: 0.47
   )
+  /// Paint's inks. The first is paper.
+  static let inks = [
+    Color.white, ink, alarm, title,
+  ]
 }
 
 extension View {

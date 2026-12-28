@@ -69,6 +69,8 @@ extension Station {
         return Text("Recycle Bin")
       case .game:
         return Text("Fly Sweeper")
+      case .paint:
+        return Text("Paint")
       default:
         return Text("File Explorer")
       }
@@ -111,10 +113,16 @@ extension ScreenID {
     case _ where prose:
       "Memo"
     case .picture, .dusk, .junk, .midnight,
-      .sunrise, .frost, .leaves, .bloom:
+      .sunrise, .frost, .leaves, .bloom,
+      .drizzle:
       "Memo"
-    case .setup, .upgrade, .bin, .sweeper:
+    case .setup, .upgrade, .bin, .sweeper,
+      .easel:
       "Setup"
+    case .paint, .paintExe:
+      "Paint"
+    case .mage:
+      "Wizard"
     case .taskbarExe:
       "Setup"
     case .notepadExe:

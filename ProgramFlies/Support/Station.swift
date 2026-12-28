@@ -42,6 +42,10 @@ final class Station: ObservableObject {
   /// How often a pop-up's loud buttons
   /// were tried.
   @Published var bids = 0
+  /// Paint's page. Closing its window
+  /// keeps it, a relaunch starts a new
+  /// one.
+  @Published var sketch = Sketch()
   /// Changed only where it is saved too.
   var volume: Volume
   /// The file or folder the menu is for.
@@ -89,8 +93,10 @@ final class Station: ObservableObject {
     if edits(page) {
       text = volume.written
     }
-    started = [.start, .tools, .suite]
-      .contains(preview)
+    started = [
+      .start, .tools, .suite, .studio,
+    ]
+    .contains(preview)
     step = 12
     heed(page)
   }
@@ -227,6 +233,7 @@ final class Station: ObservableObject {
     code = ""
     perch = 1
     bids = 0
+    sketch = Sketch()
     panes = []
     open(volume.home)
   }
