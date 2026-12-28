@@ -4,15 +4,19 @@ extension InstallTests {
   /// 006: the robot refuses a wrong key.
   /// The right one is copied from the end
   /// of the license and pasted. Then the
-  /// robot installs.
+  /// robot is activated. With nothing
+  /// typed, OK is off.
   @MainActor
   func unlock(_ app: App) {
     let field = app.textFields["key"]
     app.button("robot").tap()
     XCTAssertTrue(field.appears())
+    XCTAssertFalse(
+      app.button("enter").isEnabled
+    )
     field.tap()
     field.typeText("x")
-    app.button("OK").tap()
+    app.button("enter").tap()
     let wrong = app.text(
       "That is not it. I checked twice."
     )
@@ -21,7 +25,7 @@ extension InstallTests {
     app.button("fly").tap()
     app.button("launch-root").tap()
     app.button("deed").tap()
-    let key = "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
+    let key = "FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS"
     copy(key, from: app)
     app.button("robot").tap()
     XCTAssertTrue(field.appears())
@@ -35,8 +39,8 @@ extension InstallTests {
     paste.tap()
     let typed = field.value as? String ?? ""
     XCTAssertTrue(typed.contains(key), typed)
-    app.button("OK").tap()
-    let install = app.button("Install")
+    app.button("enter").tap()
+    let install = app.button("Activate")
     XCTAssertTrue(install.appears())
     install.tap()
     let finish = app.button("Finish")

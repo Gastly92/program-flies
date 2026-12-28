@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The robot by the clock: it wants its
-/// key, then to be installed. After that
+/// key, then to be activated. After that
 /// it mostly complains about the flies.
 struct RobotView: View {
   let page: ScreenID
@@ -29,10 +29,10 @@ struct RobotView: View {
     switch page {
     case .helper:
       Text("""
-        Thank you. I can be installed now.
+        Thank you. I can be activated now.
         """)
       Key(
-        name: "Install",
+        name: "Activate",
         action: station.show(.wiring)
       )
       Key(
@@ -47,7 +47,7 @@ struct RobotView: View {
     }
   }
 
-  /// What it has to say once installed.
+  /// What it has to say once activated.
   private var remark: Text {
     switch page {
     case .chat:
@@ -96,16 +96,29 @@ struct RobotView: View {
         """)
     } else {
       Text("""
-        Your product key has expired, and \
-        the FLIES have eaten the sticker \
-        with the new one.
+        My product key has expired, and \
+        the FLIES have hidden the new \
+        one.
         """)
       Text("""
-        There is a copy in the license \
-        agreement. I have not read it. \
-        Nobody has.
+        They like the license agreement. \
+        I have not read it. Nobody has.
         """)
     }
+    HStack {
+      field
+      Tool(
+        name: "OK",
+        off: station.keyless,
+        action: station.enter
+      )
+      .testID("enter")
+    }
+  }
+
+  /// The key's field. OK sits beside it,
+  /// so the keyboard never covers it.
+  private var field: some View {
     TextField(
       "Product key",
       text: $station.code,
@@ -114,6 +127,7 @@ struct RobotView: View {
     )
     .textInputAutocapitalization(.characters)
     .autocorrectionDisabled()
+    .submitLabel(.done)
     .onSubmit(station.enter)
     .foregroundStyle(Chrome.ink)
     .tint(Chrome.title)
@@ -121,6 +135,5 @@ struct RobotView: View {
     .background(.white)
     .border(Chrome.ink)
     .testID("key")
-    Key(name: "OK", action: station.enter)
   }
 }

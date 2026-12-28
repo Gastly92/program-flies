@@ -8,7 +8,6 @@ extension InstallTests {
   @MainActor
   func clear(_ app: App) {
     app.button("close").tap()
-    let folder = app.button("programs")
     let tool = app.button("bin")
     XCTAssertEqual(tool.label, "RECYCLE.EXE")
     tool.doubleTap()
@@ -23,6 +22,7 @@ extension InstallTests {
     let kind = app.text("Type: Local Disk")
     XCTAssertTrue(kind.appears())
     app.button("Cancel").tap()
+    app.button("temp").tap()
     let junk = app.button("junk")
     junk.tap()
     let delete = app.button("Delete")
@@ -36,8 +36,12 @@ extension InstallTests {
     delete.tap()
     XCTAssertTrue(ask.appears())
     delete.tap()
-    XCTAssertTrue(folder.appears())
-    XCTAssertFalse(junk.exists)
+    XCTAssertTrue(
+      junk.waitForNonExistence(timeout: 5)
+    )
+    XCTAssertEqual(
+      app.button("path").label, "C:\\TEMP"
+    )
     app.button("close").tap()
     tool.doubleTap()
     app.button("Install").tap()
@@ -51,13 +55,46 @@ extension InstallTests {
     )
   }
 
-  /// The level's badge starts over.
+  /// The level's badge lists the levels
+  /// reached: back to 001, straight on
+  /// to 009, then Start Over, which asks
+  /// twice.
   @MainActor
   func restart(_ app: App) {
-    app.button("level").tap()
-    app.button("Start Over").tap()
+    let badge = app.button("level")
+    badge.tap()
+    let first = app.button("level1")
+    XCTAssertTrue(first.appears())
+    XCTAssertEqual(
+      first.value as? String, "Solved"
+    )
+    first.tap()
     XCTAssertTrue(
       app.button("setup").appears()
+    )
+    badge.tap()
+    app.button("level9").tap()
+    XCTAssertTrue(
+      app.button("epilogue").appears()
+    )
+    badge.tap()
+    app.button("Start Over").tap()
+    let ask = app.text(
+      "Start over from Level 001?"
+    )
+    XCTAssertTrue(ask.appears())
+    app.button("Start Over").tap()
+    let erase = app.button(
+      "Erase Everything"
+    )
+    XCTAssertTrue(erase.appears())
+    erase.tap()
+    XCTAssertTrue(
+      app.button("setup").appears()
+    )
+    badge.tap()
+    XCTAssertFalse(
+      first.appears(within: 1)
     )
   }
 }

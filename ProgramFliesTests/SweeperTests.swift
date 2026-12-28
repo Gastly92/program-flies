@@ -89,8 +89,11 @@ final class SweeperTests: XCTestCase {
     let next = Station(store: store)
     XCTAssertEqual(next.page, .fourth)
     XCTAssertEqual(
-      next.volume.icons,
-      [.tidy, .trash, .sweeper]
+      next.volume.icons, [.tidy, .trash]
+    )
+    XCTAssertEqual(
+      next.volume.children(of: .temp),
+      [.sweeper]
     )
     XCTAssertEqual(
       next.volume.children(of: .programs),
@@ -149,6 +152,8 @@ final class SweeperTests: XCTestCase {
     game.sweeper.finish()
     game.arm(.trap)()
     game.ask()
+    game.open(.reset)
+    game.open(.erase)
     game.restart()
     let sweeper = game.sweeper
     XCTAssertFalse(sweeper.board.won)
@@ -194,7 +199,7 @@ final class SweeperTests: XCTestCase {
     )
   }
 
-  func testHistory() {
+  func testFifthDisk() {
     let disk = Volume(
       level: 5,
       folder: "Anything",
@@ -203,49 +208,30 @@ final class SweeperTests: XCTestCase {
     XCTAssertFalse(disk.binned)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .depot]
-    )
-    XCTAssertEqual(
-      disk.children(of: .depot),
-      [.archive, .annals, .vault, .cellar]
-    )
-    XCTAssertEqual(
-      disk.children(of: .cellar),
-      [.sunrise, .jotting, .verdict]
+      [.programs, .temp]
     )
     XCTAssertTrue(
-      disk.children(of: .stacks).isEmpty
-    )
-    let pages = [ScreenID.depot, .cellar]
-    XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\004"]
+      disk.children(of: .temp).isEmpty
     )
     XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .depot]
-    )
-    XCTAssertEqual(
-      pages.map(disk.name(of:)),
-      ["History", "004"]
+      disk.path(of: .sweeperDir),
+      "C:\\Anything\\Fly Sweeper"
     )
   }
 
   func testFacts() {
-    XCTAssertTrue(ScreenID.cellar.sealed)
     XCTAssertEqual(
       Volume(level: 4).name(of: .sweeper),
       "SWEEPER.EXE"
     )
     let kinds = [
-      ScreenID.sunrise, .verdict, .bin,
-      .sweeper,
+      ScreenID.tidy, .bin, .sweeper,
     ]
     XCTAssertEqual(
       kinds.map(\.kind),
       [
-        "Bitmap Image", "Text Document",
-        "Application", "Application",
+        "Text Document", "Application",
+        "Application",
       ]
     )
     let done = Station(preview: .cleared)

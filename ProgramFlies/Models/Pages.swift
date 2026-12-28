@@ -10,10 +10,10 @@ extension Volume {
     case .desktop, .note, .setup,
       .installing, .ready:
       level == 1
-    case .menu, .denied, .rename, .reset:
+    case .menu, .denied, .rename, .levels,
+      .reset, .erase:
       true
-    case .second, .memo, .swarm, .history,
-      .pest:
+    case .second, .memo, .swarm, .pest:
       level == 2
     case .jar:
       level > 1 && (jarred || champion)
@@ -23,29 +23,28 @@ extension Volume {
       level == 2 && !fixed
     case .upgrade, .fitting, .fitted:
       level == 2 && fixed
-    case .root, .programs, .facts,
-      .archive, .original, .picture,
-      .solution:
+    case .root, .programs, .facts:
       level > 1
+    // The list of levels, pictured from
+    // one gone back to.
     case .third, .closing, .start, .scatter,
-      .shelf:
+      .revisit:
       level == 3
+    case .temp:
+      level > 2
     case .bin, .binning, .binned:
       level == 3 && !cluttered
-    case .annals, .dusk, .copy, .outcome:
-      level > 2
-    case .trash, .vault, .hint, .midnight,
-      .result:
+    case .trash:
       level > 3
-    case .sweep, .fourth, .tidy, .stacks:
+    case .sweep, .fourth, .tidy:
       level == 4
     case .lost:
       binned
     case .sweeper, .loading, .loaded,
-      .emptied:
+      .emptied, .found:
       level == 4 && restored
     case .flurry, .fifth, .pending, .tools,
-      .depot, .hectic, .stow:
+      .hectic, .stow:
       level == 5
     default:
       late(page)
@@ -57,18 +56,16 @@ extension Volume {
     -> Bool {
     switch page {
     case .game, .crowded, .cleared,
-      .stung, .gnat, .cellar, .sunrise,
-      .jotting, .verdict:
+      .stung, .gnat:
       level > 4
     case .halting, .booting, .reveal,
-      .sixth, .mess, .loft, .suite:
+      .sixth, .mess, .suite:
       level == 6
     case .robot, .wrong:
       level == 6 && !unlocked
     case .helper, .wiring, .wired:
       level == 6 && unlocked
-    case .blank, .notes, .busy, .deed,
-      .larder, .frost, .notice, .finding:
+    case .blank, .notes, .busy, .deed:
       level > 5
     default:
       newest(page)
@@ -79,12 +76,10 @@ extension Volume {
   private func newest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .gale, .seventh, .finale, .mound:
+    case .gale, .seventh, .finale:
       level == 7
     case .chat, .quack, .dosing, .dosed:
       level == 7 && !infected
-    case .attic, .leaves, .smudge, .answer:
-      level > 6
     case _ where page.popup:
       plagued
     case .outbreak, .pile, .offer, .alarm,
@@ -99,18 +94,16 @@ extension Volume {
   private func latest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .squall, .eighth, .tardy, .heap,
+    case .squall, .eighth, .tardy,
       .skeptic:
       level == 8
-    case .mage, .planet, .knock, .naming,
-      .banish, .flunk, .unset:
+    case .mage, .knock, .naming, .banish,
+      .flunk, .unset:
       stopped
     case .easel, .priming, .primed:
       level == 8 && timed
     case .adept:
       haunted && timed
-    case .garret, .bloom, .scrawl, .reply:
-      level > 7
     default:
       // The newest level's.
       level > 8
@@ -125,7 +118,7 @@ extension Volume {
   /// the Recycle Bin. None installs
   /// twice: an installer is gone with its
   /// level. The robot asks for its key,
-  /// then to be installed, then only
+  /// then to be activated, then only
   /// talks. Paint's installer wants the
   /// time, and the wizard in the clock
   /// sets it only once.
@@ -156,7 +149,7 @@ extension Volume {
   }
 
   /// What the robot has to say. It asks
-  /// for its key, then to be installed,
+  /// for its key, then to be activated,
   /// then only talks.
   private var robot: ScreenID {
     if level > 8 {
@@ -176,14 +169,6 @@ extension Volume {
 }
 
 extension ScreenID {
-  /// A finished level's folder.
-  var sealed: Bool {
-    self == .archive || self == .annals
-      || self == .vault || self == .cellar
-      || self == .larder || self == .attic
-      || self == .garret || self == .nook
-  }
-
   /// Documents and folders open with one
   /// tap. Programs need two.
   var taps: Int {
@@ -201,10 +186,14 @@ extension ScreenID {
   /// Dialogs that belong to whatever
   /// was showing before them.
   var modal: Bool {
-    self == .menu || self == .rename
-      || self == .denied || self == .confirm
-      || self == .reset || self == .busy
-      || self == .hectic
+    switch self {
+    case .menu, .rename, .denied, .confirm,
+      .busy, .hectic, .levels, .reset,
+      .erase:
+      true
+    default:
+      false
+    }
   }
 
   /// An installer's last page.

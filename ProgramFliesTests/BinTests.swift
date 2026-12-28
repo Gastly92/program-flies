@@ -29,7 +29,7 @@ final class BinTests: XCTestCase {
     XCTAssertFalse(early.volume.cluttered)
     XCTAssertEqual(
       early.volume.children(of: .root),
-      [.programs, .history]
+      [.programs]
     )
     early.open(.junk)
     XCTAssertEqual(early.page, .second)
@@ -57,17 +57,21 @@ final class BinTests: XCTestCase {
     game.back()
     XCTAssertEqual(game.page, .junk)
     game.back()
-    XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(game.page, .temp)
     game.menu(.junk)()
     game.delete()
     XCTAssertEqual(game.page, .confirm)
     game.purge()
-    XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(game.page, .temp)
     XCTAssertFalse(game.volume.cluttered)
     let next = Station(store: store)
     XCTAssertEqual(
       next.volume.children(of: .root),
-      [.programs, .shelf]
+      [.programs, .temp]
+    )
+    XCTAssertTrue(
+      next.volume.children(of: .temp)
+        .isEmpty
     )
     next.open(.junk)
     XCTAssertEqual(next.page, .third)
@@ -122,15 +126,15 @@ final class BinTests: XCTestCase {
     game.finish()
     XCTAssertEqual(game.volume.level, 3)
     let kinds = [
-      ScreenID.drive, .junk, .bin, .midnight,
-      .result, .trash,
+      ScreenID.drive, .junk, .bin, .closing,
+      .temp, .trash,
     ]
     XCTAssertEqual(
       kinds.map(\.kind),
       [
         "Local Disk", "Temporary File",
-        "Application", "Bitmap Image",
-        "Text Document", "File Folder",
+        "Application", "Text Document",
+        "File Folder", "File Folder",
       ]
     )
   }
@@ -187,62 +191,28 @@ final class BinTests: XCTestCase {
     game.restart()
     XCTAssertEqual(game.page, .programs)
     game.ask()
-    XCTAssertEqual(game.page, .reset)
-    game.ask()
+    XCTAssertEqual(game.page, .levels)
     game.back()
     XCTAssertEqual(game.page, .programs)
     game.ask()
+    game.open(.reset)
+    game.restart()
+    XCTAssertEqual(game.page, .reset)
+    game.open(.erase)
+    game.back()
+    XCTAssertEqual(game.page, .programs)
+    game.ask()
+    game.open(.reset)
+    game.open(.erase)
     game.restart()
     XCTAssertEqual(game.page, .desktop)
     XCTAssertEqual(game.volume.level, 1)
+    game.ask()
+    XCTAssertEqual(game.page, .desktop)
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
     XCTAssertEqual(
       new.volume.folder, "Program Flies"
     )
-  }
-
-  func testHistory() {
-    let disk = Volume(
-      level: 4, folder: "Program Files"
-    )
-    XCTAssertFalse(disk.cluttered)
-    XCTAssertEqual(
-      disk.children(of: .root),
-      [.programs, .stacks]
-    )
-    XCTAssertEqual(
-      disk.children(of: .stacks),
-      [.archive, .annals, .vault]
-    )
-    XCTAssertEqual(
-      disk.children(of: .vault),
-      [.midnight, .hint, .result]
-    )
-    let pages = [ScreenID.stacks, .vault]
-    XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\003"]
-    )
-    XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .stacks]
-    )
-    XCTAssertEqual(
-      pages.map(disk.name(of:)),
-      ["History", "003"]
-    )
-    XCTAssertTrue(ScreenID.vault.sealed)
-    XCTAssertEqual(
-      disk.name(of: .bin), "RECYCLE.EXE"
-    )
-    XCTAssertNil(disk.name(of: .trash))
-    let ask = Station(preview: .confirm)
-    XCTAssertEqual(ask.item, .junk)
-    ask.purge()
-    XCTAssertEqual(ask.page, .root)
-    let whole = Station(preview: .drive)
-    XCTAssertEqual(whole.item, .drive)
-    XCTAssertEqual(whole.volume.level, 3)
   }
 }

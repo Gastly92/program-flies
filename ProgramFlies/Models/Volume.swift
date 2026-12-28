@@ -4,9 +4,7 @@ import Foundation
 /// player is on and what the one folder
 /// they can rename is called, and the
 /// fly Setup left behind. Versioned saves
-/// in `Station` decide all three. The
-/// contents of History are fixed for this
-/// edition of the game.
+/// in `Station` decide all three.
 struct Volume {
   /// The folder's name as the player
   /// finds it on 002.
@@ -27,7 +25,9 @@ struct Volume {
   static let gnat = "FLY_002.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
-  /// The file the flies leave in C:\.
+  /// The folder for temporary files.
+  static let temp = "TEMP"
+  /// The file the flies leave in it.
   static let junk = "~SWARM.TMP"
   /// What the flies wrote in it.
   static let buzz = "zzZzzzZZzzzzZzz"
@@ -39,7 +39,7 @@ struct Volume {
   static let deed = "LICENSE.TXT"
   /// The product key at the end of it.
   static let key =
-    "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3"
+    "FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS"
   /// The antivirus the flies found.
   static let quack = "FREE ANTIVIRUS.EXE"
   /// The windows it opens, back to front.
@@ -109,7 +109,7 @@ struct Volume {
   }
 
   /// Whether the flies' temporary file
-  /// sits in C:\ and fills the disk.
+  /// sits in C:\TEMP and fills the disk.
   /// They leave it on 003.
   var cluttered: Bool {
     level == 3 && !cleared
@@ -185,9 +185,9 @@ struct Volume {
   /// The desktop holds only what its
   /// level needs. From 003 on, programs
   /// are in the taskbar's menu. The flies
-  /// leave each installer here, and on
-  /// 004 throw it away: it is back once
-  /// restored.
+  /// leave each installer here, but on
+  /// 004 throw it away: Restore puts it
+  /// back in C:\TEMP.
   var icons: [ScreenID] {
     switch level {
     case 1:
@@ -197,9 +197,7 @@ struct Volume {
     case 3:
       [.closing, .bin]
     case 4:
-      binned
-        ? [.tidy, .trash]
-        : [.tidy, .trash, .sweeper]
+      [.tidy, .trash]
     case 5:
       [.pending]
     case 6:
@@ -252,6 +250,35 @@ struct Volume {
     self.unlocked = unlocked
     self.infected = infected
     self.timed = timed
+  }
+
+  /// The disk as an earlier level first
+  /// had it, to play again: its puzzle
+  /// unsolved, the ones before it solved.
+  /// The flies and Notepad's page are the
+  /// same on every level.
+  func past(_ level: Int) -> Self {
+    var disk = Self(
+      level: level,
+      folder: level > 2
+        ? folder : Self.original,
+      jarred: jarred,
+      infected: level > 7,
+      timed: level > 8
+    )
+    disk.adopt(self)
+    return disk
+  }
+
+  /// Takes what every level shares from
+  /// `other`: the flies and their names,
+  /// and Notepad's page.
+  mutating func adopt(_ other: Self) {
+    fly = other.fly
+    second = other.second
+    champion = other.champion
+    jarred = other.jarred
+    notes = other.notes
   }
 
   /// The text Notepad opens its own page

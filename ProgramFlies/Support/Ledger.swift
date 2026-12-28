@@ -48,6 +48,9 @@ struct Ledger {
   /// installed.
   static let clock = "desktop.clock.v1"
   static let paint = "desktop.paint.v1"
+  /// The earlier level being played
+  /// again, if one is.
+  static let spot = "desktop.level.v1"
 
   let store: UserDefaults?
 
@@ -113,7 +116,7 @@ struct Ledger {
       Self.unlocked, Self.robot,
       Self.champion, Self.gnat,
       Self.infected, Self.cured,
-      Self.clock, Self.paint,
+      Self.clock, Self.paint, Self.spot,
     ]
     keys.forEach(drop)
   }

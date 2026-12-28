@@ -10,8 +10,8 @@ extension Station {
       held = .pest
     case .facts:
       page = .rename
-      item = .archive
-      origin = .history
+      item = .explorerDir
+      origin = .programs
     case .drive:
       page = .rename
       item = .drive
@@ -50,7 +50,9 @@ extension Station {
   }
 
   /// The same, for Fly Sweeper, the
-  /// pop-ups and Paint.
+  /// pop-ups, Paint, C:\TEMP with the
+  /// setup back in it, and the list of
+  /// levels on one gone back to.
   private func play(_ preview: ScreenID) {
     switch preview {
     case .cleared:
@@ -73,6 +75,12 @@ extension Station {
     case .doodle:
       page = .paint
       sketch.doodle()
+    case .found:
+      page = .temp
+    case .revisit:
+      page = .levels
+      shift(to: 1)
+      scene = volume.home
     default:
       break
     }

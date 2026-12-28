@@ -23,13 +23,12 @@ extension InstallTests {
     let begin = app.button("Begin")
     XCTAssertTrue(begin.appears())
     begin.tap()
-    app.button("Pluto").tap()
+    app.button("Once").tap()
     let again = app.button("Start again")
     XCTAssertTrue(again.appears())
     again.tap()
     let answers = [
-      "Earth", "Twice", "Program Files",
-      "Restore",
+      "Twice", "Program Files", "Restore",
     ]
     for answer in answers {
       let pick = app.button(answer)

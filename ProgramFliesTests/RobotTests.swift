@@ -27,10 +27,10 @@ final class RobotTests: XCTestCase {
 
   func testKeys() {
     let good = [
-      "FL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
-      " fl1es 4te7h 3k3yl 4b3l0 ffth3\n",
-      "FLIES4TE7H3K3YL4B3LOFFTH3",
-      "XFL1ES-4TE7H-3K3YL-4B3L0-FFTH3",
+      "FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS",
+      " fl1es h1d7h 3k3y1 n7h3l 1c3ns\n",
+      "FLIESHID7H3K3YIN7H3LIC3NS",
+      "XFL1ES-H1D7H-3K3Y1-N7H3L-1C3NS",
     ]
     for code in good {
       XCTAssertTrue(
@@ -87,6 +87,8 @@ final class RobotTests: XCTestCase {
     last.open(.finale)
     XCTAssertFalse(last.editing)
     last.ask()
+    last.open(.reset)
+    last.open(.erase)
     last.restart()
     XCTAssertFalse(
       Station(store: store)
@@ -145,7 +147,7 @@ final class RobotTests: XCTestCase {
     let disk = Station(store: store).volume
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .loft, .deed, .notes]
+      [.programs, .temp, .deed, .notes]
     )
     XCTAssertEqual(
       disk.parent(of: .notes), .root
@@ -175,6 +177,8 @@ final class RobotTests: XCTestCase {
     next.rename()
     XCTAssertEqual(next.text, "More")
     next.ask()
+    next.open(.reset)
+    next.open(.erase)
     next.restart()
     XCTAssertNil(
       Station(store: store).volume.notes
@@ -186,18 +190,11 @@ final class RobotTests: XCTestCase {
     XCTAssertEqual(full.text, Volume.buzz)
   }
 
-  func testHistory() {
+  func testSeventhDisk() {
     let disk = Volume(level: 7)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .mound, .deed]
-    )
-    XCTAssertEqual(
-      disk.children(of: .mound).last, .attic
-    )
-    XCTAssertEqual(
-      disk.children(of: .attic),
-      [.leaves, .smudge, .answer]
+      [.programs, .temp, .deed]
     )
     XCTAssertTrue(
       disk.children(of: .programs)
@@ -206,18 +203,8 @@ final class RobotTests: XCTestCase {
     XCTAssertEqual(
       disk.name(of: .deed), "LICENSE.TXT"
     )
-    let pages = [ScreenID.mound, .attic]
     XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\006"]
-    )
-    XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .mound]
-    )
-    XCTAssertTrue(ScreenID.attic.sealed)
-    XCTAssertEqual(
-      ScreenID.leaves.kind, "Bitmap Image"
+      disk.parent(of: .deed), .root
     )
   }
 }

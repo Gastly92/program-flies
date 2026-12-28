@@ -25,7 +25,7 @@ extension Station {
       open(next)
       return
     }
-    ledger.keep(true, Ledger.clock)
+    log(Ledger.clock)
     volume.timed = true
     open(.adept)
   }

@@ -27,8 +27,8 @@ struct Sweeper {
   var report: String {
     if board.won, prize {
       String(localized: """
-        You win. One of the flies is now \
-        in \(Volume.jar).
+        You win. One of the flies did not \
+        get away.
         """)
     } else if board.won {
       String(localized: """

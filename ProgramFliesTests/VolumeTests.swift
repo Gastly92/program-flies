@@ -52,13 +52,16 @@ final class VolumeTests: XCTestCase {
     )
   }
 
-  func testRestoredToTheDesktop() {
+  func testRestoredToTemp() {
     let restored = Volume(
       level: 4, restored: true
     )
     XCTAssertEqual(
-      restored.icons,
-      [.tidy, .trash, .sweeper]
+      restored.icons, [.tidy, .trash]
+    )
+    XCTAssertEqual(
+      restored.children(of: .temp),
+      [.sweeper]
     )
     XCTAssertEqual(
       restored.route(.sweeper), .sweeper
@@ -105,45 +108,38 @@ final class VolumeTests: XCTestCase {
   func testFolders() {
     let disk = Volume(level: 2)
     XCTAssertEqual(
-      disk.children(of: .root),
-      [.programs, .history]
+      disk.children(of: .root), [.programs]
     )
     XCTAssertEqual(
       disk.children(of: .programs),
       [.explorerDir]
     )
-    XCTAssertEqual(
-      disk.children(of: .history),
-      [.archive]
+    XCTAssertTrue(
+      disk.children(of: .temp).isEmpty
     )
     XCTAssertTrue(
-      disk.children(of: .annals).isEmpty
+      disk.children(of: .memo).isEmpty
     )
     let paths = [
-      ScreenID.root, .programs, .history,
-      .archive, .annals,
+      ScreenID.root, .programs,
+      .explorerDir, .temp,
     ]
     XCTAssertEqual(
       paths.map(disk.path(of:)),
       [
         "C:\\", "C:\\Program Flies",
-        "C:\\History", "C:\\History\\001",
-        "C:\\History\\002",
+        "C:\\Program Flies\\File Explorer",
+        "C:\\TEMP",
       ]
     )
     XCTAssertEqual(
       paths.map(disk.parent(of:)),
-      [
-        nil, .root, .root, .history,
-        .history,
-      ]
+      [nil, .root, .programs, .root]
     )
     XCTAssertNil(disk.parent(of: .upgrade))
     XCTAssertEqual(
-      disk.parent(of: .dusk), .annals
-    )
-    XCTAssertEqual(
-      disk.parent(of: .solution), .archive
+      disk.parent(of: .explorerExe),
+      .explorerDir
     )
   }
 
@@ -160,26 +156,48 @@ final class VolumeTests: XCTestCase {
       "C:\\Program Files"
     )
     let names = [
-      ScreenID.history, .archive, .annals,
-      .note, .dusk, .setup, .upgrade,
-      .outcome,
+      ScreenID.temp, .note, .setup,
+      .upgrade, .explorerExe,
     ]
     XCTAssertEqual(
       names.map(disk.name(of:)),
       [
-        "History", "001", "002",
-        "README.TXT", "WALLPAPER.BMP",
-        "SETUP.EXE", "TASKBAR.EXE",
-        "SOLUTION.TXT",
+        "TEMP", "README.TXT", "SETUP.EXE",
+        "TASKBAR.EXE", "EXPLORER.EXE",
       ]
+    )
+  }
+
+  func testPastLevels() {
+    var live = Volume(
+      level: 9,
+      folder: "program files",
+      restored: true,
+      infected: true,
+      timed: true
+    )
+    live.fly = "Buzz"
+    live.notes = "Clue"
+    live.champion = true
+    let third = live.past(3)
+    XCTAssertTrue(third.cluttered)
+    XCTAssertTrue(third.fixed)
+    XCTAssertEqual(third.fly, "Buzz")
+    XCTAssertEqual(third.notes, "Clue")
+    XCTAssertEqual(
+      third.children(of: .root),
+      [.programs, .temp, .jar]
     )
     XCTAssertEqual(
-      names.map(\.sealed),
-      [
-        false, true, true, false, false,
-        false, false, false,
-      ]
+      live.past(2).folder, Volume.original
     )
+    XCTAssertTrue(live.past(4).binned)
+    XCTAssertFalse(live.past(6).unlocked)
+    XCTAssertFalse(live.past(7).infected)
+    let eighth = live.past(8)
+    XCTAssertTrue(eighth.infected)
+    XCTAssertTrue(eighth.stopped)
+    XCTAssertFalse(live.past(1).infested)
   }
 
   func testTapsAndSequels() {
@@ -207,7 +225,8 @@ final class VolumeTests: XCTestCase {
       dialogs,
       [
         .menu, .rename, .denied, .confirm,
-        .hectic, .busy, .reset,
+        .hectic, .busy, .levels, .reset,
+        .erase,
       ]
     )
     var disk = Volume(level: 1)
@@ -221,7 +240,7 @@ final class VolumeTests: XCTestCase {
     XCTAssertFalse(disk.infested)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .history, .jar]
+      [.programs, .jar]
     )
     XCTAssertEqual(
       disk.path(of: .jar), "C:\\FLY.JAR"

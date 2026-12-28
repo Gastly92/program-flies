@@ -136,6 +136,8 @@ final class UpdateTests: XCTestCase {
     let next = Station(store: store)
     XCTAssertEqual(next.volume.notes, page)
     next.ask()
+    next.open(.reset)
+    next.open(.erase)
     next.restart()
     let new = Station(store: store)
     XCTAssertEqual(new.page, .desktop)
@@ -157,7 +159,7 @@ final class UpdateTests: XCTestCase {
     game.launch(.notes)()
     game.text = "Draft"
     game.ask()
-    XCTAssertEqual(game.page, .reset)
+    XCTAssertEqual(game.page, .levels)
     game.ask()
     game.back()
     XCTAssertEqual(game.page, .notes)
@@ -172,39 +174,23 @@ final class UpdateTests: XCTestCase {
     XCTAssertEqual(game.text, "")
     game.text = "Draft"
     game.ask()
+    game.open(.reset)
+    game.open(.erase)
     game.restart()
     XCTAssertEqual(game.page, .desktop)
     XCTAssertNotEqual(game.text, "Draft")
   }
 
-  func testHistory() {
+  func testSixthDisk() {
     let disk = Volume(level: 6)
     XCTAssertFalse(disk.outdated)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .loft, .deed]
+      [.programs, .temp, .deed]
     )
     XCTAssertEqual(
-      disk.children(of: .loft).last, .larder
+      ScreenID.pending.kind,
+      "Text Document"
     )
-    XCTAssertEqual(
-      disk.children(of: .larder),
-      [.frost, .notice, .finding]
-    )
-    let pages = [ScreenID.loft, .larder]
-    XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\005"]
-    )
-    XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .loft]
-    )
-    let kinds = [ScreenID.frost, .finding]
-    XCTAssertEqual(
-      kinds.map(\.kind),
-      ["Bitmap Image", "Text Document"]
-    )
-    XCTAssertTrue(ScreenID.larder.sealed)
   }
 }

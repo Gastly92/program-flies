@@ -75,9 +75,7 @@ extension Station {
         return Text("File Explorer")
       }
     }
-    return item.sealed
-      ? Text("\(name) (read-only)")
-      : Text(verbatim: name)
+    return Text(verbatim: name)
   }
 
   /// The title of a file's window. Once
@@ -112,9 +110,7 @@ extension ScreenID {
     switch self {
     case _ where prose:
       "Memo"
-    case .picture, .dusk, .junk, .midnight,
-      .sunrise, .frost, .leaves, .bloom,
-      .drizzle:
+    case .junk:
       "Memo"
     case .setup, .upgrade, .bin, .sweeper,
       .easel:

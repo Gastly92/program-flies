@@ -35,7 +35,7 @@ final class TaskbarTests: XCTestCase {
     XCTAssertEqual(game.page, .trash)
     game.toggle()
     game.ask()
-    XCTAssertEqual(game.page, .reset)
+    XCTAssertEqual(game.page, .levels)
     XCTAssertFalse(game.started)
     game.back()
     XCTAssertEqual(game.page, .trash)

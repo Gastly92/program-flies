@@ -5,7 +5,7 @@ extension InstallTests {
   /// EXE; Taskbar is not installed yet.
   @MainActor
   func verifyExplorerInstall(_ app: App) {
-    let past = app.button("history")
+    let jar = app.button("jar")
     app.button("programs").tap()
     let installed = app.button("explorerDir")
     XCTAssertTrue(installed.appears())
@@ -22,8 +22,8 @@ extension InstallTests {
     exe.tap()
     // Waits, so this tap cannot pair up
     // with the double tap that follows.
-    XCTAssertFalse(past.appears(within: 1))
+    XCTAssertFalse(jar.appears(within: 1))
     exe.doubleTap()
-    XCTAssertTrue(past.appears())
+    XCTAssertTrue(jar.appears())
   }
 }

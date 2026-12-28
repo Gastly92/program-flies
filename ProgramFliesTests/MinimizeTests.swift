@@ -100,7 +100,7 @@ final class MinimizeTests: XCTestCase {
     )
     game.discard(.junk)()
     game.purge()
-    XCTAssertEqual(game.page, .root)
+    XCTAssertEqual(game.page, .temp)
     XCTAssertEqual(
       game.tabs, [.closing, .root]
     )
@@ -143,8 +143,7 @@ final class MinimizeTests: XCTestCase {
     let before = disk.free
     disk.level = 4
     disk.restored = true
-    let grown = disk.size(of: .vault)
-      + disk.size(of: .sweeper)
+    let grown = disk.size(of: .sweeper)
       - disk.size(of: .closing)
       + disk.size(of: .tidy)
       - disk.size(of: .bin)

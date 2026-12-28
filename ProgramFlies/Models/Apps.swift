@@ -52,11 +52,7 @@ extension ScreenID {
     switch self {
     case _ where installedFolder:
       true
-    case .root, .programs, .history,
-      .shelf, .archive, .annals, .jar,
-      .stacks, .vault, .depot, .cellar,
-      .loft, .larder, .mound, .attic,
-      .heap, .garret, .trove, .nook:
+    case .root, .programs, .jar, .temp:
       true
     default:
       false

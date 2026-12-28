@@ -97,7 +97,7 @@ struct WizardView: View {
       meter
       cancel
     case .wiring:
-      Text("Installing the robot…")
+      Text("Activating the robot…")
       meter
       cancel
     case .ready:
@@ -118,9 +118,12 @@ struct WizardView: View {
     }
   }
 
+  /// The bar stays, full, so the window
+  /// keeps its height when Setup is
+  /// done.
   @ViewBuilder
   private var finish: some View {
-    Text("Finish to save changes.")
+    Meter(step: 32)
     Key(
       name: "Finish", action: station.finish
     )

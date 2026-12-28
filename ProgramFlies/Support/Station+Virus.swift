@@ -8,7 +8,7 @@ extension Station {
   /// saved at once, and its windows open
   /// all over the desktop.
   func infect() {
-    ledger.keep(true, Ledger.infected)
+    log(Ledger.infected)
     volume.infected = true
     prune()
     scatter(Volume.popups)
@@ -72,8 +72,7 @@ extension Station {
     guard volume.plagued, !rest else {
       return
     }
-    ledger.keep(true, Ledger.cured)
-    volume.level += 1
+    climb(Ledger.cured)
     open(.squall)
   }
 

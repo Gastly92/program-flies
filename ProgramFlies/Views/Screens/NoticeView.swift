@@ -19,6 +19,12 @@ struct NoticeView: View {
       case .reset:
         Key(
           name: "Start Over",
+          action: station.show(.erase)
+        )
+        cancel
+      case .erase:
+        Key(
+          name: "Erase Everything",
           action: station.restart
         )
         cancel
@@ -36,7 +42,7 @@ struct NoticeView: View {
     switch station.page {
     case .denied, .confirm:
       "File Explorer"
-    case .reset:
+    case .reset, .erase:
       "Program Flies"
     case .lost:
       "Recycle Bin"
@@ -103,6 +109,12 @@ struct NoticeView: View {
       Text("""
         Everything saved on this device \
         is erased.
+        """)
+    case .erase:
+      Text("Erase everything?")
+      Text("""
+        Every level, every fly and every \
+        note goes. This cannot be undone.
         """)
     default:
       Text("Access denied.")

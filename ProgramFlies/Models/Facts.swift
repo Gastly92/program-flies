@@ -16,29 +16,14 @@ extension Volume {
   private static let sizes: [
     ScreenID: Int
   ] = [
-    .picture: 921_654, .dusk: 921_654,
-    .midnight: 921_654,
     .setup: 1_213_952, .upgrade: 368_640,
-    .bin: 245_760,
-    .sweeper: 184_320, .sunrise: 921_654,
-    .note: 37, .original: 37,
-    .verdict: 84, .tidy: 60,
-    .jotting: 60,
-    .solution: 55, .outcome: 114,
-    .result: 78,
-    .memo: 63, .copy: 63,
-    .closing: 82, .hint: 82,
-    .pending: 78, .notice: 78,
-    .frost: 921_654, .finding: 115,
-    .smudge: 67, .mess: 67, .deed: 1832,
-    .leaves: 921_654, .answer: 107,
-    .quack: 666_666,
-    .bloom: 921_654, .scrawl: 42,
-    .finale: 42, .epilogue: 117,
-    .reply: 93,
-    .easel: 307_200, .tardy: 85,
-    .missive: 85, .drizzle: 921_654,
-    .upshot: 117,
+    .bin: 245_760, .sweeper: 184_320,
+    .note: 37, .tidy: 60, .memo: 63,
+    .closing: 82, .pending: 115,
+    .mess: 67, .deed: 1832,
+    .quack: 666_666, .finale: 42,
+    .epilogue: 117, .easel: 307_200,
+    .tardy: 85,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,
   ]
@@ -97,10 +82,11 @@ extension Volume {
   }
 
   /// Everything on the disk but the
-  /// flies' file.
+  /// flies' file, which is all C:\TEMP
+  /// holds while it is there.
   private var rest: Int {
     let files = children(of: .root)
-      .filter { $0 != .junk }
+      .filter { $0 != .temp || !cluttered }
     let thrown = children(of: .trash)
     return weight(files) + weight(thrown)
       + surface
@@ -117,13 +103,9 @@ extension ScreenID {
   /// once it is installed.
   var prose: Bool {
     switch self {
-    case .note, .memo, .closing, .original,
-      .copy, .solution, .outcome, .finale,
-      .hint, .result, .tidy, .jotting,
-      .verdict, .pending, .notice,
-      .finding, .mess, .notes, .smudge,
-      .answer, .deed, .epilogue, .scrawl,
-      .reply, .tardy, .missive, .upshot:
+    case .note, .memo, .closing, .finale,
+      .tidy, .pending, .mess, .notes,
+      .deed, .epilogue, .tardy:
       true
     default:
       false
@@ -151,10 +133,6 @@ extension ScreenID {
       String(localized: "Application")
     case _ where prose:
       String(localized: "Text Document")
-    case .picture, .dusk, .midnight,
-      .sunrise, .frost, .leaves, .bloom,
-      .drizzle:
-      String(localized: "Bitmap Image")
     case .setup, .upgrade, .pest, .gnat,
       .bin, .sweeper, .quack, .easel:
       String(localized: "Application")

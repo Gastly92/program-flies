@@ -41,11 +41,9 @@ and advance exactly once. Closing before
 that page cancels the install.
 
 **002.** The new wallpaper says 002. File
-Explorer now opens a filesystem with a
-read-only History directory. The player
-can immediately explore 001. Leave the
-desktop’s own files out of Explorer for
-now.
+Explorer now opens a filesystem. Leave
+the desktop’s own files out of Explorer
+for now.
 The 002 solve is a rename. No answer box.
 The flies leave the taskbar's installer
 on the desktop, and it cannot find
@@ -70,31 +68,43 @@ VoiceOver. Avoid flashing in either mode.
 
 Save before the effect. If the app closes
 mid-transition, reopen on the new level
-with its tools and history intact. Wrong
+with its tools intact. Wrong
 guesses and canceled actions cost nothing.
 
-## History is evidence
+## Going back
 
-Open `C:\History\001\` to inspect the
-original wallpaper, the README and a
-record of the action that solved 001.
-Keep each completed level as it appeared
-to that player, including variant details.
-Never expose future levels or solutions.
-History keeps no installers and no copy
-of the programs folder: a used installer
-is gone with its level.
+A tap on the level's badge lists every
+level reached. A tap on one goes
+straight there, back or forward, and
+asks nothing: from 002 back to 001,
+then straight to 002 again. A solved
+level has a gold star, and the one in
+play is marked. On 001, before anything
+is solved, the badge does nothing.
 
-Archived files stay read-only. Let a
-player open an old
-image in a newly earned editor and work
-on a copy. Leaving History returns to the
-current level without replaying a solve.
+A level gone back to is as it was first
+found: unsolved and playable, with the
+ones before it solved. Solving it leads
+on to the next. It saves nothing, so
+the game itself waits where the player
+left it. Only the flies, their names
+and Notepad's page are the same on
+every level. A relaunch finds the level
+the player was on.
 
-A later clue might refer to a mark on an
-early wallpaper. It must still be there
-after an app update. Never require players
-to have saved their own screenshots.
+Start Over is at the foot of the list.
+It is the only thing that erases the
+save, and it asks twice.
+
+This replaces `C:\History`, which kept
+each finished level's wallpaper, README
+and a `SOLUTION.TXT`, read-only. One
+way back is enough, and each new level
+no longer needs a set of History
+screens. A later puzzle that needs an
+old file gets it put on the disk then.
+A used installer is gone with its
+level.
 
 ## Growing the computer
 
@@ -111,12 +121,11 @@ universal answer box.
 Possible later additions, in no fixed order:
 
 - More flies for the jar, and a use for
-  it. That needs a way to go back to
-  earlier desktops for flies missed
-  there. Undecided.
+  it. The list of levels is the way
+  back for flies missed on earlier
+  desktops.
 
 - Run… in the taskbar's menu.
-- Copying a file out of History.
 - File properties, a terminal and tools
   for inspecting text and file formats.
 - A photo editor with contrast, inversion
@@ -153,7 +162,7 @@ so far:
 | 003 | Delete | Recycle Bin |
 | 004 | Restore | Fly Sweeper |
 | 005 | Restart | Notepad |
-| 006 | Scroll, copy, paste | Robot |
+| 006 | Scroll, copy, paste | Robot (activated) |
 | 007 | Close windows | A virus |
 | 008 | Answer a quiz | Paint |
 
@@ -161,8 +170,8 @@ The antivirus stays installed: the
 computer has a villain now, and no level
 is about removing it yet. Most players
 should get through the first ten levels
-easily, so puzzles that need History
-come after them. 009's design is not
+easily, so puzzles that need an earlier
+level come after them. 009's design is not
 agreed yet. Ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
@@ -174,7 +183,6 @@ fix, no Find, and no sound for now.
 Each level starts with a `README.TXT`
 on its desktop. It gives a place to
 begin, never the action or the answer.
-History keeps each one.
 
 ## Period details
 
@@ -251,8 +259,8 @@ Recycle Bin, Fly Sweeper, Notepad and
 Paint as they are earned. An update that
 waits shows under them, after a line.
 Starting over is not in the menu: it
-is a tap on the level's badge, which
-asks first and is there on every level.
+is at the foot of the list a tap on the
+level's badge opens (see Going back).
 
 ## A clear desktop
 
@@ -303,8 +311,10 @@ follows to later desktops.
 installer is on the desktop, but Setup
 says the disk is full. The
 flies have left a temporary file in
-`C:\` that fills what was free. It is
-not there on 002. Properties shows
+`C:\TEMP` that fills what was free.
+Neither is there on 002: the folder
+arrives with 003 and stays, empty
+again from 005 on. Properties shows
 the disk and each file’s share of it.
 Deleting the file is the solve, and
 the first delete that works. Nothing
@@ -322,10 +332,14 @@ is inside, with where it came from.
 What stops Setup is that Setup is
 gone, so no error opens the level. A
 program in the bin cannot run and says
-so in character. Restore, on the bin's
-toolbar, puts it back on the desktop,
-in view, and the bin empties. Then it
-installs as usual. Of
+so in character. The bin shows the full
+path it was thrown away from,
+`C:\TEMP\SWEEPER.EXE`. Restore, on the
+bin's toolbar, puts it back there, and
+the bin empties: the player goes to
+File Explorer to find it, in the folder
+003 already led to, and runs it from
+there. Then it installs as usual. Of
 course the flies threw it away: it is
 the game that catches them.
 
@@ -367,6 +381,9 @@ flies on the board are some flies, not
 all of them. The first win, once only,
 puts one of them in `C:\FLY.JAR`, next
 to the fly of 002 if that was caught.
+The win says only that one of the flies
+did not get away: the jar is the
+player's to find, for a later level.
 Flies are numbered like levels:
 `FLY_001.EXE`, then `FLY_002.EXE`, so a
 gap shows one is still out there.
@@ -437,10 +454,12 @@ Nothing needs Notepad before 007.
 robot next to the clock. Its balloon
 says that your attention is required,
 and shrinks to a red dot once anything
-opens. The product key has expired, it
-says, and the flies have eaten the
-sticker with the new one. There is a
-copy in the license agreement.
+opens. Its product key has expired, it
+says, and the flies have hidden the new
+one: they like the license agreement.
+The key is the robot's, not the
+computer's, and the flies are virtual,
+so they eat no stickers.
 
 That is `C:\LICENSE.TXT`, pages of small
 print with the key as its last line.
@@ -454,7 +473,11 @@ too, in any case, without dashes, and
 with O for 0 or I for 1. A wrong key
 costs nothing.
 
-With its key, the robot installs. It is
+With its key, the robot is activated: it
+was by the clock all along, so nothing
+says install. OK sits beside the key's
+field, in reach with the keyboard up,
+and is off while nothing is typed. It is
 the one place in the game with a box to
 type an answer in. Keep it that way for
 a good while.
@@ -580,19 +603,21 @@ A setup wizard who is a wizard. He
 lives in the clock, takes the player
 for an apprentice mage and sets the
 clock only for one who passes Magic
-101: four questions, each with three
+101: three questions, each with three
 answers to tap. Nothing is typed. To
 him, using a computer is magic, so
-after an opener the questions are what
-earlier levels taught:
+the questions are what earlier levels
+taught:
 
-1. Which planet the player is on.
-2. How many clicks wake a program
+1. How many clicks wake a program
    (001).
-3. The true name of the folder where
+2. The true name of the folder where
    programs live (002).
-4. The word that brings a file back
+3. The word that brings a file back
    from the Recycle Bin (004).
+
+An opener about the player's planet
+went: not every player is on Earth.
 
 A wrong answer starts Magic 101 again
 from the first question, and costs
@@ -625,8 +650,8 @@ in use is underlined, not only colored.
 The page is not saved: closing the
 window keeps it, a relaunch starts a
 blank one. No level needs Paint yet.
-Later it can open the pictures in
-History.
+[Upgrades](ideas/paint-upgrades.md)
+wait as an idea.
 
 ## The temporary end
 

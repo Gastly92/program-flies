@@ -88,30 +88,29 @@ final class AppLaunchTests: XCTestCase {
   }
 
   func testReadOnlyFiles() {
-    let game = Station(preview: .archive)
+    let game = Station(
+      preview: .explorerDir
+    )
     let disk = game.volume
     XCTAssertEqual(
-      disk.children(of: .archive),
-      [.picture, .original, .solution]
+      disk.children(of: .explorerDir),
+      [.explorerExe]
     )
-    game.open(.original)
     game.finish()
-    XCTAssertEqual(game.page, .original)
-    XCTAssertTrue(
-      disk.children(of: .original).isEmpty
-    )
-    game.menu(.original)()
+    XCTAssertEqual(game.page, .explorerDir)
+    game.inspect(.explorerDir)()
+    XCTAssertTrue(game.locked)
+    XCTAssertTrue(game.shut)
     game.delete()
     XCTAssertEqual(game.page, .denied)
     game.back()
-    XCTAssertEqual(game.page, .original)
-    game.close()
-    XCTAssertEqual(game.page, .archive)
+    XCTAssertEqual(game.page, .explorerDir)
     game.close()
     XCTAssertEqual(game.page, .second)
     let empty = Volume(level: 1)
     XCTAssertTrue(
-      empty.children(of: .archive).isEmpty
+      empty.children(of: .explorerDir)
+        .isEmpty
     )
   }
 
