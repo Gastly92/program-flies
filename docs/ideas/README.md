@@ -18,3 +18,4 @@ maintainer approves a level's design.
 | [Web search](web-search.md) | Idea |
 | [LemonChord](lemonchord.md) | Idea |
 | [More programs and tricks](more.md) | Partly used |
+| [Paint upgrades](paint-upgrades.md) | Idea |

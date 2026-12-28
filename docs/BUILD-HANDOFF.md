@@ -565,6 +565,69 @@ What 0.11.0 adds, level 008:
 
 ## Open decisions
 
+### 0.11.0 on the phone
+
+The maintainer played 0.11.0 on iPhone
+on 2026-12-28. Asked for, not built yet
+(next patch):
+
+- A tap on the badge on 001 asks
+  nothing.
+- Setup's box keeps one height when it
+  completes.
+- The first Fly Sweeper win does not
+  name `FLY.JAR`, so the later level
+  keeps its mystery.
+- 005's README says the flies opened
+  some programs.
+- 006: OK is off while the key is
+  empty. With the keyboard up OK was
+  below the fold; only Return was in
+  reach.
+- 006: the flies are virtual, so they
+  eat no sticker. They put the key
+  somewhere. Section 20 of the license
+  names the sticker too.
+
+Still to decide:
+
+- [ ] **D1: revisit levels.** The badge
+  could list past levels to play again
+  in place of Start Over, which wipes
+  everything (notes, the flies' names,
+  the jar). Options: a list whose
+  replays never touch the save, with
+  Start Over kept at its foot
+  (recommended: nothing is lost by
+  looking back); a list only; as now.
+- [ ] **D2: 002 against 003 and 004.**
+  002 (spot the typo, find Rename) felt
+  harder than what follows; 004 very
+  easy. Options: keep 002 and make 004
+  harder, with decoys in the Recycle
+  Bin (recommended: 002 is the title's
+  joke and teaches the long press);
+  move the rename later; as now until
+  a blind playtest.
+- [ ] **D3: the robot on 006.** It
+  stands by the clock, then gets
+  installed. Options: it is there but
+  not activated, and the key activates
+  it (recommended: keys activate);
+  only its installer shows until the
+  solve.
+- [ ] **D4: the planet question.** Not
+  every player is on Earth. Options:
+  a question from the game in its
+  place, such as what no warranty
+  covers (recommended: keeps four, all
+  answerable from play); three
+  questions.
+- [ ] **D5: Paint upgrades.** See
+  [the idea](ideas/paint-upgrades.md).
+  Liked as a direction; no level
+  designed.
+
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
   antivirus stays installed as the
