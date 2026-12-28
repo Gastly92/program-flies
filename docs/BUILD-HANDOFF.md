@@ -589,44 +589,64 @@ on 2026-12-28. Asked for, not built yet
   somewhere. Section 20 of the license
   names the sticker too.
 
+Decided 2026-12-28, not built yet:
+
+- [x] **D1: revisit levels.** The badge
+  lists every level reached. A tap goes
+  straight there, back or forward, and
+  asks nothing: on 002, back to 001,
+  then straight to 002 again. Nothing
+  is lost by going back. Start Over is
+  the only thing that clears the save,
+  and confirms twice. This also gives
+  the way back for flies missed on
+  earlier desktops.
+- [x] **D3: the robot on 006.** The key
+  is the robot's, not the computer's:
+  entering it activates the robot.
+  Copy says activate, not install.
+- [x] **D4: the planet question.**
+  Dropped. Magic 101 has three
+  questions.
+- [x] **D5: Paint upgrades.** A
+  direction, with no clue that only
+  color carries. See
+  [the idea](ideas/paint-upgrades.md).
+  No level designed.
+
 Still to decide:
 
-- [ ] **D1: revisit levels.** The badge
-  could list past levels to play again
-  in place of Start Over, which wipes
-  everything (notes, the flies' names,
-  the jar). Options: a list whose
-  replays never touch the save, with
-  Start Over kept at its foot
-  (recommended: nothing is lost by
-  looking back); a list only; as now.
-- [ ] **D2: 002 against 003 and 004.**
-  002 (spot the typo, find Rename) felt
-  harder than what follows; 004 very
-  easy. Options: keep 002 and make 004
-  harder, with decoys in the Recycle
-  Bin (recommended: 002 is the title's
-  joke and teaches the long press);
-  move the rename later; as now until
-  a blind playtest.
-- [ ] **D3: the robot on 006.** It
-  stands by the clock, then gets
-  installed. Options: it is there but
-  not activated, and the key activates
-  it (recommended: keys activate);
-  only its installer shows until the
-  solve.
-- [ ] **D4: the planet question.** Not
-  every player is on Earth. Options:
-  a question from the game in its
-  place, such as what no warranty
-  covers (recommended: keeps four, all
-  answerable from play); three
-  questions.
-- [ ] **D5: Paint upgrades.** See
-  [the idea](ideas/paint-upgrades.md).
-  Liked as a direction; no level
-  designed.
+- [ ] **D2: a harder 004.** 002 stays.
+  The maintainer's idea: Restore puts
+  Fly Sweeper's setup back somewhere
+  inside File Explorer, and the player
+  goes to find it. Proposed: the bin
+  shows where it came from
+  (`C:\TEMP`), Restore returns it
+  there, and it runs from Explorer.
+  Options: show the place
+  (recommended: a fair clue, and how
+  such bins worked); show nothing.
+  Rename is in Properties, by the path
+  bar; nothing in Explorer is held.
+- [ ] **D6: drop `C:\History`.** The
+  level list shows old desktops, so
+  History repeats it. Options: remove
+  it (recommended: one way back, and
+  far fewer screens per level), with a
+  later puzzle's old file put on the
+  disk when needed; keep it. Lost with
+  it: `SOLUTION.TXT`, and later tools
+  used on old files in place. Changes
+  "History is evidence" in the product
+  plan.
+- [ ] **D7: what a revisit shows.**
+  Proposed: the level as first found,
+  unsolved and playable; solving it
+  goes on to the next. Notes, the
+  flies' names and the jar are shared
+  by all levels; a replay saves
+  nothing else.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the

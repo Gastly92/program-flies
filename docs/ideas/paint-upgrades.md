@@ -20,8 +20,7 @@ Notes, not agreed:
   so a level installs it.
 - Open and inspect make puzzles first:
   a hex code can be a key or a name.
-- A clue that only color carries needs
-  another way in for VoiceOver and for
-  color-blind players.
+- Decided 2026-12-28: no clue that only
+  color carries.
 - A saved picture is one more thing in
   `Ledger`, and in Start Over.
