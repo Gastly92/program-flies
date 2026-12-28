@@ -610,8 +610,9 @@ of 0.11.0 on the phone:
   It is now
   `FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS`,
   "flies hid the key in the licens".
-  Not asked for: say so if the old one
-  should stay.
+  The agent's own choice, made to match
+  the new copy; not a maintainer
+  decision.
 - Magic 101 has three questions. The
   planet opener is gone.
 - An installer's last page keeps the
@@ -639,8 +640,8 @@ of 0.11.0 on the phone:
 The maintainer played 0.11.0 on iPhone
 on 2026-12-28. Everything asked for and
 decided then is built in 0.11.1 (see
-above). The decisions, all made that
-day:
+above). D9 is still open. The others
+were decided that day:
 
 - [x] **D1: revisit levels.** The badge
   lists every level reached. A tap goes
@@ -668,14 +669,43 @@ day:
 - [x] **D7: what a revisit shows.** The
   level as first found, unsolved and
   playable; a solved level has a gold
-  star in the list. Proposed and not
-  objected to: the flies, their names
-  and Notepad's page are shared by all
-  levels, and a replay saves nothing
-  else.
+  star in the list. What a replay
+  keeps is D9.
 - [x] **D8: `C:\TEMP`.** The name, and
   the folder from 003 on, empty from
   005.
+- [ ] **D9: what a replay keeps.** Not
+  decided. The maintainer said going
+  back should "retain history" and
+  that only Start Over clears state;
+  the agent proposed the rest and got
+  no answer to it, which is not
+  approval. 0.11.1 is built as option
+  A, in
+  [PR #47](https://github.com/Gastly92/program-flies/pull/47)
+  (`Volume.adopt`, `Station.log`,
+  `Station.climb`).
+  - A, as built: a fly caught, a fly's
+    name and Notepad's page changed on
+    a replay stay changed everywhere.
+    The replay's puzzle progress (a
+    rename, a delete, an install) is
+    dropped on leaving, and the game
+    itself is untouched.
+  - B: a replay keeps nothing. Flies
+    and notes go back to what the game
+    itself had on leaving.
+  - C: a replay keeps its puzzle
+    progress too, one save per level.
+  - Recommended: A. It is what "only
+    Start Over clears" asks of notes
+    and flies, it lets a fly missed on
+    an early level be caught later,
+    and it needs no save per level.
+  - Blocks: nothing in the build. B or
+    C is a change to `Station+Levels`
+    and its tests before or after the
+    merge of PR #47.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
