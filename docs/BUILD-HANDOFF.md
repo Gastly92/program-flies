@@ -614,39 +614,46 @@ Decided 2026-12-28, not built yet:
   [the idea](ideas/paint-upgrades.md).
   No level designed.
 
+- [x] **D2: a harder 004.** 002 stays.
+  The Recycle Bin shows the full path
+  Fly Sweeper's setup came from,
+  Restore returns it there, and the
+  player finds it in File Explorer and
+  runs it. Rename is in Properties, by
+  the path bar; nothing in Explorer is
+  held. The folder is D8.
+- [x] **D6: drop `C:\History`.**
+  Removed: the level list is the one
+  way back. `SOLUTION.TXT` goes with
+  it. A later puzzle that needs an old
+  file gets it put on the disk then.
+  "History is evidence" in the product
+  plan changes with the build.
+- [x] **D7: what a revisit shows.** The
+  level as first found, unsolved and
+  playable; solving it goes on to the
+  next. In the list a solved level
+  carries a mark, such as a gold star.
+  Proposed and not objected to: notes,
+  the flies' names and the jar are
+  shared by all levels; a replay saves
+  nothing else.
+
 Still to decide:
 
-- [ ] **D2: a harder 004.** 002 stays.
-  The maintainer's idea: Restore puts
-  Fly Sweeper's setup back somewhere
-  inside File Explorer, and the player
-  goes to find it. Proposed: the bin
-  shows where it came from
-  (`C:\TEMP`), Restore returns it
-  there, and it runs from Explorer.
-  Options: show the place
-  (recommended: a fair clue, and how
-  such bins worked); show nothing.
-  Rename is in Properties, by the path
-  bar; nothing in Explorer is held.
-- [ ] **D6: drop `C:\History`.** The
-  level list shows old desktops, so
-  History repeats it. Options: remove
-  it (recommended: one way back, and
-  far fewer screens per level), with a
-  later puzzle's old file put on the
-  disk when needed; keep it. Lost with
-  it: `SOLUTION.TXT`, and later tools
-  used on old files in place. Changes
-  "History is evidence" in the product
-  plan.
-- [ ] **D7: what a revisit shows.**
-  Proposed: the level as first found,
-  unsolved and playable; solving it
-  goes on to the next. Notes, the
-  flies' names and the jar are shared
-  by all levels; a replay saves
-  nothing else.
+- [ ] **D8: `C:\TEMP` after 004.** The
+  maintainer: a temp folder makes sense
+  to clear out. Options: the folder
+  arrives on 003 holding the flies'
+  `~SWARM.TMP`, takes the restored
+  setup on 004, and stays, empty, from
+  005 on (recommended: the player has
+  been there before the bin names it,
+  003 gets a little harder too, and
+  later levels have a place to drop
+  things); it arrives on 004 and stays
+  empty; it is gone once 004 is
+  solved. Blocks building 004.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
