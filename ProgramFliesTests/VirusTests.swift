@@ -139,6 +139,8 @@ final class VirusTests: XCTestCase {
     next.open(.tardy)
     XCTAssertFalse(next.editing)
     next.ask()
+    next.open(.reset)
+    next.open(.erase)
     next.restart()
     XCTAssertFalse(
       Station(store: store)
@@ -169,33 +171,12 @@ final class VirusTests: XCTestCase {
     )
   }
 
-  func testHistory() {
+  func testEighthDisk() {
     let disk = Volume(level: 8)
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .heap, .deed]
+      [.programs, .temp, .deed]
     )
-    XCTAssertEqual(
-      disk.children(of: .heap).last, .garret
-    )
-    XCTAssertEqual(
-      disk.children(of: .garret)
-        .map(disk.name(of:)),
-      [
-        "WALLPAPER.BMP", "README.TXT",
-        "SOLUTION.TXT",
-      ]
-    )
-    let pages = [ScreenID.heap, .garret]
-    XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\007"]
-    )
-    XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .heap]
-    )
-    XCTAssertTrue(ScreenID.garret.sealed)
     XCTAssertEqual(
       ScreenID.quack.kind, "Application"
     )

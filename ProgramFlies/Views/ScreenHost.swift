@@ -160,8 +160,10 @@ struct Inside: View {
       MenuView(station: station)
     case .rename:
       PropertiesView(station: station)
+    case .levels:
+      LevelsView(station: station)
     case .denied, .fault, .full, .confirm,
-      .reset, .lost, .busy, .hectic,
+      .reset, .erase, .lost, .busy, .hectic,
       .taskbarExe, .antivirusExe, .unset:
       NoticeView(station: station)
     case _ where page.popup:

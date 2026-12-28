@@ -26,19 +26,12 @@ final class PropertiesTests: XCTestCase {
       level: 3, jarred: true
     )
     let sizes: [ScreenID: Int] = [
-      .picture: 921_654,
       .upgrade: 368_640,
-      .outcome: 114,
-      .copy: 63,
       .closing: 82,
       .root: 512,
       .pest: 6,
-      .original: 37,
       .jar: 6,
       .programs: 1_884_160,
-      .archive: 921_746,
-      .annals: 921_831,
-      .shelf: 1_843_577,
     ]
     for (item, size) in sizes {
       XCTAssertEqual(
@@ -48,8 +41,8 @@ final class PropertiesTests: XCTestCase {
       )
     }
     XCTAssertEqual(
-      disk.share(of: .picture),
-      0.0137,
+      disk.share(of: .upgrade),
+      0.0055,
       accuracy: 0.0001
     )
     XCTAssertEqual(
@@ -59,7 +52,7 @@ final class PropertiesTests: XCTestCase {
     )
     let kinds: [ScreenID: String] = [
       .memo: "Text Document",
-      .dusk: "Bitmap Image",
+      .temp: "File Folder",
       .pest: "Application",
       .root: "Shortcut",
       .jar: "Jar",

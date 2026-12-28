@@ -31,36 +31,32 @@ struct MageView: View {
       Text("""
         A clock is strong magic. First \
         show me what you know. Magic \
-        101: four questions.
+        101: three questions.
         """)
       Key(
         name: "Begin",
-        action: station.show(.planet)
+        action: station.show(.knock)
       )
       Key(
         name: "Cancel",
         action: station.close
       )
-    case .planet:
-      Text("Question 1 of 4.")
-      Text("Which planet are you on?")
-      answers("Mercury", "Earth", "Pluto")
     case .knock:
-      Text("Question 2 of 4.")
+      Text("Question 1 of 3.")
       Text("""
         How many times must you click a \
         program to wake it?
         """)
       answers("Once", "Twice", "Thrice")
     case .naming:
-      Text("Question 3 of 4.")
+      Text("Question 2 of 3.")
       Text("""
         What is the true name of the \
         folder where programs live?
         """)
       names
     case .banish:
-      Text("Question 4 of 4.")
+      Text("Question 3 of 3.")
       Text("""
         A file was banished to the \
         Recycle Bin by mistake. Which \
@@ -79,7 +75,7 @@ struct MageView: View {
         """)
       Key(
         name: "Start again",
-        action: station.show(.planet)
+        action: station.show(.knock)
       )
     default:
       Text("""

@@ -142,8 +142,7 @@ struct License: View {
     Text("""
       20. Any fly living in this \
       computer is a guest. A guest who \
-      eats the stickers is still a \
-      guest.
+      hides things is still a guest.
       """)
     Text("""
       21. This section is empty on \
@@ -152,8 +151,8 @@ struct License: View {
     Text("""
       22. That was the last section. \
       You read to the end. Nobody does. \
-      As a reward, here is your new \
-      product key:
+      As a reward, here is a product \
+      key for the robot:
       """)
   }
 }

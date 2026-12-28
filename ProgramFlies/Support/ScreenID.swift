@@ -21,7 +21,7 @@ enum ScreenID: String, CaseIterable,
   case installing, ready, swarm
   // Level 002.
   case second, memo, root, programs
-  case history, menu, rename, denied
+  case menu, rename, denied
   case fault, upgrade, fitting, fitted
   case scatter
   // 002 with the fly held: the ring.
@@ -30,28 +30,19 @@ enum ScreenID: String, CaseIterable,
   case facts
   // C:\FLY.JAR, once the fly is caught.
   case jar
-  // C:\History\001.
-  case archive, original, picture
-  case solution
   // Level 003.
   case third, closing, start
-  // C:\History once it holds 002 too.
-  case shelf
-  // C:\History\002.
-  case annals, dusk, copy, outcome
-  // 003: the flies' temporary file, the
-  // full disk and the Recycle Bin.
-  case junk, confirm, drive, full
+  // 003: C:\TEMP, the flies' temporary
+  // file in it, the full disk and the
+  // Recycle Bin.
+  case temp, junk, confirm, drive, full
   case bin, binning, binned, sweep
   // Level 004: the Recycle Bin holds
-  // Fly Sweeper's setup until Restore.
+  // Fly Sweeper's setup until Restore
+  // puts it back in C:\TEMP.
   case fourth, tidy, trash, lost
-  case emptied
+  case emptied, found
   case sweeper, loading, loaded, flurry
-  // C:\History once it holds 003 too.
-  case stacks
-  // C:\History\003.
-  case vault, midnight, hint, result
   // Level 005: an update waits in the
   // taskbar's menu, with windows left
   // open that it will not install over.
@@ -69,11 +60,6 @@ enum ScreenID: String, CaseIterable,
   // The taskbar's menu, with each program
   // installed by then.
   case tools
-  // C:\History once it holds 004 too.
-  case depot
-  // C:\History\004.
-  case cellar, sunrise, jotting
-  case verdict
   // The computer restarts for the update.
   // Then the flies lift the dark away.
   case halting, booting, reveal
@@ -86,11 +72,7 @@ enum ScreenID: String, CaseIterable,
   case wiring, wired, gale
   // The taskbar's menu, with Notepad.
   case suite
-  // C:\History once it holds 005 too.
-  case loft
-  // C:\History\005.
-  case larder, frost, notice, finding
-  // Level 007: the robot, installed, and
+  // Level 007: the robot, activated, and
   // a free antivirus on the desktop.
   case seventh, finale, chat
   case quack, dosing, dosed
@@ -107,10 +89,6 @@ enum ScreenID: String, CaseIterable,
   case outbreak, pile, offer
   // What the robot makes of it.
   case alarm, tally
-  // C:\History once it holds 006 too.
-  case mound
-  // C:\History\006.
-  case attic, leaves, smudge, answer
   // Level 008: the clock has stopped,
   // and Paint's setup will not run
   // without the time.
@@ -118,24 +96,16 @@ enum ScreenID: String, CaseIterable,
   case easel, unset, priming, primed
   // The wizard in the clock, his Magic
   // 101, a wrong answer and a pass.
-  case mage, planet, knock, naming
+  case mage, knock, naming
   case banish, flunk, adept
   // What the robot makes of him.
   case skeptic
-  // C:\History once it holds 007 too.
-  case heap
-  // C:\History\007.
-  case garret, bloom, scrawl, reply
   // Level 009: the temporary end, with
   // Paint: a blank page and a drawing.
   case drift, ninth, epilogue, vigil
   case paint, doodle
   // The taskbar's menu, with Paint.
   case studio
-  // C:\History once it holds 008 too.
-  case trove
-  // C:\History\008.
-  case nook, drizzle, missive, upshot
   // Installed folders and executables.
   // The taskbar's and the antivirus's
   // only say they are already running.
@@ -147,6 +117,9 @@ enum ScreenID: String, CaseIterable,
   case robotDir, robotExe
   case antivirusDir, antivirusExe
   case paintDir, paintExe
-  // Start over, from the level's badge.
-  case reset
+  // The level's badge: every level
+  // reached, to go to, one on a level
+  // gone back to, and Start Over, which
+  // asks twice.
+  case levels, revisit, reset, erase
 }

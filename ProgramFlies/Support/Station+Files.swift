@@ -73,7 +73,9 @@ extension Station {
       ledger.keep(name, Ledger.gnat)
       volume.second = name
     } else {
-      ledger.keep(name, Ledger.label)
+      if parked == nil {
+        ledger.keep(name, Ledger.label)
+      }
       volume.folder = name
     }
     open(origin)

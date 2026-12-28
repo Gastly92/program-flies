@@ -18,10 +18,10 @@ mystery**.
 ## The evolving desktop
 
 This prototype runs from 001 to 009.
-Earned tools stay installed. History keeps
-read-only copies of earlier files and
-wallpapers. 009 is a temporary end while
-more levels are made.
+Earned tools stay installed. A tap on the
+level number lists the levels reached, to
+play any of them again. 009 is a temporary
+end while more levels are made.
 
 Play offline. Progress stays on the device.
 The first launch after Night Shift starts

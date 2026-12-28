@@ -96,8 +96,8 @@ final class InstallTests: XCTestCase {
     )
   }
 
-  /// 002: the new note, the fly in its
-  /// jar, and History.
+  /// 002: the new note, and the fly in
+  /// its jar.
   @MainActor
   private func explore(_ app: App) {
     let memo = app.button("memo")
@@ -110,9 +110,11 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(hint.appears())
     app.button("close").tap()
     let explorer = app.button("root")
-    let past = app.button("history")
+    let folder = app.button("programs")
     explorer.tap()
-    XCTAssertFalse(past.appears(within: 1))
+    XCTAssertFalse(
+      folder.appears(within: 1)
+    )
     explorer.doubleTap()
     verifyExplorerInstall(app)
     app.button("jar").tap()
@@ -123,19 +125,8 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(field.appears())
     app.button("Cancel").tap()
     app.button("Up").tap()
-    past.tap()
-    app.button("archive").tap()
-    let back = app.button("Back")
-    let files = [
-      "original", "picture", "solution",
-    ]
-    for file in files {
-      app.button(file).tap()
-      back.tap()
-    }
-    XCTAssertFalse(
-      app.button("package").exists
-    )
+    XCTAssertTrue(folder.appears())
+    XCTAssertFalse(app.button("temp").exists)
     app.button("close").tap()
   }
 
@@ -216,8 +207,8 @@ final class InstallTests: XCTestCase {
     finish.tap()
   }
 
-  /// 003: the taskbar, and 002 kept in
-  /// History.
+  /// 003: the taskbar, and the flies'
+  /// file in C:\TEMP.
   @MainActor
   private func arrive(_ app: App) {
     let note = app.button("closing")
@@ -227,8 +218,7 @@ final class InstallTests: XCTestCase {
     let launch = app.button("launch-root")
     fly.tap()
     launch.tap()
-    app.button("shelf").tap()
-    app.button("annals").tap()
+    app.button("temp").tap()
     let path = app.button("path")
     fly.tap()
     XCTAssertTrue(launch.appears())
@@ -236,11 +226,9 @@ final class InstallTests: XCTestCase {
     XCTAssertTrue(
       launch.waitForNonExistence(timeout: 5)
     )
-    XCTAssertEqual(
-      path.label, "C:\\History\\002"
-    )
+    XCTAssertEqual(path.label, "C:\\TEMP")
     let back = app.button("Back")
-    app.button("outcome").tap()
+    app.button("junk").tap()
     XCTAssertTrue(back.appears())
     let close = app.button("close")
     close.tap()

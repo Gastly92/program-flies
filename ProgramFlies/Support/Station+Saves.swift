@@ -12,9 +12,9 @@ extension Station {
     guard page == .confirm else {
       return
     }
-    ledger.keep(true, Ledger.junk)
+    log(Ledger.junk)
     volume.cleared = true
-    open(.root)
+    open(.temp)
   }
 
   /// Finish, on an installer's last page:
@@ -49,20 +49,19 @@ extension Station {
     default:
       return
     }
-    ledger.keep(true, key)
-    volume.level += 1
+    climb(key)
     open(next)
   }
 
   /// Restore, in the Recycle Bin: what
-  /// was thrown away goes back to the
-  /// desktop, where it was.
+  /// was thrown away goes back to
+  /// C:\TEMP, where it was.
   func restore() {
     guard page == .trash else {
       return
     }
     if volume.binned {
-      ledger.keep(true, Ledger.restored)
+      log(Ledger.restored)
       volume.restored = true
     }
     open(.trash)
@@ -102,8 +101,7 @@ extension Station {
       open(.hectic)
       return
     }
-    ledger.keep(true, Ledger.update)
-    volume.level += 1
+    climb(Ledger.update)
     open(.halting)
   }
 

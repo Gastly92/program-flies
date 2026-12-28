@@ -30,7 +30,7 @@ final class ClockTests: XCTestCase {
   private func recite(
     _ picks: [Int], to game: Station
   ) {
-    game.open(.planet)
+    game.open(.knock)
     for pick in picks {
       game.answer(pick)()
     }
@@ -77,16 +77,16 @@ final class ClockTests: XCTestCase {
     recite([0], to: game)
     XCTAssertEqual(game.page, .flunk)
     recite([1], to: game)
-    XCTAssertEqual(game.page, .knock)
+    XCTAssertEqual(game.page, .naming)
     game.launch(.mage)()
-    XCTAssertEqual(game.page, .knock)
-    recite([1, 1, 2, 1], to: game)
+    XCTAssertEqual(game.page, .naming)
+    recite([1, 2, 1], to: game)
     XCTAssertEqual(game.page, .flunk)
     XCTAssertFalse(game.volume.timed)
     XCTAssertFalse(
       Station(store: store).volume.timed
     )
-    recite([1, 1, 2, 0], to: game)
+    recite([1, 2, 0], to: game)
     XCTAssertEqual(game.page, .adept)
     XCTAssertTrue(game.volume.timed)
     XCTAssertFalse(game.volume.stopped)
@@ -148,6 +148,8 @@ final class ClockTests: XCTestCase {
     next.open(.easel)
     XCTAssertEqual(next.page, .paint)
     next.ask()
+    next.open(.reset)
+    next.open(.erase)
     next.restart()
     let fresh = Station(store: store)
     XCTAssertEqual(fresh.volume.level, 1)
@@ -176,7 +178,7 @@ final class ClockTests: XCTestCase {
     XCTAssertEqual(game.sketch.count, 0)
     XCTAssertEqual(game.sketch.ink, 3)
     game.sketch.doodle()
-    game.page = .reset
+    game.page = .erase
     game.restart()
     XCTAssertEqual(game.sketch, Sketch())
     let menu = Station(preview: .studio)
@@ -184,36 +186,18 @@ final class ClockTests: XCTestCase {
     XCTAssertTrue(menu.started)
   }
 
-  func testHistory() {
-    let disk = Volume(showing: .nook)
+  func testNinth() {
+    let disk = Volume(showing: .paintDir)
     XCTAssertEqual(disk.level, 9)
     XCTAssertTrue(disk.timed)
     XCTAssertEqual(disk.title, "Level 009")
     XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .trove, .deed]
+      [.programs, .temp, .deed]
     )
-    XCTAssertEqual(
-      disk.children(of: .trove).last, .nook
+    XCTAssertTrue(
+      disk.children(of: .temp).isEmpty
     )
-    XCTAssertEqual(
-      disk.children(of: .nook)
-        .map(disk.name(of:)),
-      [
-        "WALLPAPER.BMP", "README.TXT",
-        "SOLUTION.TXT",
-      ]
-    )
-    let pages = [ScreenID.trove, .nook]
-    XCTAssertEqual(
-      pages.map(disk.path(of:)),
-      ["C:\\History", "C:\\History\\008"]
-    )
-    XCTAssertEqual(
-      pages.map(disk.parent(of:)),
-      [.root, .trove]
-    )
-    XCTAssertTrue(ScreenID.nook.sealed)
     XCTAssertEqual(
       disk.children(of: .programs).last,
       .paintDir
@@ -222,14 +206,11 @@ final class ClockTests: XCTestCase {
       ScreenID.easel.kind, "Application"
     )
     XCTAssertEqual(
-      ScreenID.drizzle.kind, "Bitmap Image"
-    )
-    XCTAssertEqual(
       Volume(level: 8).name(of: .easel),
       "PAINT.EXE"
     )
     XCTAssertEqual(
-      disk.size(of: .missive), 85
+      disk.size(of: .tardy), 85
     )
     XCTAssertNil(ScreenID.mage.spell)
     XCTAssertNil(ScreenID.banish.lesson)

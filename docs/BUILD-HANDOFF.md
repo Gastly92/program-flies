@@ -563,102 +563,119 @@ What 0.11.0 adds, level 008:
   Nothing in 0.11.0 has been played on
   an iPhone yet.
 
+What 0.11.1 changes, from the playtest
+of 0.11.0 on the phone:
+
+- The level's badge opens a list of the
+  levels reached (`LevelsView`,
+  `ScreenID.levels`; `.revisit` pictures
+  it from a level gone back to).
+  `Station.visit` goes to one
+  (`Station+Levels.swift`). An earlier
+  level plays as first found
+  (`Volume.past`) while the game itself
+  waits in `Station.parked`. It saves
+  nothing (`Station.log`, `climb`) but
+  what every level shares
+  (`Volume.adopt`: the flies, their
+  names, Notepad's page) and the level
+  the player is on (`desktop.level.v1`).
+  Solving it leads on to the next, and
+  from the one before the last reached,
+  back into the game as it was left.
+- Start Over is at the foot of that
+  list and asks twice (`ScreenID.reset`,
+  then `.erase`). On 001 with nothing
+  solved the badge does nothing.
+- `C:\History` is gone, with every
+  `SOLUTION.TXT`, the wallpaper
+  pictures and their 40 `ScreenID`s.
+- `C:\TEMP` (`ScreenID.temp`) arrives
+  on 003 and holds `~SWARM.TMP`. On 004
+  the Recycle Bin shows
+  `C:\TEMP\SWEEPER.EXE`
+  (`Volume.origin`), Restore puts the
+  setup back there (`ScreenID.found`)
+  and it runs from File Explorer. The
+  folder is empty from 005 on.
+- 006: the key is the robot's, and it
+  activates the robot. The flies have
+  hidden it, not eaten a sticker; the
+  license's sections 20 and 22 say the
+  same. OK sits beside the field and is
+  off while nothing is typed
+  (`Station.keyless`).
+- The key was `FL1ES-4TE7H-…`, which
+  read "flies ate the key label off".
+  It is now
+  `FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS`,
+  "flies hid the key in the licens".
+  Not asked for: say so if the old one
+  should stay.
+- Magic 101 has three questions. The
+  planet opener is gone.
+- An installer's last page keeps the
+  full bar where "Finish to save
+  changes." was, so the window keeps
+  its height.
+- The first Fly Sweeper win says one of
+  the flies did not get away, and does
+  not name `FLY.JAR`. The support page
+  no longer says where that fly goes.
+- 005's README adds that the flies
+  opened some programs and left them
+  open.
+- Checked so far: the unit tests for the
+  models and `Station`, run on Linux
+  with stand-ins for SwiftUI. Views, UI
+  tests and snapshots only run in CI.
+  Nothing in 0.11.1 has been played on
+  an iPhone yet.
+
 ## Open decisions
 
 ### 0.11.0 on the phone
 
 The maintainer played 0.11.0 on iPhone
-on 2026-12-28. Asked for, not built yet
-(next patch):
-
-- A tap on the badge on 001 asks
-  nothing.
-- Setup's box keeps one height when it
-  completes.
-- The first Fly Sweeper win does not
-  name `FLY.JAR`, so the later level
-  keeps its mystery.
-- 005's README says the flies opened
-  some programs.
-- 006: OK is off while the key is
-  empty. With the keyboard up OK was
-  below the fold; only Return was in
-  reach.
-- 006: the flies are virtual, so they
-  eat no sticker. They put the key
-  somewhere. Section 20 of the license
-  names the sticker too.
-
-Decided 2026-12-28, not built yet:
+on 2026-12-28. Everything asked for and
+decided then is built in 0.11.1 (see
+above). The decisions, all made that
+day:
 
 - [x] **D1: revisit levels.** The badge
   lists every level reached. A tap goes
   straight there, back or forward, and
-  asks nothing: on 002, back to 001,
-  then straight to 002 again. Nothing
-  is lost by going back. Start Over is
-  the only thing that clears the save,
-  and confirms twice. This also gives
-  the way back for flies missed on
-  earlier desktops.
+  asks nothing. Start Over is the only
+  thing that clears the save, and
+  confirms twice.
+- [x] **D2: a harder 004.** 002 stays.
+  The Recycle Bin shows the full path
+  Fly Sweeper's setup came from, and
+  Restore returns it there.
 - [x] **D3: the robot on 006.** The key
-  is the robot's, not the computer's:
-  entering it activates the robot.
-  Copy says activate, not install.
+  is the robot's and activates it.
 - [x] **D4: the planet question.**
-  Dropped. Magic 101 has three
-  questions.
+  Dropped: three questions.
 - [x] **D5: Paint upgrades.** A
   direction, with no clue that only
   color carries. See
   [the idea](ideas/paint-upgrades.md).
   No level designed.
-
-- [x] **D2: a harder 004.** 002 stays.
-  The Recycle Bin shows the full path
-  Fly Sweeper's setup came from,
-  Restore returns it there, and the
-  player finds it in File Explorer and
-  runs it. Rename is in Properties, by
-  the path bar; nothing in Explorer is
-  held. The folder is D8.
 - [x] **D6: drop `C:\History`.**
-  Removed: the level list is the one
-  way back. `SOLUTION.TXT` goes with
-  it. A later puzzle that needs an old
-  file gets it put on the disk then.
-  "History is evidence" in the product
-  plan changes with the build.
+  Removed. A later puzzle that needs an
+  old file gets it put on the disk
+  then.
 - [x] **D7: what a revisit shows.** The
   level as first found, unsolved and
-  playable; solving it goes on to the
-  next. In the list a solved level
-  carries a mark, such as a gold star.
-  Proposed and not objected to: notes,
-  the flies' names and the jar are
-  shared by all levels; a replay saves
-  nothing else.
-
-Still to decide:
-
-- [ ] **D8: `C:\TEMP` after 004.**
-  Direction agreed 2026-12-28: the
-  folder arrives on 003 holding the
-  flies' `~SWARM.TMP`, takes the
-  restored setup on 004, and stays,
-  empty, from 005 on. Open: its name.
-  Options: `C:\TEMP` (recommended:
-  common on machines of the time,
-  short in the path bar, and needs no
-  system folder); a temp folder inside
-  a system folder, the later default,
-  which means inventing that folder.
-  Blocks the build.
-
-Everything above goes in one pull
-request, 0.11.1, once D8 is settled:
-the maintainer asked for one, to spare
-the shared Mac runners.
+  playable; a solved level has a gold
+  star in the list. Proposed and not
+  objected to: the flies, their names
+  and Notepad's page are shared by all
+  levels, and a replay saves nothing
+  else.
+- [x] **D8: `C:\TEMP`.** The name, and
+  the folder from 003 on, empty from
+  005.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
@@ -751,14 +768,21 @@ Open after 0.4.1:
   the maintainer before building it.
 - Chosen while building 008, for the
   maintainer to confirm on the phone:
-  four questions (the planet opener and
-  three from earlier levels) where
-  three were first suggested; the mage
+  the mage
   level shows only in the wizard's
   window, with no diploma file; Paint
   is 12 by 12 squares in three inks and
   is not saved; its installer and its
   program are both `PAINT.EXE`.
+- Watch on a phone in 0.11.1: whether
+  the list of levels fits and scrolls
+  at large text sizes with all nine,
+  whether OK beside the key's field
+  stays in reach with the keyboard up,
+  whether an installer's window keeps
+  its height on its last page, and
+  whether a fresh tester finds
+  `C:\TEMP` on 003 and again on 004.
 - Watch on a phone: whether a fresh
   tester taps the clock without help,
   whether painting with a finger feels
@@ -792,7 +816,7 @@ out of their briefing.
 - Keep game state outside SwiftUI.
   `Station` saves `desktop.explorer.v1`
   before the animation. `Volume` uses it
-  to unlock Explorer and History together.
+  to unlock File Explorer.
   Preserve that receipt across updates.
   The same goes for `desktop.programs.v1`
   (the folder’s name, saved on Rename)
@@ -807,8 +831,10 @@ out of their briefing.
   `desktop.robot.v1`,
   `desktop.infected.v1`,
   `desktop.cured.v1`,
-  `desktop.clock.v1` and
-  `desktop.paint.v1`.
+  `desktop.clock.v1`,
+  `desktop.paint.v1` and
+  `desktop.level.v1` (the earlier level
+  being played again, if one is).
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts
@@ -817,16 +843,18 @@ out of their briefing.
 - Test relaunch before Finish, during the
   transition and after it. Repeated Finish
   cannot duplicate a tool or skip a level.
-  Test read-only history and offline play.
+  Test offline play.
   When variants appear, test two fixed
   seeds and recovery across updates.
 - On 002, relaunch between Rename and
   the installer: the new name is still
   there and the level is still 002.
-  After the solve, History for 002
-  still quotes the error and both
-  names in its `SOLUTION.TXT`, whatever
-  the live folder is called.
+- Go back to a level, solve it and
+  relaunch: the game itself is where it
+  was left, and only the flies, their
+  names and Notepad's page carried
+  over. Start Over, confirmed twice, is
+  the only thing that erases a save.
 - Exercise the full path in UI tests.
   Cover each visible state in snapshots
   and localization. Freeze animation for

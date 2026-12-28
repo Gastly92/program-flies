@@ -213,6 +213,8 @@ final class InstallFolderTests: XCTestCase {
       [.recycleExe]
     )
     game.ask()
+    game.open(.reset)
+    game.open(.erase)
     game.restart()
     XCTAssertTrue(
       Ledger.load(store).installs.isEmpty

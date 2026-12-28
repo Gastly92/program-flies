@@ -26,8 +26,8 @@ final class AppStoreTests: XCTestCase {
       return
     }
     let desk = TestScreens.page(.desktop)
-    let files = TestScreens.page(
-      .archive
+    let levels = TestScreens.page(
+      .revisit
     )
     let tools = TestScreens.page(.tools)
     try AppStoreShots.check(
@@ -39,9 +39,9 @@ final class AppStoreTests: XCTestCase {
           view: desk
         ),
         Shot(
-          name: "2-history",
-          caption: "Explore your past",
-          view: files,
+          name: "2-levels",
+          caption: "Revisit any level",
+          view: levels,
           dark: true
         ),
         Shot(

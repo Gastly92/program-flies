@@ -22,19 +22,27 @@ extension Station {
     }
   }
 
-  /// OK, on the robot's question. The
+  /// Whether nothing is typed for a key:
+  /// OK is then greyed out.
+  var keyless: Bool {
+    Volume.clean(code).isEmpty
+  }
+
+  /// OK, on the robot's question. Nothing
+  /// typed is no answer. The
   /// right key is saved at once, and the
-  /// robot can be installed.
+  /// robot can be activated.
   func enter() {
-    guard page == .robot || page == .wrong
-    else {
+    let asked = page == .robot
+      || page == .wrong
+    guard asked, !keyless else {
       return
     }
     guard Volume.opens(code) else {
       open(.wrong)
       return
     }
-    ledger.keep(true, Ledger.unlocked)
+    log(Ledger.unlocked)
     volume.unlocked = true
     code = ""
     open(.helper)

@@ -442,11 +442,16 @@ Client-side answers cannot stay secret.
   windows closed, whether the
   temporary file was deleted, whether
   Fly Sweeper's setup was restored,
-  whether the clock is set and whether
-  Paint is installed (`Ledger`).
+  whether the clock is set, whether
+  Paint is installed and which earlier
+  level is being played again
+  (`Ledger`). A level gone back to
+  saves nothing else but the flies and
+  Notepad's notes (`Station+Levels`).
   Before 1.0.0, saves need no migration
-  from earlier builds: a tap on the
-  level's badge starts over.
+  from earlier builds: Start Over, in
+  the list a tap on the level's badge
+  opens, erases one.
   Keep the Night Shift keys untouched.
   The old Archive recipe is a test fixture.
   Screen previews never write to a save.

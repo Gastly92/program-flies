@@ -25,7 +25,7 @@ struct BinView: View {
       } else {
         Rows(items: items, station: station)
         Text("Original location:")
-        Text("Desktop")
+        Text(verbatim: disk.origin)
           .testID("path")
       }
     }

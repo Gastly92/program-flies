@@ -118,7 +118,7 @@ final class FlyTests: XCTestCase {
     let game = Station(store: store, seed: 3)
     game.open(.game)
     let ends = [
-      "One of the flies is now in FLY.JAR.",
+      "One of the flies did not get away.",
       "Every fly is in a trap.",
     ]
     for end in ends {
@@ -149,6 +149,8 @@ final class FlyTests: XCTestCase {
     )
     XCTAssertEqual(disk.fly, "FLY_001.EXE")
     game.ask()
+    game.open(.reset)
+    game.open(.erase)
     game.restart()
     let last = Station(store: store).volume
     XCTAssertFalse(last.champion)

@@ -113,22 +113,22 @@ final class RenameTests: XCTestCase {
     game.dismiss()
     XCTAssertEqual(game.page, .second)
     game.open(.root)
-    game.menu(.history)()
+    game.menu(.programs)()
     XCTAssertEqual(game.page, .menu)
     game.dismiss()
     XCTAssertEqual(game.page, .root)
-    game.open(.history)
-    game.press(.archive)(true)
-    game.inspect(.history)()
+    game.open(.explorerDir)
+    game.press(.explorerExe)(true)
+    game.inspect(.explorerDir)()
     XCTAssertNil(game.held)
     XCTAssertEqual(game.page, .rename)
     XCTAssertTrue(game.locked)
     game.draft = "Future"
     game.rename()
-    XCTAssertEqual(game.page, .history)
+    XCTAssertEqual(game.page, .explorerDir)
     XCTAssertEqual(
-      game.volume.name(of: .history),
-      "History"
+      game.volume.name(of: .explorerDir),
+      "File Explorer"
     )
     game.menu(.root)()
     game.edit()
@@ -146,13 +146,13 @@ final class RenameTests: XCTestCase {
     XCTAssertTrue(game.volume.fixed)
     let still = Station(preview: .facts)
     XCTAssertEqual(still.page, .rename)
-    XCTAssertEqual(still.item, .archive)
+    XCTAssertEqual(still.item, .explorerDir)
     XCTAssertTrue(still.locked)
     still.back()
-    XCTAssertEqual(still.page, .history)
+    XCTAssertEqual(still.page, .programs)
   }
 
-  func testHistoryHoldsNoPrograms() throws {
+  func testThirdLevelDisk() throws {
     let store = try fresh()
     store.set(
       true, forKey: "desktop.taskbar.v1"
@@ -173,50 +173,41 @@ final class RenameTests: XCTestCase {
       [.explorerDir, .taskbarDir]
     )
     XCTAssertEqual(
-      disk.children(of: .shelf),
-      [.archive, .annals]
-    )
-    XCTAssertEqual(
-      disk.children(of: .archive),
-      [.picture, .original, .solution]
-    )
-    XCTAssertEqual(
-      disk.children(of: .annals),
-      [.dusk, .copy, .outcome]
-    )
-    XCTAssertEqual(
       disk.children(of: .root),
-      [.programs, .shelf, .junk]
+      [.programs, .temp]
     )
     XCTAssertEqual(
-      disk.parent(of: .annals), .shelf
+      disk.children(of: .temp), [.junk]
     )
-    game.open(.annals)
-    game.menu(.dusk)()
+    XCTAssertEqual(
+      disk.parent(of: .temp), .root
+    )
+    game.open(.temp)
+    game.menu(.junk)()
     game.edit()
     XCTAssertEqual(game.page, .rename)
     XCTAssertTrue(game.locked)
     game.back()
-    XCTAssertEqual(game.page, .annals)
+    XCTAssertEqual(game.page, .temp)
     XCTAssertEqual(
       disk.icons, [.closing, .bin]
     )
     game.open(.upgrade)
-    XCTAssertEqual(game.page, .annals)
+    XCTAssertEqual(game.page, .temp)
   }
 
   func testTaskbar() throws {
     let game = Station(preview: .start)
     XCTAssertEqual(game.page, .third)
     XCTAssertTrue(game.started)
-    game.open(.annals)
+    game.open(.temp)
     XCTAssertFalse(game.started)
     game.toggle()
     XCTAssertTrue(game.started)
-    XCTAssertEqual(game.page, .annals)
+    XCTAssertEqual(game.page, .temp)
     game.toggle()
     XCTAssertFalse(game.started)
-    XCTAssertEqual(game.page, .annals)
+    XCTAssertEqual(game.page, .temp)
     let now = Date()
     XCTAssertNotEqual(game.time(now), now)
     let live = try Station(store: fresh())

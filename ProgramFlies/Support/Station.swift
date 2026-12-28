@@ -20,7 +20,7 @@ final class Station: ObservableObject {
   /// What the player is holding down.
   @Published var held: ScreenID?
   /// Which desktop icon the fly is on.
-  @Published private(set) var perch = 1
+  @Published var perch = 1
   /// The taskbar button that was tapped,
   /// which offers Minimize and Close.
   @Published var offered: ScreenID?
@@ -46,8 +46,12 @@ final class Station: ObservableObject {
   /// keeps it, a relaunch starts a new
   /// one.
   @Published var sketch = Sketch()
+  /// The disk of the level in play.
   /// Changed only where it is saved too.
   var volume: Volume
+  /// The game itself, set aside while an
+  /// earlier level is played again.
+  var parked: Volume?
   /// The file or folder the menu is for.
   var item = ScreenID.programs
   /// Where the menu was opened.
@@ -71,13 +75,16 @@ final class Station: ObservableObject {
     ledger = Ledger(store: store)
     frozen = false
     let disk = Ledger.load(store)
-    volume = disk
-    page = disk.home
-    scene = disk.home
-    if disk.plagued {
-      relapse()
-    }
-    strew()
+    let spot = store.integer(
+      forKey: Ledger.spot
+    )
+    let away = (1..<disk.level)
+      .contains(spot)
+    volume = away ? disk.past(spot) : disk
+    parked = away ? disk : nil
+    page = volume.home
+    scene = volume.home
+    settle()
   }
 
   init(
@@ -215,27 +222,29 @@ final class Station: ObservableObject {
     { self.held = $0 ? target : nil }
   }
 
-  /// A tap on the level's badge asks
-  /// whether to start over.
+  /// A tap on the level's badge lists
+  /// the levels reached, to go to. With
+  /// only 001 there is nowhere to go, and
+  /// nothing to erase.
   func ask() {
-    open(.reset)
+    if reached > 1 {
+      open(.levels)
+    }
   }
 
-  /// Start over, once confirmed: the
-  /// save is wiped and 001 begins again.
+  /// Start over, once confirmed twice:
+  /// the save is wiped and 001 begins
+  /// again.
   func restart() {
-    guard page == .reset else {
+    guard page == .erase else {
       return
     }
     ledger.wipe()
+    parked = nil
     volume = Volume(level: 1)
     deal()
-    code = ""
-    perch = 1
-    bids = 0
     sketch = Sketch()
-    panes = []
-    open(volume.home)
+    arrive()
   }
 
   /// Leaves a menu or a dialog. Back, on
@@ -293,7 +302,7 @@ extension Station {
     }
     open(next)
     if next == volume.home {
-      strew()
+      settle()
       notice = .balloon
       AccessibilityNotification
         .Announcement(volume.title).post()
