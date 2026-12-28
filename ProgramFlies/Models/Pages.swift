@@ -91,8 +91,29 @@ extension Volume {
       .tally:
       plagued
     default:
-      // The newest level's.
+      latest(page)
+    }
+  }
+
+  /// The same, for pages from 008 on.
+  private func latest(_ page: ScreenID)
+    -> Bool {
+    switch page {
+    case .squall, .eighth, .tardy, .heap,
+      .skeptic:
+      level == 8
+    case .mage, .planet, .knock, .naming,
+      .banish, .flunk, .unset:
+      stopped
+    case .easel, .priming, .primed:
+      level == 8 && timed
+    case .adept:
+      haunted && timed
+    case .garret, .bloom, .scrawl, .reply:
       level > 7
+    default:
+      // The newest level's.
+      level > 8
     }
   }
 
@@ -105,7 +126,9 @@ extension Volume {
   /// twice: an installer is gone with its
   /// level. The robot asks for its key,
   /// then to be installed, then only
-  /// talks.
+  /// talks. Paint's installer wants the
+  /// time, and the wizard in the clock
+  /// sets it only once.
   func route(_ target: ScreenID)
     -> ScreenID {
     if target.installedFile,
@@ -123,6 +146,10 @@ extension Volume {
       binned ? .lost : .sweeper
     case .robot:
       robot
+    case .easel:
+      stopped ? .unset : .easel
+    case .mage:
+      timed ? .adept : .mage
     default:
       target
     }
@@ -132,8 +159,11 @@ extension Volume {
   /// for its key, then to be installed,
   /// then only talks.
   private var robot: ScreenID {
-    if level > 7 {
+    if level > 8 {
       return .vigil
+    }
+    if level > 7 {
+      return .skeptic
     }
     if plagued {
       return looted ? .tally : .alarm
@@ -151,7 +181,7 @@ extension ScreenID {
     self == .archive || self == .annals
       || self == .vault || self == .cellar
       || self == .larder || self == .attic
-      || self == .garret
+      || self == .garret || self == .nook
   }
 
   /// Documents and folders open with one
@@ -161,7 +191,7 @@ extension ScreenID {
     case _ where installedFile:
       2
     case .setup, .root, .upgrade, .bin,
-      .sweeper, .game, .quack:
+      .sweeper, .game, .quack, .easel:
       2
     default:
       1
@@ -182,6 +212,7 @@ extension ScreenID {
     self == .ready || self == .fitted
       || self == .binned || self == .loaded
       || self == .wired || self == .dosed
+      || self == .primed
   }
 
   /// The computer is restarting: no
@@ -219,6 +250,10 @@ extension ScreenID {
       .dosed
     case .squall:
       .eighth
+    case .priming:
+      .primed
+    case .drift:
+      .ninth
     case .swarm:
       .second
     case .scatter:

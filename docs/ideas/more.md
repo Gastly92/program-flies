@@ -8,7 +8,8 @@ the levels, so they are not lost.
 ## Programs of the time
 
 Built: Start menu (the fly), Recycle
-Bin, Notepad, Minesweeper (Fly Sweeper).
+Bin, Notepad, Minesweeper (Fly Sweeper),
+Paint.
 
 - My Computer, with a floppy drive as a
   second disk to hide things on.
@@ -18,8 +19,8 @@ Bin, Notepad, Minesweeper (Fly Sweeper).
   it, the nearest thing to an address
   bar.
 - Help: a manual that carries hints.
-- Paint, Calculator, Character Map,
-  Clipboard Viewer.
+- Calculator, Character Map, Clipboard
+  Viewer.
 - ScanDisk, Defragmenter, Disk Cleanup,
   Device Manager, Registry Editor,
   MS-DOS Prompt, Backup.
@@ -36,7 +37,9 @@ with sound.
   shows the path it copies from. The
   player changes `DISK1` to `DISK2`.
 - **The clock.** Setup says it has
-  expired: the date is wrong.
+  expired: the date is wrong. Level 008
+  uses a clock that is not set, and a
+  wizard who sets it.
 - **256 colors.** Setup refuses until
   the display settings change.
 - **A window in the way.** A message

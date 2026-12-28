@@ -35,6 +35,11 @@ extension Volume {
       .larder, .attic, .garret,
     ],
     .garret: [.bloom, .scrawl, .reply],
+    .trove: [
+      .archive, .annals, .vault, .cellar,
+      .larder, .attic, .garret, .nook,
+    ],
+    .nook: [.drizzle, .missive, .upshot],
   ]
 
   private static let parents: [
@@ -44,6 +49,9 @@ extension Volume {
     .shelf: .root, .stacks: .root,
     .depot: .root, .loft: .root,
     .mound: .root, .heap: .root,
+    .trove: .root,
+    .drizzle: .nook, .missive: .nook,
+    .upshot: .nook,
     .bloom: .garret, .scrawl: .garret,
     .reply: .garret,
     .jar: .root, .junk: .root,
@@ -67,7 +75,12 @@ extension Volume {
   ] = [
     .jar: jar, .junk: junk,
     .notes: notes,
-    .heap: "History",
+    .heap: "History", .trove: "History",
+    .nook: "008", .easel: paint,
+    .drizzle: "WALLPAPER.BMP",
+    .missive: "README.TXT",
+    .tardy: "README.TXT",
+    .upshot: "SOLUTION.TXT",
     .garret: "007", .quack: quack,
     .bloom: "WALLPAPER.BMP",
     .scrawl: "README.TXT",
@@ -165,8 +178,10 @@ extension Volume {
       .loft
     case 7:
       .mound
-    default:
+    case 8:
       .heap
+    default:
+      .trove
     }
   }
 
@@ -177,7 +192,8 @@ extension Volume {
     -> ScreenID? {
     switch page {
     case .archive, .annals, .vault,
-      .cellar, .larder, .attic, .garret:
+      .cellar, .larder, .attic, .garret,
+      .nook:
       shelf
     case _ where page.installedFolder:
       contains(page) ? .programs : nil
@@ -202,7 +218,8 @@ extension Volume {
     case .jar:
       return "C:\\" + Self.jar
     case .history, .shelf, .stacks,
-      .depot, .loft, .mound, .heap:
+      .depot, .loft, .mound, .heap,
+      .trove:
       return past
     case .archive:
       return past + "\\001"
@@ -218,6 +235,8 @@ extension Volume {
       return past + "\\006"
     case .garret:
       return past + "\\007"
+    case .nook:
+      return past + "\\008"
     default:
       return "C:\\"
     }

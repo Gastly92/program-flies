@@ -48,62 +48,17 @@ struct Volume {
     .stuck, .fine, .maze, .doubt, .plea,
     .nag, .loot, .swag, .haul,
   ]
+  /// Paint's installer.
+  static let paint = "PAINT.EXE"
+  /// What a clock shows that nobody set.
+  static let blank = "--:--"
+  /// A name the programs folder never
+  /// had: a wrong answer in Magic 101.
+  static let decoy = "Program Fleas"
   /// Notepad's own page.
   static let notes = "NOTES.TXT"
   /// How many characters Notepad saves.
   static let page = 500
-  private static let states = [
-    Self(level: 2),
-    Self(level: 1),
-    Self(level: 2, folder: renamed),
-    Self(level: 3, folder: renamed),
-    Self(level: 2, jarred: true),
-    Self(
-      level: 3,
-      folder: renamed,
-      cleared: true
-    ),
-    Self(level: 4, folder: renamed),
-    Self(
-      level: 4,
-      folder: renamed,
-      restored: true
-    ),
-    Self(
-      level: 5,
-      folder: renamed,
-      restored: true
-    ),
-    Self(
-      level: 6,
-      folder: renamed,
-      restored: true
-    ),
-    Self(
-      level: 6,
-      folder: renamed,
-      restored: true,
-      unlocked: true
-    ),
-    Self(
-      level: 7,
-      folder: renamed,
-      restored: true
-    ),
-    Self(
-      level: 7,
-      folder: renamed,
-      restored: true,
-      infected: true
-    ),
-    Self(
-      level: 8,
-      folder: renamed,
-      restored: true,
-      infected: true
-    ),
-  ]
-
   var level: Int
   var folder: String
   /// The fly's name.
@@ -130,6 +85,9 @@ struct Volume {
   /// Whether the free antivirus is
   /// installed. It is a virus.
   var infected: Bool
+  /// Whether the wizard in the clock has
+  /// set it. Until then it shows no time.
+  var timed: Bool
   /// Whether the flies have carried off
   /// their share of its windows. Not
   /// saved: a relaunch leaves the rest.
@@ -193,8 +151,10 @@ struct Volume {
       .sixth
     case 7:
       .seventh
-    default:
+    case 8:
       .eighth
+    default:
+      .ninth
     }
   }
 
@@ -215,8 +175,10 @@ struct Volume {
       String(localized: "Level 006")
     case 7:
       String(localized: "Level 007")
-    default:
+    case 8:
       String(localized: "Level 008")
+    default:
+      String(localized: "Level 009")
     }
   }
 
@@ -245,6 +207,8 @@ struct Volume {
     case 7:
       infected
         ? [.finale] : [.finale, .quack]
+    case 8:
+      [.tardy, .easel]
     default:
       [.epilogue]
     }
@@ -264,6 +228,9 @@ struct Volume {
     if level > 5 {
       items.append(.notes)
     }
+    if level > 8 {
+      items.append(.paint)
+    }
     return items
   }
 
@@ -274,7 +241,8 @@ struct Volume {
     cleared: Bool = false,
     restored: Bool = false,
     unlocked: Bool = false,
-    infected: Bool = false
+    infected: Bool = false,
+    timed: Bool = false
   ) {
     self.level = level
     self.folder = folder
@@ -283,19 +251,7 @@ struct Volume {
     self.restored = restored
     self.unlocked = unlocked
     self.infected = infected
-  }
-
-  /// The earliest state of the game that
-  /// can show `page`, for previews.
-  init(showing page: ScreenID) {
-    let match = Self.states.first {
-      $0.contains(page)
-    }
-    self = match ?? Self(level: 1)
-    champion = page == .gnat
-    jarred = jarred || champion
-    notes = page == .notes ? Self.buzz : nil
-    looted = page == .tally || page == .pile
+    self.timed = timed
   }
 
   /// The text Notepad opens its own page

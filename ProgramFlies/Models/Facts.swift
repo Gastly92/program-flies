@@ -34,8 +34,11 @@ extension Volume {
     .leaves: 921_654, .answer: 107,
     .quack: 666_666,
     .bloom: 921_654, .scrawl: 42,
-    .finale: 42, .epilogue: 133,
+    .finale: 42, .epilogue: 117,
     .reply: 93,
+    .easel: 307_200, .tardy: 85,
+    .missive: 85, .drizzle: 921_654,
+    .upshot: 117,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,
   ]
@@ -120,7 +123,7 @@ extension ScreenID {
       .verdict, .pending, .notice,
       .finding, .mess, .notes, .smudge,
       .answer, .deed, .epilogue, .scrawl,
-      .reply:
+      .reply, .tardy, .missive, .upshot:
       true
     default:
       false
@@ -149,16 +152,17 @@ extension ScreenID {
     case _ where prose:
       String(localized: "Text Document")
     case .picture, .dusk, .midnight,
-      .sunrise, .frost, .leaves, .bloom:
+      .sunrise, .frost, .leaves, .bloom,
+      .drizzle:
       String(localized: "Bitmap Image")
     case .setup, .upgrade, .pest, .gnat,
-      .bin, .sweeper, .quack:
+      .bin, .sweeper, .quack, .easel:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")
     case .drive:
       String(localized: "Local Disk")
-    case .root, .game:
+    case .root, .game, .paint:
       String(localized: "Shortcut")
     case .jar:
       String(localized: "Jar")

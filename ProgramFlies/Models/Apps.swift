@@ -38,9 +38,9 @@ extension ScreenID {
     switch self {
     case .desktop, .second, .third,
       .fourth, .fifth, .sixth, .seventh,
-      .eighth, .swarm, .scatter, .sweep,
-      .flurry, .halting, .booting,
-      .reveal, .gale, .squall:
+      .eighth, .ninth, .swarm, .scatter,
+      .sweep, .flurry, .halting, .booting,
+      .reveal, .gale, .squall, .drift:
       true
     default:
       false
@@ -56,7 +56,7 @@ extension ScreenID {
       .shelf, .archive, .annals, .jar,
       .stacks, .vault, .depot, .cellar,
       .loft, .larder, .mound, .attic,
-      .heap, .garret:
+      .heap, .garret, .trove, .nook:
       true
     default:
       false
@@ -67,7 +67,7 @@ extension ScreenID {
   private var wizard: Bool {
     switch self {
     case .setup, .upgrade, .bin, .sweeper,
-      .quack, .wiring, .wired:
+      .quack, .wiring, .wired, .easel:
       true
     default:
       sequel?.installed == true
@@ -80,7 +80,7 @@ extension ScreenID {
   private var dialog: Bool {
     switch self {
     case .fault, .full, .lost, .hectic,
-      .taskbarExe, .antivirusExe:
+      .taskbarExe, .antivirusExe, .unset:
       true
     default:
       modal
@@ -90,7 +90,8 @@ extension ScreenID {
   /// The program a page belongs to:
   /// `.desktop` for none, `.menu` for a
   /// dialog. A file is its own, so each
-  /// opens in a window of its own.
+  /// opens in a window of its own. The
+  /// wizard keeps one for all he says.
   var app: ScreenID {
     switch self {
     case _ where scenic:
@@ -104,10 +105,14 @@ extension ScreenID {
     case .trash, .game:
       self
     case .robot, .wrong, .helper, .chat,
-      .alarm, .tally, .vigil:
+      .alarm, .tally, .vigil, .skeptic:
       .robot
     case .surely:
       .doubt
+    case _ where spell != nil:
+      .mage
+    case .flunk, .adept:
+      .mage
     default:
       self
     }

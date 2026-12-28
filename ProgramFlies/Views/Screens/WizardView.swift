@@ -58,6 +58,21 @@ struct WizardView: View {
         not ask anyone.
         """)
       install(.dosing)
+    case .easel:
+      Text("Paint Setup")
+        .font(.title2.bold())
+      Text("""
+        Install Paint to make pictures \
+        of your own.
+        """)
+      install(.priming)
+    case .priming:
+      Text("Installing Paint…")
+      meter
+      cancel
+    case .primed:
+      Text("Paint is ready.")
+      finish
     case .dosing:
       Text("Installing something…")
       meter

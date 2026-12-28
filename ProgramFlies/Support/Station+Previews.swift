@@ -34,6 +34,8 @@ extension Station {
       page = .fifth
     case .suite:
       page = .sixth
+    case .studio:
+      page = .ninth
     case .blank:
       page = .notes
     default:
@@ -47,8 +49,8 @@ extension Station {
     }
   }
 
-  /// The same, for Fly Sweeper and the
-  /// pop-ups.
+  /// The same, for Fly Sweeper, the
+  /// pop-ups and Paint.
   private func play(_ preview: ScreenID) {
     switch preview {
     case .cleared:
@@ -68,6 +70,9 @@ extension Station {
     case .offer:
       page = .stuck
       offered = .stuck
+    case .doodle:
+      page = .paint
+      sketch.doodle()
     default:
       break
     }

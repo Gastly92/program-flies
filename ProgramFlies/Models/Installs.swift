@@ -71,11 +71,24 @@ struct Install: Sendable {
     bytes: 3_000_000,
     launch: .antivirusExe
   )
+
+  /// 008 installs Paint, after the
+  /// antivirus.
+  static let paint = Self(
+    folder: .paintDir,
+    file: .paintExe,
+    names: ("Paint", "PAINT.EXE"),
+    bytes: 344_064,
+    launch: .paint
+  )
 }
 
 extension ScreenID {
   var install: Install? {
-    (Install.all + [Install.virus]).first {
+    let extra = [
+      Install.virus, Install.paint,
+    ]
+    return (Install.all + extra).first {
       $0.folder == self || $0.file == self
     }
   }
@@ -96,5 +109,6 @@ extension Volume {
   var installs: [Install] {
     Array(Install.all.prefix(level - 1))
       + (infected ? [Install.virus] : [])
+      + (level > 8 ? [Install.paint] : [])
   }
 }

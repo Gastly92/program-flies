@@ -1,12 +1,31 @@
 import SwiftUI
 
 struct Key: View {
-  let name: LocalizedStringKey
+  let name: Text
   let action: () -> Void
+
+  init(
+    name: LocalizedStringKey,
+    action: @escaping () -> Void
+  ) {
+    self.init(
+      text: Text(name), action: action
+    )
+  }
+
+  /// A button named by something that is
+  /// never translated, like a folder.
+  init(
+    text: Text,
+    action: @escaping () -> Void
+  ) {
+    name = text
+    self.action = action
+  }
 
   var body: some View {
     Button(action: action) {
-      Text(name)
+      name
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
         .fullWidth()

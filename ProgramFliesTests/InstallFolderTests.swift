@@ -99,7 +99,7 @@ final class InstallFolderTests: XCTestCase {
       (.recycleExe, .trash),
       (.sweeperExe, .game),
       (.notepadExe, .notes),
-      (.robotExe, .vigil),
+      (.robotExe, .skeptic),
       (.antivirusExe, .antivirusExe),
     ]
     for (file, app) in entries {

@@ -68,12 +68,18 @@ struct RobotView: View {
         away. They took three. I counted. \
         Close the rest. I have no hands.
         """)
+    case .skeptic:
+      Text("""
+        Something lives in the clock. It \
+        says it is a wizard. It is a \
+        dialog box. I have checked.
+        """)
     default:
       Text("""
-        The windows are gone. The \
-        antivirus is still installed. A \
-        virus has to be uninstalled. I \
-        do not know how yet.
+        You have Paint now. Do not paint \
+        the flies. The antivirus is \
+        still installed. It is watching. \
+        So am I.
         """)
     }
   }

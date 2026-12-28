@@ -108,6 +108,16 @@ struct DocumentView: View {
     case .bloom:
       scene(7)
       Text("Windmills in spring")
+    case .drizzle:
+      scene(8)
+      Text("Windmills in the rain")
+    case .upshot:
+      Text("""
+        The clock was not set, and Setup \
+        would not run. Passed Magic 101 \
+        with the Clock Wizard and \
+        finished installing Paint.
+        """)
     case .reply:
       Text("""
         The free antivirus was a virus. \
@@ -194,13 +204,18 @@ struct DocumentView: View {
         The flies found an antivirus. It \
         was free.
         """)
+    case .tardy, .missive:
+      Text("""
+        The flies left a present. They \
+        also took the time. A fly has \
+        never needed to know it.
+        """)
     case .epilogue:
       Text("""
-        The windows are gone. The \
-        antivirus is still installed. \
-        This is as far as the computer \
-        goes for now. More levels are \
-        being installed.
+        Paint is installed, and the clock \
+        runs. This is as far as the \
+        computer goes for now. More \
+        levels are being installed.
         """)
     case .deed:
       License()

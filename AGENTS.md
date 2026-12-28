@@ -32,7 +32,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-prototype ends at 008, a temporary end.
+prototype ends at 009, a temporary end.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
@@ -440,9 +440,10 @@ Client-side answers cannot stay secret.
   the fly that put there, whether the
   free antivirus is installed and its
   windows closed, whether the
-  temporary file was deleted and whether
-  Fly Sweeper's setup was restored
-  (`Ledger`).
+  temporary file was deleted, whether
+  Fly Sweeper's setup was restored,
+  whether the clock is set and whether
+  Paint is installed (`Ledger`).
   Before 1.0.0, saves need no migration
   from earlier builds: a tap on the
   level's badge starts over.

@@ -69,6 +69,9 @@ struct NoticeView: View {
         running.
         """)
       Text("It never stops.")
+    case .unset:
+      Text("The date and time are not set.")
+      Text("Setup cannot continue.")
     case .full:
       Text("Not enough disk space.")
       Text("""

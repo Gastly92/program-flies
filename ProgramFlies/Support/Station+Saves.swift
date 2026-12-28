@@ -2,7 +2,8 @@ import Foundation
 
 /// What a tap changes on the disk, saved
 /// at once: installers, the Recycle Bin,
-/// the update and Notepad.
+/// the update and Notepad. The clock is
+/// in `Station+Clock.swift`.
 extension Station {
   /// Delete, once confirmed: the flies'
   /// file goes for good, as no Recycle
@@ -39,6 +40,9 @@ extension Station {
     case .wired:
       key = Ledger.robot
       next = .gale
+    case .primed:
+      key = Ledger.paint
+      next = .drift
     case .dosed:
       infect()
       return

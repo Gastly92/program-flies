@@ -155,14 +155,14 @@ so far:
 | 005 | Restart | Notepad |
 | 006 | Scroll, copy, paste | Robot |
 | 007 | Close windows | A virus |
+| 008 | Answer a quiz | Paint |
 
-008 will not be about the antivirus. It
-stays installed: the computer has a
-villain now. 008 is a puzzle of its own
-and installs something new. Most players
+The antivirus stays installed: the
+computer has a villain now, and no level
+is about removing it yet. Most players
 should get through the first ten levels
 easily, so puzzles that need History
-come after them. 008's design is not
+come after them. 009's design is not
 agreed yet. Ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
@@ -247,9 +247,9 @@ it added nothing.
 
 The fly on the taskbar lists what is
 installed: File Explorer, then the
-Recycle Bin, Fly Sweeper and Notepad as
-they are earned. An update that waits
-shows under them, after a line.
+Recycle Bin, Fly Sweeper, Notepad and
+Paint as they are earned. An update that
+waits shows under them, after a line.
 Starting over is not in the menu: it
 is a tap on the level's badge, which
 asks first and is there on every level.
@@ -557,7 +557,76 @@ other six, from easy to tricky:
    on the taskbar, then Close.
 
 With the last one closed, 008 begins.
-The antivirus is still installed.
+The antivirus is still installed, and
+stays: it is the villain.
+
+## The stopped clock
+
+008 starts with a README and Paint's
+installer, `PAINT.EXE`, on the desktop.
+The clock in the tray shows `--:--`.
+The installer refuses: the date and
+time are not set. Nothing else is
+wrong, and the README says the flies
+took the time. From 008 on the clock is
+a button. A tap on it opens the Clock
+Wizard. Once the clock is set, Paint
+installs as any program does, and that
+Finish is the solve.
+
+## The Clock Wizard
+
+A setup wizard who is a wizard. He
+lives in the clock, takes the player
+for an apprentice mage and sets the
+clock only for one who passes Magic
+101: four questions, each with three
+answers to tap. Nothing is typed. To
+him, using a computer is magic, so
+after an opener the questions are what
+earlier levels taught:
+
+1. Which planet the player is on.
+2. How many clicks wake a program
+   (001).
+3. The true name of the folder where
+   programs live (002).
+4. The word that brings a file back
+   from the Recycle Bin (004).
+
+A wrong answer starts Magic 101 again
+from the first question, and costs
+nothing else. The questions never
+change. The last right answer sets the
+clock, saved at once, and makes the
+player a level 2 mage. He asks them
+back for the next level, so a later
+desktop can bring a harder lesson.
+
+The mage level is his: it shows only in
+his window, never on the wallpaper, so
+it is not taken for the desktop's
+number. After the pass, a tap on the
+clock finds him saying the same. He has
+no name and his own look: Microsoft's
+helpers of the time included a wizard.
+
+The robot does not believe in him:
+"It is a dialog box."
+
+## Paint
+
+008 installs it, and from 009 it is in
+the taskbar's menu. Its page is 12 by
+12 squares. A finger colors the squares
+it passes over, in black, red or blue.
+There is an eraser, and Clear. The ink
+in use is underlined, not only colored.
+The page is not saved: closing the
+window keeps it, a relaunch starts a
+blank one. No level needs Paint yet.
+Later it can open the pictures in
+History.
 
 ## The temporary end
 
