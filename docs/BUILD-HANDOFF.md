@@ -640,8 +640,8 @@ of 0.11.0 on the phone:
 The maintainer played 0.11.0 on iPhone
 on 2026-12-28. Everything asked for and
 decided then is built in 0.11.1 (see
-above). D9 is still open. The others
-were decided that day:
+above). The decisions, all made that
+day:
 
 - [x] **D1: revisit levels.** The badge
   lists every level reached. A tap goes
@@ -674,38 +674,23 @@ were decided that day:
 - [x] **D8: `C:\TEMP`.** The name, and
   the folder from 003 on, empty from
   005.
-- [ ] **D9: what a replay keeps.** Not
-  decided. The maintainer said going
-  back should "retain history" and
-  that only Start Over clears state;
-  the agent proposed the rest and got
-  no answer to it, which is not
-  approval. 0.11.1 is built as option
-  A, in
-  [PR #47](https://github.com/Gastly92/program-flies/pull/47)
+- [x] **D9: what a replay keeps.** A:
+  share the flies and the notes only.
+  A fly caught, a fly's name and
+  Notepad's page changed on a replay
+  stay changed everywhere. The replay's
+  puzzle progress (a rename, a delete,
+  an install) is dropped on leaving,
+  and the game itself is untouched.
+  This is what 0.11.1 builds
   (`Volume.adopt`, `Station.log`,
-  `Station.climb`).
-  - A, as built: a fly caught, a fly's
-    name and Notepad's page changed on
-    a replay stay changed everywhere.
-    The replay's puzzle progress (a
-    rename, a delete, an install) is
-    dropped on leaving, and the game
-    itself is untouched.
-  - B: a replay keeps nothing. Flies
-    and notes go back to what the game
-    itself had on leaving.
-  - C: a replay keeps its puzzle
-    progress too, one save per level.
-  - Recommended: A. It is what "only
-    Start Over clears" asks of notes
-    and flies, it lets a fly missed on
-    an early level be caught later,
-    and it needs no save per level.
-  - Blocks: nothing in the build. B or
-    C is a change to `Station+Levels`
-    and its tests before or after the
-    merge of PR #47.
+  `Station.climb`). The maintainer
+  answered on 2026-12-28 at 7:51 AM
+  Pacific, in the reviewer's session;
+  Dot relayed it
+  [on PR #47](https://github.com/Gastly92/program-flies/pull/47#issuecomment-8155840540).
+  Not chosen: B, a replay keeps
+  nothing, and C, a save per level.
 
 - [x] **008's design.** Decided
   2026-12-27 with the maintainer: the
