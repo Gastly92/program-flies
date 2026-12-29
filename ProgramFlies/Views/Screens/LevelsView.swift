@@ -30,7 +30,7 @@ struct LevelsView: View {
         .accessibilityHidden(true)
       Text("Restart \(name)?")
         .bold()
-      Text("The flies will reset this replay.")
+      Text("The flies will reset this run.")
       Text("Your main game is safe.")
       Key(
         name: "Restart",

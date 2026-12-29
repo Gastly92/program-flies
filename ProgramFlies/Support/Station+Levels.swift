@@ -23,7 +23,9 @@ extension Station {
   /// lost counts. The flies and notes
   /// follow the player across levels.
   var replayChanged: Bool {
-    guard let parked else { return false }
+    guard let parked else {
+      return false
+    }
     let fresh = parked.past(volume.level)
     return volume.folder != fresh.folder
       || volume.cleared != fresh.cleared

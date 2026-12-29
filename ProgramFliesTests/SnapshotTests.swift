@@ -17,7 +17,8 @@ final class SnapshotTests: XCTestCase {
     game.visit(4)()
     XCTAssertTrue(game.replayPrompt)
     let view = ScreenHost(
-      station: game, screen: .levels,
+      station: game,
+      screen: .levels,
       jumpable: false
     )
     Looks.check(view, named: "restart")
