@@ -121,5 +121,5 @@ enum ScreenID: String, CaseIterable,
   // reached, to go to, one on a level
   // gone back to, and Start Over, which
   // asks twice.
-  case levels, revisit, reset, erase
+  case levels, revisit, replay, reset, erase
 }

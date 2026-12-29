@@ -94,10 +94,18 @@ final class Station: ObservableObject {
     ledger = Ledger(store: nil)
     sweeper = Sweeper(seed: 7)
     self.frozen = frozen
-    volume = Volume(showing: preview)
-    page = preview
+    let start: ScreenID =
+      preview == .replay ? .fourth : preview
+    volume = Volume(showing: start)
+    page = start
     scene = volume.home
-    stage(preview)
+    stage(start)
+    if preview == .replay {
+      parked = Volume(level: 7)
+      volume.restored = true
+      ask()
+      visit(4)()
+    }
     if edits(page) {
       text = volume.written
     }
