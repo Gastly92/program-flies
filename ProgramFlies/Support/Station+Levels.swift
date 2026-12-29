@@ -19,17 +19,47 @@ extension Station {
     level < reached
   }
 
-  /// A level picked in the list: straight
-  /// there, back or forward, with nothing
-  /// asked.
+  /// Only puzzle progress that would be
+  /// lost counts. The flies and notes
+  /// follow the player across levels.
+  var replayChanged: Bool {
+    guard let parked else { return false }
+    let fresh = parked.past(volume.level)
+    return volume.folder != fresh.folder
+      || volume.cleared != fresh.cleared
+      || volume.restored != fresh.restored
+      || volume.unlocked != fresh.unlocked
+      || volume.infected != fresh.infected
+      || volume.timed != fresh.timed
+      || !code.isEmpty
+  }
+
+  /// Ask only on the current replay.
   func visit(_ level: Int) -> () -> Void {
     {
-      guard self.page == .levels else {
+      guard self.page == .levels,
+        !self.replayPrompt
+      else {
+        return
+      }
+      if level == self.volume.level,
+        self.replayChanged {
+        self.replayPrompt = true
         return
       }
       self.shift(to: level)
       self.arrive()
     }
+  }
+
+  func restartReplay() {
+    guard page == .levels, replayPrompt,
+      parked != nil
+    else {
+      return
+    }
+    shift(to: volume.level)
+    arrive()
   }
 
   /// Changes the level in play to one

@@ -6,6 +6,23 @@ import XCTest
 /// `TestScreens`.
 @MainActor
 final class SnapshotTests: XCTestCase {
+  func testReplay() throws {
+    guard try SnapshotOS.matches() else {
+      return
+    }
+    let game = Station(preview: .fourth)
+    game.parked = Volume(level: 7)
+    game.volume.restored = true
+    game.ask()
+    game.visit(4)()
+    XCTAssertTrue(game.replayPrompt)
+    let view = ScreenHost(
+      station: game, screen: .levels,
+      jumpable: false
+    )
+    Looks.check(view, named: "restart")
+  }
+
   func testEveryScreen() throws {
     guard try SnapshotOS.matches() else {
       return

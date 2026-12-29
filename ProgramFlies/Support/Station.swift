@@ -14,6 +14,7 @@ final class Station: ObservableObject {
   @Published var page: ScreenID
   /// The open windows, back to front.
   @Published var panes: [Pane] = []
+  @Published var replayPrompt = false
   @Published var step = 0
   /// Whether the taskbar's menu is open.
   @Published var started = false
@@ -143,6 +144,7 @@ final class Station: ObservableObject {
     guard volume.contains(next) else {
       return
     }
+    replayPrompt = false
     step = 0
     started = false
     offered = nil

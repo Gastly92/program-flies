@@ -6,9 +6,44 @@ import SwiftUI
 /// the one in play is marked. Start Over
 /// is at the foot.
 struct LevelsView: View {
-  let station: Station
+  @ObservedObject var station: Station
 
   var body: some View {
+    if station.replayPrompt {
+      prompt
+    } else {
+      levels
+    }
+  }
+
+  private var prompt: some View {
+    let name = station.volume.title
+    return Panel(
+      title: Text("Restart Level"),
+      station: station
+    ) {
+      Image(
+        systemName:
+          "exclamationmark.triangle.fill"
+      )
+        .symbolRenderingMode(.multicolor)
+        .accessibilityHidden(true)
+      Text("Restart \(name)?")
+        .bold()
+      Text("The flies will reset this replay.")
+      Text("Your main game is safe.")
+      Key(
+        name: "Restart",
+        action: station.restartReplay
+      )
+      Key(
+        name: "Cancel", action: station.back
+      )
+      .keyboardShortcut(.cancelAction)
+    }
+  }
+
+  private var levels: some View {
     Panel(
       title: Text("Levels"),
       station: station

@@ -77,7 +77,10 @@ A tap on the level's badge lists every
 level reached. A tap on one goes
 straight there, back or forward, and
 asks nothing: from 002 back to 001,
-then straight to 002 again. A solved
+then straight to 002 again. Tapping the
+current replay asks before restarting
+if puzzle progress would be lost.
+Cancel and X keep it intact. A solved
 level has a gold star, and the one in
 play is marked. On 001, before anything
 is solved, the badge does nothing.
