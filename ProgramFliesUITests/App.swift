@@ -60,6 +60,24 @@ extension XCUIApplication {
     }
   }
 
+  /// Shows `screen` by a jump within this
+  /// app, or fails: for tests of the jump
+  /// itself, as `show` launches the app
+  /// again when a jump fails.
+  @MainActor
+  func jump(
+    to screen: ScreenID,
+    file: StaticString = #filePath,
+    line: UInt = #line
+  ) {
+    ScreenJumping.jump(
+      to: screen.rawValue,
+      in: self,
+      file: file,
+      line: line
+    )
+  }
+
   /// What is not in a window behind
   /// another: the app names those
   /// `behind`.
