@@ -30,15 +30,23 @@ final class JumpTests: XCTestCase {
   /// with the app forgotten, `show`
   /// launches it again, as it does when
   /// a jump fails, and `App.jump` fails.
+  /// Only that failure is expected: the
+  /// count, back at 0, is checked apart
+  /// from it, as proof of the launch.
   @MainActor
   func testLaunchIsNoJump() {
     let app = App.show(.desktop)
     ScreenJumping.forget()
-    XCTExpectFailure("A launch, no jump") {
-      let shown = App.jump(
-        to: .note, in: app
-      )
-      XCTAssertEqual(shown.jumps, 0)
-    }
+    let shown = XCTExpectFailure(
+      "A launch, no jump",
+      failingBlock: {
+        App.jump(to: .note, in: app)
+      },
+      issueMatcher: {
+        $0.compactDescription
+          .contains("No jump to note")
+      }
+    )
+    XCTAssertEqual(shown.jumps, 0)
   }
 }
