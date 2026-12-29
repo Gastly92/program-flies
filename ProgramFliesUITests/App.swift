@@ -60,6 +60,46 @@ extension XCUIApplication {
     }
   }
 
+  /// Shows `screen` as `show` does, but
+  /// only by a jump within `app`, for
+  /// tests of the jump itself: fails when
+  /// the jump failed and `show` launched
+  /// the app instead, as a launch's count
+  /// of jumps starts again at 0.
+  @MainActor
+  @discardableResult
+  static func jump(
+    to screen: ScreenID,
+    in app: XCUIApplication,
+    file: StaticString = #filePath,
+    line: UInt = #line
+  ) -> XCUIApplication {
+    let before = app.jumps ?? 0
+    let shown = show(screen)
+    XCTAssertEqual(
+      shown.jumps,
+      before + 1,
+      "No jump to \(screen.rawValue)",
+      file: file,
+      line: line
+    )
+    return shown
+  }
+
+  /// The jumps so far in this launch,
+  /// from the hidden jump toggle (its
+  /// value: "note 2"), or nil without it.
+  @MainActor
+  var jumps: Int? {
+    let toggle = buttons["jumps"]
+    guard toggle.exists,
+      let value = toggle.value as? String,
+      let count = value
+        .split(separator: " ").last
+    else { return nil }
+    return Int(count)
+  }
+
   /// What is not in a window behind
   /// another: the app names those
   /// `behind`.

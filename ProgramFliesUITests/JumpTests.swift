@@ -1,9 +1,16 @@
+import ScreenTests
 import XCTest
 
-/// A jump opens a screen afresh
-/// (`AppLaunch.reset`), whatever was done
-/// on the one before.
+/// A jump opens a screen afresh, within
+/// the same launch (`AppLaunch.reset`),
+/// whatever was done on the one before.
+/// Strict: a jump that failed, with the
+/// app launched again instead, fails here
+/// (`App.jump`).
 final class JumpTests: XCTestCase {
+  /// The note closed, a jump to the same
+  /// screen opens it again, and counts as
+  /// one more jump.
   @MainActor
   func testJumpStartsAfresh() {
     let hint =
@@ -15,7 +22,23 @@ final class JumpTests: XCTestCase {
       app.text(hint)
         .waitForNonExistence(timeout: 5)
     )
-    let again = App.show(.note)
+    let again = App.jump(to: .note, in: app)
     XCTAssertTrue(again.text(hint).appears())
+  }
+
+  /// A launch isn't taken for a jump:
+  /// with the app forgotten, `show`
+  /// launches it again, as it does when
+  /// a jump fails, and `App.jump` fails.
+  @MainActor
+  func testLaunchIsNoJump() {
+    let app = App.show(.desktop)
+    ScreenJumping.forget()
+    XCTExpectFailure("A launch, no jump") {
+      let shown = App.jump(
+        to: .note, in: app
+      )
+      XCTAssertEqual(shown.jumps, 0)
+    }
   }
 }

@@ -326,7 +326,10 @@ Client-side answers cannot stay secret.
   again only if a jump fails. When a
   screen depends on something new
   outside `Station`, reset it in
-  `AppLaunch.reset` too. The playthrough
+  `AppLaunch.reset` too. A test of the
+  jump itself uses `App.jump`, which
+  fails if the app was launched instead
+  (`JumpTests`). The playthrough
   keeps a real launch (`App.start()`).
 - The jumps (`screenJumps`, for the app),
   `ScreenJumping` and
