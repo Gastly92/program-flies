@@ -33,6 +33,39 @@ final class LevelsTests: XCTestCase {
     return store
   }
 
+  func testReplayPrompt() throws {
+    let store = try sixth()
+    let game = Station(store: store)
+    XCTAssertFalse(game.replayChanged)
+    game.ask()
+    game.visit(4)()
+    game.ask()
+    game.visit(4)()
+    XCTAssertEqual(game.page, .fourth)
+    game.open(.trash)
+    game.restore()
+    game.ask()
+    game.visit(4)()
+    XCTAssertTrue(game.replayPrompt)
+    game.visit(2)()
+    XCTAssertTrue(game.volume.restored)
+    game.back()
+    game.restartReplay()
+    XCTAssertTrue(game.volume.restored)
+    game.ask()
+    game.visit(4)()
+    XCTAssertTrue(game.replayPrompt)
+    game.restartReplay()
+    XCTAssertTrue(game.volume.binned)
+    XCTAssertFalse(game.replayPrompt)
+    game.ask()
+    game.visit(6)()
+    XCTAssertTrue(game.volume.unlocked)
+    XCTAssertTrue(
+      Station(store: store).volume.unlocked
+    )
+  }
+
   func testThereAndBack() throws {
     let store = try sixth()
     let game = Station(store: store)

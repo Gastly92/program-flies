@@ -36,7 +36,7 @@ extension Volume {
       level == 3 && !cluttered
     case .trash:
       level > 3
-    case .sweep, .fourth, .tidy:
+    case .sweep, .fourth, .tidy, .replay:
       level == 4
     case .lost:
       binned

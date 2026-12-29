@@ -14,6 +14,7 @@ final class Station: ObservableObject {
   @Published var page: ScreenID
   /// The open windows, back to front.
   @Published var panes: [Pane] = []
+  @Published var replayPrompt = false
   @Published var step = 0
   /// Whether the taskbar's menu is open.
   @Published var started = false
@@ -93,10 +94,18 @@ final class Station: ObservableObject {
     ledger = Ledger(store: nil)
     sweeper = Sweeper(seed: 7)
     self.frozen = frozen
-    volume = Volume(showing: preview)
-    page = preview
+    let start: ScreenID =
+      preview == .replay ? .fourth : preview
+    volume = Volume(showing: start)
+    page = start
     scene = volume.home
-    stage(preview)
+    stage(start)
+    if preview == .replay {
+      parked = Volume(level: 7)
+      volume.restored = true
+      ask()
+      visit(4)()
+    }
     if edits(page) {
       text = volume.written
     }
@@ -143,6 +152,7 @@ final class Station: ObservableObject {
     guard volume.contains(next) else {
       return
     }
+    replayPrompt = false
     step = 0
     started = false
     offered = nil
