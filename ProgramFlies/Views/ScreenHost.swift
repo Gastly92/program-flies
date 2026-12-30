@@ -53,9 +53,12 @@ private struct Game: View {
     \.accessibilityVoiceOverEnabled
   )
   private var spoken
+  @Environment(\.scenePhase)
+  private var phase
 
   var body: some View {
-    ZStack {
+    let alert = phase == .active && !spoken
+    return ZStack {
       if station.page.dark {
         RestartView(station: station)
       } else {
@@ -83,8 +86,8 @@ private struct Game: View {
     ) { _ in
       station.stir()
     }
-    .task(id: spoken) {
-      await station.watch(spoken: spoken)
+    .task(id: alert) {
+      await station.watch(alert: alert)
     }
     .font(.body.monospaced())
     .buttonStyle(.plain)

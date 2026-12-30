@@ -17,16 +17,18 @@ extension Station {
     volume.level > 9 && !asleep
   }
 
-  /// Counts seconds while the app is in
-  /// front. Never with VoiceOver, whose
-  /// gestures are not touches the app
-  /// sees.
-  func watch(spoken: Bool) async {
-    while !frozen, !spoken,
-      !Task.isCancelled {
-      try? await Task.sleep(
-        for: .seconds(1)
-      )
+  /// Counts seconds from none on `alert`:
+  /// the app is in front, and VoiceOver,
+  /// whose gestures are not touches the
+  /// app sees, is off. A second cut short
+  /// does not count.
+  func watch(alert: Bool) async {
+    lull = 0
+    while alert, !frozen {
+      let slept: Void? = try? await Task
+        .sleep(for: .seconds(1))
+      guard slept != nil, !Task.isCancelled
+      else { return }
       nod()
     }
   }

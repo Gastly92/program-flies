@@ -713,7 +713,9 @@ also starts by itself after a minute
 without a touch, on any screen of 010. A
 touch ends it and does nothing else.
 With Reduce Motion the flies hold still.
-Under VoiceOver it never starts alone.
+Under VoiceOver it never starts alone,
+and the minute starts over when the app
+is left.
 
 The app does not keep the phone awake. A
 phone set to lock sooner never shows it

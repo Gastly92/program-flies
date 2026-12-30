@@ -62,17 +62,26 @@ final class SaverTests: XCTestCase {
       )
     }
     let game = Station(store: store)
-    await game.watch(spoken: true)
+    game.lull = 30
+    await game.watch(alert: false)
     XCTAssertEqual(game.lull, 0)
     let watch = Task {
-      await game.watch(spoken: false)
+      await game.watch(alert: true)
     }
     try await Task.sleep(
       for: .seconds(1.5)
     )
+    XCTAssertGreaterThan(game.lull, 0)
+    // Cut short a second before the end,
+    // as when VoiceOver turns on or the
+    // app is left.
+    game.lull = Station.calm - 1
     watch.cancel()
     await watch.value
-    XCTAssertGreaterThan(game.lull, 0)
+    XCTAssertEqual(
+      game.lull, Station.calm - 1
+    )
+    XCTAssertFalse(game.asleep)
   }
 
   func testFlightsStayInView() {
