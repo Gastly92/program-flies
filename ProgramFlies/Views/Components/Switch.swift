@@ -36,7 +36,7 @@ struct Box: View {
   var body: some View {
     Button(action: action) {
       HStack {
-        Text(verbatim: "X")
+        Image(systemName: "xmark")
           .bold()
           .opacity(ticked ? 1 : 0)
           .frame(width: 28, height: 28)

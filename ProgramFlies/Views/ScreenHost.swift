@@ -152,6 +152,10 @@ private struct Game: View {
         .accessibilityHidden(true)
       }
     }
+    // Nothing takes a tap while a level
+    // changes. The flies' strips cover the
+    // screen, and took UI tests' jumps too.
+    .allowsHitTesting(!flying)
   }
 }
 

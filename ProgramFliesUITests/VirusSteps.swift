@@ -16,10 +16,11 @@ extension InstallTests {
       full version.
       """)
     XCTAssertTrue(nag.appears(within: 15))
-    XCTAssertEqual(
-      app.button("balloon").label,
+    // Only once the flies are gone.
+    let count = app.button(
       "They took three. I counted."
     )
+    XCTAssertTrue(count.appears(within: 15))
     let more = app.button("tabs-more")
     let back = app.button("tabs-back")
     XCTAssertTrue(
