@@ -33,16 +33,16 @@ struct Wallpaper: View {
 
   /// The stars in 010's window, in two
   /// lots that take turns.
-  @ViewBuilder
   private var stars: some View {
-    if still || reduced {
-      sparkle(.distantPast)
-    } else {
-      TimelineView(
-        .periodic(from: .now, by: 0.2)
-      ) { tick in
-        sparkle(tick.date)
-      }
+    let calm = still || reduced
+    return TimelineView(
+      .animation(
+        minimumInterval: 0.2, paused: calm
+      )
+    ) { tick in
+      sparkle(
+        calm ? .distantPast : tick.date
+      )
     }
   }
 

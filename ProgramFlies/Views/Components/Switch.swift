@@ -36,8 +36,12 @@ struct Box: View {
   var body: some View {
     Button(action: action) {
       HStack {
+        // As big as the box at any text
+        // size.
         Image(systemName: "xmark")
+          .resizable()
           .bold()
+          .padding(8)
           .opacity(ticked ? 1 : 0)
           .frame(width: 28, height: 28)
           .background(.white)
