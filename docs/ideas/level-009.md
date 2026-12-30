@@ -1,7 +1,7 @@
 # Level 009: the wrong titles
 
-Status: Idea. The premise is agreed, the
-spot is not: D11 in the
+Status: Idea. The story is agreed, how
+the prisoners get out is not: D12 in the
 [build handoff](../BUILD-HANDOFF.md).
 
 ## Agreed on 2026-12-30
@@ -33,15 +33,30 @@ From the maintainer, still a brainstorm:
   menu is the fly's again, now with a
   Help line. What Help does is open.
 
-Proposed by the agent, not agreed: the
-antivirus has put the robot and the
-wizard in quarantine, and the titles are
-their call. The terminal is the flies
-taking the menu back and adding Help.
-Help leads to the quarantine folder in
-the antivirus's own folder. Restore, as
-on 004, frees both, the fog lifts and
-Setup proceeds. The antivirus stays.
+Agreed the same day: the antivirus has
+put the robot and the wizard in
+quarantine, and the titles are their
+call. The terminal is the flies taking
+the menu back and adding Help. Help
+leads to the quarantine folder in the
+antivirus's own folder. With both free,
+the fog lifts and Setup proceeds. The
+antivirus stays.
+
+Not Restore: that word is the Recycle
+Bin's alone. Ways out, proposed:
+
+- **Cut and Paste.** Carry each one out
+  of the folder.
+- **Untick a box.** Each file's
+  Properties has "Quarantined", ticked.
+- **The antivirus's own window.** Its
+  list of threats has a small way to
+  let each one go.
+- **A ZIP to extract,** the maintainer's
+  `FRIENDS.ZIP`. It could be a level of
+  its own, so 009 could install the
+  program that opens it.
 
 To respect: nothing in the terminal is
 needed to solve the level, no flashing,

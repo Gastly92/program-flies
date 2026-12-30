@@ -643,18 +643,20 @@ of 0.11.0 on the phone:
   proceed", and the README hints
   vaguely. See
   [the level](ideas/level-009.md).
-- [ ] **D11: what Help does on 009.**
-  The maintainer's direction of
-  2026-12-30 is in
-  [the level](ideas/level-009.md): fog,
-  no robot, a silent wizard, a virus
-  menu, and "Help" in every title.
-  Options: Help leads to the robot and
-  the wizard in quarantine, or it is a
-  manual with directions to a setting.
-  Recommended: quarantine, as one cause
-  then explains all of it. Blocks the
-  rest of the design.
+- [x] **D11: what Help does on 009.**
+  Decided 2026-12-30: it leads to the
+  robot and the wizard, whom the
+  antivirus has put in quarantine. See
+  [the level](ideas/level-009.md).
+- [ ] **D12: how they get out.** Not
+  Restore, which is the Recycle Bin's
+  alone. Options in the level's notes:
+  A, Cut and Paste; B, untick a box in
+  Properties; C, the antivirus's window;
+  D, a ZIP. Recommended: A, a new skill
+  later levels can use, with D kept for
+  its own level. Blocks the rest of the
+  design.
 
 ### 0.11.0 on the phone
 
