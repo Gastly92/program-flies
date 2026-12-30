@@ -643,12 +643,15 @@ of 0.11.0 on the phone:
   proceed", and the README hints
   vaguely. See
   [the level](ideas/level-009.md).
-- [ ] **D11: how 009 is fixed.** Options
-  there: A, make each title true; B,
-  follow the trail; C, one sentence.
-  Recommended: A, as each title is its
-  own small puzzle and shows when it is
-  solved. Blocks the rest of the design.
+- [ ] **D11: where 009's titles point.**
+  Decided 2026-12-30: all say the same
+  thing and point to one spot. Open:
+  which. Options in the level's notes:
+  A, Paint; B, behind the window; C,
+  `C:\TEMP`; D, the clock. Recommended:
+  A, as Paint is then the one window
+  with an honest title. Blocks the rest
+  of the design.
 
 ### 0.11.0 on the phone
 

@@ -1,41 +1,41 @@
 # Level 009: the wrong titles
 
 Status: Idea. The premise is agreed, the
-fix is not: D11 in the
+spot is not: D11 in the
 [build handoff](../BUILD-HANDOFF.md).
 
 ## Agreed on 2026-12-30
 
 - The layer is the window title: no
   solve has depended on one yet.
-- Every window's title is changed.
+- Every window's title is changed, and
+  all say the same thing. It points the
+  player to one spot.
 - The next program's Setup says only
   "Cannot proceed", never why.
 - The README gives a vague hint.
 - The player works out the fix.
 
-## Ways to fix it, proposed
+## Where the titles point, proposed
 
-- **A. Make them true.** Each title
-  claims something about its window that
-  is not so yet. Make it so and the real
-  title comes back. With all of them
-  back, Setup proceeds. Examples:
-  - File Explorer, "Minimized":
-    minimize it.
-  - Recycle Bin, "Behind Paint": bring
-    Paint in front of it.
-  - Notepad, "Full of Words": write
-    something.
-  - Paint, "A Work of Art": draw
-    something.
-- **B. Follow the trail.** Each title
-  points at another window. In the last
-  one a fly sits on the title bar: shoo
-  it and the titles come back.
-- **C. One sentence.** Each title is one
-  word. In the order of the taskbar's
-  menu they say what to do.
+- **A. "Untitled - Paint".** Paint's own
+  real title, so Paint is the one window
+  that tells the truth. The flies have
+  drawn themselves on its page. Clear or
+  erase the drawing and every title
+  comes back.
+- **B. "Nothing Behind This Window".**
+  Drag a window aside by its title bar
+  and the flies are behind it. Windows
+  stay wholly on screen, so only a small
+  one uncovers much. VoiceOver needs
+  another way to move one.
+- **C. "C:\TEMP".** The folder has been
+  empty since 005. Now the real titles
+  are in it, in a file to put back.
+- **D. "Ask the Clock".** The wizard
+  took the titles, and gives them back
+  for a harder lesson.
 
 The taskbar's buttons show icons, not
 titles, so they stay a true guide to
@@ -47,6 +47,10 @@ installs is open.
 Rejected: the number 009 hung upside
 down. Not chosen, still ideas:
 
+- Titles that each claim something for
+  the player to make true.
+- Titles that lead from one window to
+  the next, or spell one sentence.
 - Free floppy disks with swapped labels.
 - A Setup that runs only when left alone.
 - An antivirus that blocks installers.
