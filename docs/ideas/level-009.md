@@ -1,61 +1,62 @@
-# Candidates for 009
+# Level 009: the wrong titles
 
-Status: Idea. The choice is D10 in the
+Status: Idea. The premise is agreed, the
+fix is not: D11 in the
 [build handoff](../BUILD-HANDOFF.md).
 
-From a brainstorm on 2026-12-30. All are
-the agent's proposals, none agreed.
+## Agreed on 2026-12-30
 
-## A. The free disks
+- The layer is the window title: no
+  solve has depended on one yet.
+- Every window's title is changed.
+- The next program's Setup says only
+  "Cannot proceed", never why.
+- The README gives a vague hint.
+- The player works out the fix.
 
-Skill: insert a disk and look inside it.
-Installs: FlyNet, a dial-up program.
+## Ways to fix it, proposed
 
-FlyNet came free on floppy disks. Setup
-stops halfway: "Please insert Disk 2."
-The flies swapped the labels, so the
-disk marked 2 is not Disk 2. A disk in
-the drive shows as `A:\` in File
-Explorer, and what is on it tells which
-one it is. The right disk lets Setup
-finish. A wrong disk costs nothing.
+- **A. Make them true.** Each title
+  claims something about its window that
+  is not so yet. Make it so and the real
+  title comes back. With all of them
+  back, Setup proceeds. Examples:
+  - File Explorer, "Minimized":
+    minimize it.
+  - Recycle Bin, "Behind Paint": bring
+    Paint in front of it.
+  - Notepad, "Full of Words": write
+    something.
+  - Paint, "A Work of Art": draw
+    something.
+- **B. Follow the trail.** Each title
+  points at another window. In the last
+  one a fly sits on the title bar: shoo
+  it and the titles come back.
+- **C. One sentence.** Each title is one
+  word. In the order of the taskbar's
+  menu they say what to do.
 
-FlyNet then finds the line busy, which
-leaves the internet for a later level.
+The taskbar's buttons show icons, not
+titles, so they stay a true guide to
+which window is which. Which program 009
+installs is open.
 
-- For: a new place to look, which later
-  levels can use again, and a way into
-  the [dial-up](dialup-internet.md) idea.
-- Against: the most screens to build.
-  Trying every disk also solves it.
+## Not used
 
-## B. Hands off
+Rejected: the number 009 hung upside
+down. Not chosen, still ideas:
 
-Skill: wait. Installs: a screen saver.
-
-Setup only runs while nobody is using
-the computer. Any tap sends its bar back
-to the start. Left alone for about 20
-seconds, the flies come out and Setup
-finishes.
-
-- For: small to build, and the solve is
-  a surprise.
-- Against: waiting is not a skill later
-  levels can build on. A player may take
-  the bar for a bug.
-
-## C. False alarm
-
-Skill: change a setting. Installs:
-Calculator.
-
-The antivirus blocks every installer as
-a threat and offers to allow it for a
-price. Its own window has a plain list
-of allowed programs, where the player
-adds the installer.
-
-- For: the villain returns.
-- Against: close to 007, and stronger
-  later, as the end of the first ten.
+- Free floppy disks with swapped labels.
+- A Setup that runs only when left alone.
+- An antivirus that blocks installers.
+- Custom install: untick the flies.
+- Cancel at the login box.
+- Undo the flies' mischief, step by step.
+- Sort 200 copies to find the real one.
+- Show hidden files.
+- A computer that only says "Bzz".
+- A README in a font of symbols.
+- Swapped mouse clicks.
+- The robot has caught the flies, so
+  Setup has nobody to carry its files.

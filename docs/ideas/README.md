@@ -19,4 +19,4 @@ maintainer approves a level's design.
 | [LemonChord](lemonchord.md) | Idea |
 | [More programs and tricks](more.md) | Partly used |
 | [Paint upgrades](paint-upgrades.md) | Idea |
-| [Candidates for 009](level-009.md) | Idea |
+| [Level 009: the wrong titles](level-009.md) | Idea |

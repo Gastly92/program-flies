@@ -637,14 +637,18 @@ of 0.11.0 on the phone:
 
 ### The next level
 
-- [ ] **D10: what 009 is.** Options, in
-  [the candidates](ideas/level-009.md):
-  A, the free disks; B, hands off; C,
-  false alarm. Recommended: A, as it
-  adds a place to look that later levels
-  can use, and opens the way to the
-  internet. Blocks designing and
-  building 009.
+- [x] **D10: what 009 is.** Decided
+  2026-12-30: every window's title is
+  wrong, Setup says only "Cannot
+  proceed", and the README hints
+  vaguely. See
+  [the level](ideas/level-009.md).
+- [ ] **D11: how 009 is fixed.** Options
+  there: A, make each title true; B,
+  follow the trail; C, one sentence.
+  Recommended: A, as each title is its
+  own small puzzle and shows when it is
+  solved. Blocks the rest of the design.
 
 ### 0.11.0 on the phone
 
