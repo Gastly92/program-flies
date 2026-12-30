@@ -41,7 +41,9 @@ extension View {
 
 struct Panel<Content: View>: View {
   let title: Text
-  let station: Station
+  /// Observed: on 009 every title changes
+  /// back while windows are open.
+  @ObservedObject var station: Station
   /// Some pop-ups have no Close.
   var closable = true
   @ViewBuilder
@@ -105,8 +107,11 @@ struct Panel<Content: View>: View {
     .fullWidth(.leading)
   }
 
+  /// The title. On 009 they all say the
+  /// same, until the robot is out.
   private var heading: some View {
-    title
+    let lost = station.volume.captive
+    return (lost ? Text("Help") : title)
       .font(.headline.monospaced())
       .foregroundStyle(.white)
       .wrapsText()

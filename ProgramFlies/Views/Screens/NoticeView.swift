@@ -28,6 +28,12 @@ struct NoticeView: View {
           action: station.restart
         )
         cancel
+      case .jailed:
+        Key(
+          name: "Properties",
+          action: station.study
+        )
+        Key(name: "OK", action: station.back)
       default:
         Key(name: "OK", action: station.back)
       }
@@ -75,6 +81,14 @@ struct NoticeView: View {
         running.
         """)
       Text("It never stops.")
+    case .refused:
+      Text("Cannot proceed.")
+    case .jailed:
+      let file = station.volume.name(
+        of: .robotExe
+      ) ?? ""
+      Text("\(file) cannot run.")
+      Text("It is in quarantine.")
     case .unset:
       Text("The date and time are not set.")
       Text("Setup cannot continue.")

@@ -100,12 +100,34 @@ enum ScreenID: String, CaseIterable,
   case banish, flunk, adept
   // What the robot makes of him.
   case skeptic
-  // Level 009: the temporary end, with
   // Paint: a blank page and a drawing.
-  case drift, ninth, epilogue, vigil
   case paint, doodle
-  // The taskbar's menu, with Paint.
-  case studio
+  // Level 009: fog, "Help" on every
+  // window, and a setup that will not
+  // say why it stops.
+  case drift, ninth, hush, refused
+  // The virus menu's terminal, and the
+  // fly's menu after it, with Help.
+  case terminal, studio
+  // Help: its contents, a blank page,
+  // the one on flies, and the one that
+  // matters, before and after.
+  case help, void, myth, missing, settled
+  // The wizard, who has noticed nothing.
+  case tock
+  // The robot in quarantine: its folder,
+  // its file, its Properties, and a box
+  // there that ticks itself back.
+  case quarantine, jailed
+  case dossier, retort
+  // The robot, free again.
+  case thanks
+  // The screen saver's setup.
+  case snooze, dozing, dozed
+  // Level 010: the temporary end, with
+  // the screen saver, and the menu.
+  case lull, tenth, epilogue, vigil
+  case saver, roster
   // Installed folders and executables.
   // The taskbar's and the antivirus's
   // only say they are already running.
@@ -117,6 +139,7 @@ enum ScreenID: String, CaseIterable,
   case robotDir, robotExe
   case antivirusDir, antivirusExe
   case paintDir, paintExe
+  case saverDir, saverExe
   // The level's badge: every level
   // reached, to go to, one on a level
   // gone back to, and Start Over, which

@@ -81,12 +81,22 @@ struct Install: Sendable {
     bytes: 344_064,
     launch: .paint
   )
+
+  /// 009 installs the screen saver.
+  static let saver = Self(
+    folder: .saverDir,
+    file: .saverExe,
+    names: ("Screen Saver", "SAVER.EXE"),
+    bytes: 163_840,
+    launch: .saver
+  )
 }
 
 extension ScreenID {
   var install: Install? {
     let extra = [
       Install.virus, Install.paint,
+      Install.saver,
     ]
     return (Install.all + extra).first {
       $0.folder == self || $0.file == self
@@ -110,5 +120,6 @@ extension Volume {
     Array(Install.all.prefix(level - 1))
       + (infected ? [Install.virus] : [])
       + (level > 8 ? [Install.paint] : [])
+      + (level > 9 ? [Install.saver] : [])
   }
 }

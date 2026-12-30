@@ -50,6 +50,11 @@ struct Volume {
   ]
   /// Paint's installer.
   static let paint = "PAINT.EXE"
+  /// The screen saver's installer.
+  static let saver = "SAVER.EXE"
+  /// Where the antivirus puts what it
+  /// does not trust.
+  static let jail = "QUARANTINE"
   /// What a clock shows that nobody set.
   static let blank = "--:--"
   /// A name the programs folder never
@@ -88,6 +93,12 @@ struct Volume {
   /// Whether the wizard in the clock has
   /// set it. Until then it shows no time.
   var timed: Bool
+  /// Whether the flies have taken the
+  /// taskbar's menu back, on 009.
+  var helped: Bool
+  /// Whether the robot is out of
+  /// quarantine.
+  var rescued: Bool
   /// Whether the flies have carried off
   /// their share of its windows. Not
   /// saved: a relaunch leaves the rest.
@@ -116,9 +127,10 @@ struct Volume {
   }
 
   /// Whether the robot sits by the clock.
-  /// The update on 005 brings it.
+  /// The update on 005 brings it, and on
+  /// 009 it is missing at first.
   var staffed: Bool {
-    level > 5
+    level > 5 && !captive
   }
 
   /// Whether Fly Sweeper's setup lies
@@ -153,8 +165,10 @@ struct Volume {
       .seventh
     case 8:
       .eighth
-    default:
+    case 9:
       .ninth
+    default:
+      .tenth
     }
   }
 
@@ -177,8 +191,10 @@ struct Volume {
       String(localized: "Level 007")
     case 8:
       String(localized: "Level 008")
-    default:
+    case 9:
       String(localized: "Level 009")
+    default:
+      String(localized: "Level 010")
     }
   }
 
@@ -207,14 +223,16 @@ struct Volume {
         ? [.finale] : [.finale, .quack]
     case 8:
       [.tardy, .easel]
+    case 9:
+      [.hush, .snooze]
     default:
       [.epilogue]
     }
   }
 
   /// What the taskbar's menu lists: the
-  /// installed programs. Notepad opens
-  /// its own page.
+  /// installed programs, then Help.
+  /// Notepad opens its own page.
   var programs: [ScreenID] {
     var items: [ScreenID] = [.root]
     if level > 3 {
@@ -229,6 +247,12 @@ struct Volume {
     if level > 8 {
       items.append(.paint)
     }
+    if level > 9 {
+      items.append(.saver)
+    }
+    if guided {
+      items.append(.help)
+    }
     return items
   }
 
@@ -240,7 +264,9 @@ struct Volume {
     restored: Bool = false,
     unlocked: Bool = false,
     infected: Bool = false,
-    timed: Bool = false
+    timed: Bool = false,
+    helped: Bool = false,
+    rescued: Bool = false
   ) {
     self.level = level
     self.folder = folder
@@ -250,6 +276,8 @@ struct Volume {
     self.unlocked = unlocked
     self.infected = infected
     self.timed = timed
+    self.helped = helped
+    self.rescued = rescued
   }
 
   /// The disk as an earlier level first

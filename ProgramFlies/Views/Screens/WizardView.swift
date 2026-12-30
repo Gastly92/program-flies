@@ -66,6 +66,21 @@ struct WizardView: View {
         of your own.
         """)
       install(.priming)
+    case .snooze:
+      Text("Screen Saver Setup")
+        .font(.title2.bold())
+      Text("""
+        Install the screen saver for when \
+        nobody is looking.
+        """)
+      install(.dozing)
+    case .dozing:
+      Text("Installing the screen saver…")
+      meter
+      cancel
+    case .dozed:
+      Text("The screen saver is ready.")
+      finish
     case .priming:
       Text("Installing Paint…")
       meter

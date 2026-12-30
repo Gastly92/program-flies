@@ -284,6 +284,10 @@ extension Station {
       String(localized: "Clock Wizard")
     case .paint:
       String(localized: "Paint")
+    case .terminal:
+      String(localized: "Terminal")
+    case .help:
+      String(localized: "Help")
     case _ where app.popup:
       String(
         localized: "TotallySafe Antivirus"

@@ -1,8 +1,9 @@
 # Level 009: the wrong titles
 
-Status: Idea. The outline is agreed. The
-full design still needs writing up and
-the maintainer's approval.
+Status: Done in level 009. What is built
+is in the [product plan](../PRODUCT.md),
+"The fog". This keeps how it came about
+and what was not used.
 
 ## Agreed on 2026-12-30
 
@@ -55,26 +56,9 @@ alone, and not Cut and Paste. The
 maintainer's `FRIENDS.ZIP`, to extract,
 could be a level of its own.
 
-009 installs a screen saver. Nothing
-obvious happens then. After 30 seconds
-with no touch it starts. Running it
-opens its settings. Later levels can
-involve it.
-
-Proposed, not agreed:
-
-- The other checkboxes tick themselves
-  back, with a word from the robot. One,
-  "Likes flies", is off, and is found
-  ticked on a later level.
-- The touch that ends the screen saver
-  does nothing else.
-- iPhones can lock after 30 seconds, so
-  the wait may need to be shorter, or
-  the app to hold the lock off.
-- It never starts under VoiceOver, in UI
-  tests or on snapshots. With Reduce
-  Motion it is a still picture.
+009 installs a screen saver. Opening it
+starts it, with no settings, and it
+starts by itself after a minute.
 
 To respect: nothing in the terminal is
 needed to solve the level, no flashing,

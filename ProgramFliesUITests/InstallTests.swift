@@ -24,8 +24,11 @@ final class InstallTests: XCTestCase {
     infect(app)
     shut(app)
     enchant(app)
+    haunt(app)
+    rescue(app)
     linger(app)
     daub(app)
+    doze(app)
     restart(app)
   }
 

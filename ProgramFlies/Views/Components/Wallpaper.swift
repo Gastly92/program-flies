@@ -2,9 +2,41 @@ import SwiftUI
 
 struct Wallpaper: View {
   let level: Int
+  /// 009's fog, over what it hides.
+  let fog: Bool
+  @Environment(\.accessibilityReduceMotion)
+  private var reduced
+
+  init(level: Int, fog: Bool) {
+    self.level = level
+    self.fog = fog
+  }
 
   var body: some View {
-    Image(decorative: scene)
+    picture(scene, sky)
+      .overlay {
+        if level == 9 {
+          picture("Fog", Self.haze)
+            .opacity(fog ? 1 : 0)
+            .animation(lift, value: fog)
+        }
+      }
+      .accessibilityHidden(true)
+  }
+
+  /// The fog takes its time to go.
+  private var lift: Animation? {
+    reduced ? nil : .easeInOut(duration: 4)
+  }
+
+  private static let haze = Color(
+    red: 0.561, green: 0.596, blue: 0.624
+  )
+
+  private func picture(
+    _ name: String, _ sky: Color
+  ) -> some View {
+    Image(decorative: name)
       .resizable()
       .interpolation(.none)
       .scaledToFit()
@@ -14,7 +46,6 @@ struct Wallpaper: View {
         alignment: .bottom
       )
       .background(sky)
-      .accessibilityHidden(true)
   }
 
   private var scene: String {
@@ -33,8 +64,12 @@ struct Wallpaper: View {
       "Autumn"
     case 7:
       "Spring"
-    default:
+    case 8:
       "Rain"
+    case 9:
+      "Clearing"
+    default:
+      "Cake"
     }
   }
 
@@ -68,9 +103,17 @@ struct Wallpaper: View {
       Color(
         red: 0.478, green: 0.435, blue: 0.722
       )
-    default:
+    case 8:
       Color(
         red: 0.29, green: 0.341, blue: 0.42
+      )
+    case 9:
+      Color(
+        red: 0.498, green: 0.624, blue: 0.753
+      )
+    default:
+      Color(
+        red: 0.612, green: 0.525, blue: 0.447
       )
     }
   }
@@ -98,8 +141,10 @@ struct LevelBadge: View {
         Text("Level 007")
       case 8:
         Text("Level 008")
-      default:
+      case 9:
         Text("Level 009")
+      default:
+        Text("Level 010")
       }
     }
     .textCase(.uppercase)

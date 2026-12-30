@@ -53,16 +53,16 @@ extension InstallTests {
     finish.tap()
   }
 
-  /// 009: Paint is installed, the
-  /// antivirus still is, and the wizard
-  /// is still in the clock.
+  /// 010: the robot is by the clock, and
+  /// the wizard is still in it.
   @MainActor
   func linger(_ app: App) {
     let note = app.button("epilogue")
     XCTAssertTrue(note.appears(within: 15))
     let balloon = app.button("balloon")
     XCTAssertEqual(
-      balloon.label, "It is still installed."
+      balloon.label,
+      "It is quiet again. The good kind."
     )
     balloon.tap()
     XCTAssertTrue(app.button("OK").appears())
@@ -77,7 +77,7 @@ extension InstallTests {
     app.button("close").tap()
   }
 
-  /// 009: a finger paints on Paint's
+  /// 010: a finger paints on Paint's
   /// page, and Clear wipes it.
   @MainActor
   func daub(_ app: App) {

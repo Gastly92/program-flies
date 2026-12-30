@@ -46,6 +46,15 @@ final class Station: ObservableObject {
   /// keeps it, a relaunch starts a new
   /// one.
   @Published var sketch = Sketch()
+  /// The box last tapped in the robot's
+  /// Properties, which ticked itself
+  /// back.
+  @Published var poked: Int?
+  /// Whether the screen saver shows.
+  @Published var asleep = false
+  /// How many seconds nothing has been
+  /// touched.
+  var lull = 0
   /// The disk of the level in play.
   /// Changed only where it is saved too.
   var volume: Volume
@@ -102,6 +111,7 @@ final class Station: ObservableObject {
     }
     started = [
       .start, .tools, .suite, .studio,
+      .roster,
     ]
     .contains(preview)
     step = 12
@@ -146,6 +156,10 @@ final class Station: ObservableObject {
     step = 0
     started = false
     offered = nil
+    guard next != .saver else {
+      asleep = true
+      return
+    }
     if next.app == .menu {
       mark()
     }
@@ -260,9 +274,14 @@ final class Station: ObservableObject {
   }
 
   /// Opens or closes the taskbar's menu
-  /// over whatever window is showing.
+  /// over whatever window is showing. On
+  /// 009 it is not the fly's at first.
   func toggle() {
     offered = nil
+    guard !seized else {
+      retake()
+      return
+    }
     started.toggle()
   }
 }
@@ -278,17 +297,22 @@ extension Station {
   /// restart takes its time even with
   /// Reduce Motion: only a bar fills. The
   /// flies' pop-ups have no next page:
-  /// they are carried off.
+  /// they are carried off. Nor has the
+  /// terminal, which closes itself after
+  /// a little longer.
   func animate(reduced: Bool) async {
     let start = cue
     let next = start.sequel
+    let typing = start == .terminal
     guard !frozen,
       next != nil || start.carried
+        || typing
     else { return }
-    if !reduced || start.dark {
+    let pause = typing ? 110 : 40
+    if !reduced || start.dark || typing {
       for frame in 1...32 {
         try? await Task.sleep(
-          for: .milliseconds(40)
+          for: .milliseconds(pause)
         )
         guard !Task.isCancelled,
           cue == start
@@ -297,7 +321,11 @@ extension Station {
       }
     }
     guard let next else {
-      loot()
+      if typing {
+        vanish()
+      } else {
+        loot()
+      }
       return
     }
     open(next)

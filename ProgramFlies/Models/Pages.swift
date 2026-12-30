@@ -104,9 +104,36 @@ extension Volume {
       level == 8 && timed
     case .adept:
       haunted && timed
+    case .paint, .doodle:
+      level > 8
+    default:
+      foggy(page)
+    }
+  }
+
+  /// The same, for pages from 009 on.
+  private func foggy(_ page: ScreenID)
+    -> Bool {
+    switch page {
+    case .drift, .ninth, .hush, .terminal,
+      .tock:
+      level == 9
+    case .refused:
+      captive
+    case .studio:
+      level == 9 && guided
+    case .help, .void, .myth, .quarantine:
+      guided
+    case .missing, .jailed, .dossier,
+      .retort:
+      guided && captive
+    case .settled:
+      guided && !captive
+    case .thanks, .snooze, .dozing, .dozed:
+      level == 9 && rescued
     default:
       // The newest level's.
-      level > 8
+      level > 9
     }
   }
 
@@ -121,7 +148,9 @@ extension Volume {
   /// then to be activated, then only
   /// talks. Paint's installer wants the
   /// time, and the wizard in the clock
-  /// sets it only once.
+  /// sets it only once. The screen
+  /// saver's wants the robot back, and
+  /// does not say so.
   func route(_ target: ScreenID)
     -> ScreenID {
     if target.installedFile,
@@ -142,7 +171,12 @@ extension Volume {
     case .easel:
       stopped ? .unset : .easel
     case .mage:
-      timed ? .adept : .mage
+      captive ? .tock
+        : timed ? .adept : .mage
+    case .snooze:
+      captive ? .refused : .snooze
+    case .missing:
+      captive ? .missing : .settled
     default:
       target
     }
@@ -150,10 +184,17 @@ extension Volume {
 
   /// What the robot has to say. It asks
   /// for its key, then to be activated,
-  /// then only talks.
+  /// then only talks. In quarantine it
+  /// cannot run.
   private var robot: ScreenID {
-    if level > 8 {
+    if captive {
+      return .jailed
+    }
+    if level > 9 {
       return .vigil
+    }
+    if level > 8 {
+      return .thanks
     }
     if level > 7 {
       return .skeptic
@@ -176,7 +217,8 @@ extension ScreenID {
     case _ where installedFile:
       2
     case .setup, .root, .upgrade, .bin,
-      .sweeper, .game, .quack, .easel:
+      .sweeper, .game, .quack, .easel,
+      .snooze:
       2
     default:
       1
@@ -201,7 +243,7 @@ extension ScreenID {
     self == .ready || self == .fitted
       || self == .binned || self == .loaded
       || self == .wired || self == .dosed
-      || self == .primed
+      || self == .primed || self == .dozed
   }
 
   /// The computer is restarting: no
@@ -243,6 +285,10 @@ extension ScreenID {
       .primed
     case .drift:
       .ninth
+    case .dozing:
+      .dozed
+    case .lull:
+      .tenth
     case .swarm:
       .second
     case .scatter:

@@ -57,7 +57,7 @@ extension InstallTests {
 
   /// The level's badge lists the levels
   /// reached: back to 001, straight on
-  /// to 009, then Start Over, which asks
+  /// to 010, then Start Over, which asks
   /// twice.
   @MainActor
   func restart(_ app: App) {
@@ -73,7 +73,7 @@ extension InstallTests {
       app.button("setup").appears()
     )
     badge.tap()
-    app.button("level9").tap()
+    app.button("level10").tap()
     XCTAssertTrue(
       app.button("epilogue").appears()
     )

@@ -1,0 +1,78 @@
+import CoreGraphics
+import Foundation
+
+/// The screen saver, from 010 on: it
+/// starts when opened, and by itself once
+/// nothing is touched for a while.
+extension Station {
+  /// How many seconds that is. The app
+  /// leaves the phone's own lock alone:
+  /// one set to lock sooner never shows
+  /// the screen saver by itself.
+  static let calm = 60
+
+  /// Whether the screen saver is there
+  /// to start by itself.
+  var drowsy: Bool {
+    volume.level > 9 && !asleep
+  }
+
+  /// Counts seconds while the app is in
+  /// front. Never with VoiceOver, whose
+  /// gestures are not touches the app
+  /// sees.
+  func watch(spoken: Bool) async {
+    while !frozen, !spoken,
+      !Task.isCancelled {
+      try? await Task.sleep(
+        for: .seconds(1)
+      )
+      nod()
+    }
+  }
+
+  /// A second went by.
+  func nod() {
+    guard drowsy else {
+      lull = 0
+      return
+    }
+    lull += 1
+    if lull >= Self.calm {
+      started = false
+      offered = nil
+      asleep = true
+    }
+  }
+
+  /// A touch, or anything that changed.
+  func stir() {
+    lull = 0
+  }
+
+  /// The touch that ends the screen
+  /// saver does nothing else.
+  func wake() {
+    lull = 0
+    asleep = false
+  }
+
+  /// Where a fly is on the dark screen at
+  /// time `now`, as parts of its width
+  /// and height. Each keeps its own slow
+  /// path.
+  static func flight(
+    _ fly: Int, _ now: Date
+  ) -> CGPoint {
+    let time = now
+      .timeIntervalSinceReferenceDate
+    let nth = Double(fly)
+    let speed = 0.05 + nth * 0.007
+    return CGPoint(
+      x: 0.5 + 0.44
+        * sin(time * speed + nth * 2.4),
+      y: 0.5 + 0.46
+        * cos(time * speed * 0.7 + nth)
+    )
+  }
+}

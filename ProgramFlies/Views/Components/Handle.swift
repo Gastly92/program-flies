@@ -71,6 +71,10 @@ extension Station {
         return Text("Fly Sweeper")
       case .paint:
         return Text("Paint")
+      case .saver:
+        return Text("Screen Saver")
+      case .help:
+        return Text("Help")
       default:
         return Text("File Explorer")
       }
@@ -113,8 +117,14 @@ extension ScreenID {
     case .junk:
       "Memo"
     case .setup, .upgrade, .bin, .sweeper,
-      .easel:
+      .easel, .snooze:
       "Setup"
+    case .saver, .saverExe:
+      "Saver"
+    case .help:
+      "Book"
+    case .terminal:
+      "Prompt"
     case .paint, .paintExe:
       "Paint"
     case .mage:

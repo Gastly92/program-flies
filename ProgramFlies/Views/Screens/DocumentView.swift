@@ -133,10 +133,15 @@ struct DocumentView: View {
         """)
     case .epilogue:
       Text("""
-        Paint is installed, and the clock \
-        runs. This is as far as the \
-        computer goes for now. More \
-        levels are being installed.
+        The screen saver is installed. \
+        This is as far as the computer \
+        goes for now. More levels are \
+        being installed.
+        """)
+    case .hush:
+      Text("""
+        It is quiet today. Nobody has \
+        complained about anything.
         """)
     case .deed:
       License()

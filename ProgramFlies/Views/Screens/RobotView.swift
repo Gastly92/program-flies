@@ -74,12 +74,19 @@ struct RobotView: View {
         says it is a wizard. It is a \
         dialog box. I have checked.
         """)
+    case .thanks:
+      Text("""
+        Your windows have their names \
+        back. That was me. I had no other \
+        way to call. Thank you. I will \
+        deny having said that.
+        """)
     default:
       Text("""
-        You have Paint now. Do not paint \
-        the flies. The antivirus is \
-        still installed. It is watching. \
-        So am I.
+        Someone put Help in the menu. It \
+        was not me. I have counted \
+        everyone, and there is nobody \
+        left it could be.
         """)
     }
   }
