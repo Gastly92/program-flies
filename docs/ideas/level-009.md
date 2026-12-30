@@ -1,8 +1,8 @@
 # Level 009: the wrong titles
 
-Status: Idea. The story is agreed, how
-the robot gets out is not: D12 in the
-[build handoff](../BUILD-HANDOFF.md).
+Status: Idea. The outline is agreed. The
+full design still needs writing up and
+the maintainer's approval.
 
 ## Agreed on 2026-12-30
 
@@ -47,20 +47,34 @@ The wizard stays in his clock. He has
 noticed nothing and cares only about
 clocks.
 
-Not Restore: that word is the Recycle
-Bin's alone. Ways out, proposed:
+He gets out through his Properties: a
+list of silly ones, with a checkbox for
+Quarantined among them. Untick it.
+Not Restore, which is the Recycle Bin's
+alone, and not Cut and Paste. The
+maintainer's `FRIENDS.ZIP`, to extract,
+could be a level of its own.
 
-- **Cut and Paste.** Carry him out of
-  the folder.
-- **Untick a box.** His file's
-  Properties has "Quarantined", ticked.
-- **The antivirus's own window.** Its
-  list of threats has a small way to
-  let him go.
-- **A ZIP to extract,** the maintainer's
-  `FRIENDS.ZIP`. It could be a level of
-  its own, so 009 could install the
-  program that opens it.
+009 installs a screen saver. Nothing
+obvious happens then. After 30 seconds
+with no touch it starts. Running it
+opens its settings. Later levels can
+involve it.
+
+Proposed, not agreed:
+
+- The other checkboxes tick themselves
+  back, with a word from the robot. One,
+  "Likes flies", is off, and is found
+  ticked on a later level.
+- The touch that ends the screen saver
+  does nothing else.
+- iPhones can lock after 30 seconds, so
+  the wait may need to be shorter, or
+  the app to hold the lock off.
+- It never starts under VoiceOver, in UI
+  tests or on snapshots. With Reduce
+  Motion it is a still picture.
 
 To respect: nothing in the terminal is
 needed to solve the level, no flashing,
@@ -123,8 +137,7 @@ Earlier proposals:
 
 The taskbar's buttons show icons, not
 titles, so they stay a true guide to
-which window is which. Which program 009
-installs is open (D13).
+which window is which.
 
 ## Not used
 

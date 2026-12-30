@@ -649,22 +649,18 @@ of 0.11.0 on the phone:
   quarantine. The wizard stays in his
   clock and has noticed nothing. See
   [the level](ideas/level-009.md).
-- [ ] **D12: how he gets out.** Not
-  Restore, which is the Recycle Bin's
-  alone. Options in the level's notes:
-  A, Cut and Paste; B, untick a box in
-  Properties; C, the antivirus's window;
-  D, a ZIP. Recommended: A, a new skill
-  later levels can use, with D kept for
-  its own level. Blocks the rest of the
-  design.
-- [ ] **D13: what 009 installs.** The
-  maintainer is not sure yet. Options:
-  a program that opens ZIP files, a
-  screen saver, a calculator.
-  Recommended: the ZIP program, ready
-  for a later `FRIENDS.ZIP`. Blocks
-  only Setup's text and icon.
+- [x] **D12: how he gets out.** Decided
+  2026-12-30: his Properties has silly
+  entries and a Quarantined checkbox to
+  untick. Not chosen: Restore, Cut and
+  Paste, the antivirus's window, a ZIP.
+- [x] **D13: what 009 installs.** Decided
+  2026-12-30: a screen saver, which
+  starts after 30 seconds without a
+  touch. Running it opens its settings.
+
+Next for 009: write up the full design
+for the maintainer to approve.
 
 ### 0.11.0 on the phone
 
