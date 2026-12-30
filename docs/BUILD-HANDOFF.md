@@ -635,6 +635,17 @@ of 0.11.0 on the phone:
 
 ## Open decisions
 
+### The next level
+
+- [ ] **D10: what 009 is.** Options, in
+  [the candidates](ideas/level-009.md):
+  A, the free disks; B, hands off; C,
+  false alarm. Recommended: A, as it
+  adds a place to look that later levels
+  can use, and opens the way to the
+  internet. Blocks designing and
+  building 009.
+
 ### 0.11.0 on the phone
 
 The maintainer played 0.11.0 on iPhone
