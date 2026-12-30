@@ -37,6 +37,20 @@ spot is not: D11 in the
   took the titles, and gives them back
   for a harder lesson.
 
+- **E. Show Desktop.** B's title, with
+  windows open from the start. Clear
+  them all away, by a new button or one
+  by one, and the flies are caught on
+  the bare desktop with the real titles.
+- **F. "Click here to begin".** What
+  Windows 95 showed beside its Start
+  button, so it points at the fly on the
+  taskbar. Its menu has a new line,
+  Documents: the files opened last. The
+  top one is the flies', `TITLES.INI`.
+  Delete it and the titles go back to
+  normal.
+
 The taskbar's buttons show icons, not
 titles, so they stay a true guide to
 which window is which. Which program 009

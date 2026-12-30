@@ -648,10 +648,12 @@ of 0.11.0 on the phone:
   thing and point to one spot. Open:
   which. Options in the level's notes:
   A, Paint; B, behind the window; C,
-  `C:\TEMP`; D, the clock. Recommended:
-  A, as Paint is then the one window
-  with an honest title. Blocks the rest
-  of the design.
+  `C:\TEMP`; D, the clock; E, Show
+  Desktop; F, the fly's menu.
+  Recommended: F, as the title is a real
+  line from the time and the menu is a
+  spot every player knows. Blocks the
+  rest of the design.
 
 ### 0.11.0 on the phone
 
