@@ -644,17 +644,17 @@ of 0.11.0 on the phone:
   vaguely. See
   [the level](ideas/level-009.md).
 - [ ] **D11: what Help does on 009.**
-  Decided 2026-12-30: all titles say the
-  same thing and point to one spot. The
-  maintainer leans to "Help", a new line
-  in the fly's menu, with some digging
-  through menus. Open: whether Help
-  gives directions, asks questions or
-  opens the setting. Recommended:
-  directions, as following them is the
-  digging. Options in
-  [the level](ideas/level-009.md).
-  Blocks the rest of the design.
+  The maintainer's direction of
+  2026-12-30 is in
+  [the level](ideas/level-009.md): fog,
+  no robot, a silent wizard, a virus
+  menu, and "Help" in every title.
+  Options: Help leads to the robot and
+  the wizard in quarantine, or it is a
+  manual with directions to a setting.
+  Recommended: quarantine, as one cause
+  then explains all of it. Blocks the
+  rest of the design.
 
 ### 0.11.0 on the phone
 

@@ -16,7 +16,41 @@ spot is not: D11 in the
 - The README gives a vague hint.
 - The player works out the fix.
 
-## Where the titles point, proposed
+## Direction, 2026-12-30
+
+From the maintainer, still a brainstorm:
+
+- An ominous tone. 008 had rain, 009 has
+  dense fog.
+- The robot is missing. The clock is
+  there, but the wizard doesn't answer.
+- The fly on the taskbar is a virus, and
+  its menu is the virus menu.
+- Every title says "Help". Setup cannot
+  proceed.
+- Opening the virus menu shows a
+  terminal that runs and soon goes. The
+  menu is the fly's again, now with a
+  Help line. What Help does is open.
+
+Proposed by the agent, not agreed: the
+antivirus has put the robot and the
+wizard in quarantine, and the titles are
+their call. The terminal is the flies
+taking the menu back and adding Help.
+Help leads to the quarantine folder in
+the antivirus's own folder. Restore, as
+on 004, frees both, the fog lifts and
+Setup proceeds. The antivirus stays.
+
+To respect: nothing in the terminal is
+needed to solve the level, no flashing,
+Reduce Motion and VoiceOver get its text
+at rest, and a relaunch keeps the menu
+as it was left. The silent clock must
+not look broken.
+
+## Earlier: where the titles point
 
 The maintainer's lead, 2026-12-30: every
 title says "Help", and Help is a line in
