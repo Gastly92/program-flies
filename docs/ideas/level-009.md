@@ -42,14 +42,13 @@ spot is not: D11 in the
   them all away, by a new button or one
   by one, and the flies are caught on
   the bare desktop with the real titles.
-- **F. "Click here to begin".** What
-  Windows 95 showed beside its Start
-  button, so it points at the fly on the
-  taskbar. Its menu has a new line,
-  Documents: the files opened last. The
-  top one is the flies', `TITLES.INI`.
-  Delete it and the titles go back to
-  normal.
+- **F. "Welcome, Flies".** The fly's
+  menu ends with "Log Off Flies...", as
+  Windows 98 named who was logged on.
+  This is the flies' desktop, not the
+  player's. Log off, pick yourself from
+  a list, with no password, and the
+  titles are right again.
 
 The taskbar's buttons show icons, not
 titles, so they stay a true guide to
@@ -61,6 +60,9 @@ installs is open.
 Rejected: the number 009 hung upside
 down. Not chosen, still ideas:
 
+- "Click here to begin", with a list of
+  recent documents in the fly's menu:
+  the list was rejected.
 - Titles that each claim something for
   the player to make true.
 - Titles that lead from one window to

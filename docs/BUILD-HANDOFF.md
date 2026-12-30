@@ -650,10 +650,10 @@ of 0.11.0 on the phone:
   A, Paint; B, behind the window; C,
   `C:\TEMP`; D, the clock; E, Show
   Desktop; F, the fly's menu.
-  Recommended: F, as the title is a real
-  line from the time and the menu is a
-  spot every player knows. Blocks the
-  rest of the design.
+  Recommended: F, logging the flies off,
+  as it explains both the titles and
+  why Setup refuses. Blocks the rest of
+  the design.
 
 ### 0.11.0 on the phone
 
