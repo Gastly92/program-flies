@@ -1,7 +1,7 @@
 # Level 009: the wrong titles
 
 Status: Idea. The story is agreed, how
-the prisoners get out is not: D12 in the
+the robot gets out is not: D12 in the
 [build handoff](../BUILD-HANDOFF.md).
 
 ## Agreed on 2026-12-30
@@ -22,8 +22,7 @@ From the maintainer, still a brainstorm:
 
 - An ominous tone. 008 had rain, 009 has
   dense fog.
-- The robot is missing. The clock is
-  there, but the wizard doesn't answer.
+- The robot is missing.
 - The fly on the taskbar is a virus, and
   its menu is the virus menu.
 - Every title says "Help". Setup cannot
@@ -34,25 +33,30 @@ From the maintainer, still a brainstorm:
   Help line. What Help does is open.
 
 Agreed the same day: the antivirus has
-put the robot and the wizard in
-quarantine, and the titles are their
-call. The terminal is the flies taking
-the menu back and adding Help. Help
-leads to the quarantine folder in the
-antivirus's own folder. With both free,
-the fog lifts and Setup proceeds. The
-antivirus stays.
+put the robot in quarantine, and the
+titles are his call. The terminal is the
+flies taking the menu back and adding
+Help. Help leads to the quarantine
+folder in the antivirus's own folder.
+Once he is out, the fog lifts and Setup
+proceeds. He says that the titles are
+back to normal, and thanks the player.
+The antivirus stays.
+
+The wizard stays in his clock. He has
+noticed nothing and cares only about
+clocks.
 
 Not Restore: that word is the Recycle
 Bin's alone. Ways out, proposed:
 
-- **Cut and Paste.** Carry each one out
-  of the folder.
-- **Untick a box.** Each file's
+- **Cut and Paste.** Carry him out of
+  the folder.
+- **Untick a box.** His file's
   Properties has "Quarantined", ticked.
 - **The antivirus's own window.** Its
   list of threats has a small way to
-  let each one go.
+  let him go.
 - **A ZIP to extract,** the maintainer's
   `FRIENDS.ZIP`. It could be a level of
   its own, so 009 could install the
@@ -62,8 +66,7 @@ To respect: nothing in the terminal is
 needed to solve the level, no flashing,
 Reduce Motion and VoiceOver get its text
 at rest, and a relaunch keeps the menu
-as it was left. The silent clock must
-not look broken.
+as it was left.
 
 ## Earlier: where the titles point
 
@@ -121,7 +124,7 @@ Earlier proposals:
 The taskbar's buttons show icons, not
 titles, so they stay a true guide to
 which window is which. Which program 009
-installs is open.
+installs is open (D13).
 
 ## Not used
 
