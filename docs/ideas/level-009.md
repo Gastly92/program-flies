@@ -18,6 +18,25 @@ spot is not: D11 in the
 
 ## Where the titles point, proposed
 
+The maintainer's lead, 2026-12-30: every
+title says "Help", and Help is a line in
+the fly's menu. The level should have
+the player dig through menus a bit. What
+Help then does is open:
+
+- **It gives directions.** Books open to
+  topics. The right topic lists steps
+  through menus to a setting, which the
+  player follows to put titles back.
+- **It asks questions.** A
+  troubleshooter: one path of answers
+  ends at the fix.
+- **It does it for you.** The right
+  topic has a button that opens the
+  setting.
+
+Earlier proposals:
+
 - **A. "Untitled - Paint".** Paint's own
   real title, so Paint is the one window
   that tells the truth. The flies have
