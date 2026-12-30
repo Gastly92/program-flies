@@ -91,6 +91,30 @@ final class SaverTests: XCTestCase {
     }
   }
 
+  func testStarsTwinkle() {
+    let lots = (0...1).map { lot in
+      (0..<40).map { step in
+        Station.shine(
+          lot,
+          Date(
+            timeIntervalSinceReferenceDate:
+              Double(step) * 0.2
+          )
+        )
+      }
+    }
+    for lot in lots {
+      let high = lot.max() ?? 0
+      let low = lot.min() ?? 1
+      XCTAssertGreaterThan(high, 0.9)
+      XCTAssertLessThan(low, 0.3)
+      XCTAssertTrue(lot.allSatisfy {
+        (0.1...1.01).contains($0)
+      })
+    }
+    XCTAssertNotEqual(lots[0], lots[1])
+  }
+
   func testTenth() {
     let game = Station(preview: .tenth)
     XCTAssertEqual(

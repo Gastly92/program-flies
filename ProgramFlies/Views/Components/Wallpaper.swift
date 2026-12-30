@@ -4,12 +4,17 @@ struct Wallpaper: View {
   let level: Int
   /// 009's fog, over what it hides.
   let fog: Bool
+  /// Whether 010's stars hold still, for
+  /// pictures. They do with Reduce Motion
+  /// too.
+  let still: Bool
   @Environment(\.accessibilityReduceMotion)
   private var reduced
 
-  init(level: Int, fog: Bool) {
+  init(level: Int, fog: Bool, still: Bool) {
     self.level = level
     self.fog = fog
+    self.still = still
   }
 
   var body: some View {
@@ -19,9 +24,37 @@ struct Wallpaper: View {
           picture("Fog", Self.haze)
             .opacity(fog ? 1 : 0)
             .animation(lift, value: fog)
+        } else if level > 9 {
+          stars
         }
       }
       .accessibilityHidden(true)
+  }
+
+  /// The stars in 010's window, in two
+  /// lots that take turns.
+  @ViewBuilder
+  private var stars: some View {
+    if still || reduced {
+      sparkle(.distantPast)
+    } else {
+      TimelineView(
+        .periodic(from: .now, by: 0.2)
+      ) { tick in
+        sparkle(tick.date)
+      }
+    }
+  }
+
+  private func sparkle(
+    _ now: Date
+  ) -> some View {
+    ZStack {
+      picture("Twinkle", .clear)
+        .opacity(Station.shine(0, now))
+      picture("Glint", .clear)
+        .opacity(Station.shine(1, now))
+    }
   }
 
   /// The fog takes its time to go.

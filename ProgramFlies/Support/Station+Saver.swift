@@ -57,6 +57,18 @@ extension Station {
     asleep = false
   }
 
+  /// How bright a lot of stars in 010's
+  /// window is at time `now`. They fade
+  /// in and out slowly, and never flash.
+  static func shine(
+    _ lot: Int, _ now: Date
+  ) -> Double {
+    let time = now
+      .timeIntervalSinceReferenceDate
+    return 0.6 + 0.4
+      * sin(time * 1.6 + Double(lot) * 2.4)
+  }
+
   /// Where a fly is on the dark screen at
   /// time `now`, as parts of its width
   /// and height. Each keeps its own slow

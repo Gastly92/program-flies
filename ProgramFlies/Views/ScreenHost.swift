@@ -136,7 +136,11 @@ private struct Game: View {
       }
     }
     .background {
-      Wallpaper(level: level, fog: fog)
+      Wallpaper(
+        level: level,
+        fog: fog,
+        still: station.frozen
+      )
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(

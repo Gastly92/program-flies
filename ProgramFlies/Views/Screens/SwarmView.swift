@@ -28,7 +28,9 @@ struct SwarmView: View {
     if dark {
       Color.black
     } else {
-      Wallpaper(level: level, fog: false)
+      Wallpaper(
+        level: level, fog: false, still: true
+      )
     }
   }
 

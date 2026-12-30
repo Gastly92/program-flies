@@ -725,7 +725,10 @@ later level.
 
 010's wallpaper is a dining room with a
 fancy chandelier and a birthday cake, ten
-candles on it. Nobody has said whose
+candles on it. A window stretches across
+the wall, onto a neon moon and stars that
+twinkle. They fade slowly, and hold still
+with Reduce Motion. Nobody has said whose
 birthday it is.
 
 ## The temporary end

@@ -664,13 +664,13 @@ What 0.12.0 adds, level 009:
 - 010 is the temporary end
   (`ScreenID.tenth`), with the dining
   room. New pictures: `Fog`, `Clearing`,
-  `Cake`, `Virus`, `Book`, `Prompt` and
+  `Cake` (its stars are `Twinkle` and
+  `Glint`), `Virus`, `Book`, `Prompt` and
   `Saver`.
 - Chosen while building, for the
   maintainer to confirm on the phone: all
   the words, the windmills being gone
-  once the fog lifts, a fly's portrait in
-  the dining room, the level list being
+  once the fog lifts, the level list being
   titled "Help" on 009 like any window,
   and the box working at once, without OK.
 - Checked so far: the unit tests for the
@@ -710,7 +710,10 @@ What 0.12.0 adds, level 009:
 - [x] **D14: 010's wallpaper.** Decided
   2026-12-30: no more windmills after the
   fog. A birthday cake in a dining room,
-  with a fancy chandelier.
+  with a fancy chandelier. One window
+  stretches across the wall, with
+  twinkling stars and a neon moon. A
+  portrait of a fly there was rejected.
 
 ### 0.11.0 on the phone
 
