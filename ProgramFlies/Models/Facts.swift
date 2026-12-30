@@ -22,8 +22,9 @@ extension Volume {
     .closing: 82, .pending: 115,
     .mess: 67, .deed: 1832,
     .quack: 666_666, .finale: 42,
-    .epilogue: 117, .easel: 307_200,
-    .tardy: 85,
+    .epilogue: 108, .easel: 307_200,
+    .tardy: 85, .hush: 56,
+    .snooze: 204_800,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,
   ]
@@ -105,7 +106,7 @@ extension ScreenID {
     switch self {
     case .note, .memo, .closing, .finale,
       .tidy, .pending, .mess, .notes,
-      .deed, .epilogue, .tardy:
+      .deed, .epilogue, .tardy, .hush:
       true
     default:
       false
@@ -134,7 +135,8 @@ extension ScreenID {
     case _ where prose:
       String(localized: "Text Document")
     case .setup, .upgrade, .pest, .gnat,
-      .bin, .sweeper, .quack, .easel:
+      .bin, .sweeper, .quack, .easel,
+      .snooze:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")

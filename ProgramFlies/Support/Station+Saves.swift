@@ -43,6 +43,9 @@ extension Station {
     case .primed:
       key = Ledger.paint
       next = .drift
+    case .dozed:
+      key = Ledger.saver
+      next = .lull
     case .dosed:
       infect()
       return

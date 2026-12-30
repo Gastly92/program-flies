@@ -65,13 +65,39 @@ extension Volume {
       infected: true,
       timed: true
     ),
+    Self(
+      level: 9,
+      folder: renamed,
+      infected: true,
+      timed: true,
+      helped: true
+    ),
+    Self(
+      level: 9,
+      folder: renamed,
+      infected: true,
+      timed: true,
+      helped: true,
+      rescued: true
+    ),
+    Self(
+      level: 10,
+      folder: renamed,
+      infected: true,
+      timed: true
+    ),
   ]
 
   /// The earliest state of the game that
   /// can show `page`, for previews.
   init(showing page: ScreenID) {
+    // Paint is pictured without the fog,
+    // which changes its title.
+    let clear = page == .paint
+      || page == .doodle
     let match = Self.states.first {
       $0.contains(page)
+        && !(clear && $0.captive)
     }
     self = match ?? Self(level: 1)
     champion = page == .gnat

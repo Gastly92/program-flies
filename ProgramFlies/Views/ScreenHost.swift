@@ -49,14 +49,45 @@ private struct Game: View {
   @ObservedObject var station: Station
   @Environment(\.accessibilityReduceMotion)
   private var reduced
+  @Environment(
+    \.accessibilityVoiceOverEnabled
+  )
+  private var spoken
+  @Environment(\.scenePhase)
+  private var phase
 
   var body: some View {
-    ZStack {
+    let alert = phase == .active && !spoken
+    return ZStack {
       if station.page.dark {
         RestartView(station: station)
       } else {
+        // Off under the screen saver, so
+        // a field there lets go of the
+        // keyboard.
         desk
+          .disabled(station.asleep)
+          .accessibilityHidden(
+            station.asleep
+          )
       }
+      if station.asleep {
+        SaverView(station: station)
+      }
+    }
+    .simultaneousGesture(
+      DragGesture(minimumDistance: 0)
+        .onChanged { _ in station.stir() },
+      including: station.drowsy
+        ? .all : .subviews
+    )
+    .onReceive(
+      station.objectWillChange
+    ) { _ in
+      station.stir()
+    }
+    .task(id: alert) {
+      await station.watch(alert: alert)
     }
     .font(.body.monospaced())
     .buttonStyle(.plain)
@@ -67,6 +98,7 @@ private struct Game: View {
 
   private var desk: some View {
     let level = station.volume.level
+    let fog = station.volume.captive
     let flying = station.page.sequel
       == station.volume.home
     return ZStack(alignment: .topLeading) {
@@ -107,7 +139,11 @@ private struct Game: View {
       }
     }
     .background {
-      Wallpaper(level: level)
+      Wallpaper(
+        level: level,
+        fog: fog,
+        still: station.frozen
+      )
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(
@@ -119,6 +155,10 @@ private struct Game: View {
         .accessibilityHidden(true)
       }
     }
+    // Nothing takes a tap while a level
+    // changes. The flies' strips cover the
+    // screen, and took UI tests' jumps too.
+    .allowsHitTesting(!flying)
   }
 }
 
@@ -134,7 +174,7 @@ struct Inside: View {
       .binning, .binned, .sweeper, .loading,
       .loaded, .wiring, .wired, .quack,
       .dosing, .dosed, .easel, .priming,
-      .primed:
+      .primed, .snooze, .dozing, .dozed:
       WizardView(
         page: page, station: station
       )
@@ -156,6 +196,14 @@ struct Inside: View {
       RobotView(
         page: page, station: station
       )
+    case _ where page.app == .help:
+      HelpView(
+        page: page, station: station
+      )
+    case .terminal:
+      TerminalView(station: station)
+    case .dossier:
+      DossierView(station: station)
     case .menu:
       MenuView(station: station)
     case .rename:
@@ -164,7 +212,8 @@ struct Inside: View {
       LevelsView(station: station)
     case .denied, .fault, .full, .confirm,
       .reset, .erase, .lost, .busy, .hectic,
-      .taskbarExe, .antivirusExe, .unset:
+      .taskbarExe, .antivirusExe, .unset,
+      .refused, .jailed:
       NoticeView(station: station)
     case _ where page.popup:
       PopupView(

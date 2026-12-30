@@ -40,7 +40,8 @@ extension ScreenID {
       .fourth, .fifth, .sixth, .seventh,
       .eighth, .ninth, .swarm, .scatter,
       .sweep, .flurry, .halting, .booting,
-      .reveal, .gale, .squall, .drift:
+      .reveal, .gale, .squall, .drift,
+      .lull, .tenth:
       true
     default:
       false
@@ -52,7 +53,8 @@ extension ScreenID {
     switch self {
     case _ where installedFolder:
       true
-    case .root, .programs, .jar, .temp:
+    case .root, .programs, .jar, .temp,
+      .quarantine:
       true
     default:
       false
@@ -63,7 +65,8 @@ extension ScreenID {
   private var wizard: Bool {
     switch self {
     case .setup, .upgrade, .bin, .sweeper,
-      .quack, .wiring, .wired, .easel:
+      .quack, .wiring, .wired, .easel,
+      .snooze:
       true
     default:
       sequel?.installed == true
@@ -76,7 +79,8 @@ extension ScreenID {
   private var dialog: Bool {
     switch self {
     case .fault, .full, .lost, .hectic,
-      .taskbarExe, .antivirusExe, .unset:
+      .taskbarExe, .antivirusExe, .unset,
+      .refused, .jailed, .dossier:
       true
     default:
       modal
@@ -101,14 +105,17 @@ extension ScreenID {
     case .trash, .game:
       self
     case .robot, .wrong, .helper, .chat,
-      .alarm, .tally, .vigil, .skeptic:
+      .alarm, .tally, .vigil, .skeptic,
+      .thanks:
       .robot
     case .surely:
       .doubt
     case _ where spell != nil:
       .mage
-    case .flunk, .adept:
+    case .flunk, .adept, .tock:
       .mage
+    case .void, .myth, .missing, .settled:
+      .help
     default:
       self
     }

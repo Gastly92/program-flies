@@ -11,7 +11,8 @@ extension Station {
   func heed(_ page: ScreenID) {
     switch page {
     case .robot, .wrong, .helper, .chat,
-      .alarm, .tally, .vigil, .skeptic:
+      .alarm, .tally, .vigil, .skeptic,
+      .thanks:
       notice = .quiet
     case _ where notice == .balloon
       && page != volume.home

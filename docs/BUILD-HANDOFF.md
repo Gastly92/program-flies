@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 009
+## Current build — 001 to 010
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -633,7 +633,87 @@ of 0.11.0 on the phone:
   Nothing in 0.11.1 has been played on
   an iPhone yet.
 
+What 0.12.0 adds, level 009:
+
+- 009 is a level. Until the robot is out
+  (`Volume.captive`) there is fog
+  (`Wallpaper`), `Panel` titles every
+  window "Help", the robot is missing
+  (`staffed`), and `SAVER.EXE` answers
+  "Cannot proceed." (`ScreenID.refused`).
+- The virus on the taskbar
+  (`Station.seized`) opens a terminal
+  (`TerminalView`). The tap itself saves
+  `desktop.menu.v1`, so closing the
+  terminal early loses nothing. Help is
+  then in the menu (`Volume.guided`).
+- `HelpView` leads to `QUARANTINE`, in the
+  antivirus's folder. `ROBOT.EXE` sits
+  there and not in its own folder, and
+  opens a message with Properties
+  (`ScreenID.jailed`, `DossierView`).
+  `Station.release` saves
+  `desktop.rescued.v1`.
+- The wizard has a page of his own for
+  009 (`ScreenID.tock`).
+- The screen saver (`SaverView`,
+  `Station+Saver.swift`) lies over the
+  desktop (`Station.asleep`) and is no
+  window. Finish saves
+  `desktop.saver.v1` and starts 010.
+- 010 is the temporary end
+  (`ScreenID.tenth`), with the dining
+  room. New pictures: `Fog`, `Clearing`,
+  `Cake` (its stars are `Twinkle` and
+  `Glint`), `Virus`, `Book`, `Prompt` and
+  `Saver`.
+- Chosen while building, for the
+  maintainer to confirm on the phone: all
+  the words, the windmills being gone
+  once the fog lifts, the level list being
+  titled "Help" on 009 like any window,
+  and the box working at once, without OK.
+- Checked so far: the unit tests for the
+  models and `Station`, run on Linux with
+  stand-ins for SwiftUI. Views, UI tests
+  and snapshots only run in CI. Nothing
+  in 0.12.0 has been played on an iPhone.
+
 ## Open decisions
+
+### The next level
+
+- [x] **D10: what 009 is.** Decided
+  2026-12-30: every window's title is
+  wrong, Setup says only "Cannot
+  proceed", and the README hints
+  vaguely. See
+  [the level](ideas/level-009.md).
+- [x] **D11: what Help does on 009.**
+  Decided 2026-12-30: it leads to the
+  robot, whom the antivirus has put in
+  quarantine. The wizard stays in his
+  clock and has noticed nothing. See
+  [the level](ideas/level-009.md).
+- [x] **D12: how he gets out.** Decided
+  2026-12-30: his Properties has silly
+  entries and a Quarantined checkbox to
+  untick. Not chosen: Restore, Cut and
+  Paste, the antivirus's window, a ZIP.
+- [x] **D13: what 009 installs.** Decided
+  2026-12-30: a screen saver. Opening it
+  starts it, with no settings, and it
+  starts by itself after a minute
+  without a touch. The app leaves the
+  phone's lock alone, for a
+  [later level](ideas/stay-awake.md).
+- [x] **D14: 010's wallpaper.** Decided
+  2026-12-30: no more windmills after the
+  fog. A birthday cake in a dining room,
+  with a fancy chandelier. One window
+  stretches across the wall, with
+  twinkling stars and a neon moon. A
+  portrait of a fly there was rejected.
 
 ### 0.11.0 on the phone
 
@@ -777,7 +857,7 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 009 is not designed. Ideas wait in
+- 010 is not designed. Ideas wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
@@ -789,6 +869,14 @@ Open after 0.4.1:
   is 12 by 12 squares in three inks and
   is not saved; its installer and its
   program are both `PAINT.EXE`.
+- Watch on a phone in 0.12.0: whether a
+  fresh tester taps the virus, opens
+  Help and finds the folder, whether the
+  terminal is slow enough to notice,
+  whether the fog leaves the icons easy
+  to read, and whether the screen saver
+  starts by itself after a minute, but
+  not while typing or scrolling.
 - Watch on a phone in 0.11.1: whether
   the list of levels fits and scrolls
   at large text sizes with all nine,
@@ -847,7 +935,10 @@ out of their briefing.
   `desktop.infected.v1`,
   `desktop.cured.v1`,
   `desktop.clock.v1`,
-  `desktop.paint.v1` and
+  `desktop.paint.v1`,
+  `desktop.menu.v1`,
+  `desktop.rescued.v1`,
+  `desktop.saver.v1` and
   `desktop.level.v1` (the earlier level
   being played again, if one is).
 - Keep Night Shift saves separate. Preserve

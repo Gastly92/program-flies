@@ -77,6 +77,16 @@ struct MageView: View {
         name: "Start again",
         action: station.show(.knock)
       )
+    case .tock:
+      Text("""
+        Fog? I see no fog. I see the \
+        time, and it is magnificent.
+        """)
+      Text("""
+        Every second is where it should \
+        be. What else could be missing?
+        """)
+      Key(name: "OK", action: station.close)
     default:
       Text("""
         Correct! Tick, tock. Your clock \

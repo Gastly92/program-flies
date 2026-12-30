@@ -5,7 +5,8 @@ import SwiftUI
 /// installed, and of an update when one
 /// waits, a clock and, from 006 on, a
 /// robot in the clock's box. From 008
-/// on the clock is a button. Between
+/// on the clock is a button. On 009 a
+/// virus sits where the fly does. Between
 /// them, a button for each open window,
 /// which offers what to do with it.
 struct Taskbar: View {
@@ -109,13 +110,20 @@ struct Taskbar: View {
   }
 
   private var bar: some View {
-    HStack {
+    let ill = station.seized
+    return HStack {
       Button(action: station.toggle) {
-        Sprite(asset: "Bug", size: 30)
-          .padding(7)
-          .raised()
+        Sprite(
+          asset: ill ? "Virus" : "Bug",
+          size: 30
+        )
+        .padding(7)
+        .raised()
       }
-      .accessibilityLabel(Text("Programs"))
+      .accessibilityLabel(
+        ill ? Text("Virus")
+          : Text("Programs")
+      )
       .testID("fly")
       Tabs(station: station)
       Spacer(minLength: 0)

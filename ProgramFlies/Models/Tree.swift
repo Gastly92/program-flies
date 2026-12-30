@@ -8,6 +8,7 @@ extension Volume {
     .programs: .root, .temp: .root,
     .jar: .root, .junk: .temp,
     .lost: .trash, .deed: .root,
+    .quarantine: .antivirusDir,
   ]
 
   private static let names: [
@@ -28,6 +29,8 @@ extension Volume {
     .finale: "README.TXT",
     .tardy: "README.TXT",
     .epilogue: "README.TXT",
+    .hush: "README.TXT",
+    .snooze: saver, .quarantine: jail,
   ]
 
   func children(of page: ScreenID)
@@ -48,9 +51,17 @@ extension Volume {
     case .programs:
       return installs.map(\.folder)
     case _ where page.installedFolder:
-      return installs
+      let files = installs
         .filter { $0.folder == page }
         .map(\.file)
+      let extra: [ScreenID] =
+        page == .antivirusDir && guided
+        ? [.quarantine] : []
+      return extra + files.filter {
+        parent(of: $0) == page
+      }
+    case .quarantine:
+      return captive ? [.robotExe] : []
     case .jar:
       return (jarred ? [.pest] : [])
         + (champion ? [.gnat] : [])
@@ -90,6 +101,8 @@ extension Volume {
     switch page {
     case _ where page.installedFolder:
       contains(page) ? .programs : nil
+    case .robotExe where captive:
+      .quarantine
     case _ where page.installedFile:
       contains(page)
         ? page.install?.folder : nil
@@ -107,6 +120,9 @@ extension Volume {
         + (page.install?.names.folder ?? "")
     case .programs:
       "C:\\" + folder
+    case .quarantine:
+      path(of: .antivirusDir) + "\\"
+        + Self.jail
     case .jar:
       "C:\\" + Self.jar
     case .temp:

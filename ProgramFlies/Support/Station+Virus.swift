@@ -122,9 +122,14 @@ extension Station {
       String(localized: """
         The clock runs. It was not me.
         """)
+    case 9:
+      String(localized: """
+        Your windows have their names \
+        back.
+        """)
     default:
       String(localized: """
-        It is still installed.
+        It is quiet again. The good kind.
         """)
     }
   }

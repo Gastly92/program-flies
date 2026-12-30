@@ -48,6 +48,13 @@ struct Ledger {
   /// installed.
   static let clock = "desktop.clock.v1"
   static let paint = "desktop.paint.v1"
+  /// 009: the menu, taken back by the
+  /// flies, the robot, let out, and the
+  /// screen saver, installed.
+  static let menu = "desktop.menu.v1"
+  static let rescued =
+    "desktop.rescued.v1"
+  static let saver = "desktop.saver.v1"
   /// The earlier level being played
   /// again, if one is.
   static let spot = "desktop.level.v1"
@@ -58,7 +65,9 @@ struct Ledger {
   static func load(_ store: UserDefaults)
     -> Volume {
     var level = 1
-    if store.bool(forKey: paint) {
+    if store.bool(forKey: saver) {
+      level = 10
+    } else if store.bool(forKey: paint) {
       level = 9
     } else if store.bool(forKey: cured) {
       level = 8
@@ -90,7 +99,9 @@ struct Ledger {
       infected: store.bool(
         forKey: infected
       ),
-      timed: store.bool(forKey: clock)
+      timed: store.bool(forKey: clock),
+      helped: store.bool(forKey: menu),
+      rescued: store.bool(forKey: rescued)
     )
     disk.notes = store.string(
       forKey: notes
@@ -116,7 +127,8 @@ struct Ledger {
       Self.unlocked, Self.robot,
       Self.champion, Self.gnat,
       Self.infected, Self.cured,
-      Self.clock, Self.paint, Self.spot,
+      Self.clock, Self.paint, Self.menu,
+      Self.rescued, Self.saver, Self.spot,
     ]
     keys.forEach(drop)
   }

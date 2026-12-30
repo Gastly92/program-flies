@@ -165,13 +165,14 @@ so far:
 | 006 | Scroll, copy, paste | Robot (activated) |
 | 007 | Close windows | A virus |
 | 008 | Answer a quiz | Paint |
+| 009 | Look it up | Screen saver |
 
 The antivirus stays installed: the
 computer has a villain now, and no level
 is about removing it yet. Most players
 should get through the first ten levels
 easily, so puzzles that need an earlier
-level come after them. 009's design is not
+level come after them. 010's design is not
 agreed yet. Ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
@@ -503,6 +504,8 @@ It can nudge on later levels, but never
 names the action or the answer. If the
 player named the fly of 002, it could
 use that name. Steps 1 and 2 are built.
+On 009 the flies help save it, and on 010
+it wonders who did: the start of step 3.
 
 ## Several windows
 
@@ -652,6 +655,83 @@ window keeps it, a relaunch starts a
 blank one. No level needs Paint yet.
 [Upgrades](ideas/paint-upgrades.md)
 wait as an idea.
+
+## The fog
+
+009 is quieter and darker than what came
+before: the hills are in dense fog, and
+the robot is gone. The antivirus has put
+it in quarantine. Every window's title is
+"Help", which is the robot calling. The
+README says only that it is quiet, and
+that nobody has complained. Setup says
+"Cannot proceed." and never why.
+
+A virus sits where the fly was on the
+taskbar. A tap on it opens a terminal
+that types a few lines and closes. The
+flies have taken their menu back, and
+added Help. Nobody says it was them.
+Nothing in the terminal is needed. With
+Reduce Motion its lines all show at once,
+and VoiceOver says the fly is back.
+
+Help is a manual with next to nothing in
+it. One page, "Where is everyone?", tells
+of a `QUARANTINE` folder next to the
+antivirus. `ROBOT.EXE` is in it and
+cannot run. Its Properties are silly
+ones, and four boxes. Three flip back,
+with a word from the robot. The fourth
+is Quarantined: untick it and the robot
+is free, saved at once. The titles come
+back, the fog lifts and Setup runs. The
+robot says that the windows have their
+names back, and thanks the player.
+
+When the fog lifts, the windmills are
+gone. Nobody mentions that either.
+
+The wizard is still in his clock. He has
+noticed nothing, and cares only about
+the time. The taskbar's buttons show
+icons, so they stay a true guide while
+the titles are wrong. Restore is not used
+here: that word is the Recycle Bin's.
+
+The robot's box "Likes flies" is off. On
+a later level it could be found ticked,
+with nobody saying so. An idea, not
+agreed.
+
+## The screen saver
+
+009 installs it, and from 010 it is in
+the menu. Opening it starts it: flies
+drift in the dark. It has no settings. It
+also starts by itself after a minute
+without a touch, on any screen of 010. A
+touch ends it and does nothing else.
+With Reduce Motion the flies hold still.
+Under VoiceOver it never starts alone,
+and the minute starts over when the app
+is left.
+
+The app does not keep the phone awake. A
+phone set to lock sooner never shows it
+by itself, which is on purpose: see
+[the idea](ideas/stay-awake.md) for a
+later level.
+
+## The birthday
+
+010's wallpaper is a dining room with a
+fancy chandelier and a birthday cake, ten
+candles on it. A window stretches across
+the wall, onto a neon moon and stars that
+twinkle. They fade slowly, and hold still
+with Reduce Motion. Nobody has said whose
+birthday it is.
 
 ## The temporary end
 

@@ -51,10 +51,21 @@ extension Station {
 
   /// The same, for Fly Sweeper, the
   /// pop-ups, Paint, C:\TEMP with the
-  /// setup back in it, and the list of
-  /// levels on one gone back to.
+  /// setup back in it, the robot's
+  /// Properties, the screen saver, and
+  /// the list of levels on one gone back
+  /// to.
   private func play(_ preview: ScreenID) {
     switch preview {
+    case .retort:
+      page = .dossier
+      item = .robotExe
+      poked = 2
+    case .roster:
+      page = .tenth
+    case .saver:
+      page = .tenth
+      asleep = true
     case .cleared:
       page = .game
       sweeper.finish()

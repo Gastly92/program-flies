@@ -1,9 +1,8 @@
 @testable import ProgramFlies
 import XCTest
 
-/// 008 and 009: the stopped clock, the
-/// wizard who lives in it, Paint and
-/// what is left for now.
+/// 008: the stopped clock, the wizard who
+/// lives in it, and Paint.
 @MainActor
 final class ClockTests: XCTestCase {
   /// A save that has reached 008.
@@ -121,22 +120,17 @@ final class ClockTests: XCTestCase {
     XCTAssertEqual(game.volume.level, 9)
     await game.animate(reduced: true)
     XCTAssertEqual(game.page, .ninth)
-    XCTAssertEqual(
-      game.motto, "It is still installed."
-    )
     let next = Station(store: store)
     XCTAssertEqual(next.page, .ninth)
     XCTAssertEqual(
-      next.volume.icons, [.epilogue]
+      next.volume.icons, [.hush, .snooze]
     )
     XCTAssertEqual(
       next.volume.programs,
       [.root, .trash, .game, .notes, .paint]
     )
-    next.open(.robot)
-    XCTAssertEqual(next.page, .vigil)
     next.launch(.mage)()
-    XCTAssertEqual(next.page, .adept)
+    XCTAssertEqual(next.page, .tock)
     next.open(.paintExe)
     XCTAssertEqual(next.page, .paint)
     XCTAssertEqual(

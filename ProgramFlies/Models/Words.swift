@@ -16,4 +16,25 @@ extension Volume {
   var haunted: Bool {
     level > 7
   }
+
+  /// Whether the antivirus has the robot
+  /// in quarantine: on 009, until the
+  /// player lets it out. There is fog,
+  /// and every window's title is "Help".
+  var captive: Bool {
+    level == 9 && !rescued
+  }
+
+  /// Whether the antivirus has the
+  /// taskbar's menu too: on 009, until
+  /// the flies take it back.
+  var seized: Bool {
+    level == 9 && !helped
+  }
+
+  /// Whether the menu has Help: the flies
+  /// add it on 009, and it stays.
+  var guided: Bool {
+    level > 8 && !seized
+  }
 }
