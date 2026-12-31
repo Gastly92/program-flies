@@ -105,6 +105,11 @@ private struct Strips: View {
     let sign: CGFloat = row.isMultiple(of: 2)
       ? 1 : -1
     return scene
+      // The dark has no size of its own.
+      .frame(
+        width: size.width,
+        height: size.height
+      )
       .offset(y: -top)
       .frame(
         width: size.width,
