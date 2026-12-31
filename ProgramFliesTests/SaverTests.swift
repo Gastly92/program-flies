@@ -8,8 +8,11 @@ final class SaverTests: XCTestCase {
   func testOpens() {
     let game = Station(preview: .tenth)
     XCTAssertEqual(
-      game.volume.programs.suffix(2),
-      [.saver, .help]
+      game.volume.programs,
+      [
+        .root, .game, .help, .notes,
+        .paint, .trash, .saver,
+      ]
     )
     game.launch(.saver)()
     XCTAssertTrue(game.asleep)
@@ -137,9 +140,13 @@ final class SaverTests: XCTestCase {
       Station(preview: .saver).asleep
     )
     XCTAssertEqual(
-      game.volume.children(of: .programs)
-        .last,
-      .saverDir
+      game.volume.children(of: .programs),
+      [
+        .explorerDir, .sweeperDir,
+        .notepadDir, .paintDir,
+        .recycleDir, .robotDir, .saverDir,
+        .taskbarDir, .antivirusDir,
+      ]
     )
     XCTAssertEqual(
       Volume(level: 9).name(of: .snooze),

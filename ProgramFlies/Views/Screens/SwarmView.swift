@@ -1,23 +1,27 @@
 import SwiftUI
 
-/// Strips of the old scene lift away
-/// behind the flies, revealing the next.
+/// Flies push the old scene away in
+/// strips, one after another, revealing
+/// the next. 010's room is dark behind
+/// them, until someone turns on the
+/// lights.
 struct SwarmView: View {
-  /// The level being left.
+  /// The level that begins.
   let level: Int
   /// After the restart: the dark screen
-  /// lifts away, not the old scene.
+  /// goes, not the old scene.
   let dark: Bool
-  /// Held still a third of the way, for
-  /// pictures.
-  let frozen: Bool
+  /// Its clock moves the strips, or holds
+  /// them still for pictures.
+  let station: Station
 
   var body: some View {
     GeometryReader { box in
       Strips(
         size: box.size,
-        level: dark ? nil : level,
-        frozen: frozen
+        level: level,
+        dark: dark,
+        station: station
       )
       // Another size needs another image.
       .id(box.size.height)
@@ -26,14 +30,12 @@ struct SwarmView: View {
   }
 }
 
-/// The old scene, drawn once, and when the
-/// flies set off with it.
+/// The old scene, drawn once.
 @MainActor
 private final class Backdrop:
   ObservableObject {
   /// None for the dark screen.
   let image: UIImage?
-  let start: Date
 
   init(level: Int?, size: CGSize) {
     image = level.map {
@@ -42,7 +44,6 @@ private final class Backdrop:
       )
       .flat(size)
     }
-    start = Date()
   }
 }
 
@@ -52,34 +53,46 @@ private final class Backdrop:
 /// taking longer.
 private struct Strips: View {
   let size: CGSize
-  let frozen: Bool
+  let level: Int
+  let station: Station
   @StateObject private var old: Backdrop
 
   init(
-    size: CGSize, level: Int?, frozen: Bool
+    size: CGSize,
+    level: Int,
+    dark: Bool,
+    station: Station
   ) {
     self.size = size
-    self.frozen = frozen
+    self.level = level
+    self.station = station
     _old = StateObject(
       wrappedValue: Backdrop(
-        level: level, size: size
+        level: dark ? nil : level - 1,
+        size: size
       )
     )
   }
 
   var body: some View {
     TimelineView(
-      .animation(paused: frozen)
+      .animation(paused: station.frozen)
     ) { tick in
-      let step = frozen
-        ? 12
-        : Station.flown(old.start, tick.date)
+      let time = station.frozen
+        ? Station.glide(level) * 0.45
+        : station.timer.time(tick.date)
       ZStack(alignment: .topLeading) {
-        ForEach(0..<12, id: \.self) { row in
-          strip(row, step)
+        if level > 9 {
+          Lights(
+            size: size,
+            lit: Station.lit(time)
+          )
         }
-        ForEach(0..<18, id: \.self) { nth in
-          fly(nth, step)
+        ForEach(0..<12, id: \.self) { row in
+          strip(row, time)
+        }
+        ForEach(0..<12, id: \.self) { row in
+          fly(row, time)
         }
       }
     }
@@ -95,15 +108,20 @@ private struct Strips: View {
     }
   }
 
+  /// Every other strip goes left.
+  private func side(_ row: Int) -> CGFloat {
+    row.isMultiple(of: 2) ? 1 : -1
+  }
+
   private func strip(
-    _ row: Int, _ step: Double
+    _ row: Int, _ time: Double
   ) -> some View {
     let height = size.height / 12
     let top = height * CGFloat(row)
-    let delay = Double(row * 7 % 12)
-    let unit = max(0, step - delay) / 19
-    let sign: CGFloat = row.isMultiple(of: 2)
-      ? 1 : -1
+    let way = side(row)
+    let far = CGFloat(
+      Station.pushed(row, time)
+    )
     return scene
       // The dark has no size of its own.
       .frame(
@@ -117,25 +135,110 @@ private struct Strips: View {
         alignment: .top
       )
       .clipped()
+      .overlay(
+        alignment: way > 0
+          ? .leading : .trailing
+      ) {
+        shadow(way)
+      }
       .offset(
-        x: sign * unit * size.width, y: top
+        x: way * far * size.width, y: top
       )
   }
 
-  private func fly(
-    _ index: Int, _ step: Double
+  /// What a strip casts behind it on the
+  /// new scene, so it looks lifted.
+  private func shadow(
+    _ way: CGFloat
   ) -> some View {
-    let delay = Double(index * 5 % 10)
-    let unit = (step - delay) / 22
-    let row = CGFloat(index * 7 % 18)
-    let wave = sin(unit * .pi * 4 + row)
-    return Sprite(
-      asset: "Bug", size: 22 + row
+    LinearGradient(
+      colors: [
+        .black.opacity(0),
+        .black.opacity(0.4),
+      ],
+      startPoint: way > 0
+        ? .leading : .trailing,
+      endPoint: way > 0
+        ? .trailing : .leading
     )
-    .position(
-      x: (size.width + 60) * unit - 30,
-      y: (row + 0.5) * size.height / 18
-        + wave * 24
+    .frame(width: 18)
+    .offset(x: way * -18)
+  }
+
+  /// The fly that pushes a strip, just out
+  /// of sight until it does.
+  private func fly(
+    _ row: Int, _ time: Double
+  ) -> some View {
+    let height = size.height / 12
+    let way = side(row)
+    let far = CGFloat(
+      Station.pushed(row, time)
     )
+    let edge = way > 0 ? 0 : size.width
+    let nth = CGFloat(row)
+    let bob = sin(
+      CGFloat(time) * 22 + nth * 2
+    ) * 5
+    return Sprite(asset: "Bug", size: 34)
+      .position(
+        x: edge
+          + way * (far * size.width - 17),
+        y: height * (nth + 0.5) + bob
+      )
+  }
+}
+
+/// 010's room, dark until the chandelier
+/// lights it from there outward.
+private struct Lights: View {
+  let size: CGSize
+  /// From 0, dark, to 1.
+  let lit: Double
+
+  var body: some View {
+    let reach = CGFloat(lit)
+      * size.height * 1.3 + 1
+    ZStack {
+      glow(
+        [Chrome.ink.opacity(0), Chrome.ink],
+        from: reach * 0.4,
+        to: reach
+      )
+      .opacity(min(0.94, (1 - lit) * 3))
+      glow(
+        [
+          Chrome.glow,
+          Chrome.glow.opacity(0),
+        ],
+        from: 0,
+        to: reach * 0.6
+      )
+      .opacity(sin(lit * .pi) * 0.45)
+    }
+  }
+
+  private func glow(
+    _ colors: [Color],
+    from inner: CGFloat,
+    to outer: CGFloat
+  ) -> some View {
+    RadialGradient(
+      colors: colors,
+      center: lamp,
+      startRadius: inner,
+      endRadius: outer
+    )
+  }
+
+  /// Where the chandelier hangs: 32 down
+  /// in a picture of 144 by 240 that
+  /// stands on the foot of the screen.
+  private var lamp: UnitPoint {
+    let zoom = min(
+      size.width / 144, size.height / 240
+    )
+    let below = zoom * 208 / size.height
+    return UnitPoint(x: 0.5, y: 1 - below)
   }
 }

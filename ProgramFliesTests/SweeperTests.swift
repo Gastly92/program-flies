@@ -43,8 +43,8 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(
       disk.children(of: .programs),
       [
-        .explorerDir, .taskbarDir,
-        .recycleDir,
+        .explorerDir, .recycleDir,
+        .taskbarDir,
       ]
     )
     XCTAssertEqual(
@@ -98,8 +98,8 @@ final class SweeperTests: XCTestCase {
     XCTAssertEqual(
       next.volume.children(of: .programs),
       [
-        .explorerDir, .taskbarDir,
-        .recycleDir,
+        .explorerDir, .recycleDir,
+        .taskbarDir,
       ]
     )
     XCTAssertEqual(

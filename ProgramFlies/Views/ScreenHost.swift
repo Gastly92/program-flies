@@ -147,9 +147,9 @@ private struct Game: View {
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(
-          level: level - 1,
+          level: level,
           dark: station.page == .reveal,
-          frozen: station.frozen
+          station: station
         )
         .ignoresSafeArea()
         .accessibilityHidden(true)

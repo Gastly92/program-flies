@@ -48,6 +48,7 @@ extension Station {
   /// robot cannot run.
   func study() {
     poked = nil
+    pardoned = false
     item = .robotExe
     open(.dossier)
   }
@@ -76,12 +77,25 @@ extension Station {
     }
   }
 
-  /// Quarantined, unticked: the robot is
-  /// out, saved at once, and has
-  /// something to say. Help, open on the
-  /// page about it, now says otherwise.
+  /// A tap on Quarantined, the box that
+  /// stays as it is put. Nothing changes
+  /// until OK.
+  func pardon() {
+    poked = nil
+    pardoned.toggle()
+  }
+
+  /// OK, in the robot's Properties. With
+  /// Quarantined unticked the robot is
+  /// out, saved, and has something to say.
+  /// Help, open on the page about it, now
+  /// says otherwise.
   func release() {
     guard page == .dossier else {
+      return
+    }
+    guard pardoned else {
+      back()
       return
     }
     log(Ledger.rescued)

@@ -12,9 +12,9 @@ final class TaskbarTests: XCTestCase {
       lists,
       [
         [.root], [.root, .trash],
-        [.root, .trash, .game],
-        [.root, .trash, .game, .notes],
-        [.root, .trash, .game, .notes],
+        [.root, .game, .trash],
+        [.root, .game, .notes, .trash],
+        [.root, .game, .notes, .trash],
       ]
     )
     let menu = Station(preview: .suite)

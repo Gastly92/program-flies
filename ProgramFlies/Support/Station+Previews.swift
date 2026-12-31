@@ -53,14 +53,21 @@ extension Station {
   /// pop-ups, Paint, C:\TEMP with the
   /// setup back in it, the robot's
   /// Properties, the screen saver, and
-  /// the list of levels on one gone back
-  /// to.
+  /// the list of levels: on one gone back
+  /// to, and with two pages.
   private func play(_ preview: ScreenID) {
     switch preview {
     case .retort:
       page = .dossier
       item = .robotExe
       poked = 2
+    case .parole:
+      page = .dossier
+      item = .robotExe
+      pardoned = true
+    case .gallery, .annex:
+      page = .levels
+      album = preview == .annex ? 1 : 0
     case .roster:
       page = .tenth
     case .saver:

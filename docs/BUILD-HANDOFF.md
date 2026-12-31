@@ -673,7 +673,8 @@ What 0.12.0 adds, level 009:
   the words, the windmills being gone
   once the fog lifts, the level list being
   titled "Help" on 009 like any window,
-  and the box working at once, without OK.
+  and the box working at once, without OK
+  (changed in 0.12.2: it waits for OK).
 - Checked so far: the unit tests for the
   models and `Station`, run on Linux with
   stand-ins for SwiftUI. Views, UI tests
@@ -705,6 +706,41 @@ playing 0.12.0 on 2026-12-30:
   put on 008 and at ten o'clock.
 - The screen saver's files are both
   `SCREEN SAVER.EXE`, two words.
+
+What 0.12.2 changes, from the maintainer
+playing 0.12.1 on 2026-12-31:
+
+- The list of levels is a grid of nine to
+  a page (`LevelsView`, `Thumb`), each
+  with a small picture once solved. No
+  gold stars. It opens on the page of the
+  level in play (`Station.album`).
+  `ScreenID.gallery` and `.annex` picture
+  the two pages on 010.
+- Chosen while building, to confirm on
+  the phone: the level reached but not
+  solved is there with a question mark,
+  as it must be possible to go back to
+  it, and later ones are empty places
+  with no number.
+- Level changes were better but flat. A
+  fly now pushes each strip, one strip
+  after another from the top, slow then
+  fast, with a shadow behind it
+  (`SwarmView`). They take 1 s, and 1.6 s
+  into 010, where the room is dark until
+  the chandelier lights it (`Lights`).
+  The clock waits for the first frames,
+  which are the slowest
+  (`Pace`), and the level begins when
+  that same clock says the change is
+  drawn to the end (`Station.glided`).
+  Not measured on a phone.
+- The taskbar's menu and the programs
+  folder are sorted by name. Help is
+  sorted with the rest.
+- On 009, Quarantined waits for OK
+  (`Station.pardon`, `release`).
 
 ## Open decisions
 
@@ -776,8 +812,8 @@ day:
 - [x] **D7: what a revisit shows.** The
   level as first found, unsolved and
   playable; a solved level has a gold
-  star in the list. What a replay
-  keeps is D9.
+  star in the list (since 0.12.2, its
+  picture). What a replay keeps is D9.
 - [x] **D8: `C:\TEMP`.** The name, and
   the folder from 003 on, empty from
   005.
@@ -896,9 +932,12 @@ Open after 0.4.1:
   is 12 by 12 squares in three inks and
   is not saved; its installer and its
   program are both `PAINT.EXE`.
-- Watch on a phone in 0.12.1: whether
-  every level change is smooth, 009 to
-  010 above all.
+- Watch on a phone in 0.12.2: whether
+  every level change looks smooth, 009 to
+  010 above all, whether the list of
+  levels fits a small phone without
+  scrolling, and whether its pages swipe
+  well.
 - Watch on a phone in 0.12.0: whether a
   fresh tester taps the virus, opens
   Help and finds the folder, whether the

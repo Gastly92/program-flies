@@ -19,7 +19,7 @@ struct Wallpaper: View {
   }
 
   var body: some View {
-    picture(scene, sky)
+    picture(Self.scene(level), sky)
       .overlay {
         if level == 9 {
           picture("Fog", Self.haze)
@@ -82,7 +82,9 @@ struct Wallpaper: View {
       page.fill(whole)
       page.cgContext
         .interpolationQuality = .none
-      let art = UIImage(named: scene)
+      let art = UIImage(
+        named: Self.scene(level)
+      )
       let own = art?.size ?? size
       let zoom = min(
         size.width / own.width,
@@ -120,7 +122,9 @@ struct Wallpaper: View {
       .background(sky)
   }
 
-  private var scene: String {
+  /// The name of a level's picture.
+  static func scene(_ level: Int)
+    -> String {
     switch level {
     case 1:
       "Meadow"

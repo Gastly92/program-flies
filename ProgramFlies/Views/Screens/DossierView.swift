@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The robot's Properties, while it is in
 /// quarantine. Its boxes tick themselves
-/// back, but for the one that matters.
+/// back, but for the one that matters,
+/// which waits for OK.
 struct DossierView: View {
   /// Observed: a tapped box changes no
   /// page.
@@ -29,7 +30,9 @@ struct DossierView: View {
           .background(Chrome.note)
           .testID("quip")
       }
-      Key(name: "OK", action: station.back)
+      Key(
+        name: "OK", action: station.release
+      )
     }
   }
 
@@ -52,8 +55,8 @@ struct DossierView: View {
       )
       Box(
         name: "Quarantined",
-        ticked: true,
-        action: station.release
+        ticked: !station.pardoned,
+        action: station.pardon
       )
     }
   }

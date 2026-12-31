@@ -50,6 +50,16 @@ final class Station: ObservableObject {
   /// Properties, which ticked itself
   /// back.
   @Published var poked: Int?
+  /// Whether Quarantined is unticked
+  /// there, waiting for OK.
+  @Published var pardoned = false
+  /// Which page of nine the list of
+  /// levels shows, from 0.
+  @Published var album = 0
+  /// The clock of a level change: what is
+  /// drawn moves it, and its end is the
+  /// level's start.
+  var timer = Pace()
   /// Whether the screen saver shows.
   @Published var asleep = false
   /// How many seconds nothing has been
@@ -242,6 +252,7 @@ final class Station: ObservableObject {
   /// nothing to erase.
   func ask() {
     if reached > 1 {
+      album = Self.album(of: volume.level)
       open(.levels)
     }
   }
@@ -303,19 +314,6 @@ extension Station {
     ) ?? now
   }
 
-  /// How many seconds the flies take to
-  /// change a level.
-  static let glide = 0.8
-
-  /// How far along they are at `now`, of
-  /// 32 steps, having set off at `start`.
-  static func flown(
-    _ start: Date, _ now: Date
-  ) -> Double {
-    let time = now.timeIntervalSince(start)
-    return min(32, max(0, time / glide * 32))
-  }
-
   /// ScreenHost cancels this task whenever
   /// the user leaves the current page. The
   /// restart takes its time even with
@@ -324,7 +322,7 @@ extension Station {
   /// they are carried off. Nor has the
   /// terminal, which closes itself after
   /// a little longer. A level change only
-  /// waits: `SwarmView` keeps its own time,
+  /// waits: `SwarmView` moves by `timer`,
   /// so nothing else is drawn again.
   func animate(reduced: Bool) async {
     let start = cue
@@ -336,11 +334,7 @@ extension Station {
     else { return }
     let pause = typing ? 110 : 40
     if next == volume.home {
-      try? await Task.sleep(
-        for: .seconds(
-          reduced ? 0 : Self.glide
-        )
-      )
+      await glided(reduced)
       guard !Task.isCancelled, cue == start
       else { return }
     } else if !reduced || start.dark

@@ -142,7 +142,7 @@ final class ClockTests: XCTestCase {
     )
     XCTAssertEqual(
       next.volume.programs,
-      [.root, .trash, .game, .notes, .paint]
+      [.root, .game, .notes, .paint, .trash]
     )
     next.launch(.mage)()
     XCTAssertEqual(next.page, .tock)
@@ -207,9 +207,9 @@ final class ClockTests: XCTestCase {
     XCTAssertTrue(
       disk.children(of: .temp).isEmpty
     )
-    XCTAssertEqual(
-      disk.children(of: .programs).last,
-      .paintDir
+    XCTAssertTrue(
+      disk.children(of: .programs)
+        .contains(.paintDir)
     )
     XCTAssertEqual(
       ScreenID.easel.kind, "Application"

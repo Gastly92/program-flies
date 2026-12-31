@@ -167,6 +167,48 @@ final class LevelsTests: XCTestCase {
     XCTAssertEqual(plain.reached, 2)
   }
 
+  /// Nine levels to a page, and the list
+  /// opens on the one in play.
+  func testPages() {
+    XCTAssertEqual(
+      [1, 9, 10].map(Station.album),
+      [0, 0, 1]
+    )
+    let game = Station(preview: .tenth)
+    XCTAssertEqual(game.albums, 2)
+    game.ask()
+    XCTAssertEqual(game.album, 1)
+    game.flip(1)()
+    XCTAssertEqual(game.album, 1)
+    game.flip(-1)()
+    XCTAssertEqual(game.album, 0)
+    game.flip(-1)()
+    XCTAssertEqual(game.album, 0)
+    let swipe = game.swipe(\CGSize.self)
+    swipe(CGSize(width: -30, height: 0))
+    swipe(CGSize(width: -60, height: 90))
+    XCTAssertEqual(game.album, 0)
+    swipe(CGSize(width: -60, height: 9))
+    XCTAssertEqual(game.album, 1)
+    swipe(CGSize(width: 60, height: 9))
+    XCTAssertEqual(game.album, 0)
+    game.visit(9)()
+    game.ask()
+    XCTAssertEqual(game.album, 0)
+    XCTAssertEqual(game.albums, 2)
+    let early = Station(preview: .ninth)
+    XCTAssertEqual(early.albums, 1)
+    let list = [
+      ScreenID.gallery, .annex,
+    ].map { Station(preview: $0) }
+    XCTAssertEqual(
+      list.map(\.page), [.levels, .levels]
+    )
+    XCTAssertEqual(
+      list.map(\.album), [0, 1]
+    )
+  }
+
   /// 007 again: the antivirus is not yet
   /// installed. Back on the real 007, its
   /// windows are.

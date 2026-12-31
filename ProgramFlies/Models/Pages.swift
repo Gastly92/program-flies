@@ -125,7 +125,7 @@ extension Volume {
     case .help, .void, .myth, .quarantine:
       guided
     case .missing, .jailed, .dossier,
-      .retort:
+      .retort, .parole:
       guided && captive
     case .settled:
       guided && !captive

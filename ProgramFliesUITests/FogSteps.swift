@@ -40,7 +40,7 @@ extension InstallTests {
 
   /// 009: the robot is in a folder next
   /// to the antivirus. Its Properties
-  /// let it out, and Setup runs.
+  /// let it out on OK, and Setup runs.
   @MainActor
   func rescue(_ app: App) {
     app.button("fly").tap()
@@ -69,7 +69,12 @@ extension InstallTests {
     XCTAssertEqual(
       box.value as? String, "Not ticked"
     )
-    app.button("Quarantined").tap()
+    let jail = app.button("Quarantined")
+    jail.tap()
+    XCTAssertEqual(
+      jail.value as? String, "Not ticked"
+    )
+    app.button("OK").tap()
     let balloon = app.button("balloon")
     XCTAssertTrue(balloon.appears())
     XCTAssertEqual(

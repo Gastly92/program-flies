@@ -49,7 +49,11 @@ extension Volume {
           && contains($0)
       }
     case .programs:
-      return installs.map(\.folder)
+      return installs
+        .sorted {
+          $0.names.folder < $1.names.folder
+        }
+        .map(\.folder)
     case _ where page.installedFolder:
       let files = installs
         .filter { $0.folder == page }

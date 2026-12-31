@@ -230,30 +230,20 @@ struct Volume {
     }
   }
 
-  /// What the taskbar's menu lists: the
-  /// installed programs, then Help.
-  /// Notepad opens its own page.
+  /// What the taskbar's menu lists: Help
+  /// and the installed programs, sorted by
+  /// name. Notepad opens its own page.
   var programs: [ScreenID] {
-    var items: [ScreenID] = [.root]
-    if level > 3 {
-      items.append(.trash)
-    }
-    if level > 4 {
-      items.append(.game)
-    }
-    if level > 5 {
-      items.append(.notes)
-    }
-    if level > 8 {
-      items.append(.paint)
-    }
-    if level > 9 {
-      items.append(.saver)
-    }
-    if guided {
-      items.append(.help)
-    }
-    return items
+    let all: [(ScreenID, Bool)] = [
+      (.root, true),
+      (.game, level > 4),
+      (.help, guided),
+      (.notes, level > 5),
+      (.paint, level > 8),
+      (.trash, level > 3),
+      (.saver, level > 9),
+    ]
+    return all.filter(\.1).map(\.0)
   }
 
   init(

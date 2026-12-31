@@ -64,32 +64,103 @@ final class AppLaunchTests: XCTestCase {
   }
 
   /// The flies take a set time, however
-  /// late a frame is, and nothing else is
-  /// drawn again meanwhile.
-  func testLevelChange() async {
-    let start = Date(
-      timeIntervalSinceReferenceDate: 0
-    )
-    let steps = [-1, 0, 0.4, 0.8, 9].map {
-      Station.flown(
-        start, start.addingTimeInterval($0)
-      )
+  /// late a frame is.
+  func testLevelChange() {
+    let first = [-1, 0, 0.3, 0.6, 9].map {
+      Station.pushed(0, $0)
     }
-    XCTAssertEqual(steps, [0, 0, 16, 32, 32])
+    XCTAssertEqual(
+      first, [0, 0, 0.3, 1.2, 1.2]
+    )
+    XCTAssertEqual(
+      Station.pushed(11, 0.385), 0
+    )
+    // Out of sight before the level ends.
+    XCTAssertGreaterThan(
+      Station.pushed(
+        11, Station.glide(9)
+      ),
+      1.19
+    )
+    XCTAssertEqual(Station.lit(0.4), 0)
+    XCTAssertEqual(
+      Station.lit(Station.glide(10)), 1
+    )
+  }
+
+  /// A level begins when its change has
+  /// been drawn to the end, though the
+  /// first frames took 0.75 s. The game is
+  /// not drawn again meanwhile.
+  func testSlowStart() async {
     let game = Station(
-      preview: .lull, frozen: false
+      preview: .drift, frozen: false
     )
     game.step = 0
     let task = Task {
       await game.animate(reduced: false)
     }
-    try? await Task.sleep(
-      for: .milliseconds(200)
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
     )
-    XCTAssertEqual(game.page, .lull)
+    for late in [0, 0.5, 0.75] {
+      _ = game.timer.time(
+        start.addingTimeInterval(late)
+      )
+    }
+    // Longer than a change that starts at
+    // once.
+    try? await Task.sleep(for: .seconds(1.3))
+    XCTAssertEqual(game.page, .drift)
+    _ = game.timer.time(
+      start.addingTimeInterval(1.7)
+    )
+    try? await Task.sleep(
+      for: .milliseconds(100)
+    )
+    XCTAssertEqual(game.page, .drift)
     XCTAssertEqual(game.step, 0)
+    _ = game.timer.time(
+      start.addingTimeInterval(1.8)
+    )
     await task.value
+    XCTAssertEqual(game.page, .ninth)
+    XCTAssertEqual(game.timer.passed, 0)
+  }
+
+  /// A change that is left stays where it
+  /// was, and one that is never drawn does
+  /// not hold up the game.
+  func testUndrawnChange() async {
+    let game = Station(
+      preview: .lull, frozen: false
+    )
+    let task = Task {
+      await game.animate(reduced: false)
+    }
+    try? await Task.sleep(
+      for: .milliseconds(100)
+    )
+    task.cancel()
+    await task.value
+    XCTAssertEqual(game.page, .lull)
+    await game.animate(reduced: false)
     XCTAssertEqual(game.page, .tenth)
+  }
+
+  /// The first frames do not count, so a
+  /// slow one costs nothing.
+  func testPace() {
+    var pace = Pace()
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
+    )
+    let times = [0, 0.5, 0.75, 1, 2].map {
+      pace.time(start.addingTimeInterval($0))
+    }
+    XCTAssertEqual(
+      times, [0, 0, 0, 0.25, 1.25]
+    )
   }
 
   /// Every installer but the robot's
