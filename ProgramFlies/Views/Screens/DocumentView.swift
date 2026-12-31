@@ -139,10 +139,7 @@ struct DocumentView: View {
         being installed.
         """)
     case .hush:
-      Text("""
-        It is quiet today. Nobody has \
-        complained about anything.
-        """)
+      Text("It is quiet today.")
     case .deed:
       License()
     case .tidy:

@@ -143,7 +143,11 @@ final class SaverTests: XCTestCase {
     )
     XCTAssertEqual(
       Volume(level: 9).name(of: .snooze),
-      "SAVER.EXE"
+      "SCREEN SAVER.EXE"
+    )
+    XCTAssertEqual(
+      game.volume.name(of: .saverExe),
+      "SCREEN SAVER.EXE"
     )
     XCTAssertEqual(
       game.volume.size(of: .epilogue), 108

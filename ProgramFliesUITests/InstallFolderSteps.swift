@@ -1,8 +1,9 @@
 import XCTest
 
 extension InstallTests {
-  /// 002: Explorer opens from its own
-  /// EXE; Taskbar is not installed yet.
+  /// 002: Explorer's own EXE says it is
+  /// already running; Taskbar is not
+  /// installed yet. Ends in C:\.
   @MainActor
   func verifyExplorerInstall(_ app: App) {
     let jar = app.button("jar")
@@ -22,8 +23,15 @@ extension InstallTests {
     exe.tap()
     // Waits, so this tap cannot pair up
     // with the double tap that follows.
-    XCTAssertFalse(jar.appears(within: 1))
+    let okay = app.button("OK")
+    XCTAssertFalse(okay.appears(within: 1))
     exe.doubleTap()
+    XCTAssertTrue(okay.appears())
+    okay.tap()
+    XCTAssertTrue(exe.appears())
+    app.button("Up").tap()
+    XCTAssertTrue(installed.appears())
+    app.button("Up").tap()
     XCTAssertTrue(jar.appears())
   }
 }

@@ -5,6 +5,21 @@ import XCTest
 /// lives in it, and Paint.
 @MainActor
 final class ClockTests: XCTestCase {
+  /// The room the clock keeps, so the
+  /// robot beside it never moves.
+  func testWideTime() {
+    let now = Date(
+      timeIntervalSince1970: 946_684_740
+    )
+    let wide = Calendar.current
+      .dateComponents(
+        [.hour, .minute],
+        from: Station.wide(now)
+      )
+    XCTAssertEqual(wide.hour, 22)
+    XCTAssertEqual(wide.minute, 0)
+  }
+
   /// A save that has reached 008.
   private func eighth() throws
     -> UserDefaults {

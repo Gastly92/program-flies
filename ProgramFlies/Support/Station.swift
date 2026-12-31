@@ -292,6 +292,30 @@ extension Station {
     ledger.store == nil ? Self.eve : now
   }
 
+  /// Ten at night on the day of `now`: as
+  /// wide as a time gets.
+  static func wide(_ now: Date) -> Date {
+    Calendar.current.date(
+      bySettingHour: 22,
+      minute: 0,
+      second: 0,
+      of: now
+    ) ?? now
+  }
+
+  /// How many seconds the flies take to
+  /// change a level.
+  static let glide = 0.8
+
+  /// How far along they are at `now`, of
+  /// 32 steps, having set off at `start`.
+  static func flown(
+    _ start: Date, _ now: Date
+  ) -> Double {
+    let time = now.timeIntervalSince(start)
+    return min(32, max(0, time / glide * 32))
+  }
+
   /// ScreenHost cancels this task whenever
   /// the user leaves the current page. The
   /// restart takes its time even with
@@ -299,7 +323,9 @@ extension Station {
   /// flies' pop-ups have no next page:
   /// they are carried off. Nor has the
   /// terminal, which closes itself after
-  /// a little longer.
+  /// a little longer. A level change only
+  /// waits: `SwarmView` keeps its own time,
+  /// so nothing else is drawn again.
   func animate(reduced: Bool) async {
     let start = cue
     let next = start.sequel
@@ -309,7 +335,16 @@ extension Station {
         || typing
     else { return }
     let pause = typing ? 110 : 40
-    if !reduced || start.dark || typing {
+    if next == volume.home {
+      try? await Task.sleep(
+        for: .seconds(
+          reduced ? 0 : Self.glide
+        )
+      )
+      guard !Task.isCancelled, cue == start
+      else { return }
+    } else if !reduced || start.dark
+      || typing {
       for frame in 1...32 {
         try? await Task.sleep(
           for: .milliseconds(pause)

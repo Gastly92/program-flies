@@ -63,6 +63,56 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertEqual(game.volume.level, 1)
   }
 
+  /// The flies take a set time, however
+  /// late a frame is, and nothing else is
+  /// drawn again meanwhile.
+  func testLevelChange() async {
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
+    )
+    let steps = [-1, 0, 0.4, 0.8, 9].map {
+      Station.flown(
+        start, start.addingTimeInterval($0)
+      )
+    }
+    XCTAssertEqual(steps, [0, 0, 16, 32, 32])
+    let game = Station(
+      preview: .lull, frozen: false
+    )
+    game.step = 0
+    let task = Task {
+      await game.animate(reduced: false)
+    }
+    try? await Task.sleep(
+      for: .milliseconds(200)
+    )
+    XCTAssertEqual(game.page, .lull)
+    XCTAssertEqual(game.step, 0)
+    await task.value
+    XCTAssertEqual(game.page, .tenth)
+  }
+
+  /// Every installer but the robot's
+  /// keeps the height of its first page.
+  func testOpeners() {
+    let pages: [(ScreenID, ScreenID)] = [
+      (.setup, .installing),
+      (.upgrade, .fitting),
+      (.bin, .binning), (.sweeper, .loading),
+      (.quack, .dosing), (.easel, .priming),
+      (.snooze, .dozing),
+    ]
+    for (first, next) in pages {
+      XCTAssertEqual(first.opener, first)
+      XCTAssertEqual(next.opener, first)
+      XCTAssertEqual(
+        next.sequel?.opener, first
+      )
+    }
+    XCTAssertNil(ScreenID.wiring.opener)
+    XCTAssertNil(ScreenID.wired.opener)
+  }
+
   func testCloseOtherInstallers() {
     let pages: [(ScreenID, ScreenID)] = [
       (.ready, .swarm), (.fitted, .scatter),

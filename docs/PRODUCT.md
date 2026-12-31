@@ -201,9 +201,11 @@ Open an installed tool from its EXE
 or the taskbar. The taskbar and the
 antivirus have no window of their own:
 their EXEs answer that they are already
-running. The wizard can show the
-destination, as installers of the time
-did.
+running. So does File Explorer's, which
+only Explorer can show: opening a second
+one, as Windows did, was confusing. The
+wizard can show the destination, as
+installers of the time did.
 
 A floppy disk reads as a drive or as
 Save, not as a program. Give `SETUP.EXE`
@@ -555,7 +557,20 @@ Desktop icons sit in cells of one size,
 so an icon is in the same spot on every
 level. A long name takes two lines. The
 robot sits in the clock's box, apart
-from the programs' buttons.
+from the programs' buttons. The clock
+keeps one width, whatever it shows, so
+the robot never moves.
+
+An installer's window has one height
+from its first page to its last, with
+its last button in one place.
+
+## Between levels
+
+The flies carry the old scene off in
+under a second. It must feel snappy: a
+slow phone skips frames, and never takes
+longer.
 
 ## The free antivirus
 
@@ -663,9 +678,8 @@ before: the hills are in dense fog, and
 the robot is gone. The antivirus has put
 it in quarantine. Every window's title is
 "Help", which is the robot calling. The
-README says only that it is quiet, and
-that nobody has complained. Setup says
-"Cannot proceed." and never why.
+README says only that it is quiet. Setup
+says "Cannot proceed." and never why.
 
 A virus sits where the fly was on the
 taskbar. A tap on it opens a terminal

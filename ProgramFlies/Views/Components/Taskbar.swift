@@ -165,22 +165,27 @@ struct Taskbar: View {
   }
 
   /// The time, or none while the clock
-  /// is not set.
-  @ViewBuilder
+  /// is not set. An unseen wide time keeps
+  /// the clock one width, so the robot
+  /// beside it never moves.
   private func face(
     _ now: Date
   ) -> some View {
-    if station.volume.stopped {
-      Text(verbatim: Volume.blank)
-        .foregroundStyle(Chrome.ink)
-        .padding(.horizontal, 10)
-        .accessibilityLabel(
-          Text("Clock, not set")
+    ZStack {
+      Text(Station.wide(now), style: .time)
+        .hidden()
+      if station.volume.stopped {
+        Text(verbatim: Volume.blank)
+          .accessibilityLabel(
+            Text("Clock, not set")
+          )
+      } else {
+        Text(
+          station.time(now), style: .time
         )
-    } else {
-      Text(station.time(now), style: .time)
-        .foregroundStyle(Chrome.ink)
-        .padding(.horizontal, 10)
+      }
     }
+    .foregroundStyle(Chrome.ink)
+    .padding(.horizontal, 10)
   }
 }
