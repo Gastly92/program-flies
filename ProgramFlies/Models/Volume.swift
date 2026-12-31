@@ -51,7 +51,7 @@ struct Volume {
   /// Paint's installer.
   static let paint = "PAINT.EXE"
   /// The screen saver's installer.
-  static let saver = "SAVER.EXE"
+  static let saver = "SCREEN SAVER.EXE"
   /// Where the antivirus puts what it
   /// does not trust.
   static let jail = "QUARANTINE"

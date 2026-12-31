@@ -94,7 +94,7 @@ final class InstallFolderTests: XCTestCase {
   func testPathsAndLaunching() {
     let game = Station(preview: .eighth)
     let entries: [(ScreenID, ScreenID)] = [
-      (.explorerExe, .root),
+      (.explorerExe, .explorerExe),
       (.taskbarExe, .taskbarExe),
       (.recycleExe, .trash),
       (.sweeperExe, .game),
@@ -111,6 +111,9 @@ final class InstallFolderTests: XCTestCase {
       game.volume.children(of: .programs),
       folders + [.antivirusDir]
     )
+    game.open(.explorerExe)
+    game.back()
+    XCTAssertEqual(game.page, .explorerDir)
     game.open(.taskbarExe)
     game.back()
     XCTAssertEqual(game.page, .taskbarDir)

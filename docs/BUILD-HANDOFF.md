@@ -639,8 +639,9 @@ What 0.12.0 adds, level 009:
   (`Volume.captive`) there is fog
   (`Wallpaper`), `Panel` titles every
   window "Help", the robot is missing
-  (`staffed`), and `SAVER.EXE` answers
-  "Cannot proceed." (`ScreenID.refused`).
+  (`staffed`), and `SCREEN SAVER.EXE`
+  answers "Cannot proceed."
+  (`ScreenID.refused`).
 - The virus on the taskbar
   (`Station.seized`) opens a terminal
   (`TerminalView`). The tap itself saves
@@ -678,6 +679,32 @@ What 0.12.0 adds, level 009:
   stand-ins for SwiftUI. Views, UI tests
   and snapshots only run in CI. Nothing
   in 0.12.0 has been played on an iPhone.
+
+What 0.12.1 changes, from the maintainer
+playing 0.12.0 on 2026-12-30:
+
+- Level changes are quicker (0.8 s, from
+  1.3 or more) and lighter. Leaving 009
+  was the worst: each of 12 strips drew
+  the whole scene and the unseen fog, and
+  the game was drawn again 25 times a
+  second. Now `Wallpaper.flat` draws the
+  old scene once and `SwarmView` moves
+  pieces of it on a clock of its own.
+  The cause is read from the code; it
+  was not measured on a phone.
+- 009's README no longer says that nobody
+  has complained.
+- An installer keeps the height of its
+  first page (`ScreenID.opener`), its
+  last button at the foot.
+- `EXPLORER.EXE` says it is already
+  running, like the taskbar's file.
+- The clock keeps the room of a wide time
+  (`Station.wide`), so the robot stays
+  put on 008 and at ten o'clock.
+- The screen saver's files are both
+  `SCREEN SAVER.EXE`, two words.
 
 ## Open decisions
 
@@ -869,6 +896,9 @@ Open after 0.4.1:
   is 12 by 12 squares in three inks and
   is not saved; its installer and its
   program are both `PAINT.EXE`.
+- Watch on a phone in 0.12.1: whether
+  every level change is smooth, 009 to
+  010 above all.
 - Watch on a phone in 0.12.0: whether a
   fresh tester taps the virus, opens
   Help and finds the folder, whether the

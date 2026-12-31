@@ -147,9 +147,9 @@ private struct Game: View {
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(
-          step: station.step,
           level: level - 1,
-          dark: station.page == .reveal
+          dark: station.page == .reveal,
+          frozen: station.frozen
         )
         .ignoresSafeArea()
         .accessibilityHidden(true)
@@ -212,7 +212,8 @@ struct Inside: View {
       LevelsView(station: station)
     case .denied, .fault, .full, .confirm,
       .reset, .erase, .lost, .busy, .hectic,
-      .taskbarExe, .antivirusExe, .unset,
+      .explorerExe, .taskbarExe,
+      .antivirusExe, .unset,
       .refused, .jailed:
       NoticeView(station: station)
     case _ where page.popup:

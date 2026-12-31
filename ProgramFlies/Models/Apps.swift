@@ -79,8 +79,9 @@ extension ScreenID {
   private var dialog: Bool {
     switch self {
     case .fault, .full, .lost, .hectic,
-      .taskbarExe, .antivirusExe, .unset,
-      .refused, .jailed, .dossier:
+      .explorerExe, .taskbarExe,
+      .antivirusExe, .unset, .refused,
+      .jailed, .dossier:
       true
     default:
       modal

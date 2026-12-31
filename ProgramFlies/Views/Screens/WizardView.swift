@@ -14,134 +14,190 @@ struct WizardView: View {
     }
   }
 
+  /// Setup keeps the height of its first
+  /// page, unseen under the later ones, so
+  /// the window never shrinks. The robot's
+  /// has no first page: its two are alike.
   @ViewBuilder
   private var steps: some View {
+    let first = page.opener
+    if page == first {
+      welcome(page)
+    } else if let first {
+      welcome(first)
+        .hidden()
+        .overlay { progress }
+    } else {
+      progress
+    }
+  }
+
+  private func welcome(
+    _ page: ScreenID
+  ) -> some View {
+    VStack(
+      alignment: .leading, spacing: 16
+    ) {
+      name(page)
+        .font(.title2.bold())
+      pitch(page)
+      Key(
+        name: "Install",
+        action: station.show(next(page))
+      )
+      cancel
+    }
+    .fullWidth(.leading)
+  }
+
+  private func name(
+    _ page: ScreenID
+  ) -> Text {
     switch page {
     case .setup:
       Text("Welcome to Program Flies")
-        .font(.title2.bold())
+    case .upgrade:
+      Text("Taskbar Setup")
+    case .bin:
+      Text("Recycle Bin Setup")
+    case .sweeper:
+      Text("Fly Sweeper Setup")
+    case .quack:
+      Text("TotallySafe Antivirus Setup")
+    case .easel:
+      Text("Paint Setup")
+    default:
+      Text("Screen Saver Setup")
+    }
+  }
+
+  private func pitch(
+    _ page: ScreenID
+  ) -> Text {
+    switch page {
+    case .setup:
       Text("""
         Install File Explorer to browse \
         this computer.
         """)
-      install(.installing)
     case .upgrade:
-      Text("Taskbar Setup")
-        .font(.title2.bold())
       Text("""
         Install the taskbar to keep \
         programs within reach.
         """)
-      install(.fitting)
     case .bin:
-      Text("Recycle Bin Setup")
-        .font(.title2.bold())
       Text("""
         Install the Recycle Bin to keep \
         what you throw away.
         """)
-      install(.binning)
     case .sweeper:
-      Text("Fly Sweeper Setup")
-        .font(.title2.bold())
       Text("""
         Install Fly Sweeper to find \
         flies hiding on this disk.
         """)
-      install(.loading)
     case .quack:
-      Text("TotallySafe Antivirus Setup")
-        .font(.title2.bold())
       Text("""
         Install TotallySafe Antivirus. \
         It is totally safe. Totally. Do \
         not ask anyone.
         """)
-      install(.dosing)
     case .easel:
-      Text("Paint Setup")
-        .font(.title2.bold())
       Text("""
         Install Paint to make pictures \
         of your own.
         """)
-      install(.priming)
-    case .snooze:
-      Text("Screen Saver Setup")
-        .font(.title2.bold())
+    default:
       Text("""
         Install the screen saver for when \
         nobody is looking.
         """)
-      install(.dozing)
-    case .dozing:
-      Text("Installing the screen saver…")
-      meter
-      cancel
-    case .dozed:
-      Text("The screen saver is ready.")
-      finish
-    case .priming:
-      Text("Installing Paint…")
-      meter
-      cancel
-    case .primed:
-      Text("Paint is ready.")
-      finish
-    case .dosing:
-      Text("Installing something…")
-      meter
-      cancel
-    case .dosed:
-      Text("Too late. It is ready.")
-      finish
-    case .installing:
-      Text("Installing File Explorer…")
-      meter
-      cancel
-    case .fitting:
-      Text("Installing the taskbar…")
-      meter
-      cancel
-    case .binning:
-      Text("Installing the Recycle Bin…")
-      meter
-      cancel
-    case .loading:
-      Text("Installing Fly Sweeper…")
-      meter
-      cancel
-    case .wiring:
-      Text("Activating the robot…")
-      meter
-      cancel
-    case .ready:
-      Text("File Explorer is ready.")
-      finish
-    case .fitted:
-      Text("The taskbar is ready.")
-      finish
-    case .binned:
-      Text("The Recycle Bin is ready.")
-      finish
-    case .wired:
-      Text("The robot is ready.")
-      finish
-    default:
-      Text("Fly Sweeper is ready.")
-      finish
     }
   }
 
-  /// The bar stays, full, so the window
-  /// keeps its height when Setup is
-  /// done.
-  @ViewBuilder
-  private var finish: some View {
-    Meter(step: 32)
-    Key(
-      name: "Finish", action: station.finish
-    )
+  private func next(
+    _ page: ScreenID
+  ) -> ScreenID {
+    switch page {
+    case .setup:
+      .installing
+    case .upgrade:
+      .fitting
+    case .bin:
+      .binning
+    case .sweeper:
+      .loading
+    case .quack:
+      .dosing
+    case .easel:
+      .priming
+    default:
+      .dozing
+    }
+  }
+
+  /// The bar fills, and stays full when
+  /// Setup is done. The button is at the
+  /// foot, where Cancel was.
+  private var progress: some View {
+    let done = page.installed
+    return VStack(
+      alignment: .leading, spacing: 16
+    ) {
+      status
+      Meter(step: done ? 32 : station.step)
+      Group {
+        if done {
+          Key(
+            name: "Finish",
+            action: station.finish
+          )
+        } else {
+          cancel
+        }
+      }
+      .frame(
+        maxHeight: .infinity,
+        alignment: .bottom
+      )
+    }
+    .fullWidth(.leading)
+  }
+
+  private var status: Text {
+    switch page {
+    case .dozing:
+      Text("Installing the screen saver…")
+    case .dozed:
+      Text("The screen saver is ready.")
+    case .priming:
+      Text("Installing Paint…")
+    case .primed:
+      Text("Paint is ready.")
+    case .dosing:
+      Text("Installing something…")
+    case .dosed:
+      Text("Too late. It is ready.")
+    case .installing:
+      Text("Installing File Explorer…")
+    case .fitting:
+      Text("Installing the taskbar…")
+    case .binning:
+      Text("Installing the Recycle Bin…")
+    case .loading:
+      Text("Installing Fly Sweeper…")
+    case .wiring:
+      Text("Activating the robot…")
+    case .ready:
+      Text("File Explorer is ready.")
+    case .fitted:
+      Text("The taskbar is ready.")
+    case .binned:
+      Text("The Recycle Bin is ready.")
+    case .wired:
+      Text("The robot is ready.")
+    default:
+      Text("Fly Sweeper is ready.")
+    }
   }
 
   /// Not on the last page: a slip there
@@ -176,20 +232,5 @@ struct WizardView: View {
     .frame(height: 64)
     .padding(.horizontal, 10)
     .background(Chrome.title.gradient)
-  }
-
-  private var meter: some View {
-    Meter(step: station.step)
-  }
-
-  @ViewBuilder
-  private func install(
-    _ next: ScreenID
-  ) -> some View {
-    Key(
-      name: "Install",
-      action: station.show(next)
-    )
-    cancel
   }
 }

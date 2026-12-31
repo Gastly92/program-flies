@@ -246,6 +246,29 @@ extension ScreenID {
       || self == .primed || self == .dozed
   }
 
+  /// The first page of the installer this
+  /// is a page of. The robot's has none.
+  var opener: ScreenID? {
+    switch self {
+    case .setup, .installing, .ready:
+      .setup
+    case .upgrade, .fitting, .fitted:
+      .upgrade
+    case .bin, .binning, .binned:
+      .bin
+    case .sweeper, .loading, .loaded:
+      .sweeper
+    case .quack, .dosing, .dosed:
+      .quack
+    case .easel, .priming, .primed:
+      .easel
+    case .snooze, .dozing, .dozed:
+      .snooze
+    default:
+      nil
+    }
+  }
+
   /// The computer is restarting: no
   /// desktop, only a dark screen.
   var dark: Bool {

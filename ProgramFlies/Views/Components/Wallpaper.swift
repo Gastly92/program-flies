@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct Wallpaper: View {
   let level: Int
@@ -60,6 +61,44 @@ struct Wallpaper: View {
   /// The fog takes its time to go.
   private var lift: Animation? {
     reduced ? nil : .easeInOut(duration: 4)
+  }
+
+  /// The scene as one flat image, for the
+  /// flies to cut up: the drawing itself
+  /// is slow to draw many times. No fog
+  /// and no stars.
+  func flat(_ size: CGSize) -> UIImage {
+    let form =
+      UIGraphicsImageRendererFormat()
+    form.opaque = true
+    form.preferredRange = .standard
+    let whole = CGRect(
+      origin: .zero, size: size
+    )
+    return UIGraphicsImageRenderer(
+      size: size, format: form
+    ).image { page in
+      UIColor(sky).setFill()
+      page.fill(whole)
+      page.cgContext
+        .interpolationQuality = .none
+      let art = UIImage(named: scene)
+      let own = art?.size ?? size
+      let zoom = min(
+        size.width / own.width,
+        size.height / own.height
+      )
+      let wide = own.width * zoom
+      let high = own.height * zoom
+      art?.draw(
+        in: CGRect(
+          x: (size.width - wide) / 2,
+          y: size.height - high,
+          width: wide,
+          height: high
+        )
+      )
+    }
   }
 
   private static let haze = Color(

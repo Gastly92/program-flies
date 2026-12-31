@@ -129,8 +129,9 @@ enum ScreenID: String, CaseIterable,
   case lull, tenth, epilogue, vigil
   case saver, roster
   // Installed folders and executables.
-  // The taskbar's and the antivirus's
-  // only say they are already running.
+  // Explorer's, the taskbar's and the
+  // antivirus's only say they are already
+  // running.
   case explorerDir, explorerExe
   case taskbarDir, taskbarExe
   case recycleDir, recycleExe

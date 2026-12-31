@@ -2,9 +2,9 @@
 /// the computer earns them. Its file is
 /// separate from its setup and shortcut.
 /// Opening the file runs the program.
-/// The taskbar and the antivirus are
-/// running already and say so: their
-/// files are the pages that do.
+/// File Explorer, the taskbar and the
+/// antivirus are running already and say
+/// so: their files are the pages that do.
 struct Install: Sendable {
   let folder: ScreenID
   let file: ScreenID
@@ -20,7 +20,7 @@ struct Install: Sendable {
         "File Explorer", "EXPLORER.EXE"
       ),
       bytes: 1_474_560,
-      launch: .root
+      launch: .explorerExe
     ),
     Self(
       folder: .taskbarDir,
@@ -86,7 +86,7 @@ struct Install: Sendable {
   static let saver = Self(
     folder: .saverDir,
     file: .saverExe,
-    names: ("Screen Saver", "SAVER.EXE"),
+    names: ("Screen Saver", Volume.saver),
     bytes: 163_840,
     launch: .saver
   )

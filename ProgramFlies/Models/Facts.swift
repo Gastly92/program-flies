@@ -23,7 +23,7 @@ extension Volume {
     .mess: 67, .deed: 1832,
     .quack: 666_666, .finale: 42,
     .epilogue: 108, .easel: 307_200,
-    .tardy: 85, .hush: 56,
+    .tardy: 85, .hush: 18,
     .snooze: 204_800,
     .root: 512, .game: 512,
     .pest: 6, .gnat: 6,

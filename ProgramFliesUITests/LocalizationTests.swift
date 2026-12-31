@@ -55,7 +55,7 @@ final class LocalizationTests: XCTestCase {
         "ANTIVIRUS.EXE",
         "PAINT.EXE", "Paint",
         "Program Fleas",
-        "SAVER.EXE", "Screen Saver",
+        "SCREEN SAVER.EXE", "Screen Saver",
         "QUARANTINE",
       ]
     ).run(screens, launch: launch)

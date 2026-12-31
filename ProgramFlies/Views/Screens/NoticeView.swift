@@ -46,7 +46,7 @@ struct NoticeView: View {
 
   private var title: LocalizedStringKey {
     switch station.page {
-    case .denied, .confirm:
+    case .denied, .confirm, .explorerExe:
       "File Explorer"
     case .reset, .erase:
       "Program Flies"
@@ -71,6 +71,10 @@ struct NoticeView: View {
     case .fault:
       Text("Cannot find \(Volume.missing).")
       Text("Setup cannot continue.")
+    case .explorerExe:
+      Text("""
+        File Explorer is already running.
+        """)
     case .taskbarExe:
       Text("""
         The taskbar is already running.
