@@ -37,8 +37,7 @@ private final class Backdrop:
   ObservableObject {
   /// None for the dark screen.
   let image: UIImage?
-  private var start = Date()
-  private var frames = 0
+  var pace = Pace()
 
   init(level: Int?, size: CGSize) {
     image = level.map {
@@ -47,18 +46,6 @@ private final class Backdrop:
       )
       .flat(size)
     }
-  }
-
-  /// Seconds since the flies set off. They
-  /// wait for the first frames, which take
-  /// longest: the new scene is drawn then,
-  /// and time lost there was a jump.
-  func time(_ now: Date) -> Double {
-    frames += 1
-    if frames < 4 {
-      start = now
-    }
-    return now.timeIntervalSince(start)
   }
 }
 
@@ -95,7 +82,7 @@ private struct Strips: View {
     ) { tick in
       let time = frozen
         ? Station.glide(level) * 0.45
-        : old.time(tick.date)
+        : old.pace.time(tick.date)
       ZStack(alignment: .topLeading) {
         if level > 9 {
           Lights(

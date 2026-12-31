@@ -331,7 +331,7 @@ extension Station {
     let pause = typing ? 110 : 40
     if next == volume.home {
       // A little over, for the first
-      // frames (`Backdrop.time`).
+      // frames (`Pace`).
       let time = Self.glide(volume.level)
       try? await Task.sleep(
         for: .seconds(

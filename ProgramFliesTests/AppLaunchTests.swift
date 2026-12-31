@@ -103,6 +103,21 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertEqual(game.page, .tenth)
   }
 
+  /// The first frames do not count, so a
+  /// slow one costs nothing.
+  func testPace() {
+    var pace = Pace()
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
+    )
+    let times = [0, 0.5, 0.75, 1, 2].map {
+      pace.time(start.addingTimeInterval($0))
+    }
+    XCTAssertEqual(
+      times, [0, 0, 0, 0.25, 1.25]
+    )
+  }
+
   /// Every installer but the robot's
   /// keeps the height of its first page.
   func testOpeners() {

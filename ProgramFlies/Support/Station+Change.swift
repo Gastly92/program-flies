@@ -1,5 +1,25 @@
 import Foundation
 
+/// How long a level change has run. It
+/// waits for the first frames, which take
+/// longest: the new scene is drawn then,
+/// and time lost there was a jump.
+struct Pace {
+  private var start = Date.distantPast
+  private var frames = 0
+
+  /// Seconds since the flies set off, for
+  /// a frame drawn at `now`.
+  mutating func time(_ now: Date)
+    -> Double {
+    frames += 1
+    if frames < 4 {
+      start = now
+    }
+    return now.timeIntervalSince(start)
+  }
+}
+
 /// How a level change moves (`SwarmView`).
 extension Station {
   /// How many seconds a change to `level`

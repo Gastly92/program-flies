@@ -732,7 +732,7 @@ playing 0.12.1 on 2026-12-31:
   the chandelier lights it (`Lights`).
   The clock waits for the first frames,
   which are the slowest
-  (`Backdrop.time`). Not measured on a
+  (`Pace`). Not measured on a
   phone.
 - The taskbar's menu and the programs
   folder are sorted by name. Help is
