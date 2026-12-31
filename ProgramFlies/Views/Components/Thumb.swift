@@ -33,6 +33,13 @@ struct Thumb: View {
     .background(here ? Chrome.title : plain)
     .border(Chrome.ink)
     .opacity(look == .empty ? 0.25 : 1)
+    // The picture is taller than what
+    // shows of it, and clipping it does
+    // not stop it from taking taps.
+    .contentShape(
+      [.interaction, .accessibility],
+      Rectangle()
+    )
   }
 
   /// "001", the same in every language.
@@ -50,6 +57,7 @@ struct Thumb: View {
           Text(verbatim: "?")
             .font(.title.monospaced().bold())
             .foregroundStyle(.white)
+            .frame(maxHeight: .infinity)
         }
       }
       .clipped()

@@ -55,6 +55,28 @@ extension InstallTests {
     )
   }
 
+  /// Drags sideways over the levels, from
+  /// one place to another in widths of
+  /// `level`, which turns the page.
+  @MainActor
+  private func leaf(
+    _ level: XCUIElement,
+    from start: CGFloat,
+    to end: CGFloat
+  ) {
+    let spots = [start, end].map {
+      level.coordinate(
+        withNormalizedOffset: CGVector(
+          dx: $0, dy: 0.5
+        )
+      )
+    }
+    spots[0].press(
+      forDuration: 0.05,
+      thenDragTo: spots[1]
+    )
+  }
+
   /// The level's badge lists the levels
   /// reached: back to 001, straight on
   /// to 010, then Start Over, which asks
@@ -76,7 +98,17 @@ extension InstallTests {
     )
     badge.tap()
     app.button("next").tap()
-    app.button("level10").tap()
+    let last = app.button("level10")
+    XCTAssertTrue(last.appears())
+    // Off the page that slid away.
+    XCTAssertTrue(
+      first.waitForNonExistence(timeout: 5)
+    )
+    leaf(last, from: 0.2, to: 1.9)
+    XCTAssertTrue(first.appears())
+    leaf(first, from: 1.9, to: 0.2)
+    XCTAssertTrue(last.appears())
+    last.tap()
     XCTAssertTrue(
       app.button("epilogue").appears()
     )

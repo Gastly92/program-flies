@@ -34,13 +34,27 @@ extension Station {
   /// one on.
   func flip(_ step: Int) -> () -> Void {
     {
-      let next = (self.album ?? 0) + step
+      let next = self.album + step
       guard (0..<self.albums)
         .contains(next)
       else { return }
       withAnimation(.snappy) {
         self.album = next
       }
+    }
+  }
+
+  /// Turns a page when a finger went more
+  /// sideways than up or down.
+  func swipe<Pull>(
+    _ pull: KeyPath<Pull, CGSize>
+  ) -> (Pull) -> Void {
+    { drag in
+      let way = drag[keyPath: pull]
+      guard abs(way.width) > 40,
+        abs(way.width) > abs(way.height)
+      else { return }
+      self.flip(way.width < 0 ? 1 : -1)()
     }
   }
 

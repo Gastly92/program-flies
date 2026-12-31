@@ -54,9 +54,8 @@ final class Station: ObservableObject {
   /// there, waiting for OK.
   @Published var pardoned = false
   /// Which page of nine the list of
-  /// levels shows, from 0. Optional, as
-  /// the scrolling view has it.
-  @Published var album: Int? = 0
+  /// levels shows, from 0.
+  @Published var album = 0
   /// Whether the screen saver shows.
   @Published var asleep = false
   /// How many seconds nothing has been

@@ -26,26 +26,35 @@ struct LevelsView: View {
     }
   }
 
-  /// The pages side by side, to swipe.
+  /// The page showing. A swipe or an arrow
+  /// slides the other in: the first from
+  /// the left, a later one from the right.
+  /// Not a paging scroll view, which on
+  /// 010 opened on the first page. The
+  /// swipe comes before the buttons, so
+  /// it never opens a level.
   private var pages: some View {
-    ScrollView(.horizontal) {
-      HStack(alignment: .top, spacing: 0) {
-        ForEach(
-          0..<station.albums, id: \.self
-        ) { album in
+    ZStack {
+      ForEach(
+        0..<station.albums, id: \.self
+      ) { album in
+        if album == station.album {
           grid(album)
-            .containerRelativeFrame(
-              .horizontal
+            .transition(
+              .move(
+                edge: album == 0
+                  ? .leading : .trailing
+              )
             )
         }
       }
-      .scrollTargetLayout()
     }
-    .scrollTargetBehavior(.paging)
-    .scrollPosition(id: $station.album)
-    .scrollIndicators(.hidden)
-    .scrollBounceBehavior(
-      .basedOnSize, axes: .horizontal
+    .clipped()
+    .highPriorityGesture(
+      DragGesture(minimumDistance: 24)
+        .onEnded(
+          station.swipe(\.translation)
+        )
     )
   }
 
@@ -105,7 +114,7 @@ struct LevelsView: View {
   }
 
   private var pager: some View {
-    let album = station.album ?? 0
+    let album = station.album
     let count = station.albums
     return HStack {
       arrow("<", album == 0, -1)
