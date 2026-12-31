@@ -32,7 +32,7 @@ struct Install: Sendable {
     Self(
       folder: .recycleDir,
       file: .recycleExe,
-      names: ("Recycle Bin", "BIN.EXE"),
+      names: ("Recycle Bin", Volume.bin),
       bytes: Volume.need,
       launch: .trash
     ),
@@ -40,7 +40,7 @@ struct Install: Sendable {
       folder: .sweeperDir,
       file: .sweeperExe,
       names: (
-        "Fly Sweeper", "FLYSWEEPER.EXE"
+        "Fly Sweeper", Volume.sweeper
       ),
       bytes: 286_720,
       launch: .game
