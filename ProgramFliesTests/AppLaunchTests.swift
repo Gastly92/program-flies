@@ -64,9 +64,8 @@ final class AppLaunchTests: XCTestCase {
   }
 
   /// The flies take a set time, however
-  /// late a frame is, and nothing else is
-  /// drawn again meanwhile.
-  func testLevelChange() async {
+  /// late a frame is.
+  func testLevelChange() {
     let first = [-1, 0, 0.3, 0.6, 9].map {
       Station.pushed(0, $0)
     }
@@ -87,19 +86,65 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertEqual(
       Station.lit(Station.glide(10)), 1
     )
+  }
+
+  /// A level begins when its change has
+  /// been drawn to the end, though the
+  /// first frames took 0.75 s. The game is
+  /// not drawn again meanwhile.
+  func testSlowStart() async {
     let game = Station(
-      preview: .lull, frozen: false
+      preview: .drift, frozen: false
     )
     game.step = 0
     let task = Task {
       await game.animate(reduced: false)
     }
-    try? await Task.sleep(
-      for: .milliseconds(200)
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
     )
-    XCTAssertEqual(game.page, .lull)
+    for late in [0, 0.5, 0.75] {
+      _ = game.timer.time(
+        start.addingTimeInterval(late)
+      )
+    }
+    // Longer than a change that starts at
+    // once.
+    try? await Task.sleep(for: .seconds(1.3))
+    XCTAssertEqual(game.page, .drift)
+    _ = game.timer.time(
+      start.addingTimeInterval(1.7)
+    )
+    try? await Task.sleep(
+      for: .milliseconds(100)
+    )
+    XCTAssertEqual(game.page, .drift)
     XCTAssertEqual(game.step, 0)
+    _ = game.timer.time(
+      start.addingTimeInterval(1.8)
+    )
     await task.value
+    XCTAssertEqual(game.page, .ninth)
+    XCTAssertEqual(game.timer.passed, 0)
+  }
+
+  /// A change that is left stays where it
+  /// was, and one that is never drawn does
+  /// not hold up the game.
+  func testUndrawnChange() async {
+    let game = Station(
+      preview: .lull, frozen: false
+    )
+    let task = Task {
+      await game.animate(reduced: false)
+    }
+    try? await Task.sleep(
+      for: .milliseconds(100)
+    )
+    task.cancel()
+    await task.value
+    XCTAssertEqual(game.page, .lull)
+    await game.animate(reduced: false)
     XCTAssertEqual(game.page, .tenth)
   }
 

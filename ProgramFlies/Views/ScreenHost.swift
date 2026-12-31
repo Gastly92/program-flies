@@ -149,7 +149,7 @@ private struct Game: View {
         SwarmView(
           level: level,
           dark: station.page == .reveal,
-          frozen: station.frozen
+          station: station
         )
         .ignoresSafeArea()
         .accessibilityHidden(true)

@@ -11,9 +11,9 @@ struct SwarmView: View {
   /// After the restart: the dark screen
   /// goes, not the old scene.
   let dark: Bool
-  /// Held still a third of the way, for
-  /// pictures.
-  let frozen: Bool
+  /// Its clock moves the strips, or holds
+  /// them still for pictures.
+  let station: Station
 
   var body: some View {
     GeometryReader { box in
@@ -21,7 +21,7 @@ struct SwarmView: View {
         size: box.size,
         level: level,
         dark: dark,
-        frozen: frozen
+        station: station
       )
       // Another size needs another image.
       .id(box.size.height)
@@ -30,14 +30,12 @@ struct SwarmView: View {
   }
 }
 
-/// The old scene, drawn once, and when the
-/// flies set off with it.
+/// The old scene, drawn once.
 @MainActor
 private final class Backdrop:
   ObservableObject {
   /// None for the dark screen.
   let image: UIImage?
-  var pace = Pace()
 
   init(level: Int?, size: CGSize) {
     image = level.map {
@@ -56,18 +54,18 @@ private final class Backdrop:
 private struct Strips: View {
   let size: CGSize
   let level: Int
-  let frozen: Bool
+  let station: Station
   @StateObject private var old: Backdrop
 
   init(
     size: CGSize,
     level: Int,
     dark: Bool,
-    frozen: Bool
+    station: Station
   ) {
     self.size = size
     self.level = level
-    self.frozen = frozen
+    self.station = station
     _old = StateObject(
       wrappedValue: Backdrop(
         level: dark ? nil : level - 1,
@@ -78,11 +76,11 @@ private struct Strips: View {
 
   var body: some View {
     TimelineView(
-      .animation(paused: frozen)
+      .animation(paused: station.frozen)
     ) { tick in
-      let time = frozen
+      let time = station.frozen
         ? Station.glide(level) * 0.45
-        : old.pace.time(tick.date)
+        : station.timer.time(tick.date)
       ZStack(alignment: .topLeading) {
         if level > 9 {
           Lights(

@@ -7,6 +7,9 @@ import Foundation
 struct Pace {
   private var start = Date.distantPast
   private var frames = 0
+  /// Seconds they were under way at the
+  /// last frame drawn.
+  private(set) var passed = 0.0
 
   /// Seconds since the flies set off, for
   /// a frame drawn at `now`.
@@ -16,12 +19,35 @@ struct Pace {
     if frames < 4 {
       start = now
     }
-    return now.timeIntervalSince(start)
+    passed = now.timeIntervalSince(start)
+    return passed
   }
 }
 
 /// How a level change moves (`SwarmView`).
 extension Station {
+  /// Waits until the frames drawn have
+  /// shown the whole change (`timer`), so a
+  /// slow start never cuts it short. With
+  /// Reduce Motion there is none. Should
+  /// nothing be drawn for three seconds,
+  /// it goes on without.
+  func glided(_ reduced: Bool) async {
+    let end = Self.glide(volume.level)
+    var last = timer.passed
+    var idle = 0
+    while !reduced, last < end, idle < 150,
+      !Task.isCancelled {
+      try? await Task.sleep(
+        for: .milliseconds(20)
+      )
+      idle = timer.passed > last
+        ? 0 : idle + 1
+      last = timer.passed
+    }
+    timer = Pace()
+  }
+
   /// How many seconds a change to `level`
   /// takes. On 010 someone also has to
   /// turn on the lights.

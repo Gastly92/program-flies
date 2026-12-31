@@ -732,8 +732,10 @@ playing 0.12.1 on 2026-12-31:
   the chandelier lights it (`Lights`).
   The clock waits for the first frames,
   which are the slowest
-  (`Pace`). Not measured on a
-  phone.
+  (`Pace`), and the level begins when
+  that same clock says the change is
+  drawn to the end (`Station.glided`).
+  Not measured on a phone.
 - The taskbar's menu and the programs
   folder are sorted by name. Help is
   sorted with the rest.

@@ -56,6 +56,10 @@ final class Station: ObservableObject {
   /// Which page of nine the list of
   /// levels shows, from 0.
   @Published var album = 0
+  /// The clock of a level change: what is
+  /// drawn moves it, and its end is the
+  /// level's start.
+  var timer = Pace()
   /// Whether the screen saver shows.
   @Published var asleep = false
   /// How many seconds nothing has been
@@ -318,7 +322,7 @@ extension Station {
   /// they are carried off. Nor has the
   /// terminal, which closes itself after
   /// a little longer. A level change only
-  /// waits: `SwarmView` keeps its own time,
+  /// waits: `SwarmView` moves by `timer`,
   /// so nothing else is drawn again.
   func animate(reduced: Bool) async {
     let start = cue
@@ -330,14 +334,7 @@ extension Station {
     else { return }
     let pause = typing ? 110 : 40
     if next == volume.home {
-      // A little over, for the first
-      // frames (`Pace`).
-      let time = Self.glide(volume.level)
-      try? await Task.sleep(
-        for: .seconds(
-          reduced ? 0 : time + 0.1
-        )
-      )
+      await glided(reduced)
       guard !Task.isCancelled, cue == start
       else { return }
     } else if !reduced || start.dark
