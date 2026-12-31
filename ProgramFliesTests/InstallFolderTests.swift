@@ -8,6 +8,18 @@ final class InstallFolderTests: XCTestCase {
     .sweeperDir, .notepadDir, .robotDir,
   ]
 
+  /// Folders as File Explorer lists them.
+  private func sorted(
+    _ dirs: [ScreenID]
+  ) -> [ScreenID] {
+    let order: [ScreenID] = [
+      .explorerDir, .sweeperDir,
+      .notepadDir, .recycleDir, .robotDir,
+      .taskbarDir, .antivirusDir,
+    ]
+    return order.filter(dirs.contains)
+  }
+
   func testEveryLevel() {
     for level in 1...8 {
       var disk = Volume(
@@ -19,7 +31,7 @@ final class InstallFolderTests: XCTestCase {
       XCTAssertEqual(
         disk.children(of: .programs)
           .filter(\.installedFolder),
-        earned
+        sorted(earned)
       )
       for folder in folders {
         check(
@@ -109,7 +121,7 @@ final class InstallFolderTests: XCTestCase {
     }
     XCTAssertEqual(
       game.volume.children(of: .programs),
-      folders + [.antivirusDir]
+      sorted(folders + [.antivirusDir])
     )
     game.open(.explorerExe)
     game.back()
@@ -167,7 +179,10 @@ final class InstallFolderTests: XCTestCase {
         .filter(\.installedFolder)
       let wanted = folders + [.antivirusDir]
       XCTAssertEqual(
-        dirs, Array(wanted.prefix(index + 1))
+        dirs,
+        sorted(
+          Array(wanted.prefix(index + 1))
+        )
       )
     }
     store.set(true, forKey: Ledger.cured)

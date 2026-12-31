@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// The levels reached, and going back to
 /// one. An earlier level plays again as
@@ -13,10 +13,35 @@ extension Station {
     (parked ?? volume).level
   }
 
-  /// Whether `level` was solved: a star
-  /// in the list.
+  /// Whether `level` was solved: its
+  /// picture shows in the list.
   func solved(_ level: Int) -> Bool {
     level < reached
+  }
+
+  /// The page of the list `level` is on.
+  static func album(of level: Int) -> Int {
+    (level - 1) / 9
+  }
+
+  /// How many pages of nine there are, up
+  /// to the last level reached.
+  var albums: Int {
+    Self.album(of: reached) + 1
+  }
+
+  /// Turns the list's pages, one back or
+  /// one on.
+  func flip(_ step: Int) -> () -> Void {
+    {
+      let next = (self.album ?? 0) + step
+      guard (0..<self.albums)
+        .contains(next)
+      else { return }
+      withAnimation(.snappy) {
+        self.album = next
+      }
+    }
   }
 
   /// A level picked in the list: straight

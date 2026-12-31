@@ -62,6 +62,10 @@ Flies scatter pieces of the old desktop
 and reassemble them into the new one.
 Windows clear and the next number settles
 into view. No victory screen or extra tap.
+Each strip of the old scene is pushed off
+by its own fly, from the top down. On 010
+the new room is dark at first, and then
+the chandelier lights it.
 With Reduce Motion, cut directly to the
 new desktop. Announce the new level to
 VoiceOver. Avoid flashing in either mode.
@@ -77,10 +81,19 @@ A tap on the level's badge lists every
 level reached. A tap on one goes
 straight there, back or forward, and
 asks nothing: from 002 back to 001,
-then straight to 002 again. A solved
-level has a gold star, and the one in
-play is marked. On 001, before anything
-is solved, the badge does nothing.
+then straight to 002 again. On 001,
+before anything is solved, the badge does
+nothing.
+
+The list is a grid of three by three to a
+page, so it never has to scroll. It opens
+on the page of the level in play: 010
+starts the second. Pages turn with a swipe
+or the arrows under them. A level's
+picture shows once it is solved. The one
+reached but not solved has a question
+mark, and later ones are empty places
+with no number. The one in play is marked.
 
 A level gone back to is as it was first
 found: unsolved and playable, with the
@@ -261,6 +274,8 @@ installed: File Explorer, then the
 Recycle Bin, Fly Sweeper, Notepad and
 Paint as they are earned. An update that
 waits shows under them, after a line.
+The menu is sorted by name, and so is the
+programs folder.
 Starting over is not in the menu: it
 is at the foot of the list a tap on the
 level's badge opens (see Going back).
@@ -697,11 +712,12 @@ antivirus. `ROBOT.EXE` is in it and
 cannot run. Its Properties are silly
 ones, and four boxes. Three flip back,
 with a word from the robot. The fourth
-is Quarantined: untick it and the robot
-is free, saved at once. The titles come
-back, the fog lifts and Setup runs. The
-robot says that the windows have their
-names back, and thanks the player.
+is Quarantined: untick it, and with OK the
+robot is free, and that is saved. Closing
+the window instead changes nothing. The
+titles come back, the fog lifts and Setup
+runs. The robot says that the windows have
+their names back, and thanks the player.
 
 When the fog lifts, the windmills are
 gone. Nobody mentions that either.

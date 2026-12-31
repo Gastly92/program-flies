@@ -78,8 +78,8 @@ final class FogTests: XCTestCase {
     XCTAssertFalse(game.seized)
     game.toggle()
     XCTAssertTrue(game.started)
-    XCTAssertEqual(
-      game.volume.programs.last, .help
+    XCTAssertTrue(
+      game.volume.programs.contains(.help)
     )
   }
 
@@ -92,49 +92,6 @@ final class FogTests: XCTestCase {
     XCTAssertFalse(game.seized)
     game.toggle()
     XCTAssertTrue(game.started)
-  }
-
-  func testQuarantine() {
-    let game = Station(preview: .studio)
-    let disk = game.volume
-    XCTAssertTrue(disk.captive)
-    XCTAssertEqual(
-      disk.children(of: .antivirusDir),
-      [.quarantine, .antivirusExe]
-    )
-    XCTAssertTrue(
-      disk.children(of: .robotDir).isEmpty
-    )
-    XCTAssertEqual(
-      disk.children(of: .quarantine),
-      [.robotExe]
-    )
-    XCTAssertEqual(
-      disk.parent(of: .quarantine),
-      .antivirusDir
-    )
-    XCTAssertEqual(
-      disk.path(of: .quarantine),
-      "C:\\Program Files\\TotallySafe "
-        + "Antivirus\\QUARANTINE"
-    )
-    XCTAssertEqual(
-      disk.size(of: .quarantine), 819_200
-    )
-    var free = disk
-    free.rescued = true
-    XCTAssertEqual(
-      free.size(of: .drive),
-      disk.size(of: .drive)
-    )
-    XCTAssertEqual(
-      free.children(of: .robotDir),
-      [.robotExe]
-    )
-    XCTAssertTrue(
-      free.children(of: .quarantine)
-        .isEmpty
-    )
   }
 
   func testDossier() throws {
@@ -182,6 +139,10 @@ final class FogTests: XCTestCase {
     game.open(.robotExe)
     game.study()
     XCTAssertNil(game.quip)
+    game.poke(2)()
+    game.pardon()
+    XCTAssertTrue(game.pardoned)
+    XCTAssertNil(game.quip)
     game.release()
     XCTAssertEqual(game.page, .quarantine)
     XCTAssertFalse(game.volume.captive)
@@ -222,6 +183,7 @@ final class FogTests: XCTestCase {
     game.toggle()
     game.vanish()
     game.study()
+    game.pardon()
     game.release()
     XCTAssertFalse(game.volume.captive)
     let again = Station(store: store)

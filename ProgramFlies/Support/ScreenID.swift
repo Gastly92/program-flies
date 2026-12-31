@@ -116,10 +116,11 @@ enum ScreenID: String, CaseIterable,
   // The wizard, who has noticed nothing.
   case tock
   // The robot in quarantine: its folder,
-  // its file, its Properties, and a box
-  // there that ticks itself back.
+  // its file, its Properties, a box there
+  // that ticks itself back, and the one
+  // that waits for OK.
   case quarantine, jailed
-  case dossier, retort
+  case dossier, retort, parole
   // The robot, free again.
   case thanks
   // The screen saver's setup.
@@ -143,7 +144,8 @@ enum ScreenID: String, CaseIterable,
   case saverDir, saverExe
   // The level's badge: every level
   // reached, to go to, one on a level
-  // gone back to, and Start Over, which
-  // asks twice.
-  case levels, revisit, reset, erase
+  // gone back to, both pages on 010, and
+  // Start Over, which asks twice.
+  case levels, revisit, gallery, annex
+  case reset, erase
 }

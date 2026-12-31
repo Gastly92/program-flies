@@ -50,6 +50,13 @@ final class Station: ObservableObject {
   /// Properties, which ticked itself
   /// back.
   @Published var poked: Int?
+  /// Whether Quarantined is unticked
+  /// there, waiting for OK.
+  @Published var pardoned = false
+  /// Which page of nine the list of
+  /// levels shows, from 0. Optional, as
+  /// the scrolling view has it.
+  @Published var album: Int? = 0
   /// Whether the screen saver shows.
   @Published var asleep = false
   /// How many seconds nothing has been
@@ -242,6 +249,7 @@ final class Station: ObservableObject {
   /// nothing to erase.
   func ask() {
     if reached > 1 {
+      album = Self.album(of: volume.level)
       open(.levels)
     }
   }
@@ -303,19 +311,6 @@ extension Station {
     ) ?? now
   }
 
-  /// How many seconds the flies take to
-  /// change a level.
-  static let glide = 0.8
-
-  /// How far along they are at `now`, of
-  /// 32 steps, having set off at `start`.
-  static func flown(
-    _ start: Date, _ now: Date
-  ) -> Double {
-    let time = now.timeIntervalSince(start)
-    return min(32, max(0, time / glide * 32))
-  }
-
   /// ScreenHost cancels this task whenever
   /// the user leaves the current page. The
   /// restart takes its time even with
@@ -336,9 +331,12 @@ extension Station {
     else { return }
     let pause = typing ? 110 : 40
     if next == volume.home {
+      // A little over, for the first
+      // frames (`Backdrop.time`).
+      let time = Self.glide(volume.level)
       try? await Task.sleep(
         for: .seconds(
-          reduced ? 0 : Self.glide
+          reduced ? 0 : time + 0.1
         )
       )
       guard !Task.isCancelled, cue == start

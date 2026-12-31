@@ -67,15 +67,26 @@ final class AppLaunchTests: XCTestCase {
   /// late a frame is, and nothing else is
   /// drawn again meanwhile.
   func testLevelChange() async {
-    let start = Date(
-      timeIntervalSinceReferenceDate: 0
-    )
-    let steps = [-1, 0, 0.4, 0.8, 9].map {
-      Station.flown(
-        start, start.addingTimeInterval($0)
-      )
+    let first = [-1, 0, 0.3, 0.6, 9].map {
+      Station.pushed(0, $0)
     }
-    XCTAssertEqual(steps, [0, 0, 16, 32, 32])
+    XCTAssertEqual(
+      first, [0, 0, 0.3, 1.2, 1.2]
+    )
+    XCTAssertEqual(
+      Station.pushed(11, 0.385), 0
+    )
+    // Out of sight before the level ends.
+    XCTAssertGreaterThan(
+      Station.pushed(
+        11, Station.glide(9)
+      ),
+      1.19
+    )
+    XCTAssertEqual(Station.lit(0.4), 0)
+    XCTAssertEqual(
+      Station.lit(Station.glide(10)), 1
+    )
     let game = Station(
       preview: .lull, frozen: false
     )

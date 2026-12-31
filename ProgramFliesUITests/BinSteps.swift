@@ -63,6 +63,8 @@ extension InstallTests {
   func restart(_ app: App) {
     let badge = app.button("level")
     badge.tap()
+    // 010 is on the second page.
+    app.button("previous").tap()
     let first = app.button("level1")
     XCTAssertTrue(first.appears())
     XCTAssertEqual(
@@ -73,6 +75,7 @@ extension InstallTests {
       app.button("setup").appears()
     )
     badge.tap()
+    app.button("next").tap()
     app.button("level10").tap()
     XCTAssertTrue(
       app.button("epilogue").appears()
