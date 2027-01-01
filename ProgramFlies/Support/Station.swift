@@ -60,6 +60,9 @@ final class Station: ObservableObject {
   /// drawn moves it, and its end is the
   /// level's start.
   var timer = Pace()
+  /// Whether the keyboard is up. The
+  /// taskbar makes room for it.
+  @Published var keyed = false
   /// Whether the screen saver shows.
   @Published var asleep = false
   /// How many seconds nothing has been

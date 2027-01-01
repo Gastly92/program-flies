@@ -1,5 +1,6 @@
 import ScreenJumps
 import SwiftUI
+import UIKit
 
 /// Shows the game (`Station`): where the
 /// app starts, and each screen state UI
@@ -86,6 +87,20 @@ private struct Game: View {
     ) { _ in
       station.stir()
     }
+    .onReceive(
+      NotificationCenter.default.publisher(
+        for: UIResponder
+          .keyboardWillShowNotification
+      ),
+      perform: station.key(true)
+    )
+    .onReceive(
+      NotificationCenter.default.publisher(
+        for: UIResponder
+          .keyboardWillHideNotification
+      ),
+      perform: station.key(false)
+    )
     .task(id: alert) {
       await station.watch(alert: alert)
     }
@@ -134,7 +149,7 @@ private struct Game: View {
     .safeAreaInset(
       edge: .bottom, spacing: 0
     ) {
-      if level > 2 {
+      if level > 2, !station.keyed {
         Taskbar(station: station)
       }
     }
@@ -142,7 +157,8 @@ private struct Game: View {
       Wallpaper(
         level: level,
         fog: fog,
-        still: station.frozen
+        // The flies get the whole phone.
+        still: station.frozen || flying
       )
         .ignoresSafeArea()
       if flying, !reduced {

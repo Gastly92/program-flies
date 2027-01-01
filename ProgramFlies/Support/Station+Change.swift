@@ -33,11 +33,10 @@ extension Station {
   /// nothing be drawn for three seconds,
   /// it goes on without.
   func glided(_ reduced: Bool) async {
-    let end = Self.glide(volume.level)
     var last = timer.passed
     var idle = 0
-    while !reduced, last < end, idle < 150,
-      !Task.isCancelled {
+    while !reduced, last < Self.glide,
+      idle < 150, !Task.isCancelled {
       try? await Task.sleep(
         for: .milliseconds(20)
       )
@@ -48,35 +47,15 @@ extension Station {
     timer = Pace()
   }
 
-  /// How many seconds a change to `level`
-  /// takes. On 010 someone also has to
-  /// turn on the lights.
-  static func glide(_ level: Int)
-    -> Double {
-    level > 9 ? 1.6 : 1
-  }
+  /// How many seconds the flies take to
+  /// change a level.
+  static let glide = 1.0
 
-  /// How far strip `row` of the old scene
-  /// has been pushed after `time` seconds,
-  /// as a part of the screen's width. They
-  /// go one after another from the top,
-  /// each slow at first, and all are gone
-  /// after a second.
-  static func pushed(
-    _ row: Int, _ time: Double
-  ) -> Double {
-    let late = Double(row) * 0.035
-    let part = (time - late) / 0.6
-    let unit = min(1, max(0, part))
-    return unit * unit * 1.2
-  }
-
-  /// How far the lights are up on 010
-  /// after `time` seconds, from 0 to 1.
-  static func lit(_ time: Double)
+  /// How far along they are after `time`
+  /// seconds, of 32 steps. Each strip and
+  /// fly sets off at a step of its own.
+  static func flown(_ time: Double)
     -> Double {
-    let part = (time - 0.4) / 1.1
-    let unit = min(1, max(0, part))
-    return unit * unit * (3 - 2 * unit)
+    min(1, max(0, time / glide)) * 32
   }
 }

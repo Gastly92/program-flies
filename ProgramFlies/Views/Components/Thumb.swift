@@ -1,23 +1,17 @@
 import SwiftUI
 
 /// A level's place in the list: a small
-/// picture of it once it is solved, over
-/// its number. Until then the picture is
-/// a question mark, and a level not yet
-/// reached is an empty place.
+/// picture of it over its number. A level
+/// not yet reached is an empty place.
 struct Thumb: View {
-  enum Look {
-    case solved, open, empty
-  }
-
   let level: Int
-  let look: Look
+  let reached: Bool
   /// Whether it is the level in play.
   let here: Bool
 
   var body: some View {
-    let plain: Color = look == .empty
-      ? .clear : .white
+    let plain: Color = reached
+      ? .white : .clear
     return VStack(spacing: 2) {
       frame
       Text(verbatim: mark)
@@ -26,13 +20,13 @@ struct Thumb: View {
         .foregroundStyle(
           here ? .white : Chrome.ink
         )
-        .opacity(look == .empty ? 0 : 1)
+        .opacity(reached ? 1 : 0)
     }
     .padding(4)
     .fullWidth()
     .background(here ? Chrome.title : plain)
     .border(Chrome.ink)
-    .opacity(look == .empty ? 0.25 : 1)
+    .opacity(reached ? 1 : 0.25)
     // The picture is taller than what
     // shows of it, and clipping it does
     // not stop it from taking taps.
@@ -51,13 +45,8 @@ struct Thumb: View {
     Chrome.shade
       .frame(height: 62)
       .overlay(alignment: .bottom) {
-        if look == .solved {
+        if reached {
           picture
-        } else if look == .open {
-          Text(verbatim: "?")
-            .font(.title.monospaced().bold())
-            .foregroundStyle(.white)
-            .frame(maxHeight: .infinity)
         }
       }
       .clipped()

@@ -15,12 +15,16 @@ struct MageView: View {
     ) {
       Sprite(asset: "Wizard", size: 84)
         .fullWidth()
-      speech
+      Steady(
+        page: page, words: speech, keys: keys
+      )
     }
   }
 
   @ViewBuilder
-  private var speech: some View {
+  private func speech(
+    _ page: ScreenID
+  ) -> some View {
     switch page {
     case .mage:
       Text("""
@@ -33,38 +37,8 @@ struct MageView: View {
         show me what you know. Magic \
         101: three questions.
         """)
-      Key(
-        name: "Begin",
-        action: station.show(.knock)
-      )
-      Key(
-        name: "Cancel",
-        action: station.close
-      )
-    case .knock:
-      Text("Question 1 of 3.")
-      Text("""
-        How many times must you click a \
-        program to wake it?
-        """)
-      answers("Once", "Twice", "Thrice")
-    case .naming:
-      Text("Question 2 of 3.")
-      Text("""
-        What is the true name of the \
-        folder where programs live?
-        """)
-      names
-    case .banish:
-      Text("Question 3 of 3.")
-      Text("""
-        A file was banished to the \
-        Recycle Bin by mistake. Which \
-        word brings it back?
-        """)
-      answers(
-        "Restore", "Delete", "Abracadabra"
-      )
+    case .knock, .naming, .banish:
+      question(page)
     case .flunk:
       Text("""
         No, no, no. A mage does not guess.
@@ -73,10 +47,6 @@ struct MageView: View {
         Magic 101 starts again, from the \
         first question.
         """)
-      Key(
-        name: "Start again",
-        action: station.show(.knock)
-      )
     case .tock:
       Text("""
         Fog? I see no fog. I see the \
@@ -86,7 +56,6 @@ struct MageView: View {
         Every second is where it should \
         be. What else could be missing?
         """)
-      Key(name: "OK", action: station.close)
     default:
       Text("""
         Correct! Tick, tock. Your clock \
@@ -97,6 +66,64 @@ struct MageView: View {
         back when you are ready for the \
         next level.
         """)
+    }
+  }
+
+  @ViewBuilder
+  private func question(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .knock:
+      Text("Question 1 of 3.")
+      Text("""
+        How many times must you click a \
+        program to wake it?
+        """)
+    case .naming:
+      Text("Question 2 of 3.")
+      Text("""
+        What is the true name of the \
+        folder where programs live?
+        """)
+    default:
+      Text("Question 3 of 3.")
+      Text("""
+        A file was banished to the \
+        Recycle Bin by mistake. Which \
+        word brings it back?
+        """)
+    }
+  }
+
+  @ViewBuilder
+  private func keys(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .mage:
+      Key(
+        name: "Begin",
+        action: station.show(.knock)
+      )
+      Key(
+        name: "Cancel",
+        action: station.close
+      )
+    case .knock:
+      answers("Once", "Twice", "Thrice")
+    case .naming:
+      names
+    case .banish:
+      answers(
+        "Restore", "Delete", "Abracadabra"
+      )
+    case .flunk:
+      Key(
+        name: "Start again",
+        action: station.show(.knock)
+      )
+    default:
       Key(name: "OK", action: station.close)
     }
   }

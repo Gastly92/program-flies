@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A dialog with one message and OK.
+/// A dialog with one message and OK. Start
+/// Over asks twice, at one height.
 struct NoticeView: View {
   let station: Station
 
@@ -8,35 +9,45 @@ struct NoticeView: View {
     Panel(
       title: Text(title), station: station
     ) {
-      message
-      switch station.page {
-      case .confirm:
-        Key(
-          name: "Delete",
-          action: station.purge
-        )
-        cancel
-      case .reset:
-        Key(
-          name: "Start Over",
-          action: station.show(.erase)
-        )
-        cancel
-      case .erase:
-        Key(
-          name: "Erase Everything",
-          action: station.restart
-        )
-        cancel
-      case .jailed:
-        Key(
-          name: "Properties",
-          action: station.study
-        )
-        Key(name: "OK", action: station.back)
-      default:
-        Key(name: "OK", action: station.back)
-      }
+      Steady(
+        page: station.page,
+        words: message,
+        keys: buttons
+      )
+    }
+  }
+
+  @ViewBuilder
+  private func buttons(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .confirm:
+      Key(
+        name: "Delete",
+        action: station.purge
+      )
+      cancel
+    case .reset:
+      Key(
+        name: "Start Over",
+        action: station.show(.erase)
+      )
+      cancel
+    case .erase:
+      Key(
+        name: "Erase Everything",
+        action: station.restart
+      )
+      cancel
+    case .jailed:
+      Key(
+        name: "Properties",
+        action: station.study
+      )
+      Key(name: "OK", action: station.back)
+    default:
+      Key(name: "OK", action: station.back)
     }
   }
 
@@ -66,8 +77,10 @@ struct NoticeView: View {
   }
 
   @ViewBuilder
-  private var message: some View {
-    switch station.page {
+  private func message(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
     case .fault:
       Text("Cannot find \(Volume.missing).")
       Text("Setup cannot continue.")
@@ -103,6 +116,16 @@ struct NoticeView: View {
         \(Volume.need, format: .number) \
         bytes.
         """)
+    default:
+      more(page)
+    }
+  }
+
+  @ViewBuilder
+  private func more(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
     case .lost:
       Text("Cannot open \(Volume.sweeper).")
       Text("It is in the Recycle Bin.")

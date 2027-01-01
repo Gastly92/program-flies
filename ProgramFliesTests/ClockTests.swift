@@ -224,4 +224,27 @@ final class ClockTests: XCTestCase {
     XCTAssertNil(ScreenID.mage.spell)
     XCTAssertNil(ScreenID.banish.lesson)
   }
+
+  /// The windows paged through know all
+  /// their pages, to keep one height.
+  func testCourses() {
+    let quiz: [ScreenID] = [
+      .mage, .knock, .naming, .banish,
+      .flunk, .adept,
+    ]
+    for page in quiz {
+      XCTAssertEqual(page.course, quiz)
+    }
+    XCTAssertEqual(
+      ScreenID.erase.course,
+      [.reset, .erase]
+    )
+    XCTAssertEqual(
+      ScreenID.wrong.course,
+      [.robot, .wrong, .helper]
+    )
+    XCTAssertEqual(
+      ScreenID.tock.course, [.tock]
+    )
+  }
 }

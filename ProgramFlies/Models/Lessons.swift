@@ -31,3 +31,24 @@ extension ScreenID {
     }
   }
 }
+
+/// Windows the player pages through.
+extension ScreenID {
+  /// The pages that share this page's
+  /// window one after another. It keeps
+  /// the height of the tallest.
+  /// Most windows have only the one.
+  var course: [ScreenID] {
+    let courses: [[ScreenID]] = [
+      [
+        .mage, .knock, .naming, .banish,
+        .flunk, .adept,
+      ],
+      [.robot, .wrong, .helper],
+      [.reset, .erase],
+    ]
+    return courses.first {
+      $0.contains(self)
+    } ?? [self]
+  }
+}
