@@ -46,6 +46,9 @@ struct Panel<Content: View>: View {
   @ObservedObject var station: Station
   /// Some pop-ups have no Close.
   var closable = true
+  /// What stays in view under the part
+  /// that scrolls, above the keyboard.
+  var foot: AnyView?
   @ViewBuilder
   let content: Content
   @Environment(\.foldable)
@@ -74,6 +77,11 @@ struct Panel<Content: View>: View {
       Snug {
         ScrollView { inside }
           .scrollBounceBehavior(.basedOnSize)
+      }
+      if let foot {
+        foot
+          .padding(.horizontal, 16)
+          .padding(.bottom, 16)
       }
     }
     .padding(4)

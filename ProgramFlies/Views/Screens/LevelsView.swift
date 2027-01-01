@@ -2,9 +2,9 @@ import SwiftUI
 
 /// The levels reached, from the level's
 /// badge, nine to a page: a tap goes to
-/// one, back or forward. A solved one
-/// shows its picture, and the one in play
-/// is marked. Start Over is at the foot.
+/// one, back or forward. Each shows its
+/// picture, and the one in play is
+/// marked. Start Over is at the foot.
 struct LevelsView: View {
   /// Observed: turning a page changes no
   /// window.
@@ -84,7 +84,7 @@ struct LevelsView: View {
     if level > station.reached {
       Thumb(
         level: level,
-        look: .empty,
+        reached: false,
         here: false
       )
       .accessibilityHidden(true)
@@ -94,7 +94,7 @@ struct LevelsView: View {
       ) {
         Thumb(
           level: level,
-          look: done ? .solved : .open,
+          reached: true,
           here: here
         )
       }

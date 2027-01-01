@@ -62,10 +62,9 @@ Flies scatter pieces of the old desktop
 and reassemble them into the new one.
 Windows clear and the next number settles
 into view. No victory screen or extra tap.
-Each strip of the old scene is pushed off
-by its own fly, from the top down. On 010
-the new room is dark at first, and then
-the chandelier lights it.
+Strips of the old scene lift away, each at
+a moment of its own, as the flies cross in
+waves. Every level changes the same way.
 With Reduce Motion, cut directly to the
 new desktop. Announce the new level to
 VoiceOver. Avoid flashing in either mode.
@@ -89,11 +88,11 @@ The list is a grid of three by three to a
 page, so it never has to scroll. It opens
 on the page of the level in play: 010
 starts the second. Pages turn with a swipe
-or the arrows under them. A level's
-picture shows once it is solved. The one
-reached but not solved has a question
-mark, and later ones are empty places
-with no number. The one in play is marked.
+or the arrows under them. Every level
+reached shows its picture, the one not
+yet solved too: it has been seen. Later
+ones are empty places with no number. The
+one in play is marked.
 
 A level gone back to is as it was first
 found: unsolved and playable, with the
@@ -493,8 +492,8 @@ costs nothing.
 
 With its key, the robot is activated: it
 was by the clock all along, so nothing
-says install. OK sits beside the key's
-field, in reach with the keyboard up,
+says install. OK sits under the key's
+field, in view with the keyboard up,
 and is off while nothing is typed. It is
 the one place in the game with a box to
 type an answer in. Keep it that way for
@@ -578,12 +577,18 @@ the robot never moves.
 
 An installer's window has one height
 from its first page to its last, with
-its last button in one place.
+its last button in one place. So has every
+window the player pages through: the
+wizard's, the robot's while it wants its
+key, and Start Over's two questions.
+
+The taskbar hides while the keyboard is
+up, to leave the window room.
 
 ## Between levels
 
 The flies carry the old scene off in
-under a second. It must feel snappy: a
+a second. It must feel snappy: a
 slow phone skips frames, and never takes
 longer.
 

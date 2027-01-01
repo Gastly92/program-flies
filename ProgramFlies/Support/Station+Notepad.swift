@@ -76,3 +76,12 @@ extension Station {
     }
   }
 }
+
+/// The iPhone's keyboard.
+extension Station {
+  /// It comes up, or goes away.
+  func key(_ shown: Bool)
+    -> (Notification) -> Void {
+    { _ in self.keyed = shown }
+  }
+}

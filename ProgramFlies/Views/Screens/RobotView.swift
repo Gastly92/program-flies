@@ -13,37 +13,75 @@ struct RobotView: View {
     let glad = page == .helper
     Panel(
       title: Text("Attention"),
-      station: station
+      station: station,
+      foot: AnyView(keys)
     ) {
       Sprite(
         asset: glad ? "Glad" : "Robot",
         size: 84
       )
       .fullWidth()
-      speech
+      // Asking for the key, the window
+      // keeps the height of the longest
+      // page, unseen behind this one.
+      ZStack(alignment: .topLeading) {
+        ForEach(page.course, id: \.self) {
+          speech($0)
+        }
+        .hidden()
+        speech(page)
+      }
     }
   }
 
-  @ViewBuilder
-  private var speech: some View {
-    switch page {
-    case .helper:
-      Text("""
-        Thank you. I can be activated now.
-        """)
-      Key(
-        name: "Activate",
-        action: station.show(.wiring)
-      )
-      Key(
-        name: "Cancel",
-        action: station.close
-      )
-    case .robot, .wrong:
-      question
-    default:
-      remark
-      Key(name: "OK", action: station.close)
+  private func speech(
+    _ page: ScreenID
+  ) -> some View {
+    VStack(
+      alignment: .leading, spacing: 16
+    ) {
+      switch page {
+      case .helper:
+        Text("""
+          Thank you. I can be activated now.
+          """)
+      case .robot, .wrong:
+        question(page)
+      default:
+        remark
+      }
+    }
+    .fullWidth(.leading)
+  }
+
+  /// Under what it says, and never
+  /// scrolled away: the keyboard covers
+  /// neither the field nor OK.
+  private var keys: some View {
+    VStack(spacing: 16) {
+      switch page {
+      case .helper:
+        Key(
+          name: "Activate",
+          action: station.show(.wiring)
+        )
+        Key(
+          name: "Cancel",
+          action: station.close
+        )
+      case .robot, .wrong:
+        field
+        Key(
+          name: "OK", action: station.enter
+        )
+        .testID("enter")
+        .disabled(station.keyless)
+        .opacity(station.keyless ? 0.45 : 1)
+      default:
+        Key(
+          name: "OK", action: station.close
+        )
+      }
     }
   }
 
@@ -92,7 +130,9 @@ struct RobotView: View {
   }
 
   @ViewBuilder
-  private var question: some View {
+  private func question(
+    _ page: ScreenID
+  ) -> some View {
     if page == .wrong {
       Text("""
         That is not it. I checked twice.
@@ -112,19 +152,9 @@ struct RobotView: View {
         I have not read it. Nobody has.
         """)
     }
-    HStack {
-      field
-      Tool(
-        name: "OK",
-        off: station.keyless,
-        action: station.enter
-      )
-      .testID("enter")
-    }
   }
 
-  /// The key's field. OK sits beside it,
-  /// so the keyboard never covers it.
+  /// As tall as a button.
   private var field: some View {
     TextField(
       "Product key",
@@ -138,7 +168,8 @@ struct RobotView: View {
     .onSubmit(station.enter)
     .foregroundStyle(Chrome.ink)
     .tint(Chrome.title)
-    .padding(12)
+    .padding(.horizontal, 12)
+    .frame(minHeight: 48)
     .background(.white)
     .border(Chrome.ink)
     .testID("key")

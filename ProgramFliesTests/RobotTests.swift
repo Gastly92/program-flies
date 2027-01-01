@@ -207,4 +207,18 @@ final class RobotTests: XCTestCase {
       disk.parent(of: .deed), .root
     )
   }
+
+  /// The taskbar goes while the keyboard
+  /// is up.
+  func testKeyboard() {
+    let game = Station(preview: .robot)
+    let note = Notification(
+      name: Notification.Name("keys")
+    )
+    XCTAssertFalse(game.keyed)
+    game.key(true)(note)
+    XCTAssertTrue(game.keyed)
+    game.key(false)(note)
+    XCTAssertFalse(game.keyed)
+  }
 }

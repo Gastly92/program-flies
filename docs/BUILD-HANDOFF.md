@@ -742,6 +742,40 @@ playing 0.12.1 on 2026-12-31:
 - On 009, Quarantined waits for OK
   (`Station.pardon`, `release`).
 
+What 0.12.3 changes, from the maintainer
+playing 0.12.2 on 2026-12-31:
+
+- The list of levels shows the picture of
+  every level reached, with no question
+  mark.
+- The level change is the original one
+  again: ragged strips, and 18 flies in
+  waves. 0.12.2's pushed strips ended
+  abruptly, and are gone, as is 010's dark
+  room. It takes 1 s, drawn on every frame
+  (`Station.flown`), and the level still
+  waits for it to be drawn to the end.
+- 009 to 010 still lagged. 010's room was
+  1,133 vector shapes, and its stars two
+  more layers of them, worked out at full
+  size as the flies set off. They are now
+  the same pixels in small PNGs, and the
+  stars hold still until the flies have
+  gone. The cause is read from the files,
+  not measured on a phone. If it is
+  smoother, the other scenes could follow:
+  `Rain` is next, with 392 shapes.
+- The taskbar hides while the keyboard is
+  up (`Station.keyed`). OK is under the
+  key's field again, and neither scrolls
+  (`Panel.foot`).
+- Every window paged through keeps one
+  height (`ScreenID.course`, `Steady`):
+  the clock's wizard, the robot's key and
+  Start Over. Installers already did. The
+  robot's activation is a window of its
+  own and has its own height.
+
 ## Open decisions
 
 ### The next level
@@ -932,7 +966,11 @@ Open after 0.4.1:
   is 12 by 12 squares in three inks and
   is not saved; its installer and its
   program are both `PAINT.EXE`.
-- Watch on a phone in 0.12.2: whether
+- Watch on a phone in 0.12.3: whether the
+  key's field and OK are both in view over
+  the keyboard on a small phone, and
+  whether hiding the taskbar looks calm.
+- Watch on a phone since 0.12.2: whether
   every level change looks smooth, 009 to
   010 above all, whether the list of
   levels fits a small phone without

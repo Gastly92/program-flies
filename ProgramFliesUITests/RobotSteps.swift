@@ -5,10 +5,13 @@ extension InstallTests {
   /// The right one is copied from the end
   /// of the license and pasted. Then the
   /// robot is activated. With nothing
-  /// typed, OK is off.
+  /// typed, OK is off. The taskbar makes
+  /// room for the keyboard, and OK stays
+  /// in view under the field.
   @MainActor
   func unlock(_ app: App) {
     let field = app.textFields["key"]
+    let fly = app.button("fly")
     app.button("robot").tap()
     XCTAssertTrue(field.appears())
     XCTAssertFalse(
@@ -16,13 +19,20 @@ extension InstallTests {
     )
     field.tap()
     field.typeText("x")
+    XCTAssertTrue(
+      fly.waitForNonExistence(timeout: 5)
+    )
+    XCTAssertTrue(
+      app.button("enter").isHittable
+    )
     app.button("enter").tap()
     let wrong = app.text(
       "That is not it. I checked twice."
     )
     XCTAssertTrue(wrong.appears())
     app.button("close").tap()
-    app.button("fly").tap()
+    XCTAssertTrue(fly.appears())
+    fly.tap()
     app.button("launch-root").tap()
     app.button("deed").tap()
     let key = "FL1ES-H1D7H-3K3Y1-N7H3L-1C3NS"

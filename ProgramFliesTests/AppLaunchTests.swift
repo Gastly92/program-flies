@@ -66,26 +66,26 @@ final class AppLaunchTests: XCTestCase {
   /// The flies take a set time, however
   /// late a frame is.
   func testLevelChange() {
-    let first = [-1, 0, 0.3, 0.6, 9].map {
-      Station.pushed(0, $0)
-    }
     XCTAssertEqual(
-      first, [0, 0, 0.3, 1.2, 1.2]
-    )
-    XCTAssertEqual(
-      Station.pushed(11, 0.385), 0
-    )
-    // Out of sight before the level ends.
-    XCTAssertGreaterThan(
-      Station.pushed(
-        11, Station.glide(9)
+      [-1, 0, 0.25, 0.5, 1, 9].map(
+        Station.flown
       ),
-      1.19
+      [0, 0, 8, 16, 32, 32]
     )
-    XCTAssertEqual(Station.lit(0.4), 0)
-    XCTAssertEqual(
-      Station.lit(Station.glide(10)), 1
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
     )
+    let still = Station(preview: .lull)
+    XCTAssertEqual(still.flight(start), 12)
+    let game = Station(
+      preview: .lull, frozen: false
+    )
+    let steps = [0, 0, 0, 0.5, 2].map {
+      game.flight(
+        start.addingTimeInterval($0)
+      )
+    }
+    XCTAssertEqual(steps, [0, 0, 0, 16, 32])
   }
 
   /// A level begins when its change has
