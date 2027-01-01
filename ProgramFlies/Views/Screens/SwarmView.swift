@@ -50,7 +50,6 @@ private final class Backdrop:
 /// taking longer.
 private struct Strips: View {
   let size: CGSize
-  let level: Int
   let station: Station
   @StateObject private var old: Backdrop
 
@@ -61,7 +60,6 @@ private struct Strips: View {
     station: Station
   ) {
     self.size = size
-    self.level = level
     self.station = station
     _old = StateObject(
       wrappedValue: Backdrop(
