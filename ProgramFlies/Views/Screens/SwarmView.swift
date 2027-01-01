@@ -73,11 +73,7 @@ private struct Strips: View {
     TimelineView(
       .animation(paused: station.frozen)
     ) { tick in
-      let step = station.frozen
-        ? 12
-        : Station.flown(
-          station.timer.time(tick.date)
-        )
+      let step = station.flight(tick.date)
       ZStack(alignment: .topLeading) {
         ForEach(0..<12, id: \.self) { row in
           strip(row, step)

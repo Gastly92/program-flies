@@ -72,6 +72,20 @@ final class AppLaunchTests: XCTestCase {
       ),
       [0, 0, 8, 16, 32, 32]
     )
+    let start = Date(
+      timeIntervalSinceReferenceDate: 0
+    )
+    let still = Station(preview: .lull)
+    XCTAssertEqual(still.flight(start), 12)
+    let game = Station(
+      preview: .lull, frozen: false
+    )
+    let steps = [0, 0, 0, 0.5, 2].map {
+      game.flight(
+        start.addingTimeInterval($0)
+      )
+    }
+    XCTAssertEqual(steps, [0, 0, 0, 16, 32])
   }
 
   /// A level begins when its change has

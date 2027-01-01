@@ -47,6 +47,14 @@ extension Station {
     timer = Pace()
   }
 
+  /// How far along the flies are in a
+  /// frame drawn at `now`, which moves
+  /// `timer`. Pictures hold them still.
+  func flight(_ now: Date) -> Double {
+    frozen
+      ? 12 : Self.flown(timer.time(now))
+  }
+
   /// How many seconds the flies take to
   /// change a level.
   static let glide = 1.0
