@@ -31,7 +31,12 @@ struct Steady<Words: View, Keys: View>:
     VStack(
       alignment: .leading, spacing: 16
     ) {
-      words(page)
+      // Ahead of the buttons' spare room,
+      // or the last line is cut short.
+      Group {
+        words(page)
+      }
+      .wrapsText()
       VStack(spacing: 16) {
         keys(page)
       }
