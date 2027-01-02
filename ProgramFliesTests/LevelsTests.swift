@@ -1,77 +1,16 @@
 @testable import ProgramFlies
 import XCTest
 
-/// The list of levels: going back to
-/// one, and on again.
+/// The list of levels: visiting a solved
+/// one, and playing it again.
 @MainActor
 final class LevelsTests: XCTestCase {
-  /// A save on 006, the robot's key in.
-  private func sixth() throws
-    -> UserDefaults {
-    let name = UUID().uuidString
-    let store = try XCTUnwrap(
-      UserDefaults(suiteName: name)
-    )
-    addTeardownBlock {
-      UserDefaults.standard
-        .removePersistentDomain(
-          forName: name
-        )
-    }
-    let keys = [
-      Ledger.receipt, Ledger.taskbar,
-      Ledger.junk, Ledger.bin,
-      Ledger.restored, Ledger.sweeper,
-      Ledger.update, Ledger.unlocked,
-    ]
-    for key in keys {
-      store.set(true, forKey: key)
-    }
-    store.set(
-      "program files", forKey: Ledger.label
-    )
-    return store
-  }
-
-  func testThereAndBack() throws {
-    let store = try sixth()
-    let game = Station(store: store)
-    XCTAssertEqual(game.reached, 6)
-    game.visit(2)()
-    XCTAssertEqual(game.page, .sixth)
-    game.open(.root)
-    game.ask()
-    XCTAssertEqual(game.page, .levels)
-    XCTAssertTrue(game.solved(5))
-    XCTAssertFalse(game.solved(6))
-    game.visit(3)()
-    XCTAssertEqual(game.page, .third)
-    XCTAssertTrue(game.panes.isEmpty)
-    XCTAssertEqual(game.reached, 6)
-    XCTAssertTrue(game.volume.cluttered)
-    XCTAssertEqual(
-      game.volume.folder, "program files"
-    )
-    let again = Station(store: store)
-    XCTAssertEqual(again.page, .third)
-    XCTAssertEqual(again.reached, 6)
-    game.ask()
-    game.visit(6)()
-    XCTAssertEqual(game.page, .sixth)
-    XCTAssertTrue(game.volume.unlocked)
-    XCTAssertNil(game.parked)
-    XCTAssertEqual(
-      Station(store: store).page, .sixth
-    )
-  }
-
   /// A level played again saves nothing,
   /// and leads on to the next one.
   func testPlayedAgain() async throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
-    game.ask()
-    game.visit(3)()
+    game.again(3)
     game.open(.junk)
     game.discard(.junk)()
     game.purge()
@@ -124,10 +63,9 @@ final class LevelsTests: XCTestCase {
   /// same on every level. The folder's
   /// name is not.
   func testShared() throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
-    game.ask()
-    game.visit(2)()
+    game.again(2)
     XCTAssertEqual(
       game.volume.folder, Volume.original
     )
@@ -142,8 +80,7 @@ final class LevelsTests: XCTestCase {
       store.string(forKey: Ledger.label),
       "program files"
     )
-    game.ask()
-    game.visit(6)()
+    game.resume()
     XCTAssertTrue(game.volume.jarred)
     XCTAssertEqual(
       game.volume.folder, "program files"
@@ -151,8 +88,7 @@ final class LevelsTests: XCTestCase {
     game.launch(.notes)()
     game.text = "Clue"
     game.save()
-    game.ask()
-    game.visit(3)()
+    game.again(3)
     XCTAssertEqual(game.volume.notes, "Clue")
     XCTAssertEqual(
       game.volume.children(of: .root),
@@ -162,7 +98,13 @@ final class LevelsTests: XCTestCase {
     XCTAssertEqual(list.page, .levels)
     XCTAssertEqual(list.volume.level, 1)
     XCTAssertEqual(list.reached, 3)
-    XCTAssertTrue(list.solved(2))
+    XCTAssertTrue(list.locked(2))
+    let marks = [
+      ScreenID.solved, .replay, .depart,
+    ].map { Station(preview: $0).tag }
+    XCTAssertEqual(
+      marks, [.solved, .replay, .replay]
+    )
     let plain = Station(preview: .levels)
     XCTAssertEqual(plain.reached, 2)
   }
@@ -213,15 +155,14 @@ final class LevelsTests: XCTestCase {
   /// installed. Back on the real 007, its
   /// windows are.
   func testSeventh() async throws {
-    let store = try sixth()
+    let store = try midway()
     store.set(true, forKey: Ledger.robot)
     store.set(
       true, forKey: Ledger.infected
     )
     let game = Station(store: store)
     XCTAssertEqual(game.tabs.count, 6)
-    game.ask()
-    game.visit(6)()
+    game.again(6)
     XCTAssertTrue(game.tabs.isEmpty)
     game.open(.robot)
     game.enter()
@@ -243,8 +184,7 @@ final class LevelsTests: XCTestCase {
     }
     XCTAssertEqual(game.page, .squall)
     await game.animate(reduced: true)
-    game.ask()
-    game.visit(7)()
+    game.again(7)
     XCTAssertFalse(game.volume.infected)
     game.open(.quack)
     game.open(.dosing)
@@ -254,5 +194,47 @@ final class LevelsTests: XCTestCase {
     XCTAssertEqual(
       Ledger.load(store).level, 8
     )
+  }
+}
+
+extension Station {
+  /// Plays a solved level again, as the
+  /// player does: from the list to its
+  /// desktop, then its mark.
+  func again(_ level: Int) {
+    ask()
+    visit(level)()
+    open(.solved)
+    replay()
+  }
+}
+
+extension XCTestCase {
+  /// A save on 006, the robot's key in.
+  func midway() throws
+    -> UserDefaults {
+    let name = UUID().uuidString
+    let store = try XCTUnwrap(
+      UserDefaults(suiteName: name)
+    )
+    addTeardownBlock {
+      UserDefaults.standard
+        .removePersistentDomain(
+          forName: name
+        )
+    }
+    let keys = [
+      Ledger.receipt, Ledger.taskbar,
+      Ledger.junk, Ledger.bin,
+      Ledger.restored, Ledger.sweeper,
+      Ledger.update, Ledger.unlocked,
+    ]
+    for key in keys {
+      store.set(true, forKey: key)
+    }
+    store.set(
+      "program files", forKey: Ledger.label
+    )
+    return store
   }
 }

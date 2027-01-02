@@ -133,7 +133,12 @@ struct DocumentView: View {
         """)
     case .epilogue:
       Text("""
-        The screen saver is installed. \
+        The flies have left a present. \
+        It is waiting where everything \
+        started.
+        """)
+    case .coda:
+      Text("""
         This is as far as the computer \
         goes for now. More levels are \
         being installed.

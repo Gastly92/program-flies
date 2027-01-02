@@ -53,8 +53,7 @@ extension Station {
   /// pop-ups, Paint, C:\TEMP with the
   /// setup back in it, the robot's
   /// Properties, the screen saver, and
-  /// the list of levels: on one gone back
-  /// to, and with two pages.
+  /// the list of levels with two pages.
   private func play(_ preview: ScreenID) {
     switch preview {
     case .retort:
@@ -95,10 +94,58 @@ extension Station {
       sketch.doodle()
     case .found:
       page = .temp
+    default:
+      tour(preview)
+    }
+  }
+
+  /// The same, for a solved level that
+  /// is visited, and one played again:
+  /// its mark's offer, the list of levels
+  /// then, and a later level asked for.
+  private func tour(_ preview: ScreenID) {
+    switch preview {
+    case .solved:
+      roam(to: 1)
     case .revisit:
       page = .levels
       shift(to: 1)
-      scene = volume.home
+    case .replay:
+      shift(to: 1)
+    case .depart:
+      shift(to: 1)
+      bound = 2
+    default:
+      gala(preview)
+      return
+    }
+    scene = volume.home
+  }
+
+  /// The same, for 010's present, the
+  /// menu's group of games, Solitaire and
+  /// the fly of its first win.
+  private func gala(_ preview: ScreenID) {
+    switch preview {
+    case .present:
+      page = .desktop
+    case .lineup:
+      page = .eleventh
+    case .games:
+      page = .eleventh
+      grouped = true
+    case .chosen:
+      page = .cards
+      cards.tap(.stock)
+      cards.tap(.waste)
+    case .triumph:
+      page = .cards
+      cards.finish()
+    case .moth:
+      page = .rename
+      item = .moth
+      origin = .jar
+      draft = Volume.moth
     default:
       break
     }

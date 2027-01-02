@@ -41,7 +41,7 @@ extension ScreenID {
       .eighth, .ninth, .swarm, .scatter,
       .sweep, .flurry, .halting, .booting,
       .reveal, .gale, .squall, .drift,
-      .lull, .tenth:
+      .lull, .tenth, .party, .eleventh:
       true
     default:
       false
@@ -66,7 +66,7 @@ extension ScreenID {
     switch self {
     case .setup, .upgrade, .bin, .sweeper,
       .quack, .wiring, .wired, .easel,
-      .snooze:
+      .snooze, .gift:
       true
     default:
       sequel?.installed == true
@@ -113,7 +113,8 @@ extension ScreenID {
       .doubt
     case _ where spell != nil:
       .mage
-    case .flunk, .adept, .tock:
+    case .flunk, .adept, .tock, .hazy,
+      .vague:
       .mage
     case .void, .myth, .missing, .settled:
       .help

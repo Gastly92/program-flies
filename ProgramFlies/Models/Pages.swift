@@ -7,16 +7,21 @@ extension Volume {
       installs.contains {
         $0.folder == page || $0.file == page
       }
-    case .desktop, .note, .setup,
-      .installing, .ready:
+    // A desktop and its README show on a
+    // visit too.
+    case _ where page.desk != nil:
+      page.desk == spot
+    case .setup, .installing, .ready:
       level == 1
     case .menu, .denied, .rename, .levels,
-      .reset, .erase:
+      .reset, .erase, .solved, .replay,
+      .depart:
       true
-    case .second, .memo, .swarm, .pest:
+    case .swarm, .pest:
       level == 2
     case .jar:
-      level > 1 && (jarred || champion)
+      level > 1
+        && (jarred || champion || ace)
     case .junk, .full, .drive, .confirm:
       cluttered
     case .fault:
@@ -26,9 +31,8 @@ extension Volume {
     case .root, .programs, .facts:
       level > 1
     // The list of levels, pictured from
-    // one gone back to.
-    case .third, .closing, .start, .scatter,
-      .revisit:
+    // one played again.
+    case .start, .scatter, .revisit:
       level == 3
     case .temp:
       level > 2
@@ -36,15 +40,14 @@ extension Volume {
       level == 3 && !cluttered
     case .trash:
       level > 3
-    case .sweep, .fourth, .tidy:
+    case .sweep:
       level == 4
     case .lost:
       binned
     case .sweeper, .loading, .loaded,
       .emptied, .found:
       level == 4 && restored
-    case .flurry, .fifth, .pending, .tools,
-      .hectic, .stow:
+    case .flurry, .tools, .hectic, .stow:
       level == 5
     default:
       late(page)
@@ -59,7 +62,7 @@ extension Volume {
       .stung, .gnat:
       level > 4
     case .halting, .booting, .reveal,
-      .sixth, .mess, .suite:
+      .suite:
       level == 6
     case .robot, .wrong:
       level == 6 && !unlocked
@@ -76,7 +79,7 @@ extension Volume {
   private func newest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .gale, .seventh, .finale:
+    case .gale:
       level == 7
     case .chat, .quack, .dosing, .dosed:
       level == 7 && !infected
@@ -94,8 +97,7 @@ extension Volume {
   private func latest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .squall, .eighth, .tardy,
-      .skeptic:
+    case .squall, .skeptic:
       level == 8
     case .mage, .knock, .naming, .banish,
       .flunk, .unset:
@@ -115,8 +117,7 @@ extension Volume {
   private func foggy(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .drift, .ninth, .hush, .terminal,
-      .tock:
+    case .drift, .terminal, .tock:
       level == 9
     case .refused:
       captive
@@ -132,7 +133,24 @@ extension Volume {
     case .thanks, .snooze, .dozing, .dozed:
       level == 9 && rescued
     default:
-      // The newest level's.
+      party(page)
+    }
+  }
+
+  /// The same, for pages from 010 on.
+  private func party(_ page: ScreenID)
+    -> Bool {
+    switch page {
+    case .present, .gift, .dealing, .dealt,
+      .vague:
+      gifted
+    case .hazy:
+      level == 10 && !gifted
+    case .party, .lineup, .games, .cards,
+      .chosen, .triumph, .moth:
+      level > 10
+    default:
+      // The screen saver, on 010.
       level > 9
     }
   }
@@ -171,8 +189,7 @@ extension Volume {
     case .easel:
       stopped ? .unset : .easel
     case .mage:
-      captive ? .tock
-        : timed ? .adept : .mage
+      captive ? .tock : timed ? sage : .mage
     case .snooze:
       captive ? .refused : .snooze
     case .missing:
@@ -180,6 +197,16 @@ extension Volume {
     default:
       target
     }
+  }
+
+  /// What the wizard says once the clock
+  /// is set. On 010 he tries to remember
+  /// 001, also when he is there.
+  private var sage: ScreenID {
+    if level != 10 {
+      return .adept
+    }
+    return gifted ? .vague : .hazy
   }
 
   /// What the robot has to say. It asks
@@ -218,10 +245,41 @@ extension ScreenID {
       2
     case .setup, .root, .upgrade, .bin,
       .sweeper, .game, .quack, .easel,
-      .snooze:
+      .snooze, .gift, .cards:
       2
     default:
       1
+    }
+  }
+
+  /// The level whose desktop this is, or
+  /// whose README.
+  var desk: Int? {
+    switch self {
+    case .desktop, .note:
+      1
+    case .second, .memo:
+      2
+    case .third, .closing:
+      3
+    case .fourth, .tidy:
+      4
+    case .fifth, .pending:
+      5
+    case .sixth, .mess:
+      6
+    case .seventh, .finale:
+      7
+    case .eighth, .tardy:
+      8
+    case .ninth, .hush:
+      9
+    case .tenth, .epilogue:
+      10
+    case .eleventh, .coda:
+      11
+    default:
+      nil
     }
   }
 
@@ -231,7 +289,7 @@ extension ScreenID {
     switch self {
     case .menu, .rename, .denied, .confirm,
       .busy, .hectic, .levels, .reset,
-      .erase:
+      .erase, .solved, .replay, .depart:
       true
     default:
       false
@@ -244,6 +302,7 @@ extension ScreenID {
       || self == .binned || self == .loaded
       || self == .wired || self == .dosed
       || self == .primed || self == .dozed
+      || self == .dealt
   }
 
   /// The first page of the installer this
@@ -264,6 +323,8 @@ extension ScreenID {
       .easel
     case .snooze, .dozing, .dozed:
       .snooze
+    case .gift, .dealing, .dealt:
+      .gift
     default:
       nil
     }
@@ -312,6 +373,10 @@ extension ScreenID {
       .dozed
     case .lull:
       .tenth
+    case .dealing:
+      .dealt
+    case .party:
+      .eleventh
     case .swarm:
       .second
     case .scatter:

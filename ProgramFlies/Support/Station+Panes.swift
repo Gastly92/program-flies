@@ -284,6 +284,8 @@ extension Station {
       String(localized: "Clock Wizard")
     case .paint:
       String(localized: "Paint")
+    case .cards:
+      String(localized: "Solitaire")
     case .terminal:
       String(localized: "Terminal")
     case .help:

@@ -111,8 +111,26 @@ private struct Game: View {
     }
   }
 
+  /// The mark of a solved level, or of
+  /// one played again, and the level's
+  /// badge: side by side, or the badge
+  /// below when the text is too large.
+  @ViewBuilder
+  private var marks: some View {
+    if let tag = station.tag {
+      Button(action: station.show(tag)) {
+        Tag(page: tag)
+      }
+      .testID("tag")
+    }
+    Button(action: station.ask) {
+      LevelBadge(level: station.volume.spot)
+    }
+    .testID("level")
+  }
+
   private var desk: some View {
-    let level = station.volume.level
+    let level = station.volume.spot
     let fog = station.volume.captive
     let flying = station.page.sequel
       == station.volume.home
@@ -123,10 +141,14 @@ private struct Game: View {
         if flying {
           LevelBadge(level: level)
         } else {
-          Button(action: station.ask) {
-            LevelBadge(level: level)
+          ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top) {
+              marks
+            }
+            VStack(alignment: .leading) {
+              marks
+            }
           }
-          .testID("level")
           DesktopView(station: station)
         }
       }
@@ -149,7 +171,8 @@ private struct Game: View {
     .safeAreaInset(
       edge: .bottom, spacing: 0
     ) {
-      if level > 2, !station.keyed {
+      if station.volume.level > 2,
+        !station.keyed {
         Taskbar(station: station)
       }
     }
@@ -163,7 +186,7 @@ private struct Game: View {
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(
-          level: level,
+          from: station.left ?? level - 1,
           dark: station.page == .reveal,
           station: station
         )
@@ -190,7 +213,8 @@ struct Inside: View {
       .binning, .binned, .sweeper, .loading,
       .loaded, .wiring, .wired, .quack,
       .dosing, .dosed, .easel, .priming,
-      .primed, .snooze, .dozing, .dozed:
+      .primed, .snooze, .dozing, .dozed,
+      .gift, .dealing, .dealt:
       WizardView(
         page: page, station: station
       )
@@ -204,6 +228,8 @@ struct Inside: View {
       SweeperView(station: station)
     case .paint:
       PaintView(station: station)
+    case .cards:
+      SolitaireView(station: station)
     case _ where page.app == .mage:
       MageView(
         page: page, station: station
@@ -228,6 +254,7 @@ struct Inside: View {
       LevelsView(station: station)
     case .denied, .fault, .full, .confirm,
       .reset, .erase, .lost, .busy, .hectic,
+      .solved, .replay, .depart,
       .explorerExe, .taskbarExe,
       .antivirusExe, .unset,
       .refused, .jailed:

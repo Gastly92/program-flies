@@ -18,7 +18,7 @@ final class VolumeTests: XCTestCase {
         )
       }
     }
-    let levels = (1...10).map {
+    let levels = (1...11).map {
       Volume(level: $0)
     }
     XCTAssertEqual(
@@ -26,7 +26,7 @@ final class VolumeTests: XCTestCase {
       [
         .desktop, .second, .third, .fourth,
         .fifth, .sixth, .seventh, .eighth,
-        .ninth, .tenth,
+        .ninth, .tenth, .eleventh,
       ]
     )
     XCTAssertEqual(
@@ -37,6 +37,7 @@ final class VolumeTests: XCTestCase {
         "Level 005", "Level 006",
         "Level 007", "Level 008",
         "Level 009", "Level 010",
+        "Level 011",
       ]
     )
     XCTAssertEqual(
@@ -49,6 +50,7 @@ final class VolumeTests: XCTestCase {
         [.finale, .quack],
         [.tardy, .easel],
         [.hush, .snooze], [.epilogue],
+        [.coda],
       ]
     )
   }
@@ -205,7 +207,7 @@ final class VolumeTests: XCTestCase {
     let programs: [ScreenID] = [
       .setup, .root, .upgrade, .bin,
       .sweeper, .game, .quack, .easel,
-      .snooze,
+      .snooze, .gift, .cards,
     ]
     for page in ScreenID.allCases {
       let twice = programs.contains(page)
@@ -228,7 +230,7 @@ final class VolumeTests: XCTestCase {
       [
         .menu, .rename, .denied, .confirm,
         .hectic, .busy, .levels, .reset,
-        .erase,
+        .erase, .solved, .replay, .depart,
       ]
     )
     var disk = Volume(level: 1)

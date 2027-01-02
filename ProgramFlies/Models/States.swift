@@ -86,7 +86,26 @@ extension Volume {
       infected: true,
       timed: true
     ),
+    visitor,
+    Self(
+      level: 11,
+      folder: renamed,
+      infected: true,
+      timed: true
+    ),
   ]
+
+  /// 010, on a visit to 001.
+  private static var visitor: Self {
+    var disk = Self(
+      level: 10,
+      folder: renamed,
+      infected: true,
+      timed: true
+    )
+    disk.away = 1
+    return disk
+  }
 
   /// The earliest state of the game that
   /// can show `page`, for previews.
@@ -100,7 +119,8 @@ extension Volume {
         && !(clear && $0.captive)
     }
     self = match ?? Self(level: 1)
-    champion = page == .gnat
+    ace = page == .moth
+    champion = page == .gnat || ace
     jarred = jarred || champion
     notes = page == .notes ? Self.buzz : nil
     looted = page == .tally || page == .pile

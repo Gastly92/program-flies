@@ -3,8 +3,9 @@ import SwiftUI
 /// Strips of the old scene lift away
 /// behind the flies, revealing the next.
 struct SwarmView: View {
-  /// The level that begins.
-  let level: Int
+  /// The level whose desktop goes: not
+  /// always the one before the next.
+  let from: Int
   /// After the restart: the dark screen
   /// goes, not the old scene.
   let dark: Bool
@@ -16,7 +17,7 @@ struct SwarmView: View {
     GeometryReader { box in
       Strips(
         size: box.size,
-        level: level,
+        from: from,
         dark: dark,
         station: station
       )
@@ -55,7 +56,7 @@ private struct Strips: View {
 
   init(
     size: CGSize,
-    level: Int,
+    from: Int,
     dark: Bool,
     station: Station
   ) {
@@ -63,7 +64,7 @@ private struct Strips: View {
     self.station = station
     _old = StateObject(
       wrappedValue: Backdrop(
-        level: dark ? nil : level - 1,
+        level: dark ? nil : from,
         size: size
       )
     )

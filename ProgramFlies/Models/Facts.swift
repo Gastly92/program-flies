@@ -22,11 +22,12 @@ extension Volume {
     .closing: 82, .pending: 115,
     .mess: 67, .deed: 1832,
     .quack: 666_666, .finale: 42,
-    .epilogue: 108, .easel: 307_200,
+    .epilogue: 70, .easel: 307_200,
     .tardy: 85, .hush: 18,
     .snooze: 204_800,
     .root: 512, .game: 512,
-    .pest: 6, .gnat: 6,
+    .pest: 6, .gnat: 6, .moth: 6,
+    .gift: 225_280, .coda: 77,
   ]
 
   /// How much of the disk a file or
@@ -106,7 +107,8 @@ extension ScreenID {
     switch self {
     case .note, .memo, .closing, .finale,
       .tidy, .pending, .mess, .notes,
-      .deed, .epilogue, .tardy, .hush:
+      .deed, .epilogue, .tardy, .hush,
+      .coda:
       true
     default:
       false
@@ -121,6 +123,8 @@ extension ScreenID {
       String(localized: "Desktop")
     case .gnat:
       String(localized: "Fly Sweeper")
+    case .moth:
+      String(localized: "Solitaire")
     default:
       nil
     }
@@ -136,13 +140,13 @@ extension ScreenID {
       String(localized: "Text Document")
     case .setup, .upgrade, .pest, .gnat,
       .bin, .sweeper, .quack, .easel,
-      .snooze:
+      .snooze, .gift, .moth:
       String(localized: "Application")
     case .junk:
       String(localized: "Temporary File")
     case .drive:
       String(localized: "Local Disk")
-    case .root, .game, .paint:
+    case .root, .game, .paint, .cards:
       String(localized: "Shortcut")
     case .jar:
       String(localized: "Jar")

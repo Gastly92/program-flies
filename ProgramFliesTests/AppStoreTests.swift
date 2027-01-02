@@ -27,7 +27,7 @@ final class AppStoreTests: XCTestCase {
     }
     let desk = TestScreens.page(.desktop)
     let levels = TestScreens.page(
-      .revisit
+      .gallery
     )
     let tools = TestScreens.page(.tools)
     try AppStoreShots.check(

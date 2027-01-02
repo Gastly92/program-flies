@@ -54,7 +54,8 @@ extension InstallTests {
   }
 
   /// 010: the robot is by the clock, and
-  /// the wizard is still in it.
+  /// the wizard in it remembers nothing
+  /// of 001.
   @MainActor
   func linger(_ app: App) {
     let note = app.button("epilogue")
@@ -70,8 +71,8 @@ extension InstallTests {
     XCTAssertFalse(balloon.exists)
     app.button("clock").tap()
     let mage = app.text("""
-      Correct! Tick, tock. Your clock is \
-      set.
+      Level 001? I must have been there. \
+      I do not remember what I was doing.
       """)
     XCTAssertTrue(mage.appears())
     app.button("close").tap()

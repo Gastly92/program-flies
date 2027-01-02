@@ -58,32 +58,35 @@ struct Ledger {
   /// The earlier level being played
   /// again, if one is.
   static let spot = "desktop.level.v1"
+  /// The solved level whose desktop
+  /// shows, if one does.
+  static let desk = "desktop.desk.v1"
+  /// 010: Solitaire, installed. The
+  /// first win in it, the name of the
+  /// fly it caught, and the game under
+  /// way.
+  static let cards = "desktop.solitaire.v1"
+  static let ace = "desktop.ace.v1"
+  static let moth = "desktop.moth.v1"
+  static let deck = "desktop.deck.v1"
 
   let store: UserDefaults?
+
+  /// The receipts of the levels, in
+  /// order: the last one kept says how
+  /// far the player is.
+  private static let steps = [
+    receipt, taskbar, bin, sweeper, update,
+    robot, cured, paint, saver, cards,
+  ]
 
   /// The disk as `store` last saw it.
   static func load(_ store: UserDefaults)
     -> Volume {
-    var level = 1
-    if store.bool(forKey: saver) {
-      level = 10
-    } else if store.bool(forKey: paint) {
-      level = 9
-    } else if store.bool(forKey: cured) {
-      level = 8
-    } else if store.bool(forKey: robot) {
-      level = 7
-    } else if store.bool(forKey: update) {
-      level = 6
-    } else if store.bool(forKey: sweeper) {
-      level = 5
-    } else if store.bool(forKey: bin) {
-      level = 4
-    } else if store.bool(forKey: taskbar) {
-      level = 3
-    } else if store.bool(forKey: receipt) {
-      level = 2
-    }
+    let last = steps.lastIndex(
+      where: store.bool(forKey:)
+    )
+    let level = (last ?? -1) + 2
     var disk = Volume(
       level: level,
       folder: store.string(forKey: label)
@@ -113,6 +116,9 @@ struct Ledger {
     )
     disk.second = store.string(forKey: gnat)
       ?? Volume.gnat
+    disk.ace = store.bool(forKey: ace)
+    disk.third = store.string(forKey: moth)
+      ?? Volume.moth
     return disk
   }
 
@@ -129,6 +135,8 @@ struct Ledger {
       Self.infected, Self.cured,
       Self.clock, Self.paint, Self.menu,
       Self.rescued, Self.saver, Self.spot,
+      Self.desk, Self.cards, Self.ace,
+      Self.moth, Self.deck,
     ]
     keys.forEach(drop)
   }
@@ -140,5 +148,23 @@ struct Ledger {
 
   func keep(_ value: Any, _ key: String) {
     store?.set(value, forKey: key)
+  }
+
+  /// Solitaire's game under way, if one
+  /// was saved.
+  var hand: Solitaire? {
+    store?.data(forKey: Self.deck)
+      .flatMap {
+        try? JSONDecoder().decode(
+          Solitaire.self, from: $0
+        )
+      }
+  }
+
+  /// Saves Solitaire's game as it is.
+  func keep(_ game: Solitaire) {
+    let data = try? JSONEncoder()
+      .encode(game)
+    store?.set(data, forKey: Self.deck)
   }
 }

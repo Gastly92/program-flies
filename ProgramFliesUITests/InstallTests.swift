@@ -29,6 +29,8 @@ final class InstallTests: XCTestCase {
     linger(app)
     daub(app)
     doze(app)
+    unwrap(app)
+    deal(app)
     restart(app)
   }
 

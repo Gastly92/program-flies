@@ -90,13 +90,22 @@ struct Install: Sendable {
     bytes: 163_840,
     launch: .saver
   )
+
+  /// 010 installs Solitaire.
+  static let solitaire = Self(
+    folder: .solitaireDir,
+    file: .solitaireExe,
+    names: ("Solitaire", Volume.cards),
+    bytes: 180_224,
+    launch: .cards
+  )
 }
 
 extension ScreenID {
   var install: Install? {
     let extra = [
       Install.virus, Install.paint,
-      Install.saver,
+      Install.saver, Install.solitaire,
     ]
     return (Install.all + extra).first {
       $0.folder == self || $0.file == self
@@ -121,5 +130,6 @@ extension Volume {
       + (infected ? [Install.virus] : [])
       + (level > 8 ? [Install.paint] : [])
       + (level > 9 ? [Install.saver] : [])
+      + (level > 10 ? [.solitaire] : [])
   }
 }

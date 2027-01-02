@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// The levels reached, and going back to
-/// one. An earlier level plays again as
-/// it was first found, and saves nothing
+/// The levels reached. A solved one is a
+/// place to visit: today's computer on
+/// its desktop, with its README. From
+/// there it can be played again, as it
+/// was first found. That saves nothing
 /// but what every level shares: the
 /// flies and Notepad's page. The game
 /// itself waits (`parked`) on the last
@@ -13,10 +15,47 @@ extension Station {
     (parked ?? volume).level
   }
 
-  /// Whether `level` was solved: its
-  /// picture shows in the list.
+  /// Whether `level` was solved: it has
+  /// a check in the list.
   func solved(_ level: Int) -> Bool {
-    level < reached
+    level < volume.level
+  }
+
+  /// Whether `level` is out of reach
+  /// while an earlier one is played
+  /// again.
+  func locked(_ level: Int) -> Bool {
+    level > volume.level
+  }
+
+  /// "001", the same in every language.
+  static func digits(_ level: Int)
+    -> String {
+    String(format: "%03d", level)
+  }
+
+  /// The number of the level played
+  /// again.
+  var rerun: String {
+    Self.digits(volume.level)
+  }
+
+  /// The number of the later level asked
+  /// for meanwhile.
+  var wanted: String {
+    Self.digits(bound)
+  }
+
+  /// What sits beside the level's badge:
+  /// a mark that the level is played
+  /// again, or that it is solved. The
+  /// level in play has none.
+  var tag: ScreenID? {
+    if parked != nil {
+      return .replay
+    }
+    return volume.away == nil
+      ? nil : .solved
   }
 
   /// The page of the list `level` is on.
@@ -60,26 +99,79 @@ extension Station {
 
   /// A level picked in the list: straight
   /// there, back or forward, with nothing
-  /// asked.
+  /// asked. One out of reach asks first.
   func visit(_ level: Int) -> () -> Void {
     {
       guard self.page == .levels else {
         return
       }
-      self.shift(to: level)
+      guard !self.locked(level) else {
+        self.bound = level
+        self.open(.depart)
+        return
+      }
+      self.roam(to: level)
       self.arrive()
     }
   }
 
-  /// Changes the level in play to one
-  /// reached before. Where the player is
-  /// is saved, so a relaunch finds it.
+  /// Shows the desktop of `level`: a
+  /// solved one's, or the level's own.
+  /// Where the player is is saved, so a
+  /// relaunch finds it.
+  func roam(to level: Int) {
+    let away = level < volume.level
+    volume.away = away ? level : nil
+    if away {
+      ledger.keep(level, Ledger.desk)
+    } else {
+      ledger.drop(Ledger.desk)
+    }
+  }
+
+  /// Play Again, on a solved level: it
+  /// starts as it was first found.
+  func replay() {
+    guard page == .solved,
+      let level = volume.away
+    else { return }
+    shift(to: level)
+    arrive()
+  }
+
+  /// Stop Replay: back to the game,
+  /// where it was left.
+  func resume() {
+    guard parked != nil else {
+      return
+    }
+    shift(to: reached)
+    arrive()
+  }
+
+  /// The same, and on to the later level
+  /// that was asked for.
+  func depart() {
+    guard page == .depart else {
+      return
+    }
+    shift(to: reached)
+    roam(to: bound)
+    arrive()
+  }
+
+  /// Changes the game in play: to `level`
+  /// as it was first found, or back to
+  /// the game itself. Which is saved, so
+  /// a relaunch finds it.
   func shift(to level: Int) {
     var live = parked ?? volume
     live.adopt(volume)
+    live.away = nil
     let home = level >= live.level
     volume = home ? live : live.past(level)
     parked = home ? nil : live
+    ledger.drop(Ledger.desk)
     if home {
       ledger.drop(Ledger.spot)
     } else {
@@ -122,14 +214,17 @@ extension Station {
     }
   }
 
-  /// The next level, saved under `key`.
-  /// From a level played again it is one
-  /// reached before, as it was left or
-  /// first found.
+  /// The next level, saved under `key`,
+  /// on its own desktop wherever the
+  /// player was. From a level played
+  /// again it is one reached before, as
+  /// it was left or first found.
   func climb(_ key: String) {
+    left = volume.spot
     guard parked != nil else {
       ledger.keep(true, key)
       volume.level += 1
+      roam(to: volume.level)
       return
     }
     shift(to: volume.level + 1)

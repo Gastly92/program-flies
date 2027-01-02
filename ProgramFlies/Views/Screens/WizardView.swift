@@ -66,6 +66,8 @@ struct WizardView: View {
       Text("TotallySafe Antivirus Setup")
     case .easel:
       Text("Paint Setup")
+    case .gift:
+      Text("Solitaire Setup")
     default:
       Text("Screen Saver Setup")
     }
@@ -106,6 +108,11 @@ struct WizardView: View {
         Install Paint to make pictures \
         of your own.
         """)
+    case .gift:
+      Text("""
+        Install Solitaire. It is a \
+        present. Nobody signed the card.
+        """)
     default:
       Text("""
         Install the screen saver for when \
@@ -130,6 +137,8 @@ struct WizardView: View {
       .dosing
     case .easel:
       .priming
+    case .gift:
+      .dealing
     default:
       .dozing
     }
@@ -165,6 +174,10 @@ struct WizardView: View {
 
   private var status: Text {
     switch page {
+    case .dealing:
+      Text("Installing Solitaire…")
+    case .dealt:
+      Text("Solitaire is ready.")
     case .dozing:
       Text("Installing the screen saver…")
     case .dozed:

@@ -23,6 +23,7 @@ struct Volume {
   /// gives it another.
   static let pest = "FLY_001.EXE"
   static let gnat = "FLY_002.EXE"
+  static let moth = "FLY_003.EXE"
   /// Where caught flies live.
   static let jar = "FLY.JAR"
   /// The folder for temporary files.
@@ -52,6 +53,9 @@ struct Volume {
   static let paint = "PAINT.EXE"
   /// The screen saver's installer.
   static let saver = "SCREEN SAVER.EXE"
+  /// Solitaire's installer: the flies'
+  /// present.
+  static let cards = "SOLITAIRE.EXE"
   /// Where the antivirus puts what it
   /// does not trust.
   static let jail = "QUARANTINE"
@@ -60,11 +64,19 @@ struct Volume {
   /// A name the programs folder never
   /// had: a wrong answer in Magic 101.
   static let decoy = "Program Fleas"
+  /// The games in the menu's group.
+  static let games: [ScreenID] = [
+    .game, .cards,
+  ]
   /// Notepad's own page.
   static let notes = "NOTES.TXT"
   /// How many characters Notepad saves.
   static let page = 500
   var level: Int
+  /// The solved level whose desktop
+  /// shows instead of the level's own:
+  /// today's computer on an old desktop.
+  var away: Int?
   var folder: String
   /// The fly's name.
   var fly = Self.pest
@@ -75,6 +87,12 @@ struct Volume {
   /// Sweeper. A fly from the board then
   /// lives in C:\FLY.JAR too.
   var champion = false
+  /// The name of the one from Solitaire.
+  var third = Self.moth
+  /// Whether the player has ever won
+  /// Solitaire. A fly from the deck then
+  /// lives in C:\FLY.JAR too.
+  var ace = false
   /// Whether the player has caught the
   /// fly. It then lives in C:\FLY.JAR.
   var jarred: Bool
@@ -147,8 +165,13 @@ struct Volume {
       == Self.renamed.lowercased()
   }
 
+  /// The level whose desktop shows.
+  var spot: Int {
+    away ?? level
+  }
+
   var home: ScreenID {
-    switch level {
+    switch spot {
     case 1:
       .desktop
     case 2:
@@ -167,14 +190,16 @@ struct Volume {
       .eighth
     case 9:
       .ninth
-    default:
+    case 10:
       .tenth
+    default:
+      .eleventh
     }
   }
 
   /// The level's name, for VoiceOver.
   var title: String {
-    switch level {
+    switch spot {
     case 1:
       String(localized: "Level 001")
     case 2:
@@ -193,8 +218,10 @@ struct Volume {
       String(localized: "Level 008")
     case 9:
       String(localized: "Level 009")
-    default:
+    case 10:
       String(localized: "Level 010")
+    default:
+      String(localized: "Level 011")
     }
   }
 
@@ -203,9 +230,27 @@ struct Volume {
   /// are in the taskbar's menu. The flies
   /// leave each installer here, but on
   /// 004 throw it away: Restore puts it
-  /// back in C:\TEMP.
+  /// back in C:\TEMP. A solved level
+  /// keeps only its README. On 010 the
+  /// flies leave a present on 001.
   var icons: [ScreenID] {
-    switch level {
+    guard away != nil else {
+      return props
+    }
+    return props.filter(\.prose)
+      + (gifted ? [.gift] : [])
+  }
+
+  /// Whether the flies' present waits on
+  /// 001's desktop: while 010 is the
+  /// level in play, for a visitor.
+  var gifted: Bool {
+    level == 10 && away == 1
+  }
+
+  /// What a level's own desktop holds.
+  private var props: [ScreenID] {
+    switch spot {
     case 1:
       [.note, .setup]
     case 2:
@@ -225,18 +270,23 @@ struct Volume {
       [.tardy, .easel]
     case 9:
       [.hush, .snooze]
-    default:
+    case 10:
       [.epilogue]
+    default:
+      [.coda]
     }
   }
 
   /// What the taskbar's menu lists: Help
   /// and the installed programs, sorted by
   /// name. Notepad opens its own page.
+  /// From 011 the games are in a group of
+  /// their own.
   var programs: [ScreenID] {
     let all: [(ScreenID, Bool)] = [
       (.root, true),
-      (.game, level > 4),
+      (.game, level > 4 && level < 11),
+      (.games, level > 10),
       (.help, guided),
       (.notes, level > 5),
       (.paint, level > 8),
@@ -294,7 +344,9 @@ struct Volume {
   mutating func adopt(_ other: Self) {
     fly = other.fly
     second = other.second
+    third = other.third
     champion = other.champion
+    ace = other.ace
     jarred = other.jarred
     notes = other.notes
   }
