@@ -10,7 +10,7 @@ final class VisitTests: XCTestCase {
   /// A solved level is a place to visit:
   /// today's computer on its desktop.
   func testThereAndBack() throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
     XCTAssertEqual(game.reached, 6)
     XCTAssertNil(game.tag)
@@ -56,7 +56,7 @@ final class VisitTests: XCTestCase {
   /// wherever the player is, and the next
   /// one shows on its own desktop.
   func testSolvedAway() async throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
     game.ask()
     game.visit(2)()
@@ -78,7 +78,7 @@ final class VisitTests: XCTestCase {
   /// levels after it are out of reach:
   /// one asks to stop first.
   func testOutOfReach() throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
     game.replay()
     game.resume()

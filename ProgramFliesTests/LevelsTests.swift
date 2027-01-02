@@ -8,7 +8,7 @@ final class LevelsTests: XCTestCase {
   /// A level played again saves nothing,
   /// and leads on to the next one.
   func testPlayedAgain() async throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
     game.again(3)
     game.open(.junk)
@@ -63,7 +63,7 @@ final class LevelsTests: XCTestCase {
   /// same on every level. The folder's
   /// name is not.
   func testShared() throws {
-    let store = try sixth()
+    let store = try midway()
     let game = Station(store: store)
     game.again(2)
     XCTAssertEqual(
@@ -155,7 +155,7 @@ final class LevelsTests: XCTestCase {
   /// installed. Back on the real 007, its
   /// windows are.
   func testSeventh() async throws {
-    let store = try sixth()
+    let store = try midway()
     store.set(true, forKey: Ledger.robot)
     store.set(
       true, forKey: Ledger.infected
@@ -211,7 +211,7 @@ extension Station {
 
 extension XCTestCase {
   /// A save on 006, the robot's key in.
-  func sixth() throws
+  func midway() throws
     -> UserDefaults {
     let name = UUID().uuidString
     let store = try XCTUnwrap(
