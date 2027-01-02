@@ -1,15 +1,46 @@
 import SwiftUI
 
 /// A level's place in the list: a small
-/// picture of it over its number. A level
-/// not yet reached is an empty place.
+/// picture of it over its number. A
+/// solved one has a check, one out of
+/// reach a lock. A level not yet reached
+/// is an empty place.
 struct Thumb: View {
+  enum Kind {
+    case unseen, open, solved, locked
+
+    /// What VoiceOver adds to the level.
+    var name: Text {
+      switch self {
+      case .solved:
+        Text("Solved")
+      case .locked:
+        Text("Locked")
+      default:
+        Text(verbatim: "")
+      }
+    }
+
+    /// The sign in the picture's corner.
+    var sign: String? {
+      switch self {
+      case .solved:
+        "checkmark"
+      case .locked:
+        "lock.fill"
+      default:
+        nil
+      }
+    }
+  }
+
   let level: Int
-  let reached: Bool
-  /// Whether it is the level in play.
-  let here: Bool
+  let state: Kind
+  /// Whether it is the level showing.
+  var here = false
 
   var body: some View {
+    let reached = state != .unseen
     let plain: Color = reached
       ? .white : .clear
     return VStack(spacing: 2) {
@@ -36,20 +67,33 @@ struct Thumb: View {
     )
   }
 
-  /// "001", the same in every language.
   private var mark: String {
-    String(format: "%03d", level)
+    Station.digits(level)
   }
 
   private var frame: some View {
     Chrome.shade
       .frame(height: 62)
       .overlay(alignment: .bottom) {
-        if reached {
+        if state != .unseen {
           picture
+            .opacity(
+              state == .locked ? 0.35 : 1
+            )
         }
       }
       .clipped()
+      .overlay(alignment: .topTrailing) {
+        if let sign = state.sign {
+          Image(systemName: sign)
+            .font(.caption.bold())
+            .foregroundStyle(Chrome.ink)
+            .padding(3)
+            .background(.white)
+            .border(Chrome.ink)
+            .accessibilityHidden(true)
+        }
+      }
   }
 
   /// The part with the windmills, and on

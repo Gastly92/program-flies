@@ -58,6 +58,9 @@ struct Ledger {
   /// The earlier level being played
   /// again, if one is.
   static let spot = "desktop.level.v1"
+  /// The solved level whose desktop
+  /// shows, if one does.
+  static let desk = "desktop.desk.v1"
 
   let store: UserDefaults?
 
@@ -129,6 +132,7 @@ struct Ledger {
       Self.infected, Self.cured,
       Self.clock, Self.paint, Self.menu,
       Self.rescued, Self.saver, Self.spot,
+      Self.desk,
     ]
     keys.forEach(drop)
   }

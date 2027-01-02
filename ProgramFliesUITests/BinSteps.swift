@@ -78,40 +78,14 @@ extension InstallTests {
   }
 
   /// The level's badge lists the levels
-  /// reached: back to 001, straight on
-  /// to 010, then Start Over, which asks
-  /// twice.
+  /// reached: a visit to 001, which its
+  /// mark plays again, then on to 010,
+  /// which asks to stop that first, and
+  /// Start Over, which asks twice.
   @MainActor
   func restart(_ app: App) {
+    revisit(app)
     let badge = app.button("level")
-    badge.tap()
-    // 010 is on the second page.
-    app.button("previous").tap()
-    let first = app.button("level1")
-    XCTAssertTrue(first.appears())
-    XCTAssertEqual(
-      first.value as? String, "Solved"
-    )
-    first.tap()
-    XCTAssertTrue(
-      app.button("setup").appears()
-    )
-    badge.tap()
-    app.button("next").tap()
-    let last = app.button("level10")
-    XCTAssertTrue(last.appears())
-    // Off the page that slid away.
-    XCTAssertTrue(
-      first.waitForNonExistence(timeout: 5)
-    )
-    leaf(last, from: 0.2, to: 1.9)
-    XCTAssertTrue(first.appears())
-    leaf(first, from: 1.9, to: 0.2)
-    XCTAssertTrue(last.appears())
-    last.tap()
-    XCTAssertTrue(
-      app.button("epilogue").appears()
-    )
     badge.tap()
     app.button("Start Over").tap()
     let ask = app.text(
@@ -129,7 +103,50 @@ extension InstallTests {
     )
     badge.tap()
     XCTAssertFalse(
-      first.appears(within: 1)
+      app.button("level1")
+        .appears(within: 1)
     )
+  }
+
+  @MainActor
+  private func revisit(_ app: App) {
+    let badge = app.button("level")
+    badge.tap()
+    // 010 is on the second page.
+    app.button("previous").tap()
+    let first = app.button("level1")
+    XCTAssertTrue(first.appears())
+    XCTAssertEqual(
+      first.value as? String, "Solved"
+    )
+    first.tap()
+    let tag = app.button("tag")
+    let setup = app.button("setup")
+    XCTAssertTrue(tag.appears())
+    XCTAssertTrue(app.button("note").exists)
+    XCTAssertFalse(setup.exists)
+    tag.tap()
+    app.button("Play Again").tap()
+    XCTAssertTrue(setup.appears())
+    badge.tap()
+    app.button("next").tap()
+    let last = app.button("level10")
+    XCTAssertTrue(last.appears())
+    // Off the page that slid away.
+    XCTAssertTrue(
+      first.waitForNonExistence(timeout: 5)
+    )
+    leaf(last, from: 0.2, to: 1.9)
+    XCTAssertTrue(first.appears())
+    leaf(first, from: 1.9, to: 0.2)
+    XCTAssertTrue(last.appears())
+    last.tap()
+    let stop = app.button("Stop Replay")
+    XCTAssertTrue(stop.appears())
+    stop.tap()
+    XCTAssertTrue(
+      app.button("epilogue").appears()
+    )
+    XCTAssertFalse(tag.exists)
   }
 }

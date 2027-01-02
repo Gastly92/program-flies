@@ -7,13 +7,17 @@ extension Volume {
       installs.contains {
         $0.folder == page || $0.file == page
       }
-    case .desktop, .note, .setup,
-      .installing, .ready:
+    // A desktop and its README show on a
+    // visit too.
+    case _ where page.desk != nil:
+      page.desk == spot
+    case .setup, .installing, .ready:
       level == 1
     case .menu, .denied, .rename, .levels,
-      .reset, .erase:
+      .reset, .erase, .solved, .replay,
+      .depart:
       true
-    case .second, .memo, .swarm, .pest:
+    case .swarm, .pest:
       level == 2
     case .jar:
       level > 1 && (jarred || champion)
@@ -26,9 +30,8 @@ extension Volume {
     case .root, .programs, .facts:
       level > 1
     // The list of levels, pictured from
-    // one gone back to.
-    case .third, .closing, .start, .scatter,
-      .revisit:
+    // one played again.
+    case .start, .scatter, .revisit:
       level == 3
     case .temp:
       level > 2
@@ -36,15 +39,14 @@ extension Volume {
       level == 3 && !cluttered
     case .trash:
       level > 3
-    case .sweep, .fourth, .tidy:
+    case .sweep:
       level == 4
     case .lost:
       binned
     case .sweeper, .loading, .loaded,
       .emptied, .found:
       level == 4 && restored
-    case .flurry, .fifth, .pending, .tools,
-      .hectic, .stow:
+    case .flurry, .tools, .hectic, .stow:
       level == 5
     default:
       late(page)
@@ -59,7 +61,7 @@ extension Volume {
       .stung, .gnat:
       level > 4
     case .halting, .booting, .reveal,
-      .sixth, .mess, .suite:
+      .suite:
       level == 6
     case .robot, .wrong:
       level == 6 && !unlocked
@@ -76,7 +78,7 @@ extension Volume {
   private func newest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .gale, .seventh, .finale:
+    case .gale:
       level == 7
     case .chat, .quack, .dosing, .dosed:
       level == 7 && !infected
@@ -94,8 +96,7 @@ extension Volume {
   private func latest(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .squall, .eighth, .tardy,
-      .skeptic:
+    case .squall, .skeptic:
       level == 8
     case .mage, .knock, .naming, .banish,
       .flunk, .unset:
@@ -115,8 +116,7 @@ extension Volume {
   private func foggy(_ page: ScreenID)
     -> Bool {
     switch page {
-    case .drift, .ninth, .hush, .terminal,
-      .tock:
+    case .drift, .terminal, .tock:
       level == 9
     case .refused:
       captive
@@ -225,13 +225,42 @@ extension ScreenID {
     }
   }
 
+  /// The level whose desktop this is, or
+  /// whose README.
+  var desk: Int? {
+    switch self {
+    case .desktop, .note:
+      1
+    case .second, .memo:
+      2
+    case .third, .closing:
+      3
+    case .fourth, .tidy:
+      4
+    case .fifth, .pending:
+      5
+    case .sixth, .mess:
+      6
+    case .seventh, .finale:
+      7
+    case .eighth, .tardy:
+      8
+    case .ninth, .hush:
+      9
+    case .tenth, .epilogue:
+      10
+    default:
+      nil
+    }
+  }
+
   /// Dialogs that belong to whatever
   /// was showing before them.
   var modal: Bool {
     switch self {
     case .menu, .rename, .denied, .confirm,
       .busy, .hectic, .levels, .reset,
-      .erase:
+      .erase, .solved, .replay, .depart:
       true
     default:
       false

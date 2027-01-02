@@ -112,7 +112,7 @@ private struct Game: View {
   }
 
   private var desk: some View {
-    let level = station.volume.level
+    let level = station.volume.spot
     let fog = station.volume.captive
     let flying = station.page.sequel
       == station.volume.home
@@ -123,10 +123,20 @@ private struct Game: View {
         if flying {
           LevelBadge(level: level)
         } else {
-          Button(action: station.ask) {
-            LevelBadge(level: level)
+          HStack(alignment: .top) {
+            if let tag = station.tag {
+              Button(
+                action: station.show(tag)
+              ) {
+                Tag(page: tag)
+              }
+              .testID("tag")
+            }
+            Button(action: station.ask) {
+              LevelBadge(level: level)
+            }
+            .testID("level")
           }
-          .testID("level")
           DesktopView(station: station)
         }
       }
@@ -149,7 +159,8 @@ private struct Game: View {
     .safeAreaInset(
       edge: .bottom, spacing: 0
     ) {
-      if level > 2, !station.keyed {
+      if station.volume.level > 2,
+        !station.keyed {
         Taskbar(station: station)
       }
     }
@@ -163,7 +174,7 @@ private struct Game: View {
         .ignoresSafeArea()
       if flying, !reduced {
         SwarmView(
-          level: level,
+          from: station.left ?? level - 1,
           dark: station.page == .reveal,
           station: station
         )
@@ -228,6 +239,7 @@ struct Inside: View {
       LevelsView(station: station)
     case .denied, .fault, .full, .confirm,
       .reset, .erase, .lost, .busy, .hectic,
+      .solved, .replay, .depart,
       .explorerExe, .taskbarExe,
       .antivirusExe, .unset,
       .refused, .jailed:

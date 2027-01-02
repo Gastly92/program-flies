@@ -3,8 +3,11 @@ import SwiftUI
 /// The levels reached, from the level's
 /// badge, nine to a page: a tap goes to
 /// one, back or forward. Each shows its
-/// picture, and the one in play is
-/// marked. Start Over is at the foot.
+/// picture, a solved one a check, and
+/// the one showing is marked. While a
+/// level is played again the list says
+/// so, and later ones are locked. Start
+/// Over is at the foot, or Stop Replay.
 struct LevelsView: View {
   /// Observed: turning a page changes no
   /// window.
@@ -15,6 +18,11 @@ struct LevelsView: View {
       title: Text("Levels"),
       station: station
     ) {
+      if station.parked != nil {
+        Text("""
+          Replaying Level \(station.rerun).
+          """)
+      }
       pages
       if station.albums > 1 {
         pager
@@ -79,38 +87,40 @@ struct LevelsView: View {
   private func place(
     _ level: Int
   ) -> some View {
-    let here = level == station.volume.level
-    let done = station.solved(level)
+    let here = level == station.volume.spot
     if level > station.reached {
-      Thumb(
-        level: level,
-        reached: false,
-        here: false
-      )
-      .accessibilityHidden(true)
+      Thumb(level: level, state: .unseen)
+        .accessibilityHidden(true)
     } else {
+      let state = kind(of: level)
       Button(
         action: station.visit(level)
       ) {
         Thumb(
           level: level,
-          reached: true,
+          state: state,
           here: here
         )
       }
       .accessibilityLabel(
         Volume(level: level).title
       )
-      .accessibilityValue(
-        done
-          ? Text("Solved")
-          : Text(verbatim: "")
-      )
+      .accessibilityValue(state.name)
       .accessibilityAddTraits(
         here ? .isSelected : []
       )
       .testID("level\(level)")
     }
+  }
+
+  private func kind(
+    of level: Int
+  ) -> Thumb.Kind {
+    if station.locked(level) {
+      return .locked
+    }
+    return station.solved(level)
+      ? .solved : .open
   }
 
   private var pager: some View {
@@ -149,10 +159,17 @@ struct LevelsView: View {
 
   @ViewBuilder
   private var keys: some View {
-    Key(
-      name: "Start Over",
-      action: station.show(.reset)
-    )
+    if station.parked == nil {
+      Key(
+        name: "Start Over",
+        action: station.show(.reset)
+      )
+    } else {
+      Key(
+        name: "Stop Replay",
+        action: station.resume
+      )
+    }
     Key(
       name: "Cancel", action: station.back
     )

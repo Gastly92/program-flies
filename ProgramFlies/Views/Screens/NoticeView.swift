@@ -47,8 +47,47 @@ struct NoticeView: View {
       )
       Key(name: "OK", action: station.back)
     default:
+      travel(page)
+    }
+  }
+
+  /// What the mark beside the badge
+  /// offers, and a level out of reach.
+  @ViewBuilder
+  private func travel(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .solved:
+      Key(
+        name: "Play Again",
+        action: station.replay
+      )
+      levels
+      cancel
+    case .replay:
+      stop(station.resume)
+      levels
+      cancel
+    case .depart:
+      stop(station.depart)
+      cancel
+    default:
       Key(name: "OK", action: station.back)
     }
+  }
+
+  private var levels: some View {
+    Key(
+      name: "All Levels",
+      action: station.ask
+    )
+  }
+
+  private func stop(
+    _ action: @escaping () -> Void
+  ) -> some View {
+    Key(name: "Stop Replay", action: action)
   }
 
   private var cancel: some View {
@@ -59,7 +98,8 @@ struct NoticeView: View {
     switch station.page {
     case .denied, .confirm, .explorerExe:
       "File Explorer"
-    case .reset, .erase:
+    case .reset, .erase, .solved, .replay,
+      .depart:
       "Program Flies"
     case .lost:
       "Recycle Bin"
@@ -156,6 +196,39 @@ struct NoticeView: View {
       Text("""
         Every level, every fly and every \
         note goes. This cannot be undone.
+        """)
+    default:
+      trip(page)
+    }
+  }
+
+  @ViewBuilder
+  private func trip(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .solved:
+      Text("This level is solved.")
+      Text("""
+        Playing it again saves nothing. \
+        The game waits where you left it.
+        """)
+    case .replay:
+      Text("""
+        You are playing this level again.
+        """)
+      Text("""
+        Nothing here is saved but the \
+        flies and your notes.
+        """)
+    case .depart:
+      Text("""
+        Stop the replay and go to Level \
+        \(station.wanted)?
+        """)
+      Text("""
+        A replay cannot reach later \
+        levels.
         """)
     default:
       Text("Access denied.")

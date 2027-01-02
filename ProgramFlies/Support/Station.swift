@@ -74,6 +74,12 @@ final class Station: ObservableObject {
   /// The game itself, set aside while an
   /// earlier level is played again.
   var parked: Volume?
+  /// The later level asked for while one
+  /// is played again.
+  var bound = 1
+  /// The level whose desktop the flies
+  /// carry off.
+  var left: Int?
   /// The file or folder the menu is for.
   var item = ScreenID.programs
   /// Where the menu was opened.
@@ -100,10 +106,18 @@ final class Station: ObservableObject {
     let spot = store.integer(
       forKey: Ledger.spot
     )
-    let away = (1..<disk.level)
+    let again = (1..<disk.level)
       .contains(spot)
-    volume = away ? disk.past(spot) : disk
-    parked = away ? disk : nil
+    var game = again
+      ? disk.past(spot) : disk
+    let desk = store.integer(
+      forKey: Ledger.desk
+    )
+    if (1..<game.level).contains(desk) {
+      game.away = desk
+    }
+    volume = game
+    parked = again ? disk : nil
     page = volume.home
     scene = volume.home
     settle()
@@ -255,7 +269,7 @@ final class Station: ObservableObject {
   /// nothing to erase.
   func ask() {
     if reached > 1 {
-      album = Self.album(of: volume.level)
+      album = Self.album(of: volume.spot)
       open(.levels)
     }
   }

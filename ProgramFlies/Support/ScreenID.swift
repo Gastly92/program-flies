@@ -143,9 +143,15 @@ enum ScreenID: String, CaseIterable,
   case paintDir, paintExe
   case saverDir, saverExe
   // The level's badge: every level
-  // reached, to go to, one on a level
-  // gone back to, both pages on 010, and
-  // Start Over, which asks twice.
+  // reached, to go to, the list while a
+  // level is played again, both pages on
+  // 010, and Start Over, which asks
+  // twice.
   case levels, revisit, gallery, annex
   case reset, erase
+  // A solved level, visited: what its
+  // mark offers. The same while one is
+  // played again, and what a later level
+  // asks then.
+  case solved, replay, depart
 }

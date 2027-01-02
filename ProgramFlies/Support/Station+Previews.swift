@@ -53,8 +53,7 @@ extension Station {
   /// pop-ups, Paint, C:\TEMP with the
   /// setup back in it, the robot's
   /// Properties, the screen saver, and
-  /// the list of levels: on one gone back
-  /// to, and with two pages.
+  /// the list of levels with two pages.
   private func play(_ preview: ScreenID) {
     switch preview {
     case .retort:
@@ -95,12 +94,30 @@ extension Station {
       sketch.doodle()
     case .found:
       page = .temp
+    default:
+      tour(preview)
+    }
+  }
+
+  /// The same, for a solved level that
+  /// is visited, and one played again:
+  /// its mark's offer, the list of levels
+  /// then, and a later level asked for.
+  private func tour(_ preview: ScreenID) {
+    switch preview {
+    case .solved:
+      roam(to: 1)
     case .revisit:
       page = .levels
       shift(to: 1)
-      scene = volume.home
+    case .replay:
+      shift(to: 1)
+    case .depart:
+      shift(to: 1)
+      bound = 2
     default:
-      break
+      return
     }
+    scene = volume.home
   }
 }

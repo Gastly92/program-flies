@@ -22,7 +22,7 @@ struct Sheet: View {
       && station.volume.level > 2
     VStack(spacing: 6) {
       LevelBadge(
-        level: station.volume.level
+        level: station.volume.spot
       )
       .hidden()
       Inside(page: page, station: station)

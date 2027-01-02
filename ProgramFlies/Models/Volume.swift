@@ -65,6 +65,10 @@ struct Volume {
   /// How many characters Notepad saves.
   static let page = 500
   var level: Int
+  /// The solved level whose desktop
+  /// shows instead of the level's own:
+  /// today's computer on an old desktop.
+  var away: Int?
   var folder: String
   /// The fly's name.
   var fly = Self.pest
@@ -147,8 +151,13 @@ struct Volume {
       == Self.renamed.lowercased()
   }
 
+  /// The level whose desktop shows.
+  var spot: Int {
+    away ?? level
+  }
+
   var home: ScreenID {
-    switch level {
+    switch spot {
     case 1:
       .desktop
     case 2:
@@ -174,7 +183,7 @@ struct Volume {
 
   /// The level's name, for VoiceOver.
   var title: String {
-    switch level {
+    switch spot {
     case 1:
       String(localized: "Level 001")
     case 2:
@@ -203,9 +212,16 @@ struct Volume {
   /// are in the taskbar's menu. The flies
   /// leave each installer here, but on
   /// 004 throw it away: Restore puts it
-  /// back in C:\TEMP.
+  /// back in C:\TEMP. A solved level
+  /// keeps only its README.
   var icons: [ScreenID] {
-    switch level {
+    away == nil
+      ? props : props.filter(\.prose)
+  }
+
+  /// What a level's own desktop holds.
+  private var props: [ScreenID] {
+    switch spot {
     case 1:
       [.note, .setup]
     case 2:

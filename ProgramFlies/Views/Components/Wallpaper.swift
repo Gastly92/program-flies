@@ -235,3 +235,33 @@ struct LevelBadge: View {
     .fullWidth(.trailing)
   }
 }
+
+/// The mark beside the badge on a level
+/// that is solved, or played again: a
+/// sign and a word, in the badge's style.
+struct Tag: View {
+  let page: ScreenID
+
+  var body: some View {
+    let again = page == .replay
+    let word: LocalizedStringKey = again
+      ? "Replay" : "Solved"
+    return HStack(spacing: 6) {
+      Image(
+        systemName: again
+          ? "arrow.clockwise" : "checkmark"
+      )
+      .accessibilityHidden(true)
+      Text(word)
+    }
+    .textCase(.uppercase)
+    .font(.headline.monospaced())
+    .foregroundStyle(Chrome.ink)
+    .padding(8)
+    .background(.white)
+    .overlay {
+      Rectangle()
+        .stroke(Chrome.ink, lineWidth: 1)
+    }
+  }
+}

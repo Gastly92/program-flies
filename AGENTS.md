@@ -449,9 +449,11 @@ Client-side answers cannot stay secret.
   Paint is installed, whether the flies
   have taken the menu back on 009,
   whether the robot is out of quarantine,
-  whether the screen saver is installed
-  and which earlier level is being played
-  again (`Ledger`). A level gone back to
+  whether the screen saver is installed,
+  which earlier level is being played
+  again and which solved one is visited
+  (`Ledger`). A visit is the game itself
+  on an old desktop. A level played again
   saves nothing else but the flies and
   Notepad's notes (`Station+Levels`).
   Before 1.0.0, saves need no migration
