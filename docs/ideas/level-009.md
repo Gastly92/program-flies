@@ -53,8 +53,9 @@ list of silly ones, with a checkbox for
 Quarantined among them. Untick it.
 Not Restore, which is the Recycle Bin's
 alone, and not Cut and Paste. The
-maintainer's `FRIENDS.ZIP`, to extract,
-could be a level of its own.
+maintainer's
+[`FRIENDS.ZIP`](friends-zip.md), to
+extract, could be a level of its own.
 
 009 installs a screen saver. Opening it
 starts it, with no settings, and it

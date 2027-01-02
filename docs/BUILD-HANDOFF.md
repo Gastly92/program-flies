@@ -933,6 +933,13 @@ and the flies after the restart.
 `v0.7.0-build15` belongs on `90a55ae`:
 its tag was refused as below.
 
+Version 0.12.3 is on TestFlight as build
+26. The maintainer's word after it, on
+2027-01-01: "things are in a good spot
+now". Nothing they asked for is waiting.
+They did not go through the watch list
+below, so it stays open.
+
 Offer TestFlight after each merge and
 upload only when authorized.
 
@@ -954,10 +961,19 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 010 is not designed. Ideas wait in
+- 010 is only the temporary end, and its
+  puzzle is not designed. Its wallpaper
+  asks a question to build on: whose
+  birthday is it? Ideas wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
+- PR #49, by Codex, asks before a replay
+  with progress is restarted. It is open
+  since 2026-12-28 and conflicts with
+  `main` since the list of levels became
+  a grid. Codex updates it, or the
+  maintainer closes it.
 - Chosen while building 008, for the
   maintainer to confirm on the phone:
   the mage
