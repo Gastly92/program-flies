@@ -968,12 +968,23 @@ Open after 0.4.1:
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
-- PR #49, by Codex, asks before a replay
-  with progress is restarted. It is open
-  since 2026-12-28 and conflicts with
-  `main` since the list of levels became
-  a grid. Codex updates it, or the
-  maintainer closes it.
+- [PR #49](https://github.com/Gastly92/program-flies/pull/49)
+  belongs to the contributor panquette,
+  on a `codex/` branch. It asks before a
+  replay with progress is restarted. Two
+  things are left, and the conflict alone
+  does not finish it:
+  - An open
+    [review finding](https://github.com/Gastly92/program-flies/pull/49#discussion_r5088066886).
+    On 005 the player has to close the
+    windows that start open. A restart
+    after closing them still does not ask,
+    so that progress is lost. It needs a
+    fix, with tests for canceling and for
+    restarting, and an untouched replay
+    must not count as changed.
+  - It conflicts with `main`, in the list
+    of levels and elsewhere.
 - Chosen while building 008, for the
   maintainer to confirm on the phone:
   the mage
