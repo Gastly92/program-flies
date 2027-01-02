@@ -125,10 +125,25 @@ enum ScreenID: String, CaseIterable,
   case thanks
   // The screen saver's setup.
   case snooze, dozing, dozed
-  // Level 010: the temporary end, with
-  // the screen saver, and the menu.
+  // Level 010: the screen saver, and
+  // the menu.
   case lull, tenth, epilogue, vigil
   case saver, roster
+  // 010: the wizard tries to remember
+  // 001. A visit there finds a present:
+  // Solitaire's setup. He is no wiser
+  // there.
+  case hazy, present, vague
+  case gift, dealing, dealt
+  // Level 011: the temporary end, and
+  // the menu with its games in a group,
+  // shut and open.
+  case party, eleventh, coda
+  case lineup, games
+  // Solitaire: a new game, a pile picked
+  // and a win. The jar, with the fly of
+  // the first win.
+  case cards, chosen, triumph, moth
   // Installed folders and executables.
   // Explorer's, the taskbar's and the
   // antivirus's only say they are already
@@ -142,6 +157,7 @@ enum ScreenID: String, CaseIterable,
   case antivirusDir, antivirusExe
   case paintDir, paintExe
   case saverDir, saverExe
+  case solitaireDir, solitaireExe
   // The level's badge: every level
   // reached, to go to, the list while a
   // level is played again, both pages on

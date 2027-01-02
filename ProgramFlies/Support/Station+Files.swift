@@ -12,7 +12,7 @@ extension Station {
   /// as fixed. Only the live programs
   /// folder and the flies take new names.
   var locked: Bool {
-    ![.programs, .pest, .gnat]
+    ![.programs, .pest, .gnat, .moth]
       .contains(item)
   }
 
@@ -72,6 +72,9 @@ extension Station {
     } else if item == .gnat {
       ledger.keep(name, Ledger.gnat)
       volume.second = name
+    } else if item == .moth {
+      ledger.keep(name, Ledger.moth)
+      volume.third = name
     } else {
       if parked == nil {
         ledger.keep(name, Ledger.label)

@@ -38,7 +38,8 @@ final class LocalizationTests: XCTestCase {
         "README.TXT",
         "SETUP.EXE", "TASKBAR.EXE",
         "FLY_001.EXE",
-        "FLY_002.EXE", "FLY.JAR",
+        "FLY_002.EXE", "FLY_003.EXE",
+        "FLY.JAR",
         "~SWARM.TMP",
         "RECYCLE.EXE", "SWEEPER.EXE",
         "LICENSE.TXT", "NOTES.TXT",
@@ -56,6 +57,7 @@ final class LocalizationTests: XCTestCase {
         "PAINT.EXE", "Paint",
         "Program Fleas",
         "SCREEN SAVER.EXE", "Screen Saver",
+        "SOLITAIRE.EXE", "Solitaire",
         "QUARANTINE",
       ]
     ).run(screens, launch: launch)

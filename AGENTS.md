@@ -32,7 +32,7 @@ uploading) runs in CI.
 ## This app
 Program Flies is an offline iPhone puzzle
 game set on a fictional desktop. The
-prototype ends at 010, a temporary end.
+prototype ends at 011, a temporary end.
 Before writing app code,
 read the [product plan](docs/PRODUCT.md)
 and [build handoff](docs/BUILD-HANDOFF.md).
@@ -450,6 +450,9 @@ Client-side answers cannot stay secret.
   have taken the menu back on 009,
   whether the robot is out of quarantine,
   whether the screen saver is installed,
+  whether Solitaire is, its game under
+  way, whether it was ever won and the
+  name of the fly that put in the jar,
   which earlier level is being played
   again and which solved one is visited
   (`Ledger`). A visit is the game itself

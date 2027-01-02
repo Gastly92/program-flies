@@ -1,10 +1,10 @@
 # Level 010: the present
 
-Status: Agreed on 2027-01-02, not built.
-Visiting and playing again, which it
-needs, are built in 0.13.0: see the
+Status: Agreed on 2027-01-02. Built in
+0.14.0, with Solitaire and the menu's
+group, on the visits of 0.13.0: see the
 [product plan](../PRODUCT.md), "Going
-back".
+back". Not played on a phone yet.
 
 ## The level
 

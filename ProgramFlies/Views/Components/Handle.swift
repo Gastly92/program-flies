@@ -75,6 +75,10 @@ extension Station {
         return Text("Screen Saver")
       case .help:
         return Text("Help")
+      case .games:
+        return Text("Games")
+      case .cards:
+        return Text("Solitaire")
       default:
         return Text("File Explorer")
       }
@@ -119,6 +123,10 @@ extension ScreenID {
     case .setup, .upgrade, .bin, .sweeper,
       .easel, .snooze:
       "Setup"
+    case .gift:
+      "Gift"
+    case .cards, .solitaireExe:
+      "Cards"
     case .saver, .saverExe:
       "Saver"
     case .help:
@@ -143,7 +151,7 @@ extension ScreenID {
       "Bin"
     case .drive:
       "Disk"
-    case .pest, .gnat:
+    case .pest, .gnat, .moth:
       "Bug"
     case .jar:
       "Jar"

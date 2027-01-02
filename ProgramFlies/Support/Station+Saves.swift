@@ -46,6 +46,9 @@ extension Station {
     case .dozed:
       key = Ledger.saver
       next = .lull
+    case .dealt:
+      key = Ledger.cards
+      next = .party
     case .dosed:
       infect()
       return

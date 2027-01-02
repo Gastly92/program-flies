@@ -31,6 +31,7 @@ extension Volume {
     .epilogue: "README.TXT",
     .hush: "README.TXT",
     .snooze: saver, .quarantine: jail,
+    .coda: "README.TXT", .gift: cards,
   ]
 
   func children(of page: ScreenID)
@@ -69,6 +70,7 @@ extension Volume {
     case .jar:
       return (jarred ? [.pest] : [])
         + (champion ? [.gnat] : [])
+        + (ace ? [.moth] : [])
     case .temp:
       return stray
     case .trash:
@@ -153,6 +155,8 @@ extension Volume {
       fly
     case .gnat:
       second
+    case .moth:
+      third
     default:
       Self.names[item]
     }

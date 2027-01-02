@@ -17,10 +17,10 @@ mystery**.
 
 ## The evolving desktop
 
-This prototype runs from 001 to 010.
+This prototype runs from 001 to 011.
 Earned tools stay installed. A tap on the
 level number lists the levels reached, to
-play any of them again. 010 is a temporary
+visit or play again. 011 is a temporary
 end while more levels are made.
 
 Play offline. Progress stays on the device.

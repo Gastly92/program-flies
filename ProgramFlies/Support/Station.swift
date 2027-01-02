@@ -31,6 +31,12 @@ final class Station: ObservableObject {
   /// Closing its window keeps the board,
   /// a relaunch deals another.
   @Published var sweeper: Sweeper
+  /// Solitaire's game. It is saved as it
+  /// goes, and a relaunch finds it.
+  @Published var cards: Solitaire
+  /// Whether the taskbar's menu shows
+  /// its group of games.
+  @Published var grouped = false
   /// What is typed in Notepad, a file.
   @Published var texts: [
     ScreenID: String
@@ -100,7 +106,10 @@ final class Station: ObservableObject {
     seed: UInt64 = .random(in: 0...(.max))
   ) {
     sweeper = Sweeper(seed: seed)
-    ledger = Ledger(store: store)
+    let book = Ledger(store: store)
+    ledger = book
+    cards = book.hand
+      ?? Solitaire(deal: Int(seed % 1000))
     frozen = false
     let disk = Ledger.load(store)
     let spot = store.integer(
@@ -128,6 +137,7 @@ final class Station: ObservableObject {
   ) {
     ledger = Ledger(store: nil)
     sweeper = Sweeper(seed: 7)
+    cards = Solitaire(deal: 0)
     self.frozen = frozen
     volume = Volume(showing: preview)
     page = preview
@@ -138,7 +148,7 @@ final class Station: ObservableObject {
     }
     started = [
       .start, .tools, .suite, .studio,
-      .roster,
+      .roster, .lineup, .games,
     ]
     .contains(preview)
     step = 12
@@ -161,8 +171,8 @@ final class Station: ObservableObject {
   /// Notepad keeps what is typed in a
   /// file until its window closes.
   func open(_ target: ScreenID) {
-    if target == .gnat {
-      pick(.gnat)
+    if target == .gnat || target == .moth {
+      pick(target)
       edit()
       return
     }
@@ -182,6 +192,7 @@ final class Station: ObservableObject {
     }
     step = 0
     started = false
+    grouped = false
     offered = nil
     guard next != .saver else {
       asleep = true
@@ -285,6 +296,7 @@ final class Station: ObservableObject {
     parked = nil
     volume = Volume(level: 1)
     deal()
+    cards = Solitaire(deal: cards.deal + 1)
     sketch = Sketch()
     arrive()
   }
@@ -306,6 +318,7 @@ final class Station: ObservableObject {
   /// 009 it is not the fly's at first.
   func toggle() {
     offered = nil
+    grouped = false
     guard !seized else {
       retake()
       return

@@ -57,6 +57,39 @@ struct MageView: View {
         be. What else could be missing?
         """)
     default:
+      musing(page)
+    }
+  }
+
+  /// What he says once the clock is set.
+  /// On 010 he tries to remember 001,
+  /// there too.
+  @ViewBuilder
+  private func musing(
+    _ page: ScreenID
+  ) -> some View {
+    switch page {
+    case .hazy:
+      Text("""
+        Level 001? I must have been \
+        there. I do not remember what I \
+        was doing.
+        """)
+      Text("""
+        There was no clock then. A dark \
+        time. I do not like to go back.
+        """)
+    case .vague:
+      Text("""
+        So this is 001. No, nothing. I \
+        remember none of it.
+        """)
+      Text("""
+        Someone has left something here. \
+        It is not a clock, so it is not \
+        for me.
+        """)
+    default:
       Text("""
         Correct! Tick, tock. Your clock \
         is set.

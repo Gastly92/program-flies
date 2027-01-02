@@ -201,7 +201,8 @@ struct Inside: View {
       .binning, .binned, .sweeper, .loading,
       .loaded, .wiring, .wired, .quack,
       .dosing, .dosed, .easel, .priming,
-      .primed, .snooze, .dozing, .dozed:
+      .primed, .snooze, .dozing, .dozed,
+      .gift, .dealing, .dealt:
       WizardView(
         page: page, station: station
       )
@@ -215,6 +216,8 @@ struct Inside: View {
       SweeperView(station: station)
     case .paint:
       PaintView(station: station)
+    case .cards:
+      SolitaireView(station: station)
     case _ where page.app == .mage:
       MageView(
         page: page, station: station

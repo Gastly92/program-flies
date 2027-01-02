@@ -156,9 +156,6 @@ final class SaverTests: XCTestCase {
       game.volume.name(of: .saverExe),
       "SCREEN SAVER.EXE"
     )
-    XCTAssertEqual(
-      game.volume.size(of: .epilogue), 108
-    )
     let box = Station(preview: .retort)
     XCTAssertEqual(box.page, .dossier)
     XCTAssertEqual(

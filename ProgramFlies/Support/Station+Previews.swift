@@ -116,8 +116,38 @@ extension Station {
       shift(to: 1)
       bound = 2
     default:
+      gala(preview)
       return
     }
     scene = volume.home
+  }
+
+  /// The same, for 010's present, the
+  /// menu's group of games, Solitaire and
+  /// the fly of its first win.
+  private func gala(_ preview: ScreenID) {
+    switch preview {
+    case .present:
+      page = .desktop
+    case .lineup:
+      page = .eleventh
+    case .games:
+      page = .eleventh
+      grouped = true
+    case .chosen:
+      page = .cards
+      cards.tap(.stock)
+      cards.tap(.waste)
+    case .triumph:
+      page = .cards
+      cards.finish()
+    case .moth:
+      page = .rename
+      item = .moth
+      origin = .jar
+      draft = Volume.moth
+    default:
+      break
+    }
   }
 }

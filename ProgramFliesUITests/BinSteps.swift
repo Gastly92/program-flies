@@ -79,7 +79,7 @@ extension InstallTests {
 
   /// The level's badge lists the levels
   /// reached: a visit to 001, which its
-  /// mark plays again, then on to 010,
+  /// mark plays again, then on to 011,
   /// which asks to stop that first, and
   /// Start Over, which asks twice.
   @MainActor
@@ -112,7 +112,7 @@ extension InstallTests {
   private func revisit(_ app: App) {
     let badge = app.button("level")
     badge.tap()
-    // 010 is on the second page.
+    // 011 is on the second page.
     app.button("previous").tap()
     let first = app.button("level1")
     XCTAssertTrue(first.appears())
@@ -130,7 +130,7 @@ extension InstallTests {
     XCTAssertTrue(setup.appears())
     badge.tap()
     app.button("next").tap()
-    let last = app.button("level10")
+    let last = app.button("level11")
     XCTAssertTrue(last.appears())
     // Off the page that slid away.
     XCTAssertTrue(
@@ -145,7 +145,7 @@ extension InstallTests {
     XCTAssertTrue(stop.appears())
     stop.tap()
     XCTAssertTrue(
-      app.button("epilogue").appears()
+      app.button("coda").appears()
     )
     XCTAssertFalse(tag.exists)
   }

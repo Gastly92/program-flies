@@ -10,7 +10,7 @@ player connect the timestamps and relay
 log on iPhone. The tapes looked playable
 but weren’t. Hints gave too much away.
 
-## Current build — 001 to 010
+## Current build — 001 to 011
 
 The [product plan](PRODUCT.md) was approved
 in [PR #4](https://github.com/Gastly92/program-flies/pull/4).
@@ -816,6 +816,59 @@ whether it fits beside the badge at
 large text sizes, and whether a tester
 finds the way out of a replay.
 
+What 0.14.0 adds, as
+[agreed](ideas/level-010.md):
+
+- 010's README says a present waits
+  where everything started. While 010 is
+  in play, a visit to 001 finds
+  `SOLITAIRE.EXE` on its desktop
+  (`Volume.gifted`). Its setup ends the
+  level from there, and 011 comes up.
+- The Clock Wizard remembers nothing of
+  001, on 010 and when visited there
+  (`hazy`, `vague`).
+- 011 is the temporary end: the dining
+  room the morning after (`Morning`).
+- From 011 the menu has Games, which
+  shows Fly Sweeper and Solitaire in its
+  place, with a line back
+  (`Station.grouped`, `Volume.games`).
+- Solitaire (`Solitaire`, `Card`,
+  `SolitaireView`): draw one, any number
+  of passes. A tap picks a place and
+  the next says where its cards go. A
+  pile moves as much of its run as fits.
+- `Solitaire.deals` lists 128 shuffles.
+  Each was played to a win with the
+  app's own tap rules before it was
+  listed. `CardsTests` checks the
+  shuffle against that solver's, and
+  plays one deal to the end. A new
+  shuffle or rule needs the list made
+  again.
+- The game is saved after every tap
+  (`desktop.deck.v1`, as JSON), also in
+  a replay. The first win puts
+  `FLY_003.EXE` in the jar
+  (`desktop.ace.v1`, its name in
+  `desktop.moth.v1`).
+- `desktop.solitaire.v1` is 010's
+  receipt.
+
+Not checked on a phone: all of 0.14.0.
+Watch whether a tester reads "where
+everything started" as 001 and finds the
+list, whether the cards are big enough
+to tap and to read, above all in a long
+pile and at large text sizes, whether
+tap-then-tap is found without help, and
+whether Games reads as a group.
+
+Known limits of 0.14.0: no undo, no
+double tap to send a card home, and a
+won game ends without an animation.
+
 ## Open decisions
 
 ### The next level
@@ -832,6 +885,9 @@ finds the way out of a replay.
 - [x] **D17: Start Over.** Decided
   2027-01-02: it is for testing, and
   goes before the game ships.
+- [ ] **D18: what 011 is.** Open. Ideas
+  are in [the level](ideas/level-010.md),
+  "After it".
 
 - [x] **D10: what 009 is.** Decided
   2026-12-30: every window's title is
@@ -993,9 +1049,10 @@ now". Nothing they asked for is waiting.
 They did not go through the watch list
 below, so it stays open.
 
-Next to build: 010, the groups in the
-fly's menu and Solitaire, in one PR, as
-[agreed](ideas/level-010.md).
+010, the group in the fly's menu and
+Solitaire are built in 0.14.0. Next:
+play it on a phone, then choose 011
+(D18).
 
 Offer TestFlight after each merge and
 upload only when authorized.
@@ -1130,6 +1187,10 @@ out of their briefing.
   `desktop.menu.v1`,
   `desktop.rescued.v1`,
   `desktop.saver.v1`,
+  `desktop.solitaire.v1`,
+  `desktop.ace.v1`, `desktop.moth.v1`,
+  `desktop.deck.v1` (Solitaire's game
+  under way),
   `desktop.level.v1` (the earlier level
   being played again, if one is) and
   `desktop.desk.v1` (the solved level

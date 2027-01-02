@@ -215,8 +215,8 @@ computer has a villain now, and no level
 is about removing it yet. Most players
 should get through the first ten levels
 easily, so puzzles that need an earlier
-level come after them. 010 is agreed and
-not built: see
+level come after them. 010 is the first
+that does: see
 [the present](ideas/level-010.md). More
 ideas wait
 in [docs/ideas](ideas/README.md). The
@@ -311,7 +311,10 @@ programs folder.
 Starting over is not in the menu: it
 is at the foot of the list a tap on the
 level's badge opens (see Going back).
-From 011 the menu is to have groups: see
+From 011 the menu has a group: a tap on
+Games shows Fly Sweeper and Solitaire in
+the menu's place, under a line that
+leads back. See
 [the present](ideas/level-010.md).
 
 ## A clear desktop
@@ -801,7 +804,9 @@ candles on it. A window stretches across
 the wall, onto a neon moon and stars that
 twinkle. They fade slowly, and hold still
 with Reduce Motion. Nobody has said whose
-birthday it is.
+birthday it is. 011 is the same room the
+morning after: daylight, the sun where
+the moon was, and the candles out.
 
 ## The temporary end
 

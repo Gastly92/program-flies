@@ -20,7 +20,8 @@ extension Volume {
     case .swarm, .pest:
       level == 2
     case .jar:
-      level > 1 && (jarred || champion)
+      level > 1
+        && (jarred || champion || ace)
     case .junk, .full, .drive, .confirm:
       cluttered
     case .fault:
@@ -132,7 +133,24 @@ extension Volume {
     case .thanks, .snooze, .dozing, .dozed:
       level == 9 && rescued
     default:
-      // The newest level's.
+      party(page)
+    }
+  }
+
+  /// The same, for pages from 010 on.
+  private func party(_ page: ScreenID)
+    -> Bool {
+    switch page {
+    case .present, .gift, .dealing, .dealt,
+      .vague:
+      gifted
+    case .hazy:
+      level == 10 && !gifted
+    case .party, .lineup, .games, .cards,
+      .chosen, .triumph, .moth:
+      level > 10
+    default:
+      // The screen saver, on 010.
       level > 9
     }
   }
@@ -171,8 +189,7 @@ extension Volume {
     case .easel:
       stopped ? .unset : .easel
     case .mage:
-      captive ? .tock
-        : timed ? .adept : .mage
+      captive ? .tock : timed ? sage : .mage
     case .snooze:
       captive ? .refused : .snooze
     case .missing:
@@ -180,6 +197,16 @@ extension Volume {
     default:
       target
     }
+  }
+
+  /// What the wizard says once the clock
+  /// is set. On 010 he tries to remember
+  /// 001, also when he is there.
+  private var sage: ScreenID {
+    if level != 10 {
+      return .adept
+    }
+    return gifted ? .vague : .hazy
   }
 
   /// What the robot has to say. It asks
@@ -218,7 +245,7 @@ extension ScreenID {
       2
     case .setup, .root, .upgrade, .bin,
       .sweeper, .game, .quack, .easel,
-      .snooze:
+      .snooze, .gift, .cards:
       2
     default:
       1
@@ -249,6 +276,8 @@ extension ScreenID {
       9
     case .tenth, .epilogue:
       10
+    case .eleventh, .coda:
+      11
     default:
       nil
     }
@@ -273,6 +302,7 @@ extension ScreenID {
       || self == .binned || self == .loaded
       || self == .wired || self == .dosed
       || self == .primed || self == .dozed
+      || self == .dealt
   }
 
   /// The first page of the installer this
@@ -293,6 +323,8 @@ extension ScreenID {
       .easel
     case .snooze, .dozing, .dozed:
       .snooze
+    case .gift, .dealing, .dealt:
+      .gift
     default:
       nil
     }
@@ -341,6 +373,10 @@ extension ScreenID {
       .dozed
     case .lull:
       .tenth
+    case .dealing:
+      .dealt
+    case .party:
+      .eleventh
     case .swarm:
       .second
     case .scatter:

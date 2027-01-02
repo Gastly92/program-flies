@@ -25,7 +25,7 @@ struct Wallpaper: View {
           picture("Fog", Self.haze)
             .opacity(fog ? 1 : 0)
             .animation(lift, value: fog)
-        } else if level > 9 {
+        } else if level == 10 {
           stars
         }
       }
@@ -144,8 +144,10 @@ struct Wallpaper: View {
       "Rain"
     case 9:
       "Clearing"
-    default:
+    case 10:
       "Cake"
+    default:
+      "Morning"
     }
   }
 
@@ -188,6 +190,8 @@ struct Wallpaper: View {
         red: 0.498, green: 0.624, blue: 0.753
       )
     default:
+      // The dining room's wall, on 010
+      // and the morning after.
       Color(
         red: 0.612, green: 0.525, blue: 0.447
       )
@@ -219,8 +223,10 @@ struct LevelBadge: View {
         Text("Level 008")
       case 9:
         Text("Level 009")
-      default:
+      case 10:
         Text("Level 010")
+      default:
+        Text("Level 011")
       }
     }
     .textCase(.uppercase)

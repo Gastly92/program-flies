@@ -38,21 +38,20 @@ struct Taskbar: View {
     }
   }
 
+  /// The menu, or the group of games in
+  /// its place, under a line that leads
+  /// back.
   private var programs: some View {
-    let items = station.volume.programs
+    let open = station.grouped
+    let items = open
+      ? Volume.games
+      : station.volume.programs
     return VStack(spacing: 0) {
-      ForEach(items, id: \.self) { item in
-        Button(
-          action: station.launch(item)
-        ) {
-          entry(
-            station.symbol(item),
-            item == .notes
-              ? Text("Notepad")
-              : station.name(item)
-          )
-        }
-        .testID("launch-\(item.rawValue)")
+      if open {
+        back
+      }
+      ForEach(items, id: \.self) {
+        line($0)
       }
       if station.volume.outdated {
         Chrome.ink
@@ -66,6 +65,38 @@ struct Taskbar: View {
       }
     }
     .raised()
+  }
+
+  /// The line that leads back from the
+  /// group of games.
+  @ViewBuilder
+  private var back: some View {
+    Button(action: station.group(false)) {
+      entry("Folder", Text("Games"), "◀")
+    }
+    .accessibilityLabel(Text("Back"))
+    .testID("group-back")
+    Chrome.ink
+      .frame(height: 1)
+  }
+
+  /// A program, or a group of them.
+  private func line(
+    _ item: ScreenID
+  ) -> some View {
+    let name = item == .notes
+      ? Text("Notepad") : station.name(item)
+    return Button(
+      action: station.start(item)
+    ) {
+      entry(
+        station.symbol(item),
+        name,
+        item == .games ? "▶" : nil
+      )
+    }
+    .accessibilityLabel(name)
+    .testID("launch-\(item.rawValue)")
   }
 
   /// What a tap on a taskbar button
@@ -95,13 +126,22 @@ struct Taskbar: View {
     .raised()
   }
 
+  /// A line of a menu: a picture, a
+  /// name and, for a group, which way it
+  /// leads.
   private func entry(
-    _ icon: String, _ name: Text
+    _ icon: String,
+    _ name: Text,
+    _ way: String? = nil
   ) -> some View {
     HStack {
       Sprite(asset: icon, size: 30)
       name
         .wrapsText()
+      if let way {
+        Spacer(minLength: 12)
+        Text(verbatim: way)
+      }
     }
     .padding(.horizontal, 12)
     .frame(minHeight: 48)
