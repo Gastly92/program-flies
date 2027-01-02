@@ -228,7 +228,7 @@ final class VolumeTests: XCTestCase {
       [
         .menu, .rename, .denied, .confirm,
         .hectic, .busy, .levels, .reset,
-        .erase,
+        .erase, .solved, .replay, .depart,
       ]
     )
     var disk = Volume(level: 1)
