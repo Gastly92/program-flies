@@ -933,6 +933,13 @@ and the flies after the restart.
 `v0.7.0-build15` belongs on `90a55ae`:
 its tag was refused as below.
 
+Version 0.12.3 is on TestFlight as build
+26. The maintainer's word after it, on
+2027-01-01: "things are in a good spot
+now". Nothing they asked for is waiting.
+They did not go through the watch list
+below, so it stays open.
+
 Offer TestFlight after each merge and
 upload only when authorized.
 
@@ -954,10 +961,30 @@ Open after 0.4.1:
   succeeded” before running it again: a
   re-run reuses the build number, which
   App Store Connect refuses.
-- 010 is not designed. Ideas wait in
+- 010 is only the temporary end, and its
+  puzzle is not designed. Its wallpaper
+  asks a question to build on: whose
+  birthday is it? Ideas wait in
   [docs/ideas](ideas/README.md), each
   with a status. Agree the design with
   the maintainer before building it.
+- [PR #49](https://github.com/Gastly92/program-flies/pull/49)
+  belongs to the contributor panquette,
+  on a `codex/` branch. It asks before a
+  replay with progress is restarted. Two
+  things are left, and the conflict alone
+  does not finish it:
+  - An open
+    [review finding](https://github.com/Gastly92/program-flies/pull/49#discussion_r5088066886).
+    On 005 the player has to close the
+    windows that start open. A restart
+    after closing them still does not ask,
+    so that progress is lost. It needs a
+    fix, with tests for canceling and for
+    restarting, and an untouched replay
+    must not count as changed.
+  - It conflicts with `main`, in the list
+    of levels and elsewhere.
 - Chosen while building 008, for the
   maintainer to confirm on the phone:
   the mage
