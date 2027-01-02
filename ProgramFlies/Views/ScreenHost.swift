@@ -111,6 +111,24 @@ private struct Game: View {
     }
   }
 
+  /// The mark of a solved level, or of
+  /// one played again, and the level's
+  /// badge: side by side, or the badge
+  /// below when the text is too large.
+  @ViewBuilder
+  private var marks: some View {
+    if let tag = station.tag {
+      Button(action: station.show(tag)) {
+        Tag(page: tag)
+      }
+      .testID("tag")
+    }
+    Button(action: station.ask) {
+      LevelBadge(level: station.volume.spot)
+    }
+    .testID("level")
+  }
+
   private var desk: some View {
     let level = station.volume.spot
     let fog = station.volume.captive
@@ -123,19 +141,13 @@ private struct Game: View {
         if flying {
           LevelBadge(level: level)
         } else {
-          HStack(alignment: .top) {
-            if let tag = station.tag {
-              Button(
-                action: station.show(tag)
-              ) {
-                Tag(page: tag)
-              }
-              .testID("tag")
+          ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top) {
+              marks
             }
-            Button(action: station.ask) {
-              LevelBadge(level: level)
+            VStack(alignment: .leading) {
+              marks
             }
-            .testID("level")
           }
           DesktopView(station: station)
         }
