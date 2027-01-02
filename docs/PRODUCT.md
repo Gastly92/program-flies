@@ -79,34 +79,65 @@ guesses and canceled actions cost nothing.
 A tap on the level's badge lists every
 level reached. A tap on one goes
 straight there, back or forward, and
-asks nothing: from 002 back to 001,
-then straight to 002 again. On 001,
-before anything is solved, the badge does
-nothing.
+asks nothing. On 001, before anything is
+solved, the badge does nothing.
 
 The list is a grid of three by three to a
 page, so it never has to scroll. It opens
-on the page of the level in play: 010
-starts the second. Pages turn with a swipe
-or the arrows under them. Every level
-reached shows its picture, the one not
-yet solved too: it has been seen. Later
-ones are empty places with no number. The
-one in play is marked.
+on the page of the level showing. Pages
+turn with a swipe or the arrows under
+them. Every level reached shows its
+picture, the one not yet solved too: it
+has been seen. A solved one has a check.
+Later ones are empty places with no
+number. The one showing is marked.
 
-A level gone back to is as it was first
-found: unsolved and playable, with the
-ones before it solved. Solving it leads
-on to the next. It saves nothing, so
-the game itself waits where the player
-left it. Only the flies, their names
-and Notepad's page are the same on
-every level. A relaunch finds the level
-the player was on.
+**Visiting.** A solved level is a place.
+It shows today's computer on the old
+desktop: that level's wallpaper, number
+and README, with the taskbar, the menu
+and every program earned since. Its
+used installer is gone. There is one
+game, wherever the player stands: what
+the level in play needs can be done from
+any desktop, and the next level then
+comes up on its own. A relaunch finds
+the desktop the player was on.
 
-Start Over is at the foot of the list.
-It is the only thing that erases the
-save, and it asks twice.
+A mark sits beside the badge, top left
+and in its style: a check and "Solved".
+The level in play has none. A tap on it
+says the level is solved, and offers
+Play Again and All Levels, the same
+list: a way back for someone who is
+stuck there.
+
+**Playing again.** Play Again starts
+that level as it was first found:
+unsolved and playable, with the ones
+before it solved. Solving it leads on
+to the next. It saves nothing, so the
+game itself waits where the player left
+it. Only the flies, their names and
+Notepad's page are the same. The mark
+then reads "Replay", and offers Stop
+Replay, which goes back to the game.
+
+While a level is played again, the list
+says so in words. Earlier levels can be
+visited inside the replay. Later ones
+keep their pictures, dimmed and with a
+lock: a tap on one asks whether to stop
+the replay and go there. Stop Replay is
+at the foot of the list. A replay that
+catches up with the game ends there.
+
+Start Over is at the foot of the list
+otherwise. It is the only thing that
+erases the save, and it asks twice. It
+is there for testing, and goes before
+the game ships: playing a level again
+is then the only way to reset one.
 
 This replaces `C:\History`, which kept
 each finished level's wallpaper, README
@@ -184,8 +215,10 @@ computer has a villain now, and no level
 is about removing it yet. Most players
 should get through the first ten levels
 easily, so puzzles that need an earlier
-level come after them. 010's design is not
-agreed yet. Ideas wait
+level come after them. 010 is agreed and
+not built: see
+[the present](ideas/level-010.md). More
+ideas wait
 in [docs/ideas](ideas/README.md). The
 maintainer approves each level's design
 before it is built. No second typo to
@@ -278,6 +311,8 @@ programs folder.
 Starting over is not in the menu: it
 is at the foot of the list a tap on the
 level's badge opens (see Going back).
+From 011 the menu is to have groups: see
+[the present](ideas/level-010.md).
 
 ## A clear desktop
 

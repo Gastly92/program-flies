@@ -1,7 +1,8 @@
 # Ideas
 
 One file per idea. Each starts with a
-status line: `Idea`, `Partly used` or
+status line: `Idea`, `Partly used`,
+`Agreed, not built` or
 `Done in level NNN`. Change it, and this
 table, when a level uses the idea.
 Nothing here is agreed until the
@@ -20,6 +21,7 @@ maintainer approves a level's design.
 | [More programs and tricks](more.md) | Partly used |
 | [Paint upgrades](paint-upgrades.md) | Idea |
 | [Level 009: the wrong titles](level-009.md) | Done in level 009 |
+| [Level 010: the present](level-010.md) | Agreed, not built |
 | [Stay awake](stay-awake.md) | Idea |
 | [FRIENDS.ZIP](friends-zip.md) | Idea |
 | [Where clues hide](clue-layers.md) | Partly used |

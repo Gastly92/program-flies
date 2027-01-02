@@ -776,9 +776,62 @@ playing 0.12.2 on 2026-12-31:
   robot's activation is a window of its
   own and has its own height.
 
+What 0.13.0 changes, agreed with the
+maintainer on 2027-01-02:
+
+- A solved level is visited, not played
+  again: today's computer on its
+  desktop, with its README
+  (`Volume.away`, `spot`). What the level
+  in play needs works from any desktop.
+- A mark beside the badge says Solved,
+  and offers Play Again and All Levels
+  (`Station.tag`, `Tag`). Play Again is
+  the replay of before, which saves
+  nothing (`Station.replay`).
+- In a replay the mark says Replay and
+  offers Stop Replay (`resume`). The
+  list says which level is played
+  again, locks the later ones, and asks
+  before stopping to go to one
+  (`depart`).
+- Solved levels have a check in the
+  list.
+- The flies carry off the desktop the
+  player was on, not always the one
+  before (`Station.left`).
+- `desktop.desk.v1` saves the solved
+  level visited. `desktop.level.v1`
+  still saves the one played again.
+- [PR #49](https://github.com/Gastly92/program-flies/pull/49)
+  asked before restarting a replay from
+  the list. A replay now starts only
+  from Play Again, so a tap in the list
+  no longer restarts one. Whether to
+  close it is the maintainer's call.
+
+Not checked on a phone: all of 0.13.0.
+Watch whether the mark reads as a button,
+whether it fits beside the badge at
+large text sizes, and whether a tester
+finds the way out of a replay.
+
 ## Open decisions
 
 ### The next level
+
+- [x] **D15: what 010 is.** Decided
+  2027-01-02: a present on 001, found
+  through the list of levels. It
+  installs Solitaire. See
+  [the level](ideas/level-010.md).
+- [x] **D16: visiting and replaying.**
+  Decided 2027-01-02: the list visits a
+  solved level, and playing it again is
+  a choice made there. Built in 0.13.0.
+- [x] **D17: Start Over.** Decided
+  2027-01-02: it is for testing, and
+  goes before the game ships.
 
 - [x] **D10: what 009 is.** Decided
   2026-12-30: every window's title is
@@ -940,6 +993,10 @@ now". Nothing they asked for is waiting.
 They did not go through the watch list
 below, so it stays open.
 
+Next to build: 010, the groups in the
+fly's menu and Solitaire, in one PR, as
+[agreed](ideas/level-010.md).
+
 Offer TestFlight after each merge and
 upload only when authorized.
 
@@ -1072,9 +1129,11 @@ out of their briefing.
   `desktop.paint.v1`,
   `desktop.menu.v1`,
   `desktop.rescued.v1`,
-  `desktop.saver.v1` and
+  `desktop.saver.v1`,
   `desktop.level.v1` (the earlier level
-  being played again, if one is).
+  being played again, if one is) and
+  `desktop.desk.v1` (the solved level
+  being visited, if one is).
 - Keep Night Shift saves separate. Preserve
   the old keys and seed recipe. An upgrade
   from either prototype save state starts
@@ -1089,12 +1148,15 @@ out of their briefing.
 - On 002, relaunch between Rename and
   the installer: the new name is still
   there and the level is still 002.
-- Go back to a level, solve it and
+- Play a level again, solve it and
   relaunch: the game itself is where it
   was left, and only the flies, their
   names and Notepad's page carried
-  over. Start Over, confirmed twice, is
-  the only thing that erases a save.
+  over. Visit a solved level and
+  relaunch: the same desktop, and the
+  game unchanged. Start Over, confirmed
+  twice, is the only thing that erases a
+  save.
 - Exercise the full path in UI tests.
   Cover each visible state in snapshots
   and localization. Freeze animation for
